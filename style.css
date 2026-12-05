@@ -2002,37 +2002,6 @@ html.lg-open { overflow:hidden; }
 .mg-foot .foot-biz-t { font-size:16px; font-weight:600; }
 @media (max-width:760px) { .mg-foot .foot-biz { padding:18px 18px 18px; } }
 
-/* ===== ĐIỆN THOẠI: MENU DƯỚI ĐÁY NHƯ ỨNG DỤNG (chủ web chọn 05/12/2026, thay thanh menu trên) =====
-   Trên cùng chỉ còn logo đầy đủ (không dính khi cuộn). Năm mục menu nằm ở thanh kính nổi dưới đáy màn hình, chia đều bề ngang,
-   vừa tầm ngón cái. Mục đang mở: viên xanh chanh sau biểu tượng + chữ đậm (bỏ khối đen). Mục khác: chữ xám.
-   Lưu ý kỹ thuật: .rail không được có backdrop-filter ở điện thoại, vì khi đó thanh đáy (position:fixed) sẽ bám theo .rail chứ không bám màn hình.
-   Máy tính (từ 761px) giữ nguyên thanh menu trên. Mục "Xếp hạng AI" trên menu nay ghi "Top AI". */
-@media (max-width:760px) {
-  [data-sb] .shell.mag, [data-sb] .shell { padding-bottom:calc(96px + env(safe-area-inset-bottom, 0px)); }
-  [data-sb] .rail { position:static; padding:8px 10px 2px; border-radius:0; background:none !important; -webkit-backdrop-filter:none; backdrop-filter:none; box-shadow:none; }
-  [data-sb] .rail-logo { min-width:0; min-height:44px; margin-left:0; justify-content:flex-start; }
-  [data-sb] .rail-logo .mark { display:none; }
-  [data-sb] .rail-logo .word { display:block; width:auto; height:28px; margin-left:0; }
-  [data-sb] .rail-nav { position:fixed; z-index:30; left:10px; right:10px; bottom:calc(10px + env(safe-area-inset-bottom, 0px)); margin:0; padding:6px 6px; gap:0;
-    display:flex; flex-direction:row; justify-content:space-between; border-radius:24px;
-    background:rgba(255,255,255,.9); -webkit-backdrop-filter:saturate(1.6) blur(18px); backdrop-filter:saturate(1.6) blur(18px);
-    box-shadow:0 0 0 1px rgba(11,12,9,.07), 0 -4px 24px -8px rgba(20,32,8,.16), 0 12px 30px -6px rgba(20,32,8,.22); }
-  [data-sb] .rail-nav a, [data-sb] .rail-nav a.rail-help { position:relative; isolation:isolate; flex:1 1 0; min-width:0; width:auto; height:auto; min-height:56px; margin:0; padding:7px 0 6px; gap:5px;
-    display:flex; flex-direction:column; align-items:center; justify-content:center; border-radius:18px; background:none !important; transform:none; }
-  [data-sb] .rail-nav a svg, [data-sb] .rail-nav a img { width:23px; height:23px; }
-  [data-sb] .rl { font-size:12px; font-weight:500; letter-spacing:-.01em; line-height:1.15; color:#5b6253; }
-  /* mục đang mở: viên xanh chanh ôm biểu tượng, chữ đậm màu mực */
-  [data-sb] .rail-nav a::before { content:""; position:absolute; z-index:-1; top:4px; left:50%; width:58px; height:30px; margin-left:-29px; border-radius:999px; background:var(--lime); opacity:0; transform:scaleX(.6); transition:opacity .18s, transform .22s cubic-bezier(.2,.7,.2,1); }
-  [data-sb] .rail-nav a.on, [data-sb] .rail-nav a.rail-help.coin-link.on { background:none !important; color:#0b0c09 !important; }
-  [data-sb] .rail-nav a.on::before { opacity:1; transform:none; }
-  [data-sb] .rail-nav a.on .rl { color:#0b0c09; font-weight:700; }
-  [data-sb] .rail-nav a.has-dot::after { top:5px; left:calc(50% + 9px); right:auto; box-shadow:0 0 0 2px #fff; }
-  [data-sb] .rail-nav a.on.has-dot::after { box-shadow:0 0 0 2px var(--lime); }
-  [data-sb] .rail-nav a:active::before { opacity:.5; transform:none; }
-  .toast { bottom:calc(98px + env(safe-area-inset-bottom, 0px)); }
-}
-@media (max-width:760px) and (prefers-reduced-motion: reduce) { [data-sb] .rail-nav a::before { transition:none; } }
-
 /* ===== BẢNG ĐIỆN TRÊN ĐIỆN THOẠI (chủ web yêu cầu 05/12/2026): luôn thấy model số 1 + ít nhất 3 model đang chạy =====
    Màn hẹp không đủ chỗ cho tên và nhãn, nên mỗi model thu về: logo (kèm số hạng trên góc) + điểm. Tên đầy đủ vẫn có trong
    title / nhãn cho máy đọc; bấm vào bảng là sang trang xếp hạng. Máy tính giữ nguyên bảng đầy đủ. */
@@ -2071,40 +2040,35 @@ html.lg-open { overflow:hidden; }
 }
 @media (max-width:760px) { .b3-i .b3-tag { display:none; } .b3-i { padding-right:10px; } }
 
-/* Điện thoại: thanh logo trên cùng DÍNH LẠI khi cuộn (chủ web góp ý 05/12/2026: để nó trôi mất nhìn thô).
-   Nền kính vẽ bằng ::before chứ không đặt backdrop-filter lên chính .rail, vì nếu đặt lên .rail thì thanh menu đáy
-   (position:fixed, nằm trong .rail) sẽ bám theo .rail thay vì bám đáy màn hình. */
+/* ===== ĐIỆN THOẠI: THANH MENU TRÊN, CUỘN LÀ TRÔI MẤT (chủ web chốt 05/12/2026) =====
+   Đã thử rồi bỏ trong ngày: menu dưới đáy, viên nổi bên trái, nút gọn bung ra. Chốt lại: logo + 5 mục nằm chung một thanh ở đầu trang,
+   thanh KHÔNG dính theo khi cuộn (position:static), cuộn xuống là mất hẳn, cuộn về đầu trang mới thấy lại.
+   Mục đang mở: viên xanh chanh sau biểu tượng + chữ đậm (không dùng khối đen). Mục khác: chữ xám. Máy tính giữ thanh dính như cũ. */
 @media (max-width:760px) {
-  [data-sb] .rail { position:sticky; top:8px; z-index:20; padding:4px 14px; border-radius:18px; }
-  [data-sb] .rail::before { content:""; position:absolute; inset:0; z-index:-1; border-radius:inherit; background:rgba(255,255,255,.84);
-    -webkit-backdrop-filter:saturate(1.6) blur(18px); backdrop-filter:saturate(1.6) blur(18px);
-    box-shadow:0 0 0 1px rgba(11,12,9,.06), 0 8px 24px -8px rgba(20,32,8,.16); }
-  [data-sb] .rail-logo .word { height:26px; }
+  [data-sb] .rail { position:static; padding:5px 6px 5px 12px; border-radius:20px; align-items:center;
+    background:rgba(255,255,255,.9) !important; -webkit-backdrop-filter:none; backdrop-filter:none;
+    box-shadow:0 0 0 1px rgba(11,12,9,.06), 0 6px 18px -8px rgba(20,32,8,.14); }
+  [data-sb] .rail-logo { min-width:0; min-height:44px; margin-left:0; justify-content:flex-start; }
+  [data-sb] .rail-logo .mark { display:none; }
+  [data-sb] .rail-logo .word { display:block; width:auto; height:24px; margin-left:0; }
+  [data-sb] .rail-nav { margin:0 0 0 auto; gap:0; flex-direction:row; }
+  [data-sb] .rail-nav a, [data-sb] .rail-nav a.rail-help { position:relative; isolation:isolate; flex:none; width:auto; min-width:46px; height:auto; min-height:52px; margin:0; padding:6px 4px 5px; gap:5px;
+    display:flex; flex-direction:column; align-items:center; justify-content:center; border-radius:14px; background:none !important; transform:none; }
+  [data-sb] .rail-nav a svg, [data-sb] .rail-nav a img { width:22px; height:22px; }
+  [data-sb] .rl { font-size:12px; font-weight:500; letter-spacing:-.01em; line-height:1.15; color:#5b6253; }
+  [data-sb] .rail-nav a::before { content:""; position:absolute; z-index:-1; top:3px; left:50%; width:46px; height:28px; margin-left:-23px; border-radius:999px; background:var(--lime); opacity:0; transform:scaleX(.6); transition:opacity .18s, transform .22s cubic-bezier(.2,.7,.2,1); }
+  [data-sb] .rail-nav a.on, [data-sb] .rail-nav a.rail-help.coin-link.on { background:none !important; color:#0b0c09 !important; }
+  [data-sb] .rail-nav a.on::before { opacity:1; transform:none; }
+  [data-sb] .rail-nav a.on .rl { color:#0b0c09; font-weight:700; }
+  [data-sb] .rail-nav a.has-dot::after { top:4px; left:calc(50% + 8px); right:auto; box-shadow:0 0 0 2px #fff; }
+  [data-sb] .rail-nav a.on.has-dot::after { box-shadow:0 0 0 2px var(--lime); }
 }
-
-/* ===== ĐIỆN THOẠI: NÚT GỌN góc dưới phải, bấm thì bung menu (chủ web chốt 05/12/2026, thay thanh menu dưới đáy) =====
-   <html data-mnav="3"> (ghi sẵn trong index.html). Bình thường chỉ có một nút tròn 56px hiện biểu tượng trang đang xem.
-   Bấm nút: nền mờ đi, 5 mục bung lên thành cột, ô bấm 48px, tên mục nằm bên trái biểu tượng; mục đang mở là ô xanh chanh, nhãn đen.
-   Khối "MENU DƯỚI ĐÁY" phía trên vẫn là nền (đặt .rail-nav position:fixed); khối này ghi đè vị trí và hình dạng. */
-.mnav-fab, .mnav-dim { display:none; }
-@media (max-width:760px) {
-  html[data-mnav] .shell.mag, html[data-mnav] .shell { padding-bottom:28px; }
-  .toast { bottom:28px; }
-  html[data-mnav] .mnav-fab { display:grid; place-items:center; position:fixed; z-index:31; right:14px; bottom:calc(18px + env(safe-area-inset-bottom, 0px)); width:56px; height:56px; padding:0; border:0; border-radius:50%; background:#0b0c09; color:var(--lime); cursor:pointer; box-shadow:0 10px 26px -6px rgba(20,32,8,.55), 0 0 0 1px rgba(255,255,255,.08); transition:transform .18s; }
-  html[data-mnav] .mnav-fab:active { transform:scale(.94); }
-  html[data-mnav] .mnav-fab svg { width:24px; height:24px; fill:none; stroke:var(--lime); stroke-width:1.9; stroke-linecap:round; stroke-linejoin:round; }
-  html[data-mnav] .mnav-fab img { width:26px; height:26px; }
-  html[data-mnav] .mnav-fab:focus-visible { outline:2px solid #0b0c09; outline-offset:3px; box-shadow:0 0 0 5px var(--lime), 0 10px 26px -6px rgba(20,32,8,.55); }
-  html[data-mnav] .mnav-dim { display:block; position:fixed; z-index:29; inset:0; background:rgba(11,12,9,.42); opacity:0; pointer-events:none; transition:opacity .2s; }
-  html[data-mnav].mnav-open .mnav-dim { opacity:1; pointer-events:auto; }
-  html[data-mnav] .rail-nav { left:auto; right:18px; bottom:calc(88px + env(safe-area-inset-bottom, 0px)); flex-direction:column; justify-content:flex-start; align-items:flex-end; gap:10px; padding:0; border-radius:0;
-    background:none; -webkit-backdrop-filter:none; backdrop-filter:none; box-shadow:none;
-    opacity:0; visibility:hidden; transform:translateY(14px); transition:opacity .2s, transform .24s cubic-bezier(.2,.7,.2,1), visibility 0s .24s; }
-  html[data-mnav].mnav-open .rail-nav { opacity:1; visibility:visible; transform:none; transition:opacity .2s, transform .24s cubic-bezier(.2,.7,.2,1), visibility 0s; }
-  html[data-mnav] .rail-nav a, html[data-mnav] .rail-nav a.rail-help { flex:none; width:48px; min-width:48px; height:48px; min-height:48px; padding:0; gap:0; border-radius:50%; background:#fff !important; box-shadow:0 6px 18px -4px rgba(20,32,8,.42); }
-  html[data-mnav] .rail-nav a::before { top:0; left:0; width:100%; height:100%; margin:0; border-radius:50%; transform:none; }
-  html[data-mnav] .rail-nav a.has-dot::after { top:9px; left:auto; right:9px; }
-  html[data-mnav] .rail-nav .rl { position:absolute; right:calc(100% + 12px); top:50%; transform:translateY(-50%); padding:8px 13px; border-radius:999px; background:#fff; color:#0b0c09; font-size:13px; font-weight:600; white-space:nowrap; box-shadow:0 6px 18px -4px rgba(20,32,8,.4); }
-  html[data-mnav] .rail-nav a.on .rl { background:#0b0c09; color:var(--lime); font-weight:700; }
+/* màn dưới 380px: logo chỉ còn biểu tượng để 5 mục giữ chữ 12px và ô bấm 44px */
+@media (max-width:379px) {
+  [data-sb] .rail { padding-left:10px; }
+  [data-sb] .rail-logo { min-width:44px; justify-content:center; margin-left:-4px; }
+  [data-sb] .rail-logo .word { display:none; }
+  [data-sb] .rail-logo .mark { display:block; width:30px; height:30px; }
+  [data-sb] .rail-nav a, [data-sb] .rail-nav a.rail-help { min-width:44px; padding-left:3px; padding-right:3px; }
 }
-@media (max-width:760px) and (prefers-reduced-motion: reduce) { html[data-mnav] .rail-nav, .mnav-dim, .mnav-fab { transition:none !important; } }
+@media (max-width:760px) and (prefers-reduced-motion: reduce) { [data-sb] .rail-nav a::before { transition:none; } }

@@ -1280,27 +1280,3 @@
     mainApp.innerHTML = `<p class="empty">Không đọc được mục lục. Hãy mở web qua máy chủ (python3 -m http.server) thay vì mở file trực tiếp.</p>`;
   });
 })();
-
-/* ===== Menu điện thoại: NÚT GỌN góc dưới phải (chủ web chốt 05/12/2026) =====
-   Trên điện thoại (≤ 760px) năm mục menu thu vào một nút tròn; nút hiện biểu tượng của trang đang xem, bấm thì bung 5 mục kèm tên.
-   Đóng khi: chọn một mục, bấm ra ngoài, bấm dấu ×, hoặc phím Esc. CSS: khối "NÚT GỌN" cuối style.css (bật bằng <html data-mnav="3">). */
-(function () {
-  var H = document.documentElement, nav = document.querySelector(".rail-nav"); if (!nav) return;
-  H.setAttribute("data-mnav", "3");
-  var links = [].slice.call(nav.querySelectorAll("a"));
-  var fab = document.createElement("button"); fab.type = "button"; fab.className = "mnav-fab"; fab.setAttribute("aria-expanded", "false"); fab.setAttribute("aria-controls", "mnav-list"); nav.id = "mnav-list";
-  var dim = document.createElement("div"); dim.className = "mnav-dim";
-  var MENU = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>', X = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
-  var isOpen = function () { return H.classList.contains("mnav-open"); };
-  var paint = function () { var a = nav.querySelector("a.on"), ic = a && a.querySelector("svg, picture");
-    fab.innerHTML = isOpen() ? X : (ic ? ic.outerHTML : MENU);
-    fab.setAttribute("aria-label", isOpen() ? "Đóng menu" : "Mở menu" + (a ? " (đang ở " + a.textContent.trim() + ")" : "")); };
-  var set = function (open) { H.classList.toggle("mnav-open", open); fab.setAttribute("aria-expanded", String(open)); paint(); };
-  fab.addEventListener("click", function () { set(!isOpen()); if (isOpen()) { var a = nav.querySelector("a.on") || links[0]; a && a.focus({ preventScroll: true }); } });
-  dim.addEventListener("click", function () { set(false); });
-  links.forEach(function (a) { a.addEventListener("click", function () { setTimeout(function () { set(false); }, 0); }); });
-  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && isOpen()) { set(false); fab.focus(); } });
-  new MutationObserver(paint).observe(nav, { attributes: true, subtree: true, attributeFilter: ["class"] });
-  // lớp mờ và nút nằm cùng tầng với menu (trong .rail) để lớp mờ không đè lên các mục
-  nav.parentNode.insertBefore(dim, nav); nav.parentNode.appendChild(fab); paint();
-})();
