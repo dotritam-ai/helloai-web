@@ -1,0 +1,13 @@
+rules_version = '2';
+// Hello AI Vietnam · lưu tiến độ học. Mỗi người chỉ đọc và ghi được đúng tài liệu của mình: hoc/<uid>
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /hoc/{uid} {
+      allow read, delete: if request.auth != null && request.auth.uid == uid;
+      allow write: if request.auth != null && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['done', 'updated'])
+        && request.resource.data.done is list && request.resource.data.done.size() <= 2000;
+    }
+    match /{document=**} { allow read, write: if false; }
+  }
+}

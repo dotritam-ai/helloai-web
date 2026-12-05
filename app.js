@@ -635,7 +635,7 @@
     document.title = "Học AI · Hello AI Vietnam";
     const live = ACADEMY.filter((a) => !a.soon && acOrdered(a).length), all = live.flatMap((a) => acOrdered(a)), done = xpDone(), n = all.filter((d) => done.has(d.id)).length;
     const cont = live.find((a) => { const S = xpState(a); return S.n && S.at < S.L.length; }) || live[0], CS = cont ? xpState(cont) : null, nx = CS ? CS.L[CS.at] : null;
-    app.innerHTML = `<section class="xp-hero hub h-lime">
+    app.innerHTML = `${whoChip()}<section class="xp-hero hub h-lime">
         <div class="xp-hl"><span class="xp-brand"><span class="xp-logo"><img src="logo/hello-ai/bieu-tuong_den.svg" alt="" width="240" height="240"></span>Học AI · Hello AI Vietnam</span>
           <h1>Học AI, <b>đi tới đâu sáng tới đó</b></h1>
           <p>Mỗi lộ trình là một con đường. Bạn chọn một đường, đi từng bài ngắn, và quay lại lúc nào cũng thấy mình đang ở đâu.</p>
@@ -657,8 +657,117 @@
      Bài đã học lưu trong máy người xem (localStorage). Bài chưa học tới KHÔNG khoá, chỉ giảm màu; rê chuột là sáng lại. */
   const XP_KEY = "hello-ai-hoc-done";
   const xpDone = () => { try { return new Set(JSON.parse(localStorage.getItem(XP_KEY) || "[]")); } catch (e) { return new Set(); } };
-  const xpMark = (id) => { try { const s = xpDone(); s.add(id); localStorage.setItem(XP_KEY, JSON.stringify([...s])); } catch (e) {} };
-  const xpReset = (ids) => { try { const s = xpDone(); ids.forEach((i) => s.delete(i)); localStorage.setItem(XP_KEY, JSON.stringify([...s])); } catch (e) {} };
+  const xpMark = (id) => { try { const s = xpDone(); if (s.has(id)) return; s.add(id); localStorage.setItem(XP_KEY, JSON.stringify([...s])); } catch (e) {} hsSync(); };
+  const xpReset = (ids) => { try { const s = xpDone(); ids.forEach((i) => s.delete(i)); localStorage.setItem(XP_KEY, JSON.stringify([...s])); } catch (e) {} hsSync(true); };
+  /* ---------- Đăng nhập để học (05/12/2026) ----------
+     Bấm vào học (trang academy /hoc/<id> hoặc một bài) mà chưa có hồ sơ thì hiện hộp đăng nhập. Hai cách:
+     1) Google (Firebase Auth, tải thư viện chỉ khi cần): tiến độ lưu lên mây (Firestore, bảng "hoc/<uid>"), học tiếp trên mọi máy.
+     2) Chọn một con vật, đánh số (ví dụ "Tê giác #4821"): hồ sơ chỉ nằm trên máy này; 30 ngày không vào học thì hồ sơ và tiến độ tự xoá.
+     Bật Google: dán cấu hình Firebase vào FIREBASE bên dưới (hướng dẫn: cuối HUONG-DAN.md). Để null thì nút Google báo "sắp có". */
+  // Dự án Firebase "helloai-web" (tạo 05/12/2026, gói Spark miễn phí). Mã này công khai theo thiết kế của Firebase; dữ liệu được bảo vệ bằng firebase/firestore.rules.
+  const FIREBASE = { apiKey: "AIzaSyAuFEDbdoAIRMQZsjQYJIExjxxEDDLF7oU", authDomain: "helloai-web-d282e.firebaseapp.com", projectId: "helloai-web-d282e", appId: "1:453016229241:web:39b43fda5d685795288ba8" };
+  const FB_V = "https://www.gstatic.com/firebasejs/11.0.2/";
+  const HS_KEY = "hello-ai-hoso", HS_TTL = 30 * 864e5;
+  const PETS = [["meo", "Mèo", "🐱"], ["te-giac", "Tê giác", "🦏"], ["cao", "Cáo", "🦊"], ["gau-truc", "Gấu trúc", "🐼"], ["ho", "Hổ", "🐯"], ["cu", "Cú", "🦉"],
+    ["rua", "Rùa", "🐢"], ["voi", "Voi", "🐘"], ["su-tu", "Sư tử", "🦁"], ["canh-cut", "Cánh cụt", "🐧"], ["bach-tuoc", "Bạch tuộc", "🐙"], ["tho", "Thỏ", "🐰"]];
+  const hsGet = () => { try { return JSON.parse(localStorage.getItem(HS_KEY)) || null; } catch (e) { return null; } };
+  const hsSet = (p) => { try { if (p) localStorage.setItem(HS_KEY, JSON.stringify(p)); else localStorage.removeItem(HS_KEY); } catch (e) {} };
+  const hsWipe = () => { hsSet(null); try { localStorage.removeItem(XP_KEY); } catch (e) {} };
+  const hsTouch = () => { const p = hsGet(); if (p) { p.seen = Date.now(); hsSet(p); } };
+  // hồ sơ con vật quá 30 ngày không vào học: xoá hồ sơ và tiến độ
+  (function () { const p = hsGet(); if (p && p.kind === "thu" && Date.now() - (p.seen || p.created || 0) > HS_TTL) hsWipe(); else hsTouch(); })();
+  const inApp = () => /Zalo|FBAN|FBAV|FB_IAB|Messenger|Instagram|Line\/|TikTok|musical_ly/i.test(navigator.userAgent);
+  let FB = null;
+  async function fbLoad() {
+    if (FB) return FB;
+    const [P, A, S] = await Promise.all([import(FB_V + "firebase-app.js"), import(FB_V + "firebase-auth.js"), import(FB_V + "firebase-firestore-lite.js")]);
+    const app = P.initializeApp(FIREBASE);
+    FB = { A, S, auth: A.getAuth(app), db: S.getFirestore(app) };
+    return FB;
+  }
+  // gộp tiến độ trên mây với tiến độ trên máy (lấy hợp của hai bên), rồi ghi lại cả hai
+  async function cloudSync() {
+    const p = hsGet(); if (!p || p.kind !== "google" || !FIREBASE) return false;
+    const { S, db, auth } = await fbLoad();
+    if (!auth.currentUser) await new Promise((ok) => { const off = FB.A.onAuthStateChanged(auth, () => { off(); ok(); }); });
+    const u = auth.currentUser; if (!u) { hsWipe(); return true; }   // phiên Google đã hết: coi như chưa đăng nhập
+    const ref = S.doc(db, "hoc", u.uid), snap = await S.getDoc(ref), cloud = snap.exists() ? snap.data().done || [] : [];
+    const local = [...xpDone()], all = [...new Set([...cloud, ...local])];
+    try { localStorage.setItem(XP_KEY, JSON.stringify(all)); } catch (e) {}
+    if (all.length !== cloud.length) await S.setDoc(ref, { done: all, updated: Date.now() });
+    return all.length !== local.length;
+  }
+  let pushT = 0;
+  const hsSync = (replace) => { const p = hsGet(); if (!p || p.kind !== "google" || !FIREBASE) return;
+    clearTimeout(pushT); pushT = setTimeout(async () => { try { const { S, db, auth } = await fbLoad(); const u = auth.currentUser; if (u) await S.setDoc(S.doc(db, "hoc", u.uid), { done: [...xpDone()], updated: Date.now() }); } catch (e) {} }, replace ? 0 : 800); };
+  let synced = false;
+  const syncOnce = () => { if (synced) return; synced = true; cloudSync().then((chg) => { if (chg) { shownMain = null; route(); } }).catch(() => {}); };
+  const needLogin = (h) => { if (/^#\/hoc\//.test(h)) return true; const m = h.match(/^#\/doc\/(.+)$/), d = m && ITEMS.find((x) => x.id === decodeURIComponent(m[1])); return !!d && d.type === "Hướng dẫn"; };
+  const G_IC = `<svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.6 5.4 2.7 13.3l7.9 6.1C12.5 13.6 17.8 9.5 24 9.5z"/><path fill="#4285F4" d="M46.1 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.4c-.5 2.9-2.2 5.3-4.6 6.9l7.4 5.7c4.3-4 6.9-9.9 6.9-17.1z"/><path fill="#FBBC05" d="M10.5 28.6A14.6 14.6 0 0 1 9.5 24c0-1.6.3-3.2.8-4.6l-7.9-6.1A24 24 0 0 0 0 24c0 3.9.9 7.5 2.6 10.7l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.4-5.7c-2.1 1.4-4.8 2.3-8.5 2.3-6.2 0-11.5-4.2-13.4-9.9l-7.9 6.1C6.6 42.6 14.6 48 24 48z"/></svg>`;
+  /* hộp đăng nhập; then = việc làm tiếp khi đã có hồ sơ, cancel = khi bấm đóng */
+  function openLogin(then, cancel) {
+    document.querySelector(".lg-wrap")?.remove();
+    const cur0 = hsGet(), upgrade = cur0 && cur0.kind === "thu";
+    const w = document.createElement("div");
+    w.className = "lg-wrap";
+    w.innerHTML = `<div class="lg-box" role="dialog" aria-modal="true" aria-labelledby="lg-t">
+      <button class="lg-x" type="button" aria-label="Đóng">×</button>
+      <span class="lg-mark"><img src="/logo/hello-ai/bieu-tuong_den.svg" alt=""></span>
+      <h2 id="lg-t">${upgrade ? "Lưu tiến độ <b>lên Google</b>" : "Vào học <b>miễn phí</b>"}</h2>
+      <p class="lg-lead">${upgrade ? "Bài bạn đã học trên máy này sẽ được chuyển sang tài khoản Google, mở máy nào cũng học tiếp được." : "Đăng nhập để web nhớ bạn đã học tới đâu. Lần sau quay lại là học tiếp ngay."}</p>
+      ${inApp() ? `<p class="lg-warn">Bạn đang mở web bên trong Zalo hoặc Facebook, nơi Google không cho đăng nhập. Bấm nút <b>⋯</b> ở góc trên, chọn <b>Mở bằng trình duyệt</b>${upgrade ? "" : ", hoặc chọn một con vật bên dưới"}.</p>`
+        : `<button class="lg-google" type="button" data-lg-google>${G_IC}<span>Tiếp tục với Google</span></button>`}
+      <p class="lg-safe"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6z"/><path d="m9 12 2 2 4-4"/></svg><span><b>An toàn.</b> Đăng nhập qua chính trang của Google, web không thấy mật khẩu và không đăng gì lên tài khoản của bạn. Web chỉ dùng tên của bạn để chào và nhớ bài đã học.</span></p>
+      ${upgrade ? "" : `<div class="lg-or"><span>hoặc học không cần tài khoản</span></div>
+      <p class="lg-pick">Chọn một con vật làm hồ sơ:</p>
+      <div class="lg-pets">${PETS.map(([k, n, e]) => `<button type="button" data-pet="${k}" title="${n}"><i>${e}</i><small>${n}</small></button>`).join("")}</div>
+      <p class="lg-note">Hồ sơ con vật chỉ lưu trên máy này. <b>30 ngày không vào học</b>, hồ sơ và tiến độ sẽ tự xoá.</p>`}
+    </div>`;
+    document.body.appendChild(w);
+    document.documentElement.classList.add("lg-open");
+    const close = (ok) => { w.remove(); document.documentElement.classList.remove("lg-open"); document.removeEventListener("keydown", esc_); if (ok) then && then(); else cancel && cancel(); };
+    const esc_ = (e) => { if (e.key === "Escape") close(false); };
+    document.addEventListener("keydown", esc_);
+    w.addEventListener("click", (e) => { if (e.target === w || e.target.closest(".lg-x")) close(false); });
+    w.querySelectorAll("[data-pet]").forEach((b) => b.addEventListener("click", () => {
+      const [k, n, e] = PETS.find((x) => x[0] === b.dataset.pet), num = 1000 + Math.floor(Math.random() * 9000);
+      hsSet({ kind: "thu", pet: k, name: `${n} #${num}`, emoji: e, created: Date.now(), seen: Date.now() });
+      track("dang_nhap", { cach: "con_vat", con_vat: k });
+      toast(`Chào ${n} #${num}!`); close(true);
+    }));
+    w.querySelector("[data-lg-google]")?.addEventListener("click", async (ev) => {
+      if (!FIREBASE) { toast("Đăng nhập Google sắp có. Tạm thời bạn chọn một con vật nhé."); return; }
+      const btn = ev.currentTarget; btn.disabled = true; btn.querySelector("span").textContent = "Đang mở Google…";
+      try {
+        const { A, auth } = await fbLoad();
+        const r = await A.signInWithPopup(auth, new A.GoogleAuthProvider()), u = r.user;
+        hsSet({ kind: "google", name: u.displayName || "bạn", photo: u.photoURL || "", created: Date.now(), seen: Date.now() });
+        track("dang_nhap", { cach: "google" });
+        await cloudSync().catch(() => {}); synced = true;
+        toast(`Chào ${(u.displayName || "bạn").split(" ").pop()}!`); close(true);
+      } catch (err) {
+        btn.disabled = false; btn.querySelector("span").textContent = "Tiếp tục với Google";
+        if (!/popup-closed|cancelled-popup/.test(String(err && err.code))) toast("Chưa đăng nhập được. Bạn thử lại, hoặc chọn một con vật.");
+      }
+    });
+    setTimeout(() => w.querySelector("button[data-lg-google], [data-pet]")?.focus(), 30);
+  }
+  /* dòng "đang học với tư cách…" trên đầu các trang học */
+  function whoChip() {
+    const p = hsGet(); if (!p) return "";
+    const av = p.kind === "google" ? (p.photo ? `<img src="${esc(p.photo)}" alt="" referrerpolicy="no-referrer">` : esc((p.name || "?")[0])) : esc(p.emoji);
+    const left = p.kind === "thu" ? Math.max(1, Math.ceil((HS_TTL - (Date.now() - (p.seen || 0))) / 864e5)) : 0;
+    return `<div class="hs-chip"><span class="hs-av">${av}</span><span class="hs-t"><b>${esc(p.name)}</b><small>${p.kind === "google" ? "Tiến độ lưu trên tài khoản Google" : `Hồ sơ trên máy này · tự xoá nếu ${left} ngày không học`}</small></span>
+      ${p.kind === "thu" && !inApp() ? `<button type="button" data-who-up>Lưu lên Google</button>` : ""}<button type="button" data-who-out>${p.kind === "google" ? "Đăng xuất" : "Xoá hồ sơ"}</button></div>`;
+  }
+  document.addEventListener("click", async (e) => {
+    if (e.target.closest("[data-who-up]")) { openLogin(() => { shownMain = null; route(); }); return; }
+    if (!e.target.closest("[data-who-out]")) return;
+    const p = hsGet(); if (!p) return;
+    if (p.kind === "thu" && !confirm(`Xoá hồ sơ ${p.name} và toàn bộ tiến độ học trên máy này?`)) return;
+    if (p.kind === "google") { try { const { A, auth } = await fbLoad(); await A.signOut(auth); } catch (err) {} }
+    hsWipe(); synced = false; toast(p.kind === "google" ? "Đã đăng xuất" : "Đã xoá hồ sơ"); go("#/lop-5");
+  });
   /* logo của đúng chủ khoá học: academy có "logo" thì lấy biểu tượng hãng đó, không thì là biểu tượng Hello AI */
   // now === true: logo nằm trong màn hình đầu (khối đầu trang của một academy), tải ngay; còn lại tải khi cuộn tới
   const acLogo = (a, now) => { const lz = now === true ? "" : lazy;
@@ -683,7 +792,7 @@
     const app = cur, A = acGet(id) || acGet("buoc-0") || { id: "buoc-0", name: "AI từ bước 0" };
     const S = xpState(A), words = A.name.split(" "), d = S.L[S.at], multi = (A.courses || []).length > 0;
     document.title = `${A.name} · Hello AI Vietnam`;
-    app.innerHTML = `<a class="back" href="#/lop-5">← Học AI</a>
+    app.innerHTML = `<div class="xp-top"><a class="back" href="#/lop-5">← Học AI</a>${whoChip()}</div>
       <section class="xp-hero ${esc(A.tone || "h-lime")}">
         <span class="xp-wm" aria-hidden="true">${acLogo(A, true)}</span>
         <div class="xp-hl"><span class="xp-brand"><span class="xp-logo">${acLogo(A, true)}</span>${multi ? "Academy" : "Khoá học"} · ${esc(A.by || "Hello AI")}</span>
@@ -1040,6 +1149,7 @@
     const o = document.querySelector('meta[property="og:url"]'); if (o) o.content = url;
   }
   function go(h, replace) {
+    if (needLogin(h) && !hsGet()) return openLogin(() => go(h, replace));   // bấm vào học mà chưa có hồ sơ: hỏi đăng nhập trước
     const path = toPath(h);
     if (path !== location.pathname) history[replace ? "replaceState" : "pushState"](null, "", path);
     route();
@@ -1087,6 +1197,7 @@
   function route() {
     const first = !routed, wasKho = inKho, before = shownMain; routed = true;
     const done = () => {
+      if (document.querySelector(".lg-wrap")) return;   // hộp đăng nhập đang mở: để tiêu điểm ở trong hộp
       if (inKho) return kapp.focus({ preventScroll: true });
       if (first) return;
       if (wasKho && before === shownMain && khoFrom && document.contains(khoFrom) && SHELL.contains(khoFrom)) return khoFrom.focus({ preventScroll: true });
@@ -1113,6 +1224,8 @@
   }
   function mainRoute(h) {
     cur = mainApp; shownMain = h;
+    if (needLogin(h)) { if (!hsGet()) setTimeout(() => !hsGet() && openLogin(() => { shownMain = null; route(); }, () => go("#/lop-5", true)), 0); else hsTouch(); }
+    if (hsGet()) syncOnce();   // tài khoản Google: kéo tiến độ từ mây về một lần mỗi lần mở web
     const m = h.match(/^#\/doc\/(.+)$/);
     if (m) { setNav("lop-5"); return reader(decodeURIComponent(m[1])); }
     if (h === "#/ho-tro") { setNav("ho-tro"); return support(); }
