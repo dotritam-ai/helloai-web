@@ -686,18 +686,26 @@
     const cur0 = hsGet(), upgrade = cur0 && cur0.kind === "thu";
     const w = document.createElement("div");
     w.className = "lg-wrap";
+    const LOCK = `<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>`;
     w.innerHTML = `<div class="lg-box" role="dialog" aria-modal="true" aria-labelledby="lg-t">
       <button class="lg-x" type="button" aria-label="Đóng">×</button>
-      <span class="lg-mark"><img src="/logo/hello-ai/bieu-tuong_den.svg" alt=""></span>
-      <h2 id="lg-t">${upgrade ? "Lưu tiến độ <b>lên Google</b>" : "Vào học <b>miễn phí</b>"}</h2>
-      <p class="lg-lead">${upgrade ? "Bài bạn đã học trên máy này sẽ được chuyển sang tài khoản Google, mở máy nào cũng học tiếp được." : "Đăng nhập để web nhớ bạn đã học tới đâu. Lần sau quay lại là học tiếp ngay."}</p>
-      ${inApp() ? `<p class="lg-warn">Bạn đang mở web bên trong Zalo hoặc Facebook, nơi Google không cho đăng nhập. Bấm nút <b>⋯</b> ở góc trên, chọn <b>Mở bằng trình duyệt</b>${upgrade ? "" : ", hoặc chọn một con vật bên dưới"}.</p>`
-        : `<button class="lg-google" type="button" data-lg-google>${G_IC}<span>Tiếp tục với Google</span></button>`}
-      <p class="lg-safe"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6z"/><path d="m9 12 2 2 4-4"/></svg><span><b>An toàn.</b> Đăng nhập qua chính trang của Google, web không thấy mật khẩu và không đăng gì lên tài khoản của bạn. Web chỉ dùng tên của bạn để chào và nhớ bài đã học.</span></p>
-      ${upgrade ? "" : `<div class="lg-or"><span>hoặc học không cần tài khoản</span></div>
-      <p class="lg-pick">Chọn một con vật làm hồ sơ:</p>
-      <div class="lg-pets">${PETS.map(([k, n, e]) => `<button type="button" data-pet="${k}" title="${n}"><i>${e}</i><small>${n}</small></button>`).join("")}</div>
-      <p class="lg-note">Hồ sơ con vật chỉ lưu trên máy này. <b>30 ngày không vào học</b>, hồ sơ và tiến độ sẽ tự xoá.</p>`}
+      <div class="lg-s1">
+        <h2 id="lg-t">${upgrade ? "Lưu tiến độ <b>lên Google</b>" : "Vào học <b>miễn phí</b>"}</h2>
+        <p class="lg-lead">${upgrade ? "Bài đã học trên máy này sẽ chuyển sang tài khoản Google." : "Chọn một cách để web nhớ bạn học tới đâu."}</p>
+        <div class="lg-opts${upgrade ? " one" : ""}">
+          <div class="lg-opt"><span class="lg-ic">${G_IC}</span><b>Tài khoản Google</b><small>Học tiếp trên mọi máy</small>
+            ${inApp() ? `<p class="lg-warn">Zalo, Facebook không cho đăng nhập Google. Bấm <b>⋯</b> → <b>Mở bằng trình duyệt</b>.</p>` : `<button class="lg-btn" type="button" data-lg-google><span>Dùng Google</span></button>`}</div>
+          ${upgrade ? "" : `<div class="lg-opt"><span class="lg-ic pet">🦊</span><b>Biệt danh con vật</b><small>Không cần tài khoản</small>
+            <button class="lg-btn" type="button" data-lg-pets><span>Chọn con vật</span></button></div>`}
+        </div>
+        <p class="lg-foot">${LOCK}<span>Web không thấy mật khẩu, không đăng gì lên tài khoản của bạn.${upgrade ? "" : " Hồ sơ con vật chỉ ở trên máy này, tự xoá sau 30 ngày không học."}</span></p>
+      </div>
+      ${upgrade ? "" : `<div class="lg-s2" hidden>
+        <button class="lg-back" type="button" data-lg-back>← Quay lại</button>
+        <h2>Chọn <b>con vật</b> của bạn</h2>
+        <p class="lg-lead">Web sẽ đặt cho bạn một số, ví dụ "Tê giác #4821".</p>
+        <div class="lg-pets">${PETS.map(([k, n, e]) => `<button type="button" data-pet="${k}" title="${n}"><i>${e}</i><small>${n}</small></button>`).join("")}</div>
+      </div>`}
     </div>`;
     document.body.appendChild(w);
     document.documentElement.classList.add("lg-open");
@@ -705,6 +713,9 @@
     const esc_ = (e) => { if (e.key === "Escape") close(false); };
     document.addEventListener("keydown", esc_);
     w.addEventListener("click", (e) => { if (e.target === w || e.target.closest(".lg-x")) close(false); });
+    const step = (two) => { w.querySelector(".lg-s1").hidden = two; w.querySelector(".lg-s2").hidden = !two; w.querySelector(two ? "[data-pet]" : "[data-lg-pets]")?.focus(); };
+    w.querySelector("[data-lg-pets]")?.addEventListener("click", () => step(true));
+    w.querySelector("[data-lg-back]")?.addEventListener("click", () => step(false));
     w.querySelectorAll("[data-pet]").forEach((b) => b.addEventListener("click", () => {
       const [k, n, e] = PETS.find((x) => x[0] === b.dataset.pet), num = 1000 + Math.floor(Math.random() * 9000);
       hsSet({ kind: "thu", pet: k, name: `${n} #${num}`, emoji: e, created: Date.now(), seen: Date.now() });
@@ -713,7 +724,7 @@
     }));
     w.querySelector("[data-lg-google]")?.addEventListener("click", async (ev) => {
       if (!FIREBASE) { toast("Đăng nhập Google sắp có. Tạm thời bạn chọn một con vật nhé."); return; }
-      const btn = ev.currentTarget; btn.disabled = true; btn.querySelector("span").textContent = "Đang mở Google…";
+      const btn = ev.currentTarget; btn.disabled = true; btn.querySelector("span").textContent = "Đang mở…";
       try {
         const { A, auth } = await fbLoad();
         const r = await A.signInWithPopup(auth, new A.GoogleAuthProvider()), u = r.user;
@@ -722,11 +733,11 @@
         await cloudSync().catch(() => {}); synced = true;
         toast(`Chào ${(u.displayName || "bạn").split(" ").pop()}!`); close(true);
       } catch (err) {
-        btn.disabled = false; btn.querySelector("span").textContent = "Tiếp tục với Google";
+        btn.disabled = false; btn.querySelector("span").textContent = "Dùng Google";
         if (!/popup-closed|cancelled-popup/.test(String(err && err.code))) toast("Chưa đăng nhập được. Bạn thử lại, hoặc chọn một con vật.");
       }
     });
-    setTimeout(() => w.querySelector("button[data-lg-google], [data-pet]")?.focus(), 30);
+    setTimeout(() => w.querySelector("[data-lg-google], [data-lg-pets]")?.focus(), 30);
   }
   /* dòng "đang học với tư cách…" trên đầu các trang học */
   function whoChip() {
