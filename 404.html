@@ -2,6 +2,14 @@
 <html lang="vi">
 <head>
 <meta charset="utf-8">
+<script>
+  // Đường dẫn của web mà chưa có file sinh sẵn (ví dụ bài mới chưa chạy tools/tao-trang.py): mở web và để app.js vẽ trang đó.
+  (function () {
+    var p = location.pathname;
+    if (/^\/(tin|kho|bo-nang-cap|lop-5|hoc|doc|model|ho-tro)(\/|$)/.test(p) && !/\.[a-z0-9]+$/i.test(p))
+      location.replace("/?p=" + encodeURIComponent(p) + location.search.replace(/^\?/, "&") + location.hash);
+  })();
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Không tìm thấy trang · Hello AI Vietnam</title>
 <meta name="robots" content="noindex">
@@ -47,10 +55,10 @@
     <p>Có thể đường dẫn bị gõ nhầm, hoặc trang đã được dời đi chỗ khác. Bạn quay về trang chủ để tìm tiếp nhé.</p>
     <div class="btns">
       <a class="btn main" href="/">← Về trang chủ</a>
-      <a class="btn" href="/#/kho">Mở Kho AI</a>
+      <a class="btn" href="/kho/">Mở Kho AI</a>
     </div>
     <nav class="links" aria-label="Các mục chính">
-      <a href="/#/tin">Tin tức</a><a href="/#/kho">Kho AI</a><a href="/#/lop-5">Học AI</a><a href="/#/model">Xếp hạng AI</a><a href="/#/ho-tro">Dịch vụ</a>
+      <a href="/tin/">Tin tức</a><a href="/kho/">Kho AI</a><a href="/lop-5/">Học AI</a><a href="/model/">Xếp hạng AI</a><a href="/ho-tro/">Dịch vụ</a>
     </nav>
   </div>
 </main>

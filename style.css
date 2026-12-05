@@ -1685,3 +1685,11 @@ a.ac-card:not(.cur):hover { box-shadow:var(--gneon); }
 .kw.o3 .kw-nav .cnt { opacity:.8; }
 .xp-mile span { color:#3b7f20; }
 .xp2 .xp-s.now small { color:#2f6a1e; }
+
+/* ===== Đường dẫn thật (05/12/2026): mỗi trang con có file HTML sinh sẵn (tools/tao-trang.py) =====
+   Phần chữ sinh sẵn (.ssr) cho máy tìm kiếm và người tắt JavaScript; có JavaScript thì app.js vẽ lại như cũ. */
+.js .ssr { display:none; }
+.js #app:has(> .ssr:only-child) { min-height:100vh; }
+.ssr { max-width:760px; line-height:1.6; }
+.ssr h1 { font-size:32px; line-height:1.2; margin:0 0 12px; }
+.ssr ul { padding-left:20px; }

@@ -2,6 +2,9 @@
 <html lang="vi" data-sb="3">
 <head>
 <meta charset="utf-8">
+<!-- Mọi đường dẫn tương đối (logo/, docs/, *.md) tính từ gốc web, kể cả khi đang ở /tin/, /doc/... -->
+<base href="/">
+<script>document.documentElement.classList.add("js")</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hello AI Vietnam · Hãy học AI như một chủ doanh nghiệp</title>
 <meta name="description" content="Hãy học AI như một chủ doanh nghiệp. Bộ đồ nghề AI của Billion Studio: prompt, skill, file .md, repo và hướng dẫn tự học AI. Đổi máy, đổi công ty, quay lại đây là có đủ.">
@@ -36,8 +39,8 @@
      Cloudflare đưa một dòng <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "..."}'></script>
      Dán dòng đó ngay dưới ghi chú này.
   3) Hoặc Google Analytics 4: Google đưa một khối <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXX"></script><script>...</script>
-     Dán cả khối ngay dưới ghi chú này. Lưu ý: web dùng đường dẫn có dấu # (#/tin, #/kho...), GA4 chỉ đếm khi
-     bật "Lượt xem trang dựa trên sự kiện lịch sử trình duyệt" (Enhanced measurement → Page changes based on browser history events).
+     Dán cả khối ngay dưới ghi chú này. Web đổi trang bằng đường dẫn thật (/tin/, /kho/...) không tải lại,
+     GA4 tự đếm nhờ "Lượt xem trang dựa trên sự kiện lịch sử trình duyệt" (bật sẵn trong Enhanced measurement).
 -->
 <!-- Google Search Console: đã xác minh bằng file google4502ceadc033dee6.html ở gốc web (đừng xoá file đó) -->
 <!-- Google Analytics 4 · tài sản "Hello AI Vietnam" · mã G-H70317CD9X (dán 05/12/2026) -->
@@ -79,34 +82,34 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Be+Vietnam+Pro:wght@300;400;500;600;700&family=Noto+Serif:wght@700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=hau-ky-1">
+<link rel="stylesheet" href="style.css?v=duong-dan-1">
 </head>
 <body>
 <div class="shell mag">
   <!-- Thanh menu trên đầu trang (chốt 04/12/2026): logo bên trái, menu có chữ bên phải -->
   <aside class="rail">
-    <a class="rail-logo" href="#/" aria-label="Hello AI Vietnam"><img class="mark" src="logo/hello-ai/bieu-tuong_den.svg" alt="Hello AI Vietnam" width="240" height="240"><img class="word" src="logo/hello-ai/ngang_den.svg" alt="Hello AI Vietnam" width="838" height="252"></a>
+    <a class="rail-logo" href="/" aria-label="Hello AI Vietnam"><img class="mark" src="logo/hello-ai/bieu-tuong_den.svg" alt="Hello AI Vietnam" width="240" height="240"><img class="word" src="logo/hello-ai/ngang_den.svg" alt="Hello AI Vietnam" width="838" height="252"></a>
     <nav class="rail-nav">
-      <a href="#/tin" class="r-red has-dot" data-route="tin" title="Tin tức AI">
+      <a href="/tin/" class="r-red has-dot" data-route="tin" title="Tin tức AI">
         <svg viewBox="0 0 24 24"><path d="M4 5h13v14a2 2 0 0 0 2 2H6a2 2 0 0 1-2-2z"/><path d="M17 9h3v10a2 2 0 0 1-4 0M7.5 9h6M7.5 13h6M7.5 17h3.5"/></svg><span class="rl">Tin tức</span></a>
-      <a href="#/kho" class="r-blue" data-route="kho" title="Kho AI · prompt, skill, repo">
+      <a href="/kho/" class="r-blue" data-route="kho" title="Kho AI · prompt, skill, repo">
         <svg viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg><span class="rl">Kho AI</span></a>
-      <a href="#/lop-5" class="r-orange" data-route="lop-5" title="Học AI · AI từ bước 0">
+      <a href="/lop-5/" class="r-orange" data-route="lop-5" title="Học AI · AI từ bước 0">
         <svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v15H6a2 2 0 0 0-2 2z"/><path d="M4 20a2 2 0 0 0 2 2h13v-4"/></svg><span class="rl">Học AI</span></a>
-      <a href="#/model" class="r-lime" data-route="model" title="Xếp hạng AI · bảng điểm model">
+      <a href="/model/" class="r-lime" data-route="model" title="Xếp hạng AI · bảng điểm model">
         <svg viewBox="0 0 24 24"><path d="M7 3h10v6a5 5 0 0 1-10 0z"/><path d="M7 5H4.5v1.5A3.5 3.5 0 0 0 8 10M17 5h2.5v1.5A3.5 3.5 0 0 1 16 10"/><path d="M12 14v4M8 21h8M9.5 18h5"/></svg><span class="rl">Xếp hạng AI</span></a>
-      <a class="rail-help coin-link" href="#/ho-tro" data-route="ho-tro" title="Dịch vụ tích hợp AI">
+      <a class="rail-help coin-link" href="/ho-tro/" data-route="ho-tro" title="Dịch vụ tích hợp AI">
         <picture><source srcset="logo/icon-nguoi.png" media="(prefers-reduced-motion: reduce)"><img src="logo/icon-nguoi-lac.webp" alt=""></picture><span class="rl">Dịch vụ</span></a>
     </nav>
   </aside>
 
   <!-- Cột giữa -->
   <main class="main">
-    <a class="brand-bar" href="#/" aria-label="Hello AI Vietnam · Trang chủ"><img src="logo/hello-ai/ngang_den.svg" alt="Hello AI Vietnam" width="838" height="252"></a>
+    <a class="brand-bar" href="/" aria-label="Hello AI Vietnam · Trang chủ"><img src="logo/hello-ai/ngang_den.svg" alt="Hello AI Vietnam" width="838" height="252"></a>
     <div id="app"></div>
     <footer class="mg-foot">
       <img src="logo/hello-ai/ngang_den.svg" alt="Hello AI Vietnam" width="838" height="252" loading="lazy">
-      <nav><a href="#/tin">Tin tức</a><a href="#/kho">Kho AI</a><a href="#/bo-nang-cap">Bộ nâng cấp</a><a href="#/lop-5">AI từ bước 0</a><a href="#/model">Xếp hạng AI</a><a href="#/ho-tro">Dịch vụ tích hợp AI</a></nav>
+      <nav><a href="/tin/">Tin tức</a><a href="/kho/">Kho AI</a><a href="/bo-nang-cap/">Bộ nâng cấp</a><a href="/lop-5/">AI từ bước 0</a><a href="/model/">Xếp hạng AI</a><a href="/ho-tro/">Dịch vụ tích hợp AI</a></nav>
       <p>© 2026 Billion Studio · <a href="llms.txt" target="_blank" rel="noopener">llms.txt</a></p>
     </footer>
   </main>
@@ -118,7 +121,7 @@
     <aside class="kw-side">
       <div class="kw-brand"><img class="d" src="logo/hello-ai/bieu-tuong_den.svg" alt="" width="240" height="240"><b>Kho AI</b></div>
       <nav class="kw-nav" id="kw-nav" aria-label="Các ngăn trong kho"></nav>
-      <a class="kw-exit" href="#/" title="Thoát kho, về Hello AI (Esc)" aria-label="Thoát kho, về Hello AI">
+      <a class="kw-exit" href="/" title="Thoát kho, về Hello AI (Esc)" aria-label="Thoát kho, về Hello AI">
         <svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg><span>Về Hello AI</span></a>
     </aside>
     <main class="kw-main">
@@ -128,6 +131,6 @@
   </div>
 </div>
 <div class="toast" id="toast"></div>
-<script src="app.js?v=hau-ky-1"></script>
+<script src="app.js?v=duong-dan-1"></script>
 </body>
 </html>

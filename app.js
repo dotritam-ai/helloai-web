@@ -139,7 +139,7 @@
 
   /* ---------- liên kết với AI ---------- */
   const isPublic = () => /^https?:$/.test(location.protocol) && !/^(localhost|127\.|0\.0\.0\.0|\[::1\])/.test(location.hostname);
-  const fileUrl = (d) => new URL(d.file, location.href.split("#")[0]).href;
+  const fileUrl = (d) => new URL(d.file, document.baseURI).href;
   const LIMIT = 2200;
   const aiLink = (ai, t) => (ai === "claude" ? "https://claude.ai/new?q=" : "https://chatgpt.com/?q=") + encodeURIComponent(t);
   function docPrompt(d, body) {
@@ -158,7 +158,7 @@
     const body = await load(d);
     if (d.type === "Prompt") return copy(firstBlock(body), "Đã sao chép prompt");
     if (d.type === "Skill & .md") return download(d.tenfile || `${d.id}.md`, firstBlock(body) + "\n");
-    location.hash = `#/doc/${encodeURIComponent(d.id)}`;
+    go(`#/doc/${encodeURIComponent(d.id)}`);
   }
 
   /* ---------- thẻ kiểu tạp chí (layout mẫu: anh-demo/layout-mau/basho-blog.webp) ---------- */
@@ -704,11 +704,11 @@
     const act = e.target.closest("[data-act]");
     if (act) { e.stopPropagation(); const d = ITEMS.find((x) => x.id === act.dataset.act); if (d) quickAction(d); return; }
     const c = e.target.closest("[data-open]");
-    if (c) location.hash = `#/doc/${encodeURIComponent(c.dataset.open)}`;
+    if (c) go(`#/doc/${encodeURIComponent(c.dataset.open)}`);
   }));
   [mainApp, kapp].forEach((app) => app.addEventListener("keydown", (e) => {
     const c = e.target.closest?.("[data-open]");
-    if (c && e.key === "Enter" && !e.target.closest("[data-act]")) location.hash = `#/doc/${encodeURIComponent(c.dataset.open)}`;
+    if (c && e.key === "Enter" && !e.target.closest("[data-act]")) go(`#/doc/${encodeURIComponent(c.dataset.open)}`);
   }));
 
   /* ---------- trang đọc một mục ---------- */
@@ -919,7 +919,7 @@
       ["#/bo-nang-cap", "Bộ nâng cấp", "bolt", "t-kit", ""]];
     document.getElementById("kw-nav").innerHTML = nav.map(([href, label, icn, cls, cnt]) =>
       `<a href="${href}" class="${cls}${href === on ? " on" : ""}" title="${esc(label)}"><span class="ic">${svg(icn)}</span><span class="tx">${esc(label)}</span><span class="cnt">${cnt}</span></a>`).join("");
-    KW.querySelectorAll(".kw-exit").forEach((a) => { a.href = lastMain; });
+    KW.querySelectorAll(".kw-exit").forEach((a) => { a.href = toPath(lastMain); });
   }
   function openKho() {
     clearTimeout(kwTimer);
@@ -940,16 +940,63 @@
   }
   document.addEventListener("pointerdown", (e) => { ox = `${e.clientX}px`; oy = `${e.clientY}px`; }, true);
   document.addEventListener("click", (e) => {
-    if (e.target.closest("[data-kho-exit]")) location.hash = lastMain;
+    if (e.target.closest("[data-kho-exit]")) go(lastMain);
   });
-  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && inKho) location.hash = lastMain; });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && inKho) go(lastMain); });
+
+  /* ---------- điều hướng: đường dẫn thật (/tin/, /kho/, /doc/<id>/...) từ 05/12/2026 ----------
+     Bên trong code vẫn gọi trang bằng chuỗi kiểu "#/tin" cho gọn; toPath/fromPath đổi qua lại với đường dẫn thật.
+     Link cũ dạng helloaivn.com/#/tin tự chuyển sang /tin/. Mỗi trang có file HTML thật do tools/tao-trang.py sinh ra. */
+  const ROUTE_RE = /^\/(tin|kho|bo-nang-cap|lop-5|hoc|doc|model|ho-tro)(\/|$)/;
+  const toPath = (h) => { const p = String(h || "#/").replace(/^#/, "").replace(/\/+$/, ""); return p ? p + "/" : "/"; };
+  const fromPath = (p) => "#" + (String(p || "/").replace(/\/+$/, "") || "/");
+  const curH = () => fromPath(location.pathname);
+  function setMeta(h) {
+    const url = location.origin + toPath(h);
+    const c = document.querySelector('link[rel="canonical"]'); if (c) c.href = url;
+    const o = document.querySelector('meta[property="og:url"]'); if (o) o.content = url;
+  }
+  function go(h, replace) {
+    const path = toPath(h);
+    if (path !== location.pathname) history[replace ? "replaceState" : "pushState"](null, "", path);
+    route();
+  }
+  // Mọi link nội bộ "#/..." trong trang được đổi thành đường dẫn thật (để mở tab mới, sao chép link đều đúng)
+  const fixLinks = (root) => root.querySelectorAll && root.querySelectorAll('a[href^="#/"]').forEach((a) => { a.setAttribute("href", toPath(a.getAttribute("href"))); });
+  new MutationObserver((ms) => ms.forEach((m) => m.addedNodes.forEach((n) => { if (n.nodeType === 1) { if (n.matches('a[href^="#/"]')) fixLinks(n.parentNode); else fixLinks(n); } })))
+    .observe(document.body, { childList: true, subtree: true });
+  fixLinks(document);
+  // Bấm link nội bộ: đổi trang tại chỗ, không tải lại
+  document.addEventListener("click", (e) => {
+    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    const a = e.target.closest("a[href]");
+    if (!a || (a.target && a.target !== "_self") || a.hasAttribute("download")) return;
+    const raw = a.getAttribute("href");
+    let h = null;
+    if (raw.startsWith("#/")) h = raw;
+    else {
+      const u = new URL(a.href, location.href);
+      if (u.origin === location.origin && (u.pathname === "/" || ROUTE_RE.test(u.pathname)) && !/\.[a-z0-9]+$/i.test(u.pathname)) h = fromPath(u.pathname);
+    }
+    if (h === null) return;
+    e.preventDefault();
+    go(h);
+  });
+  window.addEventListener("popstate", route);
+  // Link cũ "#/tin" hoặc trang 404 chuyển về "?p=/tin/": đổi sang đường dẫn thật trước khi vẽ
+  (function () {
+    const qs = new URLSearchParams(location.search);
+    if (location.hash.startsWith("#/")) history.replaceState(null, "", toPath(location.hash) + location.search);
+    else if (qs.get("p") && (qs.get("p") === "/" || ROUTE_RE.test(qs.get("p")))) { const p = qs.get("p"); qs.delete("p"); const q = qs.toString(); history.replaceState(null, "", toPath(fromPath(p)) + (q ? "?" + q : "")); }
+  })();
 
   /* ---------- điều hướng ---------- */
   function setNav(route) {
     document.querySelectorAll(".rail [data-route]").forEach((a) => a.classList.toggle("on", a.dataset.route === route));
   }
   function route() {
-    const h = location.hash || "#/";
+    const h = curH();
+    setMeta(h);
     if (isKho(h)) {
       if (!inKho) { if (shownMain === null) mainRoute(lastMain); openKho(); }
       cur = kapp; paintKho(h);
@@ -980,7 +1027,6 @@
     const k = e.target.closest(".rail-logo");
     if (k) { state.type = "Tất cả"; state.q = ""; }
   });
-  window.addEventListener("hashchange", route);
 
   Promise.all([fetch("docs/index.json", { cache: "no-cache" }).then((r) => r.json()), loadWords(),
     fetch("hoc-ai.json", { cache: "no-cache" }).then((r) => r.json()).catch(() => [{ id: "buoc-0", name: "AI từ bước 0", by: "Hello AI" }])]).then(([list, , acs]) => {
