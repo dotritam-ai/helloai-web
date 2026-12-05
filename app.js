@@ -1280,3 +1280,24 @@
     mainApp.innerHTML = `<p class="empty">Không đọc được mục lục. Hãy mở web qua máy chủ (python3 -m http.server) thay vì mở file trực tiếp.</p>`;
   });
 })();
+
+/* ===== Điện thoại: thanh menu tự ẩn khi cuộn xuống, hiện lại khi cuộn lên (chủ web chốt 05/12/2026) =====
+   Kiểu quen thuộc của trình duyệt và ứng dụng đọc tin: đang đọc xuống thì thanh trượt lên khuất, vừa kéo ngược lên một chút là thanh hiện lại.
+   Luôn hiện khi ở gần đầu trang. Chỉ chạy ở màn ≤ 760px; CSS ở khối "THANH MENU TỰ ẨN" cuối style.css (class bar-hide trên <html>). */
+(function () {
+  var H = document.documentElement, mq = window.matchMedia("(max-width:760px)"), last = 0, acc = 0, tick = false;
+  var TOP = 80, DOWN = 12, UP = 6;   // gần đầu trang luôn hiện; cuộn xuống 12px mới ẩn (tránh giật), kéo lên 6px là hiện
+  var set = function (hide) { if (H.classList.contains("bar-hide") !== hide) H.classList.toggle("bar-hide", hide); };
+  var run = function () {
+    tick = false;
+    if (!mq.matches) { set(false); return; }
+    var y = Math.max(0, window.scrollY), d = y - last; last = y;
+    if (y <= TOP) { acc = 0; set(false); return; }
+    if ((d > 0) !== (acc > 0)) acc = 0;   // đổi chiều cuộn: tính lại quãng
+    acc += d;
+    if (acc > DOWN) set(true); else if (acc < -UP) set(false);
+  };
+  window.addEventListener("scroll", function () { if (!tick) { tick = true; requestAnimationFrame(run); } }, { passive: true });
+  mq.addEventListener ? mq.addEventListener("change", run) : mq.addListener(run);
+  document.querySelector(".rail")?.addEventListener("focusin", function () { set(false); });   // dùng bàn phím tới menu thì thanh phải hiện
+})();
