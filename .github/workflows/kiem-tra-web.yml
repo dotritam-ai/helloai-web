@@ -1,0 +1,49 @@
+# Theo dõi web sập (miễn phí, không cần tài khoản dịch vụ nào).
+# Cứ 30 phút GitHub mở thử helloaivn.com. Web không trả lời đúng thì lần chạy này báo lỗi (dấu X đỏ),
+# và GitHub tự gửi email báo cho chủ kho (cài ở github.com → Settings → Notifications → Actions).
+# Lưu ý: GitHub có thể chạy trễ vài phút so với lịch, và tự tắt lịch nếu kho không có commit nào trong 60 ngày.
+name: Kiểm tra web còn chạy
+
+on:
+  schedule:
+    - cron: "*/30 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  kiem-tra:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Mở thử trang chủ và các file nội dung chính
+        shell: bash
+        run: |
+          set -u
+          loi=0
+          kiem() {  # kiem <địa chỉ> <chữ phải có trong trang>
+            local url="$1" can="$2" code body
+            for lan in 1 2 3; do
+              body=$(curl -sS -L --max-time 20 -w '\n%{http_code}' "$url" 2>&1) || true
+              code=$(printf '%s' "$body" | tail -n1)
+              if [ "$code" = "200" ] && printf '%s' "$body" | grep -q "$can"; then
+                echo "OK   $code  $url"; return 0
+              fi
+              sleep 10
+            done
+            echo "::error::LỖI  $url trả về '$code' hoặc thiếu nội dung '$can'"
+            loi=1
+          }
+          # HTTPS: chỉ bắt buộc khi GitHub Pages đã cấp chứng chỉ cho tên miền.
+          if curl -sS -o /dev/null --max-time 20 https://helloaivn.com/ 2>/dev/null; then
+            kiem "https://helloaivn.com/" "Hello AI Vietnam"
+            kiem "https://helloaivn.com/model-ai.md" "Artificial Analysis"
+            kiem "https://helloaivn.com/docs/index.json" '"id"'
+          else
+            echo "::warning::HTTPS của helloaivn.com chưa dùng được (chứng chỉ chưa cấp?). Kiểm tra bằng http."
+            kiem "http://helloaivn.com/" "Hello AI Vietnam"
+            kiem "http://helloaivn.com/model-ai.md" "Artificial Analysis"
+            kiem "http://helloaivn.com/docs/index.json" '"id"'
+          fi
+          exit $loi
