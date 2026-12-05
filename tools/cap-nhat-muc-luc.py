@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Cập nhật mục lục thư viện CEO Học AI.
+"""Cập nhật mục lục thư viện Hello AI Vietnam.
 
 Đọc mọi file .md trong:
   - kho/   : Prompt, Skill & .md, Repo (ghi loại ở dòng "type:")
@@ -16,7 +16,7 @@ import json, re, sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-SITE = (sys.argv[1].rstrip("/") if len(sys.argv) > 1 else "")
+SITE = (sys.argv[1].rstrip("/") if len(sys.argv) > 1 else "https://helloaivn.com")  # link tuyệt đối trong llms.txt
 ORDER = ["Prompt", "Skill & .md", "Repo", "Hướng dẫn"]
 LABEL = {"Hướng dẫn": "Học AI"}
 
@@ -56,8 +56,8 @@ items += [read_item(p, "Khác") for p in sorted((ROOT / "kho").glob("*.md"))]
 items.sort(key=lambda d: (ORDER.index(d["type"]) if d["type"] in ORDER else 99, d.get("top", 99), d.get("academy", ""), d.get("khoa", ""), d.get("bai", 0), d["id"]))
 (ROOT / "docs" / "index.json").write_text(json.dumps(items, ensure_ascii=False, indent=2), encoding="utf-8")
 
-lines = ["# CEO Học AI", "",
-         "> Hãy học AI như một chủ doanh nghiệp. Bộ đồ nghề AI của Billion Studio: prompt, skill, file .md, repo và hướng dẫn tự học AI.", ""]
+lines = ["# Hello AI Vietnam", "",
+         "> Hãy học AI như một chủ doanh nghiệp. Hello AI Vietnam (helloaivn.com), bộ đồ nghề AI của Billion Studio: prompt, skill, file .md, repo và hướng dẫn tự học AI.", ""]
 for t in ORDER + sorted({d["type"] for d in items} - set(ORDER)):
     group = [d for d in items if d["type"] == t]
     if not group:

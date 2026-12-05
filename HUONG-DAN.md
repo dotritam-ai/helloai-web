@@ -57,8 +57,10 @@ Mở http://localhost:5181. Không mở thẳng file index.html.
 
 ## Khi đưa lên mạng
 
+Lệnh mục lục ở trên tự ghi link đầy đủ `https://helloaivn.com/...` vào `llms.txt`. Đổi tên miền thì thêm tên miền mới vào cuối lệnh:
+
 ```
-python3 tools/cap-nhat-muc-luc.py https://ten-mien-cua-ban
+python3 tools/cap-nhat-muc-luc.py https://ten-mien-moi
 ```
 
 
@@ -82,3 +84,13 @@ python3 tools/cap-nhat-xep-hang.py
 Có mã khoá thì thêm `AA_API_KEY=mã-khoá` vào đầu lệnh. Thêm `--thu` ở cuối để xem trước mà không ghi file.
 
 Gói miễn phí không có "thời gian mỗi việc" và "ngữ cảnh"; Arena trên Hugging Face không có "chi phí mỗi việc". Các ô đó giữ số cũ nếu model đã có trong file, model mới thì để trống (web hiện "—").
+
+
+## SEO, thẻ chia sẻ và theo dõi web (05/12/2026)
+
+- **Ảnh khi chia sẻ link** lên Zalo, Facebook: `og-image.png` (1200×630). Muốn đổi chữ thì sửa `tools/og/og-image.html` rồi chạy `sh tools/og/tao-anh.sh` trên Mac.
+  Zalo và Facebook nhớ ảnh cũ vài ngày; muốn làm mới ngay trên Facebook thì dán link vào https://developers.facebook.com/tools/debug/ và bấm "Scrape Again".
+- **Dán mã Google Search Console, Cloudflare Web Analytics hoặc Google Analytics**: mở `index.html`, tìm dòng `CHỖ DÁN MÃ XÁC MINH VÀ THỐNG KÊ`, làm theo ghi chú ở đó. Nhớ commit và đẩy lên.
+- **Sitemap**: `sitemap.xml` chỉ có trang chủ, vì các trang con dùng đường dẫn có dấu `#` mà Google coi là cùng một trang. Gửi `https://helloaivn.com/sitemap.xml` trong Search Console.
+- **Trang lỗi**: `404.html` hiện khi ai đó gõ sai đường dẫn.
+- **Theo dõi web sập**: lịch GitHub "Kiểm tra web còn chạy" (`.github/workflows/kiem-tra-web.yml`) mở thử web mỗi 30 phút. Web lỗi thì GitHub gửi email cho chủ kho. Xem kết quả ở tab Actions của kho.
