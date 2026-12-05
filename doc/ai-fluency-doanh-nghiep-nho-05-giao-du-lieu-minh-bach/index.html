@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="vi" data-sb="3">
+<head>
+<!-- TỰ SINH bởi tools/tao-trang.py từ index.html. Đừng sửa tay: sửa index.html hoặc nội dung .md rồi chạy lại công cụ. -->
+<meta charset="utf-8">
+<!-- Mọi đường dẫn tương đối (logo/, docs/, *.md) tính từ gốc web, kể cả khi đang ở /tin/, /doc/... -->
+<base href="/">
+<script>document.documentElement.classList.add("js")</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Đưa thông tin cho AI sao cho an toàn · Hello AI Vietnam</title>
+<meta name="description" content="Bạn biết chọn thông tin nào được đưa cho AI, cách che thông tin riêng trong một tài liệu, và cách nói thật về phần việc AI đã góp.">
+<link rel="icon" href="logo/hello-ai/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="logo/hello-ai/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="logo/hello-ai/favicon-180.png">
+<link rel="canonical" href="https://helloaivn.com/doc/ai-fluency-doanh-nghiep-nho-05-giao-du-lieu-minh-bach/">
+<meta name="theme-color" content="#C6F264">
+<meta name="robots" content="index, follow">
+<!-- Thẻ chia sẻ link (Zalo, Facebook, Messenger, X, LinkedIn). Ảnh: og-image.png 1200×630, tạo lại bằng tools/og/tao-anh.sh -->
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Hello AI Vietnam">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:url" content="https://helloaivn.com/doc/ai-fluency-doanh-nghiep-nho-05-giao-du-lieu-minh-bach/">
+<meta property="og:title" content="Đưa thông tin cho AI sao cho an toàn · Hello AI Vietnam">
+<meta property="og:description" content="Bạn biết chọn thông tin nào được đưa cho AI, cách che thông tin riêng trong một tài liệu, và cách nói thật về phần việc AI đã góp.">
+<meta property="og:image" content="https://helloaivn.com/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Hello AI Vietnam: Hãy học AI như một chủ doanh nghiệp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Đưa thông tin cho AI sao cho an toàn · Hello AI Vietnam">
+<meta name="twitter:description" content="Bạn biết chọn thông tin nào được đưa cho AI, cách che thông tin riêng trong một tài liệu, và cách nói thật về phần việc AI đã góp.">
+<meta name="twitter:image" content="https://helloaivn.com/og-image.png">
+<link rel="manifest" href="site.webmanifest">
+<!--
+  ===== CHỖ DÁN MÃ XÁC MINH VÀ THỐNG KÊ (chưa có mã, nên đang để trống) =====
+  1) Google Search Console: chọn cách xác minh "Thẻ HTML", Google đưa một dòng dạng
+       <meta name="google-site-verification" content="MÃ-CỦA-BẠN">
+     Dán dòng đó ngay dưới ghi chú này.
+  2) Cloudflare Web Analytics (khuyên dùng: miễn phí, không cookie, không cần bảng hỏi đồng ý):
+     Cloudflare đưa một dòng <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "..."}'></script>
+     Dán dòng đó ngay dưới ghi chú này.
+  3) Hoặc Google Analytics 4: Google đưa một khối <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXX"></script><script>...</script>
+     Dán cả khối ngay dưới ghi chú này. Web đổi trang bằng đường dẫn thật (/tin/, /kho/...) không tải lại,
+     GA4 tự đếm nhờ "Lượt xem trang dựa trên sự kiện lịch sử trình duyệt" (bật sẵn trong Enhanced measurement).
+-->
+<!-- Google Search Console: đã xác minh bằng file google4502ceadc033dee6.html ở gốc web (đừng xoá file đó) -->
+<!-- Google Analytics 4 · tài sản "Hello AI Vietnam" · mã G-H70317CD9X (dán 05/12/2026) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-H70317CD9X"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-H70317CD9X');
+</script>
+<!-- ===== HẾT CHỖ DÁN MÃ ===== -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://helloaivn.com/#org",
+      "name": "Hello AI Vietnam",
+      "alternateName": "Billion Studio",
+      "url": "https://helloaivn.com/",
+      "logo": "https://helloaivn.com/logo/hello-ai/favicon-180.png",
+      "image": "https://helloaivn.com/og-image.png",
+      "description": "Hello AI Vietnam của Billion Studio: bộ đồ nghề AI và lộ trình tự học AI cho chủ doanh nghiệp Việt.",
+      "sameAs": []
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://helloaivn.com/#website",
+      "name": "Hello AI Vietnam",
+      "url": "https://helloaivn.com/",
+      "inLanguage": "vi-VN",
+      "description": "Hãy học AI như một chủ doanh nghiệp. Kho prompt, skill, repo, lộ trình tự học AI, xếp hạng model AI và tin tức AI.",
+      "publisher": { "@id": "https://helloaivn.com/#org" }
+    }
+  ]
+}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Be+Vietnam+Pro:wght@300;400;500;600;700&family=Noto+Serif:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=duong-dan-1">
+</head>
+<body>
+<div class="shell mag">
+  <!-- Thanh menu trên đầu trang (chốt 04/12/2026): logo bên trái, menu có chữ bên phải -->
+  <aside class="rail">
+    <a class="rail-logo" href="/" aria-label="Hello AI Vietnam"><img class="mark" src="logo/hello-ai/bieu-tuong_den.svg" alt="Hello AI Vietnam" width="240" height="240"><img class="word" src="logo/hello-ai/ngang_den.svg" alt="Hello AI Vietnam" width="838" height="252"></a>
+    <nav class="rail-nav">
+      <a href="/tin/" class="r-red has-dot" data-route="tin" title="Tin tức AI">
+        <svg viewBox="0 0 24 24"><path d="M4 5h13v14a2 2 0 0 0 2 2H6a2 2 0 0 1-2-2z"/><path d="M17 9h3v10a2 2 0 0 1-4 0M7.5 9h6M7.5 13h6M7.5 17h3.5"/></svg><span class="rl">Tin tức</span></a>
+      <a href="/kho/" class="r-blue" data-route="kho" title="Kho AI · prompt, skill, repo">
+        <svg viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg><span class="rl">Kho AI</span></a>
+      <a href="/lop-5/" class="r-orange" data-route="lop-5" title="Học AI · AI từ bước 0">
+        <svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v15H6a2 2 0 0 0-2 2z"/><path d="M4 20a2 2 0 0 0 2 2h13v-4"/></svg><span class="rl">Học AI</span></a>
+      <a href="/model/" class="r-lime" data-route="model" title="Xếp hạng AI · bảng điểm model">
+        <svg viewBox="0 0 24 24"><path d="M7 3h10v6a5 5 0 0 1-10 0z"/><path d="M7 5H4.5v1.5A3.5 3.5 0 0 0 8 10M17 5h2.5v1.5A3.5 3.5 0 0 1 16 10"/><path d="M12 14v4M8 21h8M9.5 18h5"/></svg><span class="rl">Xếp hạng AI</span></a>
+      <a class="rail-help coin-link" href="/ho-tro/" data-route="ho-tro" title="Dịch vụ tích hợp AI">
+        <picture><source srcset="logo/icon-nguoi.png" media="(prefers-reduced-motion: reduce)"><img src="logo/icon-nguoi-lac.webp" alt=""></picture><span class="rl">Dịch vụ</span></a>
+    </nav>
+  </aside>
+
+  <!-- Cột giữa -->
+  <main class="main">
+    <a class="brand-bar" href="/" aria-label="Hello AI Vietnam · Trang chủ"><img src="logo/hello-ai/ngang_den.svg" alt="Hello AI Vietnam" width="838" height="252"></a>
+    <div id="app"><div class="ssr"><h1>Đưa thông tin cho AI sao cho an toàn</h1><p>Bạn biết chọn thông tin nào được đưa cho AI, cách che thông tin riêng trong một tài liệu, và cách nói thật về phần việc AI đã góp.</p><p>Bạn định dán bảng lịch hẹn của khách vào AI để nhờ phân tích. Trong đó có tên và số điện thoại. Dán cả vào có sao không? Bài này giúp bạn biết đưa gì, giữ lại gì, và nói thế nào về phần AI đã làm.</p>
+<h2>Ba câu hỏi trước khi dán bất cứ thứ gì</h2>
+<p>Hai năng lực dùng ở đây là <b>Giao việc</b> (Delegation, quyết định đưa gì cho AI) lúc đầu và <b>Chịu trách nhiệm</b> (Diligence, đứng tên cho kết quả) lúc cuối. Bài 2 gọi cặp này là vòng ngoài.</p>
+<p>Trước khi dán một tài liệu vào AI, hãy dừng lại ba giây và hỏi:</p>
+<ol><li>Việc này có đáng giao cho AI không?</li><li>Công cụ nào hợp với việc này?</li><li>AI cần biết những gì để làm, và những gì không cần biết?</li></ol>
+<p>Câu thứ ba hay bị bỏ qua nhất. Người ta thường dán cả tệp cho nhanh.</p>
+<h2>Mỗi công cụ giữ dữ liệu một cách khác nhau</h2>
+<p>Các công cụ AI không xử lý thông tin bạn nhập theo cùng một cách. Có công cụ có thể dùng nội dung bạn gõ để huấn luyện các phiên bản sau. Vì vậy:</p>
+<ul><li><b>Đọc chính sách dữ liệu.</b> Đây là trang công cụ đó nói rõ họ làm gì với nội dung của bạn. Thường nằm ở phần cài đặt hoặc quyền riêng tư.</li><li><b>Dữ liệu càng nhạy cảm, cài đặt càng chặt.</b> Bài đăng quảng cáo thì thoải mái. Danh sách khách hàng thì khác hẳn.</li><li><b>Lỡ dán quá tay thì xử lý ngay.</b> Xoá cuộc trò chuyện đó, và nếu công cụ cho phép, gửi yêu cầu xoá dữ liệu.</li></ul>
+<h2>Che tên thật trước khi gửi</h2>
+<p>Phần lớn trường hợp, AI không cần tên thật để giúp bạn. Hãy làm một bản sao &quot;sạch&quot; của tài liệu. Việc này gọi là ẩn danh.</p>
+<p>Ví dụ: một spa muốn hiểu vì sao khách ít quay lại. Chủ spa có bảng lịch hẹn ba tháng, trong đó có tên, số điện thoại và ghi chú về da của từng khách. Trước khi nhờ AI, chị làm ba việc:</p>
+<ul><li>Đổi tên khách thành &quot;Khách 1&quot;, &quot;Khách 2&quot;.</li><li>Xoá cột số điện thoại và ghi chú sức khoẻ.</li><li>Chỉ giữ ngày hẹn, loại dịch vụ và khoảng giá.</li></ul>
+<p>AI vẫn tìm ra được quy luật, ví dụ nhóm dịch vụ nào khách hay quay lại. Không thông tin riêng tư nào của khách rời khỏi spa.</p>
+<h2>Soát lại, nói thật, đứng tên</h2>
+<p>Chịu trách nhiệm gồm ba việc nhỏ:</p>
+<ul><li><b>Soát lại.</b> So kết quả của AI với điều bạn đã biết về tiệm mình. Mẹo: trước khi hỏi, viết ra hai ba điều bạn đang ngờ. Nếu AI nói ngược hẳn, hãy dò kỹ trước khi tin.</li><li><b>Nói thật.</b> Khi AI góp phần đáng kể, hãy cho người liên quan biết, kể cả khách hàng nếu điều đó quan trọng với họ.</li><li><b>Đứng tên.</b> Bản cuối là của bạn. Sai thì bạn sửa, không đổ cho máy.</li></ul>
+<p>Cách nào làm tốt, hãy ghi lại để lần sau lặp lại được, thay vì mỗi lần lại thử may rủi.</p>
+<h2>Thử ngay</h2>
+<p>Chọn một tài liệu thật mà bạn đã hiểu rõ, ví dụ báo cáo bán hàng tháng trước. Làm trong 5 phút:</p>
+<ol><li>Gạch dưới mọi thứ không nên ra khỏi tiệm: tên, số điện thoại, địa chỉ, con số chính xác không cần thiết.</li><li>Tạo bản sao, thay tên bằng nhãn, xoá thông tin liên lạc.</li><li>Viết ba dòng trước khi mở AI: mục tiêu của mình là gì, mình đang ngờ điều gì, kết quả thế nào thì dùng được.</li></ol>
+<p>Ba dòng đó giúp bạn nói rõ với AI, và cũng là thước đo để chấm câu trả lời của nó.</p><p><a href="/hoc/claude/">← Claude Academy</a></p></div></div>
+    <footer class="mg-foot">
+      <img src="logo/hello-ai/ngang_den.svg" alt="Hello AI Vietnam" width="838" height="252" loading="lazy">
+      <nav><a href="/tin/">Tin tức</a><a href="/kho/">Kho AI</a><a href="/bo-nang-cap/">Bộ nâng cấp</a><a href="/lop-5/">AI từ bước 0</a><a href="/model/">Xếp hạng AI</a><a href="/ho-tro/">Dịch vụ tích hợp AI</a></nav>
+      <p>© 2026 Billion Studio · <a href="llms.txt" target="_blank" rel="noopener">llms.txt</a></p>
+    </footer>
+  </main>
+
+</div>
+<!-- Kho tool: "thế giới" riêng, phóng ra khi bấm vào cổng Kho trên trang chủ -->
+<div class="kw o3" id="kho-world" hidden>
+  <div class="kw-shell">
+    <aside class="kw-side">
+      <div class="kw-brand"><img class="d" src="logo/hello-ai/bieu-tuong_den.svg" alt="" width="240" height="240"><b>Kho AI</b></div>
+      <nav class="kw-nav" id="kw-nav" aria-label="Các ngăn trong kho"></nav>
+      <a class="kw-exit" href="/" title="Thoát kho, về Hello AI (Esc)" aria-label="Thoát kho, về Hello AI">
+        <svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg><span>Về Hello AI</span></a>
+    </aside>
+    <main class="kw-main">
+      <div class="kw-top"><span class="kw-crumb">Hello AI <i>/</i> <b>Kho AI</b></span></div>
+      <div id="kho-app"></div>
+    </main>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+<script src="app.js?v=duong-dan-1"></script>
+</body>
+</html>

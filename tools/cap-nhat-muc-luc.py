@@ -67,6 +67,12 @@ for t in ORDER + sorted({d["type"] for d in items} - set(ORDER)):
         url = f"{SITE}/{d['file']}" if SITE else d["file"]
         lines.append(f"- [{(d['ten'] + '. ') if d.get('ten') else ''}{d['title']}]({url}): {d.get('desc', '')}")
     lines.append("")
+lines += ["## Trang trên web", "",
+          f"- [Trang chủ]({SITE}/): giới thiệu, bảng xếp hạng AI thu gọn, cổng Kho AI, tin tức, lộ trình học",
+          f"- [Tin tức AI]({SITE}/tin/)", f"- [Kho AI]({SITE}/kho/)", f"- [Học AI]({SITE}/lop-5/)",
+          f"- [Xếp hạng AI]({SITE}/model/): điểm Artificial Analysis và Arena, cập nhật mỗi ngày",
+          f"- [Dịch vụ tích hợp AI]({SITE}/ho-tro/)",
+          "- Mỗi bài hoặc món trong kho có trang riêng: " + f"{SITE}/doc/<tên-file-không-đuôi>/", ""]
 lines += ["## Khác", "", f"- [Bộ nâng cấp AI]({SITE + '/' if SITE else ''}bo-nang-cap.md): danh sách công cụ và lệnh cài đặt", ""]
 (ROOT / "llms.txt").write_text("\n".join(lines), encoding="utf-8")
 

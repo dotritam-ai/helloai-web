@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="vi" data-sb="3">
+<head>
+<!-- TỰ SINH bởi tools/tao-trang.py từ index.html. Đừng sửa tay: sửa index.html hoặc nội dung .md rồi chạy lại công cụ. -->
+<meta charset="utf-8">
+<!-- Mọi đường dẫn tương đối (logo/, docs/, *.md) tính từ gốc web, kể cả khi đang ở /tin/, /doc/... -->
+<base href="/">
+<script>document.documentElement.classList.add("js")</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kết nối Claude với công cụ bạn đang dùng · Hello AI Vietnam</title>
+<meta name="description" content="Bạn biết cách cho Claude đọc hộp thư và thư mục của mình, các bước cấp quyền, và ba điều an toàn khi cho AI chạm vào dữ liệu thật.">
+<link rel="icon" href="logo/hello-ai/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="logo/hello-ai/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="logo/hello-ai/favicon-180.png">
+<link rel="canonical" href="https://helloaivn.com/doc/claude-101-08-ket-noi-cong-cu/">
+<meta name="theme-color" content="#C6F264">
+<meta name="robots" content="index, follow">
+<!-- Thẻ chia sẻ link (Zalo, Facebook, Messenger, X, LinkedIn). Ảnh: og-image.png 1200×630, tạo lại bằng tools/og/tao-anh.sh -->
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Hello AI Vietnam">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:url" content="https://helloaivn.com/doc/claude-101-08-ket-noi-cong-cu/">
+<meta property="og:title" content="Kết nối Claude với công cụ bạn đang dùng · Hello AI Vietnam">
+<meta property="og:description" content="Bạn biết cách cho Claude đọc hộp thư và thư mục của mình, các bước cấp quyền, và ba điều an toàn khi cho AI chạm vào dữ liệu thật.">
+<meta property="og:image" content="https://helloaivn.com/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Hello AI Vietnam: Hãy học AI như một chủ doanh nghiệp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Kết nối Claude với công cụ bạn đang dùng · Hello AI Vietnam">
+<meta name="twitter:description" content="Bạn biết cách cho Claude đọc hộp thư và thư mục của mình, các bước cấp quyền, và ba điều an toàn khi cho AI chạm vào dữ liệu thật.">
+<meta name="twitter:image" content="https://helloaivn.com/og-image.png">
+<link rel="manifest" href="site.webmanifest">
+<!--
+  ===== CHỖ DÁN MÃ XÁC MINH VÀ THỐNG KÊ (chưa có mã, nên đang để trống) =====
+  1) Google Search Console: chọn cách xác minh "Thẻ HTML", Google đưa một dòng dạng
+       <meta name="google-site-verification" content="MÃ-CỦA-BẠN">
+     Dán dòng đó ngay dưới ghi chú này.
+  2) Cloudflare Web Analytics (khuyên dùng: miễn phí, không cookie, không cần bảng hỏi đồng ý):
+     Cloudflare đưa một dòng <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "..."}'></script>
+     Dán dòng đó ngay dưới ghi chú này.
+  3) Hoặc Google Analytics 4: Google đưa một khối <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXX"></script><script>...</script>
+     Dán cả khối ngay dưới ghi chú này. Web đổi trang bằng đường dẫn thật (/tin/, /kho/...) không tải lại,
+     GA4 tự đếm nhờ "Lượt xem trang dựa trên sự kiện lịch sử trình duyệt" (bật sẵn trong Enhanced measurement).
+-->
+<!-- Google Search Console: đã xác minh bằng file google4502ceadc033dee6.html ở gốc web (đừng xoá file đó) -->
+<!-- Google Analytics 4 · tài sản "Hello AI Vietnam" · mã G-H70317CD9X (dán 05/12/2026) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-H70317CD9X"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-H70317CD9X');
+</script>
+<!-- ===== HẾT CHỖ DÁN MÃ ===== -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://helloaivn.com/#org",
+      "name": "Hello AI Vietnam",
+      "alternateName": "Billion Studio",
+      "url": "https://helloaivn.com/",
+      "logo": "https://helloaivn.com/logo/hello-ai/favicon-180.png",
+      "image": "https://helloaivn.com/og-image.png",
+      "description": "Hello AI Vietnam của Billion Studio: bộ đồ nghề AI và lộ trình tự học AI cho chủ doanh nghiệp Việt.",
+      "sameAs": []
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://helloaivn.com/#website",
+      "name": "Hello AI Vietnam",
+      "url": "https://helloaivn.com/",
+      "inLanguage": "vi-VN",
+      "description": "Hãy học AI như một chủ doanh nghiệp. Kho prompt, skill, repo, lộ trình tự học AI, xếp hạng model AI và tin tức AI.",
+      "publisher": { "@id": "https://helloaivn.com/#org" }
+    }
+  ]
+}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Be+Vietnam+Pro:wght@300;400;500;600;700&family=Noto+Serif:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=duong-dan-1">
+</head>
+<body>
+<div class="shell mag">
+  <!-- Thanh menu trên đầu trang (chốt 04/12/2026): logo bên trái, menu có chữ bên phải -->
+  <aside class="rail">
+    <a class="rail-logo" href="/" aria-label="Hello AI Vietnam"><img class="mark" src="logo/hello-ai/bieu-tuong_den.svg" alt="Hello AI Vietnam" width="240" height="240"><img class="word" src="logo/hello-ai/ngang_den.svg" alt="Hello AI Vietnam" width="838" height="252"></a>
+    <nav class="rail-nav">
+      <a href="/tin/" class="r-red has-dot" data-route="tin" title="Tin tức AI">
+        <svg viewBox="0 0 24 24"><path d="M4 5h13v14a2 2 0 0 0 2 2H6a2 2 0 0 1-2-2z"/><path d="M17 9h3v10a2 2 0 0 1-4 0M7.5 9h6M7.5 13h6M7.5 17h3.5"/></svg><span class="rl">Tin tức</span></a>
+      <a href="/kho/" class="r-blue" data-route="kho" title="Kho AI · prompt, skill, repo">
+        <svg viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg><span class="rl">Kho AI</span></a>
+      <a href="/lop-5/" class="r-orange" data-route="lop-5" title="Học AI · AI từ bước 0">
+        <svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v15H6a2 2 0 0 0-2 2z"/><path d="M4 20a2 2 0 0 0 2 2h13v-4"/></svg><span class="rl">Học AI</span></a>
+      <a href="/model/" class="r-lime" data-route="model" title="Xếp hạng AI · bảng điểm model">
+        <svg viewBox="0 0 24 24"><path d="M7 3h10v6a5 5 0 0 1-10 0z"/><path d="M7 5H4.5v1.5A3.5 3.5 0 0 0 8 10M17 5h2.5v1.5A3.5 3.5 0 0 1 16 10"/><path d="M12 14v4M8 21h8M9.5 18h5"/></svg><span class="rl">Xếp hạng AI</span></a>
+      <a class="rail-help coin-link" href="/ho-tro/" data-route="ho-tro" title="Dịch vụ tích hợp AI">
+        <picture><source srcset="logo/icon-nguoi.png" media="(prefers-reduced-motion: reduce)"><img src="logo/icon-nguoi-lac.webp" alt=""></picture><span class="rl">Dịch vụ</span></a>
+    </nav>
+  </aside>
+
+  <!-- Cột giữa -->
+  <main class="main">
+    <a class="brand-bar" href="/" aria-label="Hello AI Vietnam · Trang chủ"><img src="logo/hello-ai/ngang_den.svg" alt="Hello AI Vietnam" width="838" height="252"></a>
+    <div id="app"><div class="ssr"><h1>Kết nối Claude với công cụ bạn đang dùng</h1><p>Bạn biết cách cho Claude đọc hộp thư và thư mục của mình, các bước cấp quyền, và ba điều an toàn khi cho AI chạm vào dữ liệu thật.</p><h2>Hết cảnh chép qua chép lại</h2>
+<p>Công việc thật của bạn không nằm trong khung chat. Nó nằm trong hộp thư, trong thư mục trên mạng, trong bảng theo dõi đơn hàng. Muốn hỏi AI về chúng, bạn phải chép ra rồi dán vào.</p>
+<p><b>Connectors.</b> Các đầu nối cho phép Claude với tới ứng dụng đang giữ công việc của bạn. Nối xong, Claude có thể tìm, đọc, và ở những chỗ được phép thì làm thay bạn một số thao tác ngay trong ứng dụng đó.</p>
+<p>Chủ quán cà phê có thể hỏi: &quot;Tìm email nhà cung cấp hạt báo giá tháng này, so với bảng giá cũ trong thư mục chung.&quot; Không phải mở từng nơi.</p>
+<h2>Hai loại đầu nối</h2>
+<ul><li><b>Web connectors.</b> Nối tới dịch vụ chạy trên mạng như Google Drive, Gmail, Slack, Notion.</li><li><b>Desktop extensions.</b> Phần mở rộng chạy ngay trên máy tính của bạn qua ứng dụng Claude cho máy tính, để Claude làm việc với tệp và phần mềm cài trên máy.</li></ul>
+<p>Cách chọn: việc nằm trên mạng thì dùng loại đầu, việc nằm trong máy thì dùng loại sau.</p>
+<h2>Nối một dịch vụ trên mạng</h2>
+<p>Anthropic có một danh mục connector để bạn tìm theo tên hoặc theo nhóm. Bạn cũng mở được từ nút <b>+</b> trong cuộc trò chuyện. Các bước thường là:</p>
+<ol><li>Tìm connector của dịch vụ bạn dùng.</li><li>Bấm kết nối. Bạn được đưa sang trang đăng nhập của chính dịch vụ đó.</li><li>Đăng nhập bằng tài khoản sẵn có của bạn.</li><li>Đọc kỹ danh sách quyền Claude xin, rồi mới đồng ý.</li><li>Quay lại Claude, thử một câu đơn giản để xem đã thông chưa.</li></ol>
+<p>Ở gói tổ chức, người chủ tài khoản công ty phải thêm connector cho cả công ty trước. Bạn ngắt kết nối được bất cứ lúc nào.</p>
+<h2>Ba điều cần nhớ về an toàn</h2>
+<p><b>Claude chỉ thấy thứ bạn vốn được thấy.</b> Kết nối không mở thêm cánh cửa nào. Nhân viên không có quyền xem bảng lương thì Claude của người đó cũng không xem được.</p>
+<p><b>Đọc và làm là hai mức khác nhau.</b> Có connector chỉ cho đọc. Có connector cho tạo mới hay sửa. Ở bước cấp quyền, hãy xem nó xin mức nào và chỉ cho mức bạn cần.</p>
+<p><b>Bắt đầu từ chỗ ít rủi ro.</b> Nối thư mục tài liệu chung trước. Hộp thư và công cụ thanh toán để sau, khi bạn đã quen.</p>
+<h2>Vì sao danh mục ngày càng dài</h2>
+<p>Các connector chạy trên một chuẩn mở tên là <b>Model Context Protocol</b>, viết tắt MCP. Hãy nghĩ tới cổng sạc dùng chung: một kiểu cổng, cắm được nhiều thiết bị. Nhờ chuẩn này, ai cũng có thể làm connector cho công cụ của họ. Bạn không cần hiểu kỹ thuật, chỉ cần biết vì sao danh mục ngày càng dài.</p>
+<h2>Thử ngay</h2>
+<p>Chưa cần nối gì. Hãy lập bản đồ trước: việc của bạn đang nằm ở những đâu, và nơi nào đáng nối đầu tiên.</p>
+<pre><code>Mình điều hành [loại hình kinh doanh]. Mình đang dùng các công cụ sau: [liệt kê, ví dụ Gmail, Google Drive, Zalo, phần mềm bán hàng].
+Với từng công cụ, hãy hỏi mình ở đó chứa loại thông tin gì.
+Rồi xếp hạng xem nơi nào nên cho AI truy cập trước, nơi nào nên để sau vì nhạy cảm, kèm lý do ngắn.</code></pre>
+<p>Giữ bảng xếp hạng này. Khi sẵn sàng, bạn nối đúng theo thứ tự đó.</p><p><a href="/hoc/claude/">← Claude Academy</a></p></div></div>
+    <footer class="mg-foot">
+      <img src="logo/hello-ai/ngang_den.svg" alt="Hello AI Vietnam" width="838" height="252" loading="lazy">
+      <nav><a href="/tin/">Tin tức</a><a href="/kho/">Kho AI</a><a href="/bo-nang-cap/">Bộ nâng cấp</a><a href="/lop-5/">AI từ bước 0</a><a href="/model/">Xếp hạng AI</a><a href="/ho-tro/">Dịch vụ tích hợp AI</a></nav>
+      <p>© 2026 Billion Studio · <a href="llms.txt" target="_blank" rel="noopener">llms.txt</a></p>
+    </footer>
+  </main>
+
+</div>
+<!-- Kho tool: "thế giới" riêng, phóng ra khi bấm vào cổng Kho trên trang chủ -->
+<div class="kw o3" id="kho-world" hidden>
+  <div class="kw-shell">
+    <aside class="kw-side">
+      <div class="kw-brand"><img class="d" src="logo/hello-ai/bieu-tuong_den.svg" alt="" width="240" height="240"><b>Kho AI</b></div>
+      <nav class="kw-nav" id="kw-nav" aria-label="Các ngăn trong kho"></nav>
+      <a class="kw-exit" href="/" title="Thoát kho, về Hello AI (Esc)" aria-label="Thoát kho, về Hello AI">
+        <svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg><span>Về Hello AI</span></a>
+    </aside>
+    <main class="kw-main">
+      <div class="kw-top"><span class="kw-crumb">Hello AI <i>/</i> <b>Kho AI</b></span></div>
+      <div id="kho-app"></div>
+    </main>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+<script src="app.js?v=duong-dan-1"></script>
+</body>
+</html>

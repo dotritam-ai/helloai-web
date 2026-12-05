@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="vi" data-sb="3">
+<head>
+<!-- TỰ SINH bởi tools/tao-trang.py từ index.html. Đừng sửa tay: sửa index.html hoặc nội dung .md rồi chạy lại công cụ. -->
+<meta charset="utf-8">
+<!-- Mọi đường dẫn tương đối (logo/, docs/, *.md) tính từ gốc web, kể cả khi đang ở /tin/, /doc/... -->
+<base href="/">
+<script>document.documentElement.classList.add("js")</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sửa từng đoạn ngay trên trang với Canvas · Hello AI Vietnam</title>
+<meta name="description" content="Bạn biết mở Canvas trong ứng dụng Gemini để soạn một tài liệu hoặc một công cụ nhỏ, sửa từng đoạn tại chỗ và xuất sang Google Docs.">
+<link rel="icon" href="logo/hello-ai/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="logo/hello-ai/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="logo/hello-ai/favicon-180.png">
+<link rel="canonical" href="https://helloaivn.com/doc/gemini-cong-viec-07-canvas-lam-viec-song-song/">
+<meta name="theme-color" content="#C6F264">
+<meta name="robots" content="index, follow">
+<!-- Thẻ chia sẻ link (Zalo, Facebook, Messenger, X, LinkedIn). Ảnh: og-image.png 1200×630, tạo lại bằng tools/og/tao-anh.sh -->
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Hello AI Vietnam">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:url" content="https://helloaivn.com/doc/gemini-cong-viec-07-canvas-lam-viec-song-song/">
+<meta property="og:title" content="Sửa từng đoạn ngay trên trang với Canvas · Hello AI Vietnam">
+<meta property="og:description" content="Bạn biết mở Canvas trong ứng dụng Gemini để soạn một tài liệu hoặc một công cụ nhỏ, sửa từng đoạn tại chỗ và xuất sang Google Docs.">
+<meta property="og:image" content="https://helloaivn.com/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Hello AI Vietnam: Hãy học AI như một chủ doanh nghiệp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Sửa từng đoạn ngay trên trang với Canvas · Hello AI Vietnam">
+<meta name="twitter:description" content="Bạn biết mở Canvas trong ứng dụng Gemini để soạn một tài liệu hoặc một công cụ nhỏ, sửa từng đoạn tại chỗ và xuất sang Google Docs.">
+<meta name="twitter:image" content="https://helloaivn.com/og-image.png">
+<link rel="manifest" href="site.webmanifest">
+<!--
+  ===== CHỖ DÁN MÃ XÁC MINH VÀ THỐNG KÊ (chưa có mã, nên đang để trống) =====
+  1) Google Search Console: chọn cách xác minh "Thẻ HTML", Google đưa một dòng dạng
+       <meta name="google-site-verification" content="MÃ-CỦA-BẠN">
+     Dán dòng đó ngay dưới ghi chú này.
+  2) Cloudflare Web Analytics (khuyên dùng: miễn phí, không cookie, không cần bảng hỏi đồng ý):
+     Cloudflare đưa một dòng <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "..."}'></script>
+     Dán dòng đó ngay dưới ghi chú này.
+  3) Hoặc Google Analytics 4: Google đưa một khối <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXX"></script><script>...</script>
+     Dán cả khối ngay dưới ghi chú này. Web đổi trang bằng đường dẫn thật (/tin/, /kho/...) không tải lại,
+     GA4 tự đếm nhờ "Lượt xem trang dựa trên sự kiện lịch sử trình duyệt" (bật sẵn trong Enhanced measurement).
+-->
+<!-- Google Search Console: đã xác minh bằng file google4502ceadc033dee6.html ở gốc web (đừng xoá file đó) -->
+<!-- Google Analytics 4 · tài sản "Hello AI Vietnam" · mã G-H70317CD9X (dán 05/12/2026) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-H70317CD9X"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-H70317CD9X');
+</script>
+<!-- ===== HẾT CHỖ DÁN MÃ ===== -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://helloaivn.com/#org",
+      "name": "Hello AI Vietnam",
+      "alternateName": "Billion Studio",
+      "url": "https://helloaivn.com/",
+      "logo": "https://helloaivn.com/logo/hello-ai/favicon-180.png",
+      "image": "https://helloaivn.com/og-image.png",
+      "description": "Hello AI Vietnam của Billion Studio: bộ đồ nghề AI và lộ trình tự học AI cho chủ doanh nghiệp Việt.",
+      "sameAs": []
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://helloaivn.com/#website",
+      "name": "Hello AI Vietnam",
+      "url": "https://helloaivn.com/",
+      "inLanguage": "vi-VN",
+      "description": "Hãy học AI như một chủ doanh nghiệp. Kho prompt, skill, repo, lộ trình tự học AI, xếp hạng model AI và tin tức AI.",
+      "publisher": { "@id": "https://helloaivn.com/#org" }
+    }
+  ]
+}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Be+Vietnam+Pro:wght@300;400;500;600;700&family=Noto+Serif:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=duong-dan-1">
+</head>
+<body>
+<div class="shell mag">
+  <!-- Thanh menu trên đầu trang (chốt 04/12/2026): logo bên trái, menu có chữ bên phải -->
+  <aside class="rail">
+    <a class="rail-logo" href="/" aria-label="Hello AI Vietnam"><img class="mark" src="logo/hello-ai/bieu-tuong_den.svg" alt="Hello AI Vietnam" width="240" height="240"><img class="word" src="logo/hello-ai/ngang_den.svg" alt="Hello AI Vietnam" width="838" height="252"></a>
+    <nav class="rail-nav">
+      <a href="/tin/" class="r-red has-dot" data-route="tin" title="Tin tức AI">
+        <svg viewBox="0 0 24 24"><path d="M4 5h13v14a2 2 0 0 0 2 2H6a2 2 0 0 1-2-2z"/><path d="M17 9h3v10a2 2 0 0 1-4 0M7.5 9h6M7.5 13h6M7.5 17h3.5"/></svg><span class="rl">Tin tức</span></a>
+      <a href="/kho/" class="r-blue" data-route="kho" title="Kho AI · prompt, skill, repo">
+        <svg viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg><span class="rl">Kho AI</span></a>
+      <a href="/lop-5/" class="r-orange" data-route="lop-5" title="Học AI · AI từ bước 0">
+        <svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v15H6a2 2 0 0 0-2 2z"/><path d="M4 20a2 2 0 0 0 2 2h13v-4"/></svg><span class="rl">Học AI</span></a>
+      <a href="/model/" class="r-lime" data-route="model" title="Xếp hạng AI · bảng điểm model">
+        <svg viewBox="0 0 24 24"><path d="M7 3h10v6a5 5 0 0 1-10 0z"/><path d="M7 5H4.5v1.5A3.5 3.5 0 0 0 8 10M17 5h2.5v1.5A3.5 3.5 0 0 1 16 10"/><path d="M12 14v4M8 21h8M9.5 18h5"/></svg><span class="rl">Xếp hạng AI</span></a>
+      <a class="rail-help coin-link" href="/ho-tro/" data-route="ho-tro" title="Dịch vụ tích hợp AI">
+        <picture><source srcset="logo/icon-nguoi.png" media="(prefers-reduced-motion: reduce)"><img src="logo/icon-nguoi-lac.webp" alt=""></picture><span class="rl">Dịch vụ</span></a>
+    </nav>
+  </aside>
+
+  <!-- Cột giữa -->
+  <main class="main">
+    <a class="brand-bar" href="/" aria-label="Hello AI Vietnam · Trang chủ"><img src="logo/hello-ai/ngang_den.svg" alt="Hello AI Vietnam" width="838" height="252"></a>
+    <div id="app"><div class="ssr"><h1>Sửa từng đoạn ngay trên trang với Canvas</h1><p>Bạn biết mở Canvas trong ứng dụng Gemini để soạn một tài liệu hoặc một công cụ nhỏ, sửa từng đoạn tại chỗ và xuất sang Google Docs.</p><h2>Khi câu trả lời cứ trôi mất</h2>
+<p>Chị Ngân có một homestay ở Đà Lạt. Chị nhờ Gemini viết bản hướng dẫn nhận phòng cho khách. Bản đầu khá ổn. Chị xin sửa đoạn giờ giấc, Gemini viết lại cả bài. Xin thêm mục gửi xe, lại ra một bài mới. Sau năm lượt, chị phải kéo ngược lên để tìm bản nào là bản đúng.</p>
+<p>Canvas sinh ra để giải quyết chuyện đó. Hết bài này, bạn sửa được đúng đoạn cần sửa, phần còn lại giữ nguyên.</p>
+<h2>Canvas là gì</h2>
+<p><b>Canvas.</b> Đây là một trang làm việc mở ra bên cạnh cuộc trò chuyện trong ứng dụng Gemini. Bên này bạn nói, bên kia là tài liệu. Mỗi lần bạn yêu cầu, Gemini sửa ngay trên tài liệu đó, không viết ra một bài mới.</p>
+<p>Để mở, bạn vào gemini.google.com, tìm Canvas trong menu công cụ ngay dưới ô nhập, chọn nó, rồi gõ yêu cầu như thường. Bạn cần đăng nhập tài khoản Google. Muốn kết quả ở một dạng cụ thể thì nói rõ trong yêu cầu.</p>
+<p>Canvas nằm trong ứng dụng Gemini, nên bạn không cần Gemini trong Docs hay Gmail mới dùng được.</p>
+<h2>Sửa tài liệu ngay tại chỗ</h2>
+<p>Trong Canvas, bạn có ba cách sửa.</p>
+<p><b>Gõ thẳng vào trang.</b> Sai một chữ, đổi một con số, bạn tự sửa như trong mọi trình soạn thảo. Có đủ in đậm, in nghiêng, tiêu đề, gạch đầu dòng.</p>
+<p><b>Bôi đen rồi nhờ.</b> Chọn đúng một đoạn, gõ yêu cầu cho riêng đoạn đó: &quot;Viết đoạn này ngắn lại, thêm số điện thoại lễ tân.&quot; Phần còn lại giữ nguyên. Bạn cũng có thể bấm Suggest edits để Gemini tự đề xuất chỗ nên sửa.</p>
+<p><b>Nút chỉnh nhanh.</b> Change length (đổi độ dài) và Change tone (đổi giọng văn, từ thân mật tới trang trọng).</p>
+<p>Lỡ sửa hỏng thì không sao. Phía trên trang có nút quay về phiên bản trước và đi tới phiên bản sau.</p>
+<h2>Không chỉ là văn bản</h2>
+<p>Canvas còn tạo được một công cụ nhỏ chạy ngay trên trang. Chị Ngân thử: &quot;Làm một công cụ tính tiền phòng. Nhập số đêm, số khách, có ăn sáng hay không, ra tổng tiền.&quot; Gemini viết phần mã, tức là các dòng lệnh cho máy tính, và hiện luôn công cụ để chị bấm thử. Chị không cần đọc mã. Muốn đổi gì thì nói bằng lời: &quot;Thêm ô phụ thu cuối tuần.&quot;</p>
+<p>Từ một tài liệu trong Canvas, menu Create (tạo) còn cho bạn chuyển nội dung sang dạng khác, như bộ câu hỏi trắc nghiệm, hình tóm tắt thông tin, trang web hay bài trình chiếu. Bản hướng dẫn nhận phòng có thể thành một trang web nhỏ để gửi khách.</p>
+<h2>Mang kết quả ra ngoài</h2>
+<p>Ở góc trên bên phải có mục Share &amp; export (chia sẻ và xuất). Với văn bản, bạn chọn Export to Docs để chuyển sang Google Docs, hoặc chép toàn bộ nội dung. Bạn cũng có thể tạo một đường liên kết để gửi người khác xem.</p>
+<p>Cẩn thận với công cụ nhỏ. Khi bạn chia sẻ nó bằng liên kết công khai, ai có liên kết cũng xem và sửa được dữ liệu gắn với công cụ đó. Đừng để thông tin khách hàng trong một công cụ đã chia sẻ.</p>
+<p>Và như mọi lần: công cụ tính tiền do AI viết có thể tính sai. Hãy thử vài trường hợp bạn đã biết đáp số trước khi dùng thật.</p>
+<h2>Thử ngay</h2>
+<p>Mở ứng dụng Gemini, chọn Canvas, và gửi mẫu sau. Khi có bản nháp, hãy bôi đen một đoạn và nhờ sửa riêng đoạn đó.</p>
+<pre><code>Soạn [bản hướng dẫn / quy trình / bảng câu hỏi thường gặp] cho [loại hình kinh doanh].
+Người đọc: [khách hàng / nhân viên mới].
+Các mục cần có: [mục 1], [mục 2], [mục 3].
+Viết ngắn, dễ hiểu, mỗi mục không quá vài dòng. Thông tin mình chưa đưa thì để [trong ngoặc vuông].</code></pre><p><a href="/hoc/gemini/">← Gemini Academy</a></p></div></div>
+    <footer class="mg-foot">
+      <img src="logo/hello-ai/ngang_den.svg" alt="Hello AI Vietnam" width="838" height="252" loading="lazy">
+      <nav><a href="/tin/">Tin tức</a><a href="/kho/">Kho AI</a><a href="/bo-nang-cap/">Bộ nâng cấp</a><a href="/lop-5/">AI từ bước 0</a><a href="/model/">Xếp hạng AI</a><a href="/ho-tro/">Dịch vụ tích hợp AI</a></nav>
+      <p>© 2026 Billion Studio · <a href="llms.txt" target="_blank" rel="noopener">llms.txt</a></p>
+    </footer>
+  </main>
+
+</div>
+<!-- Kho tool: "thế giới" riêng, phóng ra khi bấm vào cổng Kho trên trang chủ -->
+<div class="kw o3" id="kho-world" hidden>
+  <div class="kw-shell">
+    <aside class="kw-side">
+      <div class="kw-brand"><img class="d" src="logo/hello-ai/bieu-tuong_den.svg" alt="" width="240" height="240"><b>Kho AI</b></div>
+      <nav class="kw-nav" id="kw-nav" aria-label="Các ngăn trong kho"></nav>
+      <a class="kw-exit" href="/" title="Thoát kho, về Hello AI (Esc)" aria-label="Thoát kho, về Hello AI">
+        <svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg><span>Về Hello AI</span></a>
+    </aside>
+    <main class="kw-main">
+      <div class="kw-top"><span class="kw-crumb">Hello AI <i>/</i> <b>Kho AI</b></span></div>
+      <div id="kho-app"></div>
+    </main>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+<script src="app.js?v=duong-dan-1"></script>
+</body>
+</html>

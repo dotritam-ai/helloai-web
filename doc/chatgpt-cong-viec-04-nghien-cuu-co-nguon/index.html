@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="vi" data-sb="3">
+<head>
+<!-- TỰ SINH bởi tools/tao-trang.py từ index.html. Đừng sửa tay: sửa index.html hoặc nội dung .md rồi chạy lại công cụ. -->
+<meta charset="utf-8">
+<!-- Mọi đường dẫn tương đối (logo/, docs/, *.md) tính từ gốc web, kể cả khi đang ở /tin/, /doc/... -->
+<base href="/">
+<script>document.documentElement.classList.add("js")</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tra cứu và nghiên cứu có nguồn rõ ràng · Hello AI Vietnam</title>
+<meta name="description" content="Bạn phân biệt được tra nhanh và nghiên cứu sâu trong ChatGPT, biết yêu cầu dẫn nguồn và biết hỏi còn thiếu điều gì trước khi tin kết quả.">
+<link rel="icon" href="logo/hello-ai/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="logo/hello-ai/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="logo/hello-ai/favicon-180.png">
+<link rel="canonical" href="https://helloaivn.com/doc/chatgpt-cong-viec-04-nghien-cuu-co-nguon/">
+<meta name="theme-color" content="#C6F264">
+<meta name="robots" content="index, follow">
+<!-- Thẻ chia sẻ link (Zalo, Facebook, Messenger, X, LinkedIn). Ảnh: og-image.png 1200×630, tạo lại bằng tools/og/tao-anh.sh -->
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Hello AI Vietnam">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:url" content="https://helloaivn.com/doc/chatgpt-cong-viec-04-nghien-cuu-co-nguon/">
+<meta property="og:title" content="Tra cứu và nghiên cứu có nguồn rõ ràng · Hello AI Vietnam">
+<meta property="og:description" content="Bạn phân biệt được tra nhanh và nghiên cứu sâu trong ChatGPT, biết yêu cầu dẫn nguồn và biết hỏi còn thiếu điều gì trước khi tin kết quả.">
+<meta property="og:image" content="https://helloaivn.com/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Hello AI Vietnam: Hãy học AI như một chủ doanh nghiệp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Tra cứu và nghiên cứu có nguồn rõ ràng · Hello AI Vietnam">
+<meta name="twitter:description" content="Bạn phân biệt được tra nhanh và nghiên cứu sâu trong ChatGPT, biết yêu cầu dẫn nguồn và biết hỏi còn thiếu điều gì trước khi tin kết quả.">
+<meta name="twitter:image" content="https://helloaivn.com/og-image.png">
+<link rel="manifest" href="site.webmanifest">
+<!--
+  ===== CHỖ DÁN MÃ XÁC MINH VÀ THỐNG KÊ (chưa có mã, nên đang để trống) =====
+  1) Google Search Console: chọn cách xác minh "Thẻ HTML", Google đưa một dòng dạng
+       <meta name="google-site-verification" content="MÃ-CỦA-BẠN">
+     Dán dòng đó ngay dưới ghi chú này.
+  2) Cloudflare Web Analytics (khuyên dùng: miễn phí, không cookie, không cần bảng hỏi đồng ý):
+     Cloudflare đưa một dòng <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "..."}'></script>
+     Dán dòng đó ngay dưới ghi chú này.
+  3) Hoặc Google Analytics 4: Google đưa một khối <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXX"></script><script>...</script>
+     Dán cả khối ngay dưới ghi chú này. Web đổi trang bằng đường dẫn thật (/tin/, /kho/...) không tải lại,
+     GA4 tự đếm nhờ "Lượt xem trang dựa trên sự kiện lịch sử trình duyệt" (bật sẵn trong Enhanced measurement).
+-->
+<!-- Google Search Console: đã xác minh bằng file google4502ceadc033dee6.html ở gốc web (đừng xoá file đó) -->
+<!-- Google Analytics 4 · tài sản "Hello AI Vietnam" · mã G-H70317CD9X (dán 05/12/2026) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-H70317CD9X"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-H70317CD9X');
+</script>
+<!-- ===== HẾT CHỖ DÁN MÃ ===== -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://helloaivn.com/#org",
+      "name": "Hello AI Vietnam",
+      "alternateName": "Billion Studio",
+      "url": "https://helloaivn.com/",
+      "logo": "https://helloaivn.com/logo/hello-ai/favicon-180.png",
+      "image": "https://helloaivn.com/og-image.png",
+      "description": "Hello AI Vietnam của Billion Studio: bộ đồ nghề AI và lộ trình tự học AI cho chủ doanh nghiệp Việt.",
+      "sameAs": []
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://helloaivn.com/#website",
+      "name": "Hello AI Vietnam",
+      "url": "https://helloaivn.com/",
+      "inLanguage": "vi-VN",
+      "description": "Hãy học AI như một chủ doanh nghiệp. Kho prompt, skill, repo, lộ trình tự học AI, xếp hạng model AI và tin tức AI.",
+      "publisher": { "@id": "https://helloaivn.com/#org" }
+    }
+  ]
+}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Be+Vietnam+Pro:wght@300;400;500;600;700&family=Noto+Serif:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=duong-dan-1">
+</head>
+<body>
+<div class="shell mag">
+  <!-- Thanh menu trên đầu trang (chốt 04/12/2026): logo bên trái, menu có chữ bên phải -->
+  <aside class="rail">
+    <a class="rail-logo" href="/" aria-label="Hello AI Vietnam"><img class="mark" src="logo/hello-ai/bieu-tuong_den.svg" alt="Hello AI Vietnam" width="240" height="240"><img class="word" src="logo/hello-ai/ngang_den.svg" alt="Hello AI Vietnam" width="838" height="252"></a>
+    <nav class="rail-nav">
+      <a href="/tin/" class="r-red has-dot" data-route="tin" title="Tin tức AI">
+        <svg viewBox="0 0 24 24"><path d="M4 5h13v14a2 2 0 0 0 2 2H6a2 2 0 0 1-2-2z"/><path d="M17 9h3v10a2 2 0 0 1-4 0M7.5 9h6M7.5 13h6M7.5 17h3.5"/></svg><span class="rl">Tin tức</span></a>
+      <a href="/kho/" class="r-blue" data-route="kho" title="Kho AI · prompt, skill, repo">
+        <svg viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg><span class="rl">Kho AI</span></a>
+      <a href="/lop-5/" class="r-orange" data-route="lop-5" title="Học AI · AI từ bước 0">
+        <svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v15H6a2 2 0 0 0-2 2z"/><path d="M4 20a2 2 0 0 0 2 2h13v-4"/></svg><span class="rl">Học AI</span></a>
+      <a href="/model/" class="r-lime" data-route="model" title="Xếp hạng AI · bảng điểm model">
+        <svg viewBox="0 0 24 24"><path d="M7 3h10v6a5 5 0 0 1-10 0z"/><path d="M7 5H4.5v1.5A3.5 3.5 0 0 0 8 10M17 5h2.5v1.5A3.5 3.5 0 0 1 16 10"/><path d="M12 14v4M8 21h8M9.5 18h5"/></svg><span class="rl">Xếp hạng AI</span></a>
+      <a class="rail-help coin-link" href="/ho-tro/" data-route="ho-tro" title="Dịch vụ tích hợp AI">
+        <picture><source srcset="logo/icon-nguoi.png" media="(prefers-reduced-motion: reduce)"><img src="logo/icon-nguoi-lac.webp" alt=""></picture><span class="rl">Dịch vụ</span></a>
+    </nav>
+  </aside>
+
+  <!-- Cột giữa -->
+  <main class="main">
+    <a class="brand-bar" href="/" aria-label="Hello AI Vietnam · Trang chủ"><img src="logo/hello-ai/ngang_den.svg" alt="Hello AI Vietnam" width="838" height="252"></a>
+    <div id="app"><div class="ssr"><h1>Tra cứu và nghiên cứu có nguồn rõ ràng</h1><p>Bạn phân biệt được tra nhanh và nghiên cứu sâu trong ChatGPT, biết yêu cầu dẫn nguồn và biết hỏi còn thiếu điều gì trước khi tin kết quả.</p><h2>Hai mức độ, hai công cụ</h2>
+<p>Bạn định mở thêm điểm bán ở một quận khác. Trước khi ký thuê mặt bằng, bạn muốn biết khu đó có những ai đang bán, giá cỡ nào, khách ở đó thuộc kiểu nào.</p>
+<p>Có câu hỏi chỉ cần biết nhanh. Có câu hỏi cần ngồi đọc cả buổi. ChatGPT có hai công cụ tương ứng.</p>
+<p><b>Search (Tìm kiếm).</b> Dùng khi cần nắm tình hình nhanh. ChatGPT lấy thông tin mới trên mạng, tóm tắt lại và ghi kèm nguồn để bạn bấm vào xem.</p>
+<p><b>Deep research (Nghiên cứu sâu).</b> Dùng cho câu hỏi nhiều bước. ChatGPT tự chia vấn đề thành các câu hỏi nhỏ, tìm và cân nhắc nguồn cho từng câu, rồi gộp lại thành một bản báo cáo có cấu trúc và có trích nguồn.</p>
+<p>Cách chọn dễ nhớ: nếu một người biết việc trả lời được trong năm phút thì dùng tìm kiếm. Nếu họ phải xin một ngày để đọc thì dùng nghiên cứu sâu.</p>
+<h2>Xin đề cương trước khi cho chạy</h2>
+<p>Một bản nghiên cứu sai hướng thì dài mấy cũng bỏ. Trước khi bắt đầu, hãy xin đề cương gồm ba phần:</p>
+<ul><li>Các câu hỏi nhỏ nó định trả lời.</li><li>Nó sẽ tìm ở loại nguồn nào.</li><li>Nó dùng tiêu chí gì để đánh giá.</li></ul>
+<p>Bạn đọc đề cương, gạch bớt, thêm vào. Ví dụ bạn không quan tâm chuỗi lớn, chỉ quan tâm quán cùng cỡ với mình. Nói ngay lúc này thì kết quả sau đó đúng trọng tâm.</p>
+<h2>Ba yêu cầu nên có trong mọi lần nghiên cứu</h2>
+<p><b>Nguồn cho từng ý quan trọng.</b> Không phải một danh sách link ở cuối, mà là ý nào đi với nguồn nấy. Khi việc hệ trọng, bảo nó đánh giá luôn độ tin cậy của nguồn: trang chính thức, báo, hay một bài viết cá nhân.</p>
+<p><b>Một mục &quot;còn thiếu gì&quot;.</b> Yêu cầu nó nói rõ điều nào chưa tìm được, điều nào các nguồn nói trái nhau, số liệu nào đã cũ. Mục này thường có giá trị hơn phần kết luận, vì nó cho bạn biết chỗ nào chưa nên tin.</p>
+<p><b>Một bản tóm tắt một trang.</b> Nếu bạn cần đưa cho người góp vốn hay vợ chồng cùng bàn, xin thêm bản rút gọn. Bản dài để tra, bản ngắn để quyết.</p>
+<p>Đọc xong, đừng dừng ở đó. Hỏi tiếp để đào sâu một điểm, kiểm lại một con số, hoặc so hai phương án với nhau.</p>
+<h2>Giới hạn cần nhớ</h2>
+<p>Có nguồn không có nghĩa là đúng. Với những gì ảnh hưởng tới tiền và pháp lý, hãy bấm vào nguồn và tự đọc. Kiểm xem trang đó có thật sự viết như vậy không, và viết từ năm nào.</p>
+<p>Thông tin về Việt Nam, nhất là ở cấp quận hay cấp ngành nhỏ, trên mạng thường mỏng. Khi AI nói không tìm thấy, đó là câu trả lời thật thà. Phần còn lại bạn phải tự đi xem: đứng ở góc phố đó một buổi chiều vẫn là cách nghiên cứu tốt.</p>
+<h2>Thử ngay</h2>
+<p>Chọn một câu hỏi bạn đang muốn biết về ngành mình. Gửi mẫu dưới đây, đọc đề cương, sửa một điểm rồi mới cho chạy tiếp.</p>
+<pre><code>Mình kinh doanh [loại hình] ở [khu vực].
+Mình muốn tìm hiểu: [câu hỏi].
+Mình sẽ dùng kết quả để: [quyết định sắp tới].
+Trước khi tìm, hãy đưa đề cương: các câu hỏi nhỏ, loại nguồn sẽ dùng, tiêu chí đánh giá.
+Khi làm: ghi nguồn cho từng ý chính, và có một mục riêng nói rõ điều gì chưa tìm được hoặc các nguồn nói khác nhau.</code></pre><p><a href="/hoc/chatgpt/">← ChatGPT Academy</a></p></div></div>
+    <footer class="mg-foot">
+      <img src="logo/hello-ai/ngang_den.svg" alt="Hello AI Vietnam" width="838" height="252" loading="lazy">
+      <nav><a href="/tin/">Tin tức</a><a href="/kho/">Kho AI</a><a href="/bo-nang-cap/">Bộ nâng cấp</a><a href="/lop-5/">AI từ bước 0</a><a href="/model/">Xếp hạng AI</a><a href="/ho-tro/">Dịch vụ tích hợp AI</a></nav>
+      <p>© 2026 Billion Studio · <a href="llms.txt" target="_blank" rel="noopener">llms.txt</a></p>
+    </footer>
+  </main>
+
+</div>
+<!-- Kho tool: "thế giới" riêng, phóng ra khi bấm vào cổng Kho trên trang chủ -->
+<div class="kw o3" id="kho-world" hidden>
+  <div class="kw-shell">
+    <aside class="kw-side">
+      <div class="kw-brand"><img class="d" src="logo/hello-ai/bieu-tuong_den.svg" alt="" width="240" height="240"><b>Kho AI</b></div>
+      <nav class="kw-nav" id="kw-nav" aria-label="Các ngăn trong kho"></nav>
+      <a class="kw-exit" href="/" title="Thoát kho, về Hello AI (Esc)" aria-label="Thoát kho, về Hello AI">
+        <svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg><span>Về Hello AI</span></a>
+    </aside>
+    <main class="kw-main">
+      <div class="kw-top"><span class="kw-crumb">Hello AI <i>/</i> <b>Kho AI</b></span></div>
+      <div id="kho-app"></div>
+    </main>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+<script src="app.js?v=duong-dan-1"></script>
+</body>
+</html>

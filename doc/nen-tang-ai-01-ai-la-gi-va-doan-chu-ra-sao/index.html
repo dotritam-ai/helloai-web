@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="vi" data-sb="3">
+<head>
+<!-- TỰ SINH bởi tools/tao-trang.py từ index.html. Đừng sửa tay: sửa index.html hoặc nội dung .md rồi chạy lại công cụ. -->
+<meta charset="utf-8">
+<!-- Mọi đường dẫn tương đối (logo/, docs/, *.md) tính từ gốc web, kể cả khi đang ở /tin/, /doc/... -->
+<base href="/">
+<script>document.documentElement.classList.add("js")</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI là gì và nó trả lời ra sao · Hello AI Vietnam</title>
+<meta name="description" content="Bạn hiểu AI là gì, vì sao nó trả lời trôi chảy mà vẫn có lúc sai, và khi nào nên chọn kiểu trả lời nhanh hay kiểu nghĩ kỹ.">
+<link rel="icon" href="logo/hello-ai/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="logo/hello-ai/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="logo/hello-ai/favicon-180.png">
+<link rel="canonical" href="https://helloaivn.com/doc/nen-tang-ai-01-ai-la-gi-va-doan-chu-ra-sao/">
+<meta name="theme-color" content="#C6F264">
+<meta name="robots" content="index, follow">
+<!-- Thẻ chia sẻ link (Zalo, Facebook, Messenger, X, LinkedIn). Ảnh: og-image.png 1200×630, tạo lại bằng tools/og/tao-anh.sh -->
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Hello AI Vietnam">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:url" content="https://helloaivn.com/doc/nen-tang-ai-01-ai-la-gi-va-doan-chu-ra-sao/">
+<meta property="og:title" content="AI là gì và nó trả lời ra sao · Hello AI Vietnam">
+<meta property="og:description" content="Bạn hiểu AI là gì, vì sao nó trả lời trôi chảy mà vẫn có lúc sai, và khi nào nên chọn kiểu trả lời nhanh hay kiểu nghĩ kỹ.">
+<meta property="og:image" content="https://helloaivn.com/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Hello AI Vietnam: Hãy học AI như một chủ doanh nghiệp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="AI là gì và nó trả lời ra sao · Hello AI Vietnam">
+<meta name="twitter:description" content="Bạn hiểu AI là gì, vì sao nó trả lời trôi chảy mà vẫn có lúc sai, và khi nào nên chọn kiểu trả lời nhanh hay kiểu nghĩ kỹ.">
+<meta name="twitter:image" content="https://helloaivn.com/og-image.png">
+<link rel="manifest" href="site.webmanifest">
+<!--
+  ===== CHỖ DÁN MÃ XÁC MINH VÀ THỐNG KÊ (chưa có mã, nên đang để trống) =====
+  1) Google Search Console: chọn cách xác minh "Thẻ HTML", Google đưa một dòng dạng
+       <meta name="google-site-verification" content="MÃ-CỦA-BẠN">
+     Dán dòng đó ngay dưới ghi chú này.
+  2) Cloudflare Web Analytics (khuyên dùng: miễn phí, không cookie, không cần bảng hỏi đồng ý):
+     Cloudflare đưa một dòng <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "..."}'></script>
+     Dán dòng đó ngay dưới ghi chú này.
+  3) Hoặc Google Analytics 4: Google đưa một khối <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXX"></script><script>...</script>
+     Dán cả khối ngay dưới ghi chú này. Web đổi trang bằng đường dẫn thật (/tin/, /kho/...) không tải lại,
+     GA4 tự đếm nhờ "Lượt xem trang dựa trên sự kiện lịch sử trình duyệt" (bật sẵn trong Enhanced measurement).
+-->
+<!-- Google Search Console: đã xác minh bằng file google4502ceadc033dee6.html ở gốc web (đừng xoá file đó) -->
+<!-- Google Analytics 4 · tài sản "Hello AI Vietnam" · mã G-H70317CD9X (dán 05/12/2026) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-H70317CD9X"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-H70317CD9X');
+</script>
+<!-- ===== HẾT CHỖ DÁN MÃ ===== -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://helloaivn.com/#org",
+      "name": "Hello AI Vietnam",
+      "alternateName": "Billion Studio",
+      "url": "https://helloaivn.com/",
+      "logo": "https://helloaivn.com/logo/hello-ai/favicon-180.png",
+      "image": "https://helloaivn.com/og-image.png",
+      "description": "Hello AI Vietnam của Billion Studio: bộ đồ nghề AI và lộ trình tự học AI cho chủ doanh nghiệp Việt.",
+      "sameAs": []
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://helloaivn.com/#website",
+      "name": "Hello AI Vietnam",
+      "url": "https://helloaivn.com/",
+      "inLanguage": "vi-VN",
+      "description": "Hãy học AI như một chủ doanh nghiệp. Kho prompt, skill, repo, lộ trình tự học AI, xếp hạng model AI và tin tức AI.",
+      "publisher": { "@id": "https://helloaivn.com/#org" }
+    }
+  ]
+}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Be+Vietnam+Pro:wght@300;400;500;600;700&family=Noto+Serif:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=duong-dan-1">
+</head>
+<body>
+<div class="shell mag">
+  <!-- Thanh menu trên đầu trang (chốt 04/12/2026): logo bên trái, menu có chữ bên phải -->
+  <aside class="rail">
+    <a class="rail-logo" href="/" aria-label="Hello AI Vietnam"><img class="mark" src="logo/hello-ai/bieu-tuong_den.svg" alt="Hello AI Vietnam" width="240" height="240"><img class="word" src="logo/hello-ai/ngang_den.svg" alt="Hello AI Vietnam" width="838" height="252"></a>
+    <nav class="rail-nav">
+      <a href="/tin/" class="r-red has-dot" data-route="tin" title="Tin tức AI">
+        <svg viewBox="0 0 24 24"><path d="M4 5h13v14a2 2 0 0 0 2 2H6a2 2 0 0 1-2-2z"/><path d="M17 9h3v10a2 2 0 0 1-4 0M7.5 9h6M7.5 13h6M7.5 17h3.5"/></svg><span class="rl">Tin tức</span></a>
+      <a href="/kho/" class="r-blue" data-route="kho" title="Kho AI · prompt, skill, repo">
+        <svg viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg><span class="rl">Kho AI</span></a>
+      <a href="/lop-5/" class="r-orange" data-route="lop-5" title="Học AI · AI từ bước 0">
+        <svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v15H6a2 2 0 0 0-2 2z"/><path d="M4 20a2 2 0 0 0 2 2h13v-4"/></svg><span class="rl">Học AI</span></a>
+      <a href="/model/" class="r-lime" data-route="model" title="Xếp hạng AI · bảng điểm model">
+        <svg viewBox="0 0 24 24"><path d="M7 3h10v6a5 5 0 0 1-10 0z"/><path d="M7 5H4.5v1.5A3.5 3.5 0 0 0 8 10M17 5h2.5v1.5A3.5 3.5 0 0 1 16 10"/><path d="M12 14v4M8 21h8M9.5 18h5"/></svg><span class="rl">Xếp hạng AI</span></a>
+      <a class="rail-help coin-link" href="/ho-tro/" data-route="ho-tro" title="Dịch vụ tích hợp AI">
+        <picture><source srcset="logo/icon-nguoi.png" media="(prefers-reduced-motion: reduce)"><img src="logo/icon-nguoi-lac.webp" alt=""></picture><span class="rl">Dịch vụ</span></a>
+    </nav>
+  </aside>
+
+  <!-- Cột giữa -->
+  <main class="main">
+    <a class="brand-bar" href="/" aria-label="Hello AI Vietnam · Trang chủ"><img src="logo/hello-ai/ngang_den.svg" alt="Hello AI Vietnam" width="838" height="252"></a>
+    <div id="app"><div class="ssr"><h1>AI là gì và nó trả lời ra sao</h1><p>Bạn hiểu AI là gì, vì sao nó trả lời trôi chảy mà vẫn có lúc sai, và khi nào nên chọn kiểu trả lời nhanh hay kiểu nghĩ kỹ.</p><p>Ai cũng nhắc tới AI, nhưng ít ai giải thích cho dễ hiểu. Nó là gì? Vì sao nó viết trôi chảy mà có lúc vẫn sai? Học xong bài này, bạn kể lại được bằng lời của mình.</p>
+<h2>AI đã ở cạnh bạn từ lâu</h2>
+<p>Bạn mở ứng dụng đặt đồ ăn, nó gợi ý đúng quán bạn hay gọi. Hộp thư tự đẩy thư rác sang một bên. Bàn phím điện thoại đoán chữ bạn sắp gõ.</p>
+<p>Đó đều là <b>AI (trí tuệ nhân tạo)</b>: phần mềm không được ai viết sẵn từng câu trả lời, mà tự rút ra quy luật sau khi xem rất nhiều dữ liệu. Xem đủ nhiều đơn hàng, nó nhận ra bạn hay ăn gì vào trưa thứ Sáu.</p>
+<p>AI là một lĩnh vực rộng. ChatGPT chỉ là một nhánh trong đó, nhánh biết đọc và viết.</p>
+<h2>Mô hình: bộ não đã học xong</h2>
+<p>Bạn sẽ nghe chữ <b>mô hình</b> (tiếng Anh là model) rất nhiều. Hiểu đơn giản, mô hình là một hệ thống đã được dạy xong và sẵn sàng làm việc. Giống một thợ làm bánh đã qua học nghề: bạn không thấy quá trình học, bạn chỉ thấy tay nghề.</p>
+<p>Loại mô hình đứng sau ChatGPT gọi là <b>mô hình ngôn ngữ lớn</b> (large language model, viết tắt LLM). Nó làm một việc nghe rất đơn giản: đoán chữ nào hợp lý nhất để viết tiếp.</p>
+<p>Bạn gõ &quot;Kính gửi quý khách, tiệm xin thông báo lịch nghỉ&quot;, mô hình đoán chữ tiếp theo nhiều khả năng là &quot;Tết&quot;. Rồi chữ sau đó. Rồi chữ sau nữa. Đoán nối đoán thành cả một bức thư.</p>
+<p>Điều này giải thích hai chuyện cùng lúc:</p>
+<ul><li><b>Vì sao nó viết hay.</b> Nó đã thấy vô số cách con người viết, nên câu chữ rất tự nhiên.</li><li><b>Vì sao nó có lúc sai.</b> Nó không mở sổ ra tra. Nó chọn chữ nghe hợp lý. Một con số nghe hợp lý chưa chắc là con số đúng.</li></ul>
+<h2>Hai chặng học của một mô hình</h2>
+<p>Một mô hình không tự nhiên mà giỏi. Nó đi qua hai chặng.</p>
+<ol><li><b>Pre-training (học nền).</b> Mô hình đọc một lượng văn bản khổng lồ để nắm ngôn ngữ và kiến thức chung. Giống giai đoạn một người đọc sách, đi học phổ thông.</li><li><b>Post-training (rèn nghề).</b> Mô hình được chỉnh thêm để trả lời có ích, đúng mực và an toàn hơn. Giống giai đoạn học việc, có người kèm và sửa.</li></ol>
+<p>Các hãng liên tục ra mô hình mới. Vì vậy câu trả lời bạn nhận hôm nay có thể khác vài tháng trước. Kiến thức của mô hình cũng dừng ở thời điểm nó học xong, nên chuyện mới xảy ra thì nó có thể chưa biết.</p>
+<h2>Trả lời nhanh hay nghĩ kỹ</h2>
+<p>Trong ChatGPT, bạn sẽ gặp hai kiểu mô hình.</p>
+<ul><li><b>Instant.</b> Kiểu trả lời nhanh. Hợp với việc gọn như viết lại một tin nhắn, đặt tên món mới, dịch một câu.</li><li><b>Thinking.</b> Kiểu suy nghĩ từng bước trước khi trả lời. Chậm hơn, nhưng hợp với việc nhiều tầng như so sánh hai phương án thuê mặt bằng hay rà một bảng chi phí.</li></ul>
+<p>Nếu chưa biết chọn gì, hãy để <b>Auto.</b> Chế độ này tự chọn kiểu phù hợp với câu hỏi của bạn. Người mới cứ để Auto là đủ.</p>
+<h2>Thử ngay</h2>
+<p>Mở một chat AI bất kỳ và gửi yêu cầu dưới đây. Mục đích là để chính AI cho bạn thấy nó đoán chữ thế nào.</p>
+<pre><code>Mình mới học về AI. Hãy viết tiếp câu sau theo 3 cách khác nhau:
+&quot;Sáng thứ Hai, [tên cửa hàng của bạn] mở cửa và...&quot;
+Sau đó giải thích bằng lời đơn giản vì sao bạn chọn được 3 cách viết tiếp đó,
+và vì sao cách bạn làm việc có thể dẫn đến thông tin sai.</code></pre>
+<p>Đọc phần giải thích. Nếu bạn kể lại được cho một người bạn trong ba câu, bạn đã nắm bài này.</p><p><a href="/hoc/chatgpt/">← ChatGPT Academy</a></p></div></div>
+    <footer class="mg-foot">
+      <img src="logo/hello-ai/ngang_den.svg" alt="Hello AI Vietnam" width="838" height="252" loading="lazy">
+      <nav><a href="/tin/">Tin tức</a><a href="/kho/">Kho AI</a><a href="/bo-nang-cap/">Bộ nâng cấp</a><a href="/lop-5/">AI từ bước 0</a><a href="/model/">Xếp hạng AI</a><a href="/ho-tro/">Dịch vụ tích hợp AI</a></nav>
+      <p>© 2026 Billion Studio · <a href="llms.txt" target="_blank" rel="noopener">llms.txt</a></p>
+    </footer>
+  </main>
+
+</div>
+<!-- Kho tool: "thế giới" riêng, phóng ra khi bấm vào cổng Kho trên trang chủ -->
+<div class="kw o3" id="kho-world" hidden>
+  <div class="kw-shell">
+    <aside class="kw-side">
+      <div class="kw-brand"><img class="d" src="logo/hello-ai/bieu-tuong_den.svg" alt="" width="240" height="240"><b>Kho AI</b></div>
+      <nav class="kw-nav" id="kw-nav" aria-label="Các ngăn trong kho"></nav>
+      <a class="kw-exit" href="/" title="Thoát kho, về Hello AI (Esc)" aria-label="Thoát kho, về Hello AI">
+        <svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg><span>Về Hello AI</span></a>
+    </aside>
+    <main class="kw-main">
+      <div class="kw-top"><span class="kw-crumb">Hello AI <i>/</i> <b>Kho AI</b></span></div>
+      <div id="kho-app"></div>
+    </main>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+<script src="app.js?v=duong-dan-1"></script>
+</body>
+</html>

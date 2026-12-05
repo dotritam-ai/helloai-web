@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="vi" data-sb="3">
+<head>
+<!-- TỰ SINH bởi tools/tao-trang.py từ index.html. Đừng sửa tay: sửa index.html hoặc nội dung .md rồi chạy lại công cụ. -->
+<meta charset="utf-8">
+<!-- Mọi đường dẫn tương đối (logo/, docs/, *.md) tính từ gốc web, kể cả khi đang ở /tin/, /doc/... -->
+<base href="/">
+<script>document.documentElement.classList.add("js")</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Làm bài trình bày ngắn trong Google Slides · Hello AI Vietnam</title>
+<meta name="description" content="Bạn biết nhờ Gemini dựng từng trang chiếu, viết lại chữ cho gọn và tạo hình minh hoạ cho một bài trình bày ngắn.">
+<link rel="icon" href="logo/hello-ai/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="logo/hello-ai/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="logo/hello-ai/favicon-180.png">
+<link rel="canonical" href="https://helloaivn.com/doc/gemini-cong-viec-05-bai-trinh-bay-ngan/">
+<meta name="theme-color" content="#C6F264">
+<meta name="robots" content="index, follow">
+<!-- Thẻ chia sẻ link (Zalo, Facebook, Messenger, X, LinkedIn). Ảnh: og-image.png 1200×630, tạo lại bằng tools/og/tao-anh.sh -->
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Hello AI Vietnam">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:url" content="https://helloaivn.com/doc/gemini-cong-viec-05-bai-trinh-bay-ngan/">
+<meta property="og:title" content="Làm bài trình bày ngắn trong Google Slides · Hello AI Vietnam">
+<meta property="og:description" content="Bạn biết nhờ Gemini dựng từng trang chiếu, viết lại chữ cho gọn và tạo hình minh hoạ cho một bài trình bày ngắn.">
+<meta property="og:image" content="https://helloaivn.com/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Hello AI Vietnam: Hãy học AI như một chủ doanh nghiệp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Làm bài trình bày ngắn trong Google Slides · Hello AI Vietnam">
+<meta name="twitter:description" content="Bạn biết nhờ Gemini dựng từng trang chiếu, viết lại chữ cho gọn và tạo hình minh hoạ cho một bài trình bày ngắn.">
+<meta name="twitter:image" content="https://helloaivn.com/og-image.png">
+<link rel="manifest" href="site.webmanifest">
+<!--
+  ===== CHỖ DÁN MÃ XÁC MINH VÀ THỐNG KÊ (chưa có mã, nên đang để trống) =====
+  1) Google Search Console: chọn cách xác minh "Thẻ HTML", Google đưa một dòng dạng
+       <meta name="google-site-verification" content="MÃ-CỦA-BẠN">
+     Dán dòng đó ngay dưới ghi chú này.
+  2) Cloudflare Web Analytics (khuyên dùng: miễn phí, không cookie, không cần bảng hỏi đồng ý):
+     Cloudflare đưa một dòng <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "..."}'></script>
+     Dán dòng đó ngay dưới ghi chú này.
+  3) Hoặc Google Analytics 4: Google đưa một khối <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXX"></script><script>...</script>
+     Dán cả khối ngay dưới ghi chú này. Web đổi trang bằng đường dẫn thật (/tin/, /kho/...) không tải lại,
+     GA4 tự đếm nhờ "Lượt xem trang dựa trên sự kiện lịch sử trình duyệt" (bật sẵn trong Enhanced measurement).
+-->
+<!-- Google Search Console: đã xác minh bằng file google4502ceadc033dee6.html ở gốc web (đừng xoá file đó) -->
+<!-- Google Analytics 4 · tài sản "Hello AI Vietnam" · mã G-H70317CD9X (dán 05/12/2026) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-H70317CD9X"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-H70317CD9X');
+</script>
+<!-- ===== HẾT CHỖ DÁN MÃ ===== -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://helloaivn.com/#org",
+      "name": "Hello AI Vietnam",
+      "alternateName": "Billion Studio",
+      "url": "https://helloaivn.com/",
+      "logo": "https://helloaivn.com/logo/hello-ai/favicon-180.png",
+      "image": "https://helloaivn.com/og-image.png",
+      "description": "Hello AI Vietnam của Billion Studio: bộ đồ nghề AI và lộ trình tự học AI cho chủ doanh nghiệp Việt.",
+      "sameAs": []
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://helloaivn.com/#website",
+      "name": "Hello AI Vietnam",
+      "url": "https://helloaivn.com/",
+      "inLanguage": "vi-VN",
+      "description": "Hãy học AI như một chủ doanh nghiệp. Kho prompt, skill, repo, lộ trình tự học AI, xếp hạng model AI và tin tức AI.",
+      "publisher": { "@id": "https://helloaivn.com/#org" }
+    }
+  ]
+}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Be+Vietnam+Pro:wght@300;400;500;600;700&family=Noto+Serif:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=duong-dan-1">
+</head>
+<body>
+<div class="shell mag">
+  <!-- Thanh menu trên đầu trang (chốt 04/12/2026): logo bên trái, menu có chữ bên phải -->
+  <aside class="rail">
+    <a class="rail-logo" href="/" aria-label="Hello AI Vietnam"><img class="mark" src="logo/hello-ai/bieu-tuong_den.svg" alt="Hello AI Vietnam" width="240" height="240"><img class="word" src="logo/hello-ai/ngang_den.svg" alt="Hello AI Vietnam" width="838" height="252"></a>
+    <nav class="rail-nav">
+      <a href="/tin/" class="r-red has-dot" data-route="tin" title="Tin tức AI">
+        <svg viewBox="0 0 24 24"><path d="M4 5h13v14a2 2 0 0 0 2 2H6a2 2 0 0 1-2-2z"/><path d="M17 9h3v10a2 2 0 0 1-4 0M7.5 9h6M7.5 13h6M7.5 17h3.5"/></svg><span class="rl">Tin tức</span></a>
+      <a href="/kho/" class="r-blue" data-route="kho" title="Kho AI · prompt, skill, repo">
+        <svg viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg><span class="rl">Kho AI</span></a>
+      <a href="/lop-5/" class="r-orange" data-route="lop-5" title="Học AI · AI từ bước 0">
+        <svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v15H6a2 2 0 0 0-2 2z"/><path d="M4 20a2 2 0 0 0 2 2h13v-4"/></svg><span class="rl">Học AI</span></a>
+      <a href="/model/" class="r-lime" data-route="model" title="Xếp hạng AI · bảng điểm model">
+        <svg viewBox="0 0 24 24"><path d="M7 3h10v6a5 5 0 0 1-10 0z"/><path d="M7 5H4.5v1.5A3.5 3.5 0 0 0 8 10M17 5h2.5v1.5A3.5 3.5 0 0 1 16 10"/><path d="M12 14v4M8 21h8M9.5 18h5"/></svg><span class="rl">Xếp hạng AI</span></a>
+      <a class="rail-help coin-link" href="/ho-tro/" data-route="ho-tro" title="Dịch vụ tích hợp AI">
+        <picture><source srcset="logo/icon-nguoi.png" media="(prefers-reduced-motion: reduce)"><img src="logo/icon-nguoi-lac.webp" alt=""></picture><span class="rl">Dịch vụ</span></a>
+    </nav>
+  </aside>
+
+  <!-- Cột giữa -->
+  <main class="main">
+    <a class="brand-bar" href="/" aria-label="Hello AI Vietnam · Trang chủ"><img src="logo/hello-ai/ngang_den.svg" alt="Hello AI Vietnam" width="838" height="252"></a>
+    <div id="app"><div class="ssr"><h1>Làm bài trình bày ngắn trong Google Slides</h1><p>Bạn biết nhờ Gemini dựng từng trang chiếu, viết lại chữ cho gọn và tạo hình minh hoạ cho một bài trình bày ngắn.</p><h2>Năm trang là đủ</h2>
+<p>Bác sĩ Minh có một phòng khám nha khoa. Tuần sau anh đến một trường mầm non nói chuyện với phụ huynh về chăm sóc răng cho trẻ. Anh rành chuyên môn, nhưng làm trang chiếu thì ngại: chọn chữ, tìm hình, căn lề.</p>
+<p>Một bài nói ngắn chỉ cần vài trang: mở đầu, ba ý chính, lời kết. Gemini giúp bạn dựng nhanh từng trang. Phần nội dung chuyên môn vẫn là của bạn.</p>
+<h2>Dựng trang chiếu bằng lời</h2>
+<p><b>Ask Gemini trong Google Slides.</b> Google Slides là công cụ làm trang chiếu của Google. Nút &quot;hỏi Gemini&quot; nằm ở góc trên bên phải. Bấm vào, một khung trò chuyện mở ra bên cạnh bài trình bày. Ngoài ra, trên thanh công cụ có nút Help me create a slide (giúp tôi tạo một trang chiếu).</p>
+<p>Bạn tả trang mình cần, mỗi lần một trang. Ví dụ: &quot;Tạo một trang về ba thói quen làm hỏng răng sữa, mỗi thói quen một dòng ngắn, cho phụ huynh đọc.&quot; Trang mới dùng đúng bộ màu và kiểu chữ của bài bạn đang mở. Bấm Insert (chèn) để nhận, Retry (thử lại) để xem bản khác.</p>
+<p>Nếu bạn đã có dàn ý trong một tài liệu trên Drive, hãy gõ ký tự @ kèm tên tệp ngay trong câu yêu cầu. Gemini sẽ dựa vào tệp đó để viết. Bấm Sources (nguồn) dưới câu trả lời để xem nó đã dùng tệp nào.</p>
+<h2>Thêm hình minh hoạ</h2>
+<p><b>Help me create an image.</b> Đây là mục &quot;giúp tôi tạo hình ảnh&quot;, nằm trong menu Insert, phần Image. Một khung mở ra bên phải. Bạn tả hình, có thể chọn thêm một phong cách ở mục Add a style, rồi bấm Create (tạo). Gemini đưa ra vài hình. Chọn hình ưng ý rồi bấm Insert.</p>
+<p>Tả hình càng rõ càng tốt: vật gì, ở đâu, nhìn gần hay xa, nền thế nào. &quot;Một em bé đang đánh răng&quot; sẽ kém hơn &quot;Tranh vẽ màu nước, một bé gái đứng trên ghế nhỏ trước bồn rửa mặt, đang đánh răng, nền sáng&quot;.</p>
+<p>Hai điều cần biết. Hình tạo ra ở đây chỉ để dùng trong Google Slides. Và hình có thể không giống thực tế, nên đừng dùng nó để minh hoạ kết quả điều trị hay sản phẩm thật.</p>
+<h2>Gọt chữ cho vừa trang</h2>
+<p>Trang chiếu nhiều chữ thì không ai đọc. Bạn có thể nhờ Gemini rút ngắn hoặc viết lại phần chữ trên trang. Với ô tiêu đề còn trống, có gợi ý Write a title (viết tiêu đề). Với ô nội dung, có Help me write.</p>
+<p>Một mẹo: sau khi xong cả bài, hãy nhờ Gemini tóm tắt bài trình bày trong vài câu. Nếu bản tóm tắt không khớp với điều bạn định nói, bài đang lạc ý ở đâu đó.</p>
+<p>Giống bảng tính, cuộc trò chuyện trong khung bên sẽ mất khi bạn tải lại trang. Thứ gì ưng thì chèn vào bài ngay.</p>
+<h2>Khi tài khoản chưa có Gemini trong Slides</h2>
+<p>Các tính năng trên cần một gói Google Workspace hoặc Google AI phù hợp, tức là tuỳ gói tài khoản Google của bạn. Chưa có thì mở ứng dụng Gemini, nhờ viết dàn ý từng trang: tiêu đề, ba dòng nội dung, gợi ý hình. Sau đó bạn chép vào Slides. Chậm hơn một chút, kết quả vẫn dùng tốt.</p>
+<h2>Thử ngay</h2>
+<p>Nghĩ tới một bài nói ngắn bạn sắp cần: giới thiệu dịch vụ, hướng dẫn nhân viên mới, báo cáo tháng. Gửi mẫu sau trong Gemini.</p>
+<pre><code>Mình cần bài trình bày [số trang] trang về [chủ đề] cho [người nghe].
+Mục đích: sau khi nghe, họ sẽ [điều bạn muốn họ làm hoặc nhớ].
+Với mỗi trang, hãy cho mình: tiêu đề, tối đa ba dòng ngắn, và mô tả một hình minh hoạ phù hợp.
+Giọng văn: [gần gũi, dễ hiểu...].</code></pre><p><a href="/hoc/gemini/">← Gemini Academy</a></p></div></div>
+    <footer class="mg-foot">
+      <img src="logo/hello-ai/ngang_den.svg" alt="Hello AI Vietnam" width="838" height="252" loading="lazy">
+      <nav><a href="/tin/">Tin tức</a><a href="/kho/">Kho AI</a><a href="/bo-nang-cap/">Bộ nâng cấp</a><a href="/lop-5/">AI từ bước 0</a><a href="/model/">Xếp hạng AI</a><a href="/ho-tro/">Dịch vụ tích hợp AI</a></nav>
+      <p>© 2026 Billion Studio · <a href="llms.txt" target="_blank" rel="noopener">llms.txt</a></p>
+    </footer>
+  </main>
+
+</div>
+<!-- Kho tool: "thế giới" riêng, phóng ra khi bấm vào cổng Kho trên trang chủ -->
+<div class="kw o3" id="kho-world" hidden>
+  <div class="kw-shell">
+    <aside class="kw-side">
+      <div class="kw-brand"><img class="d" src="logo/hello-ai/bieu-tuong_den.svg" alt="" width="240" height="240"><b>Kho AI</b></div>
+      <nav class="kw-nav" id="kw-nav" aria-label="Các ngăn trong kho"></nav>
+      <a class="kw-exit" href="/" title="Thoát kho, về Hello AI (Esc)" aria-label="Thoát kho, về Hello AI">
+        <svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg><span>Về Hello AI</span></a>
+    </aside>
+    <main class="kw-main">
+      <div class="kw-top"><span class="kw-crumb">Hello AI <i>/</i> <b>Kho AI</b></span></div>
+      <div id="kho-app"></div>
+    </main>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+<script src="app.js?v=duong-dan-1"></script>
+</body>
+</html>

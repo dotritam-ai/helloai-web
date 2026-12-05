@@ -112,6 +112,16 @@
 - [Khỏi dặn lại từ đầu với Gems và skills](https://helloaivn.com/docs/gemini/gemini-lam-quen/gemini-lam-quen-07-gems-va-skills-tro-ly-luu-san.md): Bạn hiểu Gems và skills là gì, biết viết bản hướng dẫn cho một việc lặp lại và lưu lại để lần sau khỏi dặn từ đầu.
 - [Dùng Gemini sao cho an toàn](https://helloaivn.com/docs/gemini/gemini-lam-quen/gemini-lam-quen-08-rieng-tu-va-quyen-kiem-soat.md): Bạn biết điều gì không nên đưa vào cuộc trò chuyện, xem và xóa lịch sử ở đâu, và kiểm tra gì trước khi làm theo câu trả lời.
 
+## Trang trên web
+
+- [Trang chủ](https://helloaivn.com/): giới thiệu, bảng xếp hạng AI thu gọn, cổng Kho AI, tin tức, lộ trình học
+- [Tin tức AI](https://helloaivn.com/tin/)
+- [Kho AI](https://helloaivn.com/kho/)
+- [Học AI](https://helloaivn.com/lop-5/)
+- [Xếp hạng AI](https://helloaivn.com/model/): điểm Artificial Analysis và Arena, cập nhật mỗi ngày
+- [Dịch vụ tích hợp AI](https://helloaivn.com/ho-tro/)
+- Mỗi bài hoặc món trong kho có trang riêng: https://helloaivn.com/doc/<tên-file-không-đuôi>/
+
 ## Khác
 
 - [Bộ nâng cấp AI](https://helloaivn.com/bo-nang-cap.md): danh sách công cụ và lệnh cài đặt

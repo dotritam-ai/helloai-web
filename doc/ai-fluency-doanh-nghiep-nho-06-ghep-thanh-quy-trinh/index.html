@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="vi" data-sb="3">
+<head>
+<!-- TỰ SINH bởi tools/tao-trang.py từ index.html. Đừng sửa tay: sửa index.html hoặc nội dung .md rồi chạy lại công cụ. -->
+<meta charset="utf-8">
+<!-- Mọi đường dẫn tương đối (logo/, docs/, *.md) tính từ gốc web, kể cả khi đang ở /tin/, /doc/... -->
+<base href="/">
+<script>document.documentElement.classList.add("js")</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Việc nào để AI lo, việc nào bạn giữ? · Hello AI Vietnam</title>
+<meta name="description" content="Bạn biết chia việc lặp lại thành ba rổ, và dựng được một quy trình dùng AI có hướng dẫn rõ, có thử nghiệm, có bước duyệt.">
+<link rel="icon" href="logo/hello-ai/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="logo/hello-ai/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="logo/hello-ai/favicon-180.png">
+<link rel="canonical" href="https://helloaivn.com/doc/ai-fluency-doanh-nghiep-nho-06-ghep-thanh-quy-trinh/">
+<meta name="theme-color" content="#C6F264">
+<meta name="robots" content="index, follow">
+<!-- Thẻ chia sẻ link (Zalo, Facebook, Messenger, X, LinkedIn). Ảnh: og-image.png 1200×630, tạo lại bằng tools/og/tao-anh.sh -->
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Hello AI Vietnam">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:url" content="https://helloaivn.com/doc/ai-fluency-doanh-nghiep-nho-06-ghep-thanh-quy-trinh/">
+<meta property="og:title" content="Việc nào để AI lo, việc nào bạn giữ? · Hello AI Vietnam">
+<meta property="og:description" content="Bạn biết chia việc lặp lại thành ba rổ, và dựng được một quy trình dùng AI có hướng dẫn rõ, có thử nghiệm, có bước duyệt.">
+<meta property="og:image" content="https://helloaivn.com/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Hello AI Vietnam: Hãy học AI như một chủ doanh nghiệp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Việc nào để AI lo, việc nào bạn giữ? · Hello AI Vietnam">
+<meta name="twitter:description" content="Bạn biết chia việc lặp lại thành ba rổ, và dựng được một quy trình dùng AI có hướng dẫn rõ, có thử nghiệm, có bước duyệt.">
+<meta name="twitter:image" content="https://helloaivn.com/og-image.png">
+<link rel="manifest" href="site.webmanifest">
+<!--
+  ===== CHỖ DÁN MÃ XÁC MINH VÀ THỐNG KÊ (chưa có mã, nên đang để trống) =====
+  1) Google Search Console: chọn cách xác minh "Thẻ HTML", Google đưa một dòng dạng
+       <meta name="google-site-verification" content="MÃ-CỦA-BẠN">
+     Dán dòng đó ngay dưới ghi chú này.
+  2) Cloudflare Web Analytics (khuyên dùng: miễn phí, không cookie, không cần bảng hỏi đồng ý):
+     Cloudflare đưa một dòng <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "..."}'></script>
+     Dán dòng đó ngay dưới ghi chú này.
+  3) Hoặc Google Analytics 4: Google đưa một khối <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXX"></script><script>...</script>
+     Dán cả khối ngay dưới ghi chú này. Web đổi trang bằng đường dẫn thật (/tin/, /kho/...) không tải lại,
+     GA4 tự đếm nhờ "Lượt xem trang dựa trên sự kiện lịch sử trình duyệt" (bật sẵn trong Enhanced measurement).
+-->
+<!-- Google Search Console: đã xác minh bằng file google4502ceadc033dee6.html ở gốc web (đừng xoá file đó) -->
+<!-- Google Analytics 4 · tài sản "Hello AI Vietnam" · mã G-H70317CD9X (dán 05/12/2026) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-H70317CD9X"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-H70317CD9X');
+</script>
+<!-- ===== HẾT CHỖ DÁN MÃ ===== -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://helloaivn.com/#org",
+      "name": "Hello AI Vietnam",
+      "alternateName": "Billion Studio",
+      "url": "https://helloaivn.com/",
+      "logo": "https://helloaivn.com/logo/hello-ai/favicon-180.png",
+      "image": "https://helloaivn.com/og-image.png",
+      "description": "Hello AI Vietnam của Billion Studio: bộ đồ nghề AI và lộ trình tự học AI cho chủ doanh nghiệp Việt.",
+      "sameAs": []
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://helloaivn.com/#website",
+      "name": "Hello AI Vietnam",
+      "url": "https://helloaivn.com/",
+      "inLanguage": "vi-VN",
+      "description": "Hãy học AI như một chủ doanh nghiệp. Kho prompt, skill, repo, lộ trình tự học AI, xếp hạng model AI và tin tức AI.",
+      "publisher": { "@id": "https://helloaivn.com/#org" }
+    }
+  ]
+}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Be+Vietnam+Pro:wght@300;400;500;600;700&family=Noto+Serif:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=duong-dan-1">
+</head>
+<body>
+<div class="shell mag">
+  <!-- Thanh menu trên đầu trang (chốt 04/12/2026): logo bên trái, menu có chữ bên phải -->
+  <aside class="rail">
+    <a class="rail-logo" href="/" aria-label="Hello AI Vietnam"><img class="mark" src="logo/hello-ai/bieu-tuong_den.svg" alt="Hello AI Vietnam" width="240" height="240"><img class="word" src="logo/hello-ai/ngang_den.svg" alt="Hello AI Vietnam" width="838" height="252"></a>
+    <nav class="rail-nav">
+      <a href="/tin/" class="r-red has-dot" data-route="tin" title="Tin tức AI">
+        <svg viewBox="0 0 24 24"><path d="M4 5h13v14a2 2 0 0 0 2 2H6a2 2 0 0 1-2-2z"/><path d="M17 9h3v10a2 2 0 0 1-4 0M7.5 9h6M7.5 13h6M7.5 17h3.5"/></svg><span class="rl">Tin tức</span></a>
+      <a href="/kho/" class="r-blue" data-route="kho" title="Kho AI · prompt, skill, repo">
+        <svg viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg><span class="rl">Kho AI</span></a>
+      <a href="/lop-5/" class="r-orange" data-route="lop-5" title="Học AI · AI từ bước 0">
+        <svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v15H6a2 2 0 0 0-2 2z"/><path d="M4 20a2 2 0 0 0 2 2h13v-4"/></svg><span class="rl">Học AI</span></a>
+      <a href="/model/" class="r-lime" data-route="model" title="Xếp hạng AI · bảng điểm model">
+        <svg viewBox="0 0 24 24"><path d="M7 3h10v6a5 5 0 0 1-10 0z"/><path d="M7 5H4.5v1.5A3.5 3.5 0 0 0 8 10M17 5h2.5v1.5A3.5 3.5 0 0 1 16 10"/><path d="M12 14v4M8 21h8M9.5 18h5"/></svg><span class="rl">Xếp hạng AI</span></a>
+      <a class="rail-help coin-link" href="/ho-tro/" data-route="ho-tro" title="Dịch vụ tích hợp AI">
+        <picture><source srcset="logo/icon-nguoi.png" media="(prefers-reduced-motion: reduce)"><img src="logo/icon-nguoi-lac.webp" alt=""></picture><span class="rl">Dịch vụ</span></a>
+    </nav>
+  </aside>
+
+  <!-- Cột giữa -->
+  <main class="main">
+    <a class="brand-bar" href="/" aria-label="Hello AI Vietnam · Trang chủ"><img src="logo/hello-ai/ngang_den.svg" alt="Hello AI Vietnam" width="838" height="252"></a>
+    <div id="app"><div class="ssr"><h1>Việc nào để AI lo, việc nào bạn giữ?</h1><p>Bạn biết chia việc lặp lại thành ba rổ, và dựng được một quy trình dùng AI có hướng dẫn rõ, có thử nghiệm, có bước duyệt.</p><h2>Từ làm một lần sang làm đều đặn</h2>
+<p>Tuần nào bạn cũng trả lời những câu hỏi giống nhau của khách, soạn những tin nhắn giống nhau. Việc nào trong số đó nên để AI lo? Việc nào bạn phải giữ?</p>
+<p>Các bài trước dạy từng năng lực riêng. Bài này ghép chúng lại thành một <b>quy trình</b>, tức là một chuỗi bước cố định mà bạn hoặc nhân viên lặp lại được mỗi ngày.</p>
+<p>Điều quan trọng nhất của bài: việc AI làm được chưa chắc là việc AI nên làm.</p>
+<h2>Ba rổ việc</h2>
+<p>Lấy mọi việc lặp đi lặp lại trong tiệm và chia vào ba rổ.</p>
+<table><tr><td>Rổ</td><td>Loại việc</td><td>Ví dụ ở một công ty du lịch nhỏ</td></tr><tr><td>AI lo</td><td>Việc có câu trả lời chuẩn, sai cũng dễ sửa</td><td>Trả lời giờ khởi hành, hành lý được mang, điểm đón</td></tr><tr><td>AI nháp, người quyết</td><td>Việc cần phán đoán nhưng có phần soạn thảo nặng</td><td>Soạn lịch trình theo yêu cầu riêng, soạn báo giá đoàn</td></tr><tr><td>Người lo</td><td>Việc cần cảm thông hoặc có hệ quả lớn</td><td>Khách khiếu nại, hoàn tiền, đổi lịch vì việc gia đình</td></tr></table>
+<p>Một khách đang bực vì chuyến đi bị huỷ không cần câu trả lời nhanh nhất. Họ cần một người thật lắng nghe. Giao việc đó cho máy là tiết kiệm nhầm chỗ.</p>
+<h2>Ba điều làm nên một quy trình chạy được</h2>
+<p>Chọn xong việc cho rổ &quot;AI lo&quot;, bạn cần thêm ba thứ.</p>
+<p><b>Hướng dẫn chính xác.</b> Viết cho AI như viết cho nhân viên ngày đầu đi làm: được trả lời gì, lấy thông tin từ đâu, giọng văn ra sao, gặp trường hợp nào thì dừng lại và chuyển cho người.</p>
+<p><b>Thử với tình huống thật.</b> Lấy mười câu hỏi khách đã từng gửi, cho AI trả lời thử. Câu nào sai, sửa hướng dẫn rồi thử lại. Đừng đưa vào dùng khi chưa thử.</p>
+<p><b>Bước duyệt.</b> Luôn có một người xem lại. Lúc đầu xem mọi câu trả lời. Khi đã ổn định, xem ngẫu nhiên một phần mỗi tuần.</p>
+<h2>Bốn năng lực nằm ở đâu</h2>
+<p>Nhìn lại, quy trình trên dùng đủ bốn năng lực của khung 4D:</p>
+<ul><li>Chia ba rổ là <b>Giao việc</b> (Delegation).</li><li>Viết hướng dẫn chính xác là <b>Mô tả</b> (Description).</li><li>Thử với tình huống thật là <b>Thẩm định</b> (Discernment).</li><li>Bước duyệt và người đứng tên là <b>Chịu trách nhiệm</b> (Diligence).</li></ul>
+<p>Khi một quy trình trục trặc, hãy hỏi xem trong bốn khâu này khâu nào đang yếu. Thường bạn sẽ tìm ra ngay.</p>
+<h2>Thử ngay</h2>
+<p>Viết ra 5 đến 10 việc bạn lặp lại mỗi tuần. Tự chia vào ba rổ trước. Sau đó nhờ AI phản biện bằng câu sau:</p>
+<pre><code>Mình là chủ [loại hình kinh doanh]. Đây là các việc lặp lại hằng tuần và rổ mình đã xếp cho từng việc:
+[dán danh sách, mỗi việc ghi kèm: AI lo / AI nháp, người quyết / người lo]
+Hãy chỉ ra việc nào mình xếp có thể chưa hợp lý và giải thích ngắn gọn vì sao.
+Với mỗi việc ở rổ &quot;AI lo&quot;, hãy nêu một rủi ro mình cần đề phòng.</code></pre>
+<p>Đọc phần phản biện, nhưng quyết định cuối vẫn là của bạn. Bạn hiểu khách của mình hơn AI. Giữ lại danh sách này, bài 7 sẽ dùng tiếp.</p><p><a href="/hoc/claude/">← Claude Academy</a></p></div></div>
+    <footer class="mg-foot">
+      <img src="logo/hello-ai/ngang_den.svg" alt="Hello AI Vietnam" width="838" height="252" loading="lazy">
+      <nav><a href="/tin/">Tin tức</a><a href="/kho/">Kho AI</a><a href="/bo-nang-cap/">Bộ nâng cấp</a><a href="/lop-5/">AI từ bước 0</a><a href="/model/">Xếp hạng AI</a><a href="/ho-tro/">Dịch vụ tích hợp AI</a></nav>
+      <p>© 2026 Billion Studio · <a href="llms.txt" target="_blank" rel="noopener">llms.txt</a></p>
+    </footer>
+  </main>
+
+</div>
+<!-- Kho tool: "thế giới" riêng, phóng ra khi bấm vào cổng Kho trên trang chủ -->
+<div class="kw o3" id="kho-world" hidden>
+  <div class="kw-shell">
+    <aside class="kw-side">
+      <div class="kw-brand"><img class="d" src="logo/hello-ai/bieu-tuong_den.svg" alt="" width="240" height="240"><b>Kho AI</b></div>
+      <nav class="kw-nav" id="kw-nav" aria-label="Các ngăn trong kho"></nav>
+      <a class="kw-exit" href="/" title="Thoát kho, về Hello AI (Esc)" aria-label="Thoát kho, về Hello AI">
+        <svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg><span>Về Hello AI</span></a>
+    </aside>
+    <main class="kw-main">
+      <div class="kw-top"><span class="kw-crumb">Hello AI <i>/</i> <b>Kho AI</b></span></div>
+      <div id="kho-app"></div>
+    </main>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+<script src="app.js?v=duong-dan-1"></script>
+</body>
+</html>

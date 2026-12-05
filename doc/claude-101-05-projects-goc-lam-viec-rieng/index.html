@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="vi" data-sb="3">
+<head>
+<!-- TỰ SINH bởi tools/tao-trang.py từ index.html. Đừng sửa tay: sửa index.html hoặc nội dung .md rồi chạy lại công cụ. -->
+<meta charset="utf-8">
+<!-- Mọi đường dẫn tương đối (logo/, docs/, *.md) tính từ gốc web, kể cả khi đang ở /tin/, /doc/... -->
+<base href="/">
+<script>document.documentElement.classList.add("js")</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mỗi mảng việc một góc riêng với Projects · Hello AI Vietnam</title>
+<meta name="description" content="Bạn biết tạo một project, viết lời dặn cố định, nạp tài liệu nền và hiểu các mức chia sẻ khi làm việc theo nhóm.">
+<link rel="icon" href="logo/hello-ai/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="logo/hello-ai/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="logo/hello-ai/favicon-180.png">
+<link rel="canonical" href="https://helloaivn.com/doc/claude-101-05-projects-goc-lam-viec-rieng/">
+<meta name="theme-color" content="#C6F264">
+<meta name="robots" content="index, follow">
+<!-- Thẻ chia sẻ link (Zalo, Facebook, Messenger, X, LinkedIn). Ảnh: og-image.png 1200×630, tạo lại bằng tools/og/tao-anh.sh -->
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Hello AI Vietnam">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:url" content="https://helloaivn.com/doc/claude-101-05-projects-goc-lam-viec-rieng/">
+<meta property="og:title" content="Mỗi mảng việc một góc riêng với Projects · Hello AI Vietnam">
+<meta property="og:description" content="Bạn biết tạo một project, viết lời dặn cố định, nạp tài liệu nền và hiểu các mức chia sẻ khi làm việc theo nhóm.">
+<meta property="og:image" content="https://helloaivn.com/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Hello AI Vietnam: Hãy học AI như một chủ doanh nghiệp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Mỗi mảng việc một góc riêng với Projects · Hello AI Vietnam">
+<meta name="twitter:description" content="Bạn biết tạo một project, viết lời dặn cố định, nạp tài liệu nền và hiểu các mức chia sẻ khi làm việc theo nhóm.">
+<meta name="twitter:image" content="https://helloaivn.com/og-image.png">
+<link rel="manifest" href="site.webmanifest">
+<!--
+  ===== CHỖ DÁN MÃ XÁC MINH VÀ THỐNG KÊ (chưa có mã, nên đang để trống) =====
+  1) Google Search Console: chọn cách xác minh "Thẻ HTML", Google đưa một dòng dạng
+       <meta name="google-site-verification" content="MÃ-CỦA-BẠN">
+     Dán dòng đó ngay dưới ghi chú này.
+  2) Cloudflare Web Analytics (khuyên dùng: miễn phí, không cookie, không cần bảng hỏi đồng ý):
+     Cloudflare đưa một dòng <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "..."}'></script>
+     Dán dòng đó ngay dưới ghi chú này.
+  3) Hoặc Google Analytics 4: Google đưa một khối <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXX"></script><script>...</script>
+     Dán cả khối ngay dưới ghi chú này. Web đổi trang bằng đường dẫn thật (/tin/, /kho/...) không tải lại,
+     GA4 tự đếm nhờ "Lượt xem trang dựa trên sự kiện lịch sử trình duyệt" (bật sẵn trong Enhanced measurement).
+-->
+<!-- Google Search Console: đã xác minh bằng file google4502ceadc033dee6.html ở gốc web (đừng xoá file đó) -->
+<!-- Google Analytics 4 · tài sản "Hello AI Vietnam" · mã G-H70317CD9X (dán 05/12/2026) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-H70317CD9X"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-H70317CD9X');
+</script>
+<!-- ===== HẾT CHỖ DÁN MÃ ===== -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://helloaivn.com/#org",
+      "name": "Hello AI Vietnam",
+      "alternateName": "Billion Studio",
+      "url": "https://helloaivn.com/",
+      "logo": "https://helloaivn.com/logo/hello-ai/favicon-180.png",
+      "image": "https://helloaivn.com/og-image.png",
+      "description": "Hello AI Vietnam của Billion Studio: bộ đồ nghề AI và lộ trình tự học AI cho chủ doanh nghiệp Việt.",
+      "sameAs": []
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://helloaivn.com/#website",
+      "name": "Hello AI Vietnam",
+      "url": "https://helloaivn.com/",
+      "inLanguage": "vi-VN",
+      "description": "Hãy học AI như một chủ doanh nghiệp. Kho prompt, skill, repo, lộ trình tự học AI, xếp hạng model AI và tin tức AI.",
+      "publisher": { "@id": "https://helloaivn.com/#org" }
+    }
+  ]
+}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Be+Vietnam+Pro:wght@300;400;500;600;700&family=Noto+Serif:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=duong-dan-1">
+</head>
+<body>
+<div class="shell mag">
+  <!-- Thanh menu trên đầu trang (chốt 04/12/2026): logo bên trái, menu có chữ bên phải -->
+  <aside class="rail">
+    <a class="rail-logo" href="/" aria-label="Hello AI Vietnam"><img class="mark" src="logo/hello-ai/bieu-tuong_den.svg" alt="Hello AI Vietnam" width="240" height="240"><img class="word" src="logo/hello-ai/ngang_den.svg" alt="Hello AI Vietnam" width="838" height="252"></a>
+    <nav class="rail-nav">
+      <a href="/tin/" class="r-red has-dot" data-route="tin" title="Tin tức AI">
+        <svg viewBox="0 0 24 24"><path d="M4 5h13v14a2 2 0 0 0 2 2H6a2 2 0 0 1-2-2z"/><path d="M17 9h3v10a2 2 0 0 1-4 0M7.5 9h6M7.5 13h6M7.5 17h3.5"/></svg><span class="rl">Tin tức</span></a>
+      <a href="/kho/" class="r-blue" data-route="kho" title="Kho AI · prompt, skill, repo">
+        <svg viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg><span class="rl">Kho AI</span></a>
+      <a href="/lop-5/" class="r-orange" data-route="lop-5" title="Học AI · AI từ bước 0">
+        <svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v15H6a2 2 0 0 0-2 2z"/><path d="M4 20a2 2 0 0 0 2 2h13v-4"/></svg><span class="rl">Học AI</span></a>
+      <a href="/model/" class="r-lime" data-route="model" title="Xếp hạng AI · bảng điểm model">
+        <svg viewBox="0 0 24 24"><path d="M7 3h10v6a5 5 0 0 1-10 0z"/><path d="M7 5H4.5v1.5A3.5 3.5 0 0 0 8 10M17 5h2.5v1.5A3.5 3.5 0 0 1 16 10"/><path d="M12 14v4M8 21h8M9.5 18h5"/></svg><span class="rl">Xếp hạng AI</span></a>
+      <a class="rail-help coin-link" href="/ho-tro/" data-route="ho-tro" title="Dịch vụ tích hợp AI">
+        <picture><source srcset="logo/icon-nguoi.png" media="(prefers-reduced-motion: reduce)"><img src="logo/icon-nguoi-lac.webp" alt=""></picture><span class="rl">Dịch vụ</span></a>
+    </nav>
+  </aside>
+
+  <!-- Cột giữa -->
+  <main class="main">
+    <a class="brand-bar" href="/" aria-label="Hello AI Vietnam · Trang chủ"><img src="logo/hello-ai/ngang_den.svg" alt="Hello AI Vietnam" width="838" height="252"></a>
+    <div id="app"><div class="ssr"><h1>Mỗi mảng việc một góc riêng với Projects</h1><p>Bạn biết tạo một project, viết lời dặn cố định, nạp tài liệu nền và hiểu các mức chia sẻ khi làm việc theo nhóm.</p><h2>Vì sao cần một góc riêng</h2>
+<p>Mỗi cuộc trò chuyện mới, Claude bắt đầu như tờ giấy trắng. Bạn lại phải kể tiệm mình bán gì, khách là ai, giọng văn ra sao. Làm mười lần thì mệt.</p>
+<p><b>Projects.</b> Mỗi project là một góc làm việc khép kín, có các cuộc trò chuyện riêng, tài liệu riêng và lời dặn riêng. Hãy hình dung một ngăn tủ hồ sơ: mở ngăn &quot;Thực đơn mùa hè&quot; ra là mọi thứ liên quan đã nằm sẵn.</p>
+<p>Nên tạo project khi bạn có một mảng việc kéo dài và lặp lại: chăm sóc khách của phòng khám nha khoa, nội dung fanpage của quán cà phê, hồ sơ tuyển nhân viên.</p>
+<h2>Tạo project trong ba bước</h2>
+<ol><li>Vào mục Projects ở cột trái, bấm tạo project mới.</li><li>Đặt tên và viết vài dòng mô tả mục đích.</li><li>Bấm tạo. Từ đây, mọi cuộc trò chuyện mở trong project sẽ dùng chung nền tảng bạn sắp thêm vào.</li></ol>
+<h2>Hai thứ làm nên một project tốt</h2>
+<p><b>Project instructions.</b> Lời dặn cố định, áp dụng cho mọi cuộc trò chuyện trong project. Viết ở đây những điều bạn không muốn nhắc lại: giọng văn, mức độ chuyên môn, cách trình bày, kết quả bạn hướng tới.</p>
+<p>Ví dụ của một phòng khám nha khoa: &quot;Luôn xưng phòng khám, gọi khách là anh chị. Không hứa kết quả điều trị. Câu ngắn, không dùng từ chuyên môn nếu chưa giải thích.&quot;</p>
+<p><b>Project knowledge.</b> Tài liệu nền. Bạn tải lên bảng giá, quy trình đón khách, các câu hỏi thường gặp. Claude tra các tài liệu này mỗi khi trả lời trong project, bạn không phải tải lại.</p>
+<p>Khi tài liệu nhiều tới mức không đọc hết một lượt được, Claude tự chuyển sang cách tìm trong kho và chỉ lấy ra phần liên quan tới câu hỏi. Bạn không cần làm gì thêm.</p>
+<p>Hai điều dễ nhầm:</p>
+<ul><li>Các cuộc trò chuyện trong cùng project không tự biết nội dung của nhau. Điều gì cần dùng chung thì đưa vào tài liệu nền.</li><li>Tệp bạn đính kèm trong một cuộc trò chuyện chỉ dùng cho cuộc đó, không lẫn vào kho chung. Tiện khi bạn chỉ cần đưa một ví dụ dùng một lần.</li></ul>
+<h2>Dùng chung với đồng nghiệp</h2>
+<p>Với gói dành cho tổ chức (Team và Enterprise), bạn chia sẻ project cho người khác trong công ty được. Có ba mức quyền:</p>
+<ul><li><b>Can view.</b> Được xem, dùng tài liệu và trò chuyện, không sửa được gì.</li><li><b>Can edit.</b> Được sửa lời dặn, cập nhật tài liệu, thêm bớt thành viên.</li><li><b>Owner.</b> Người tạo, nắm toàn quyền và quyết định ai được thấy project.</li></ul>
+<p>Một cách dùng hay: người hiểu thương hiệu nhất soạn project về giọng văn, cả cửa hàng mở ra dùng để viết cho đồng nhất.</p>
+<h2>Thử ngay</h2>
+<p>Chưa cần tạo project thật. Hãy soạn trước lời dặn cho mảng việc bạn làm nhiều nhất, lưu lại để dán vào khi tạo.</p>
+<pre><code>Mình muốn lập một góc làm việc với AI cho mảng [tên mảng việc] của [loại hình kinh doanh].
+Hãy hỏi mình 5 câu về khách hàng, giọng văn và điều cần tránh.
+Sau đó viết giúp mình một đoạn lời dặn cố định dưới 120 chữ.</code></pre>
+<p>Viết xong, liệt kê ba tài liệu bạn sẽ nạp vào làm tài liệu nền.</p><p><a href="/hoc/claude/">← Claude Academy</a></p></div></div>
+    <footer class="mg-foot">
+      <img src="logo/hello-ai/ngang_den.svg" alt="Hello AI Vietnam" width="838" height="252" loading="lazy">
+      <nav><a href="/tin/">Tin tức</a><a href="/kho/">Kho AI</a><a href="/bo-nang-cap/">Bộ nâng cấp</a><a href="/lop-5/">AI từ bước 0</a><a href="/model/">Xếp hạng AI</a><a href="/ho-tro/">Dịch vụ tích hợp AI</a></nav>
+      <p>© 2026 Billion Studio · <a href="llms.txt" target="_blank" rel="noopener">llms.txt</a></p>
+    </footer>
+  </main>
+
+</div>
+<!-- Kho tool: "thế giới" riêng, phóng ra khi bấm vào cổng Kho trên trang chủ -->
+<div class="kw o3" id="kho-world" hidden>
+  <div class="kw-shell">
+    <aside class="kw-side">
+      <div class="kw-brand"><img class="d" src="logo/hello-ai/bieu-tuong_den.svg" alt="" width="240" height="240"><b>Kho AI</b></div>
+      <nav class="kw-nav" id="kw-nav" aria-label="Các ngăn trong kho"></nav>
+      <a class="kw-exit" href="/" title="Thoát kho, về Hello AI (Esc)" aria-label="Thoát kho, về Hello AI">
+        <svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg><span>Về Hello AI</span></a>
+    </aside>
+    <main class="kw-main">
+      <div class="kw-top"><span class="kw-crumb">Hello AI <i>/</i> <b>Kho AI</b></span></div>
+      <div id="kho-app"></div>
+    </main>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+<script src="app.js?v=duong-dan-1"></script>
+</body>
+</html>

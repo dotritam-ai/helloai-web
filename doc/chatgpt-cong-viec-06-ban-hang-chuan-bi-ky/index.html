@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="vi" data-sb="3">
+<head>
+<!-- TỰ SINH bởi tools/tao-trang.py từ index.html. Đừng sửa tay: sửa index.html hoặc nội dung .md rồi chạy lại công cụ. -->
+<meta charset="utf-8">
+<!-- Mọi đường dẫn tương đối (logo/, docs/, *.md) tính từ gốc web, kể cả khi đang ở /tin/, /doc/... -->
+<base href="/">
+<script>document.documentElement.classList.add("js")</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chuẩn bị kỹ hơn trước mỗi lần gặp khách · Hello AI Vietnam</title>
+<meta name="description" content="Bạn biết dùng ChatGPT để tìm hiểu khách, chuẩn bị buổi gặp, viết thư theo dõi và soạn báo giá, trong khi mối quan hệ vẫn do bạn giữ.">
+<link rel="icon" href="logo/hello-ai/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="logo/hello-ai/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="logo/hello-ai/favicon-180.png">
+<link rel="canonical" href="https://helloaivn.com/doc/chatgpt-cong-viec-06-ban-hang-chuan-bi-ky/">
+<meta name="theme-color" content="#C6F264">
+<meta name="robots" content="index, follow">
+<!-- Thẻ chia sẻ link (Zalo, Facebook, Messenger, X, LinkedIn). Ảnh: og-image.png 1200×630, tạo lại bằng tools/og/tao-anh.sh -->
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Hello AI Vietnam">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:url" content="https://helloaivn.com/doc/chatgpt-cong-viec-06-ban-hang-chuan-bi-ky/">
+<meta property="og:title" content="Chuẩn bị kỹ hơn trước mỗi lần gặp khách · Hello AI Vietnam">
+<meta property="og:description" content="Bạn biết dùng ChatGPT để tìm hiểu khách, chuẩn bị buổi gặp, viết thư theo dõi và soạn báo giá, trong khi mối quan hệ vẫn do bạn giữ.">
+<meta property="og:image" content="https://helloaivn.com/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Hello AI Vietnam: Hãy học AI như một chủ doanh nghiệp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Chuẩn bị kỹ hơn trước mỗi lần gặp khách · Hello AI Vietnam">
+<meta name="twitter:description" content="Bạn biết dùng ChatGPT để tìm hiểu khách, chuẩn bị buổi gặp, viết thư theo dõi và soạn báo giá, trong khi mối quan hệ vẫn do bạn giữ.">
+<meta name="twitter:image" content="https://helloaivn.com/og-image.png">
+<link rel="manifest" href="site.webmanifest">
+<!--
+  ===== CHỖ DÁN MÃ XÁC MINH VÀ THỐNG KÊ (chưa có mã, nên đang để trống) =====
+  1) Google Search Console: chọn cách xác minh "Thẻ HTML", Google đưa một dòng dạng
+       <meta name="google-site-verification" content="MÃ-CỦA-BẠN">
+     Dán dòng đó ngay dưới ghi chú này.
+  2) Cloudflare Web Analytics (khuyên dùng: miễn phí, không cookie, không cần bảng hỏi đồng ý):
+     Cloudflare đưa một dòng <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "..."}'></script>
+     Dán dòng đó ngay dưới ghi chú này.
+  3) Hoặc Google Analytics 4: Google đưa một khối <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXX"></script><script>...</script>
+     Dán cả khối ngay dưới ghi chú này. Web đổi trang bằng đường dẫn thật (/tin/, /kho/...) không tải lại,
+     GA4 tự đếm nhờ "Lượt xem trang dựa trên sự kiện lịch sử trình duyệt" (bật sẵn trong Enhanced measurement).
+-->
+<!-- Google Search Console: đã xác minh bằng file google4502ceadc033dee6.html ở gốc web (đừng xoá file đó) -->
+<!-- Google Analytics 4 · tài sản "Hello AI Vietnam" · mã G-H70317CD9X (dán 05/12/2026) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-H70317CD9X"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-H70317CD9X');
+</script>
+<!-- ===== HẾT CHỖ DÁN MÃ ===== -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://helloaivn.com/#org",
+      "name": "Hello AI Vietnam",
+      "alternateName": "Billion Studio",
+      "url": "https://helloaivn.com/",
+      "logo": "https://helloaivn.com/logo/hello-ai/favicon-180.png",
+      "image": "https://helloaivn.com/og-image.png",
+      "description": "Hello AI Vietnam của Billion Studio: bộ đồ nghề AI và lộ trình tự học AI cho chủ doanh nghiệp Việt.",
+      "sameAs": []
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://helloaivn.com/#website",
+      "name": "Hello AI Vietnam",
+      "url": "https://helloaivn.com/",
+      "inLanguage": "vi-VN",
+      "description": "Hãy học AI như một chủ doanh nghiệp. Kho prompt, skill, repo, lộ trình tự học AI, xếp hạng model AI và tin tức AI.",
+      "publisher": { "@id": "https://helloaivn.com/#org" }
+    }
+  ]
+}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Be+Vietnam+Pro:wght@300;400;500;600;700&family=Noto+Serif:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=duong-dan-1">
+</head>
+<body>
+<div class="shell mag">
+  <!-- Thanh menu trên đầu trang (chốt 04/12/2026): logo bên trái, menu có chữ bên phải -->
+  <aside class="rail">
+    <a class="rail-logo" href="/" aria-label="Hello AI Vietnam"><img class="mark" src="logo/hello-ai/bieu-tuong_den.svg" alt="Hello AI Vietnam" width="240" height="240"><img class="word" src="logo/hello-ai/ngang_den.svg" alt="Hello AI Vietnam" width="838" height="252"></a>
+    <nav class="rail-nav">
+      <a href="/tin/" class="r-red has-dot" data-route="tin" title="Tin tức AI">
+        <svg viewBox="0 0 24 24"><path d="M4 5h13v14a2 2 0 0 0 2 2H6a2 2 0 0 1-2-2z"/><path d="M17 9h3v10a2 2 0 0 1-4 0M7.5 9h6M7.5 13h6M7.5 17h3.5"/></svg><span class="rl">Tin tức</span></a>
+      <a href="/kho/" class="r-blue" data-route="kho" title="Kho AI · prompt, skill, repo">
+        <svg viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg><span class="rl">Kho AI</span></a>
+      <a href="/lop-5/" class="r-orange" data-route="lop-5" title="Học AI · AI từ bước 0">
+        <svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v15H6a2 2 0 0 0-2 2z"/><path d="M4 20a2 2 0 0 0 2 2h13v-4"/></svg><span class="rl">Học AI</span></a>
+      <a href="/model/" class="r-lime" data-route="model" title="Xếp hạng AI · bảng điểm model">
+        <svg viewBox="0 0 24 24"><path d="M7 3h10v6a5 5 0 0 1-10 0z"/><path d="M7 5H4.5v1.5A3.5 3.5 0 0 0 8 10M17 5h2.5v1.5A3.5 3.5 0 0 1 16 10"/><path d="M12 14v4M8 21h8M9.5 18h5"/></svg><span class="rl">Xếp hạng AI</span></a>
+      <a class="rail-help coin-link" href="/ho-tro/" data-route="ho-tro" title="Dịch vụ tích hợp AI">
+        <picture><source srcset="logo/icon-nguoi.png" media="(prefers-reduced-motion: reduce)"><img src="logo/icon-nguoi-lac.webp" alt=""></picture><span class="rl">Dịch vụ</span></a>
+    </nav>
+  </aside>
+
+  <!-- Cột giữa -->
+  <main class="main">
+    <a class="brand-bar" href="/" aria-label="Hello AI Vietnam · Trang chủ"><img src="logo/hello-ai/ngang_den.svg" alt="Hello AI Vietnam" width="838" height="252"></a>
+    <div id="app"><div class="ssr"><h1>Chuẩn bị kỹ hơn trước mỗi lần gặp khách</h1><p>Bạn biết dùng ChatGPT để tìm hiểu khách, chuẩn bị buổi gặp, viết thư theo dõi và soạn báo giá, trong khi mối quan hệ vẫn do bạn giữ.</p><h2>Bán cho doanh nghiệp là chuỗi việc nhỏ</h2>
+<p>Giả sử bạn có một xưởng in nhỏ, nhận in bao bì cho các thương hiệu khác. Một đơn hàng không đến từ một cuộc gọi. Nó đến sau khi bạn tìm hiểu khách, gặp, gửi mẫu, báo giá, nhắc lại, trả lời thắc mắc rồi mới chốt.</p>
+<p>Mỗi bước đều cần viết và cần nhớ. Khi bạn theo năm sáu khách cùng lúc, thứ rơi rụng đầu tiên là thư theo dõi sau buổi gặp. Đó là chỗ ChatGPT giúp: giảm phần chuẩn bị và giấy tờ, để bạn còn sức cho phần nói chuyện.</p>
+<h2>Những việc giao được, theo từng chặng</h2>
+<p><b>Trước khi gặp.</b> Tìm hiểu công ty khách: họ bán gì, mới ra sản phẩm nào, ai là người quyết. Soạn sẵn câu hỏi để hiểu nhu cầu. Liệt kê dấu hiệu cho thấy đơn này khó thành.</p>
+<p><b>Sau khi gặp.</b> Biến ghi chú vội thành bản tóm tắt: khách cần gì, đã thống nhất gì, ai làm gì trước ngày nào. Viết thư cảm ơn kèm các bước tiếp theo.</p>
+<p><b>Tiếp cận khách mới.</b> Soạn chuỗi tin nhắn và email, mỗi lần nói một ý khác nhau, không lặp lại câu &quot;em gửi lại báo giá ạ&quot;.</p>
+<p><b>Báo giá và đề xuất.</b> Dựng khung một bản đề xuất: vấn đề của khách, giải pháp, chi phí, lợi ích. Viết đoạn tóm tắt cho người sếp chỉ đọc nửa trang.</p>
+<p><b>Khi khách chần chừ.</b> Chuẩn bị cách trả lời cho những băn khoăn hay gặp, như giá cao hơn chỗ khác hay thời gian giao lâu.</p>
+<h2>Kể chuyện thật của khách, thư mới trúng</h2>
+<p>Nếu bạn chỉ gõ &quot;viết email chào hàng in bao bì&quot;, bạn nhận về một email giống hệt hàng nghìn email khác trong hộp thư của khách.</p>
+<p>Hãy đưa vào những gì bạn biết: ghi chú buổi gặp, đơn đang ở bước nào, người bạn nói chuyện giữ vai trò gì, lần trước họ chê điều gì. Thư viết ra sẽ nói đúng chuyện của khách đó.</p>
+<p>Và nhớ rằng AI mài sắc suy nghĩ của bạn chứ không thay nó. Phán đoán khi nào nên gọi, lúc nào nên lùi, và sự tin cậy khách dành cho bạn, những thứ đó là của người bán.</p>
+<h2>Tính năng hợp với việc bán hàng</h2>
+<p><b>Projects.</b> Mỗi khách lớn một ngăn riêng, chứa ghi chú, báo giá và lịch sử trao đổi, để lần sau mở ra là nhớ ngay.</p>
+<p><b>Skills.</b> Chỉ dẫn soạn sẵn cho việc lặp lại, ví dụ từ ghi chú buổi gặp ra thư theo dõi theo đúng mẫu của bạn.</p>
+<p><b>Data analysis (Phân tích dữ liệu).</b> Đọc bảng theo dõi đơn hàng để thấy đơn nào đang đứng yên, đơn thắng và đơn thua khác nhau ở đâu.</p>
+<p><b>Image generation (Tạo ảnh).</b> Vẽ sơ đồ hay hình minh họa đơn giản cho bản đề xuất.</p>
+<h2>Đo bằng gì</h2>
+<p>Đừng đếm số lần mở ChatGPT. Hãy xem: chuẩn bị một buổi gặp còn mất bao lâu, có khách nào bị quên thư theo dõi không, khoảng trống giữa hai bước của một đơn có ngắn lại không.</p>
+<h2>Thử ngay</h2>
+<p>Nghĩ tới buổi gặp khách gần nhất. Dán ghi chú của bạn, dù lộn xộn, vào mẫu sau.</p>
+<pre><code>Mình bán [sản phẩm, dịch vụ] cho [loại khách hàng].
+Đây là ghi chú buổi gặp với [vai trò người gặp] hôm [ngày]: [dán ghi chú].
+Hãy làm 2 việc:
+1. Tóm tắt: khách cần gì, đã thống nhất gì, việc tiếp theo của mỗi bên và hạn.
+2. Viết thư theo dõi gửi khách, tối đa 120 chữ, giọng [lịch sự, thân mật].
+Chỉ dùng điều có trong ghi chú. Chỗ nào chưa rõ thì đánh dấu để mình hỏi lại khách.</code></pre><p><a href="/hoc/chatgpt/">← ChatGPT Academy</a></p></div></div>
+    <footer class="mg-foot">
+      <img src="logo/hello-ai/ngang_den.svg" alt="Hello AI Vietnam" width="838" height="252" loading="lazy">
+      <nav><a href="/tin/">Tin tức</a><a href="/kho/">Kho AI</a><a href="/bo-nang-cap/">Bộ nâng cấp</a><a href="/lop-5/">AI từ bước 0</a><a href="/model/">Xếp hạng AI</a><a href="/ho-tro/">Dịch vụ tích hợp AI</a></nav>
+      <p>© 2026 Billion Studio · <a href="llms.txt" target="_blank" rel="noopener">llms.txt</a></p>
+    </footer>
+  </main>
+
+</div>
+<!-- Kho tool: "thế giới" riêng, phóng ra khi bấm vào cổng Kho trên trang chủ -->
+<div class="kw o3" id="kho-world" hidden>
+  <div class="kw-shell">
+    <aside class="kw-side">
+      <div class="kw-brand"><img class="d" src="logo/hello-ai/bieu-tuong_den.svg" alt="" width="240" height="240"><b>Kho AI</b></div>
+      <nav class="kw-nav" id="kw-nav" aria-label="Các ngăn trong kho"></nav>
+      <a class="kw-exit" href="/" title="Thoát kho, về Hello AI (Esc)" aria-label="Thoát kho, về Hello AI">
+        <svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg><span>Về Hello AI</span></a>
+    </aside>
+    <main class="kw-main">
+      <div class="kw-top"><span class="kw-crumb">Hello AI <i>/</i> <b>Kho AI</b></span></div>
+      <div id="kho-app"></div>
+    </main>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+<script src="app.js?v=duong-dan-1"></script>
+</body>
+</html>

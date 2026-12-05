@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="vi" data-sb="3">
+<head>
+<!-- TỰ SINH bởi tools/tao-trang.py từ index.html. Đừng sửa tay: sửa index.html hoặc nội dung .md rồi chạy lại công cụ. -->
+<meta charset="utf-8">
+<!-- Mọi đường dẫn tương đối (logo/, docs/, *.md) tính từ gốc web, kể cả khi đang ở /tin/, /doc/... -->
+<base href="/">
+<script>document.documentElement.classList.add("js")</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Xếp hạng AI · Hello AI Vietnam</title>
+<meta name="description" content="Xếp hạng model AI cập nhật mỗi ngày: điểm trí tuệ Artificial Analysis, điểm người dùng bình chọn Arena, giá mỗi việc của Claude, ChatGPT, Gemini...">
+<link rel="icon" href="logo/hello-ai/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="logo/hello-ai/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="logo/hello-ai/favicon-180.png">
+<link rel="canonical" href="https://helloaivn.com/model/">
+<meta name="theme-color" content="#C6F264">
+<meta name="robots" content="index, follow">
+<!-- Thẻ chia sẻ link (Zalo, Facebook, Messenger, X, LinkedIn). Ảnh: og-image.png 1200×630, tạo lại bằng tools/og/tao-anh.sh -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Hello AI Vietnam">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:url" content="https://helloaivn.com/model/">
+<meta property="og:title" content="Xếp hạng AI · Hello AI Vietnam">
+<meta property="og:description" content="Xếp hạng model AI cập nhật mỗi ngày: điểm trí tuệ Artificial Analysis, điểm người dùng bình chọn Arena, giá mỗi việc của Claude, ChatGPT, Gemini...">
+<meta property="og:image" content="https://helloaivn.com/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Hello AI Vietnam: Hãy học AI như một chủ doanh nghiệp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Xếp hạng AI · Hello AI Vietnam">
+<meta name="twitter:description" content="Xếp hạng model AI cập nhật mỗi ngày: điểm trí tuệ Artificial Analysis, điểm người dùng bình chọn Arena, giá mỗi việc của Claude, ChatGPT, Gemini...">
+<meta name="twitter:image" content="https://helloaivn.com/og-image.png">
+<link rel="manifest" href="site.webmanifest">
+<!--
+  ===== CHỖ DÁN MÃ XÁC MINH VÀ THỐNG KÊ (chưa có mã, nên đang để trống) =====
+  1) Google Search Console: chọn cách xác minh "Thẻ HTML", Google đưa một dòng dạng
+       <meta name="google-site-verification" content="MÃ-CỦA-BẠN">
+     Dán dòng đó ngay dưới ghi chú này.
+  2) Cloudflare Web Analytics (khuyên dùng: miễn phí, không cookie, không cần bảng hỏi đồng ý):
+     Cloudflare đưa một dòng <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "..."}'></script>
+     Dán dòng đó ngay dưới ghi chú này.
+  3) Hoặc Google Analytics 4: Google đưa một khối <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXX"></script><script>...</script>
+     Dán cả khối ngay dưới ghi chú này. Web đổi trang bằng đường dẫn thật (/tin/, /kho/...) không tải lại,
+     GA4 tự đếm nhờ "Lượt xem trang dựa trên sự kiện lịch sử trình duyệt" (bật sẵn trong Enhanced measurement).
+-->
+<!-- Google Search Console: đã xác minh bằng file google4502ceadc033dee6.html ở gốc web (đừng xoá file đó) -->
+<!-- Google Analytics 4 · tài sản "Hello AI Vietnam" · mã G-H70317CD9X (dán 05/12/2026) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-H70317CD9X"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-H70317CD9X');
+</script>
+<!-- ===== HẾT CHỖ DÁN MÃ ===== -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://helloaivn.com/#org",
+      "name": "Hello AI Vietnam",
+      "alternateName": "Billion Studio",
+      "url": "https://helloaivn.com/",
+      "logo": "https://helloaivn.com/logo/hello-ai/favicon-180.png",
+      "image": "https://helloaivn.com/og-image.png",
+      "description": "Hello AI Vietnam của Billion Studio: bộ đồ nghề AI và lộ trình tự học AI cho chủ doanh nghiệp Việt.",
+      "sameAs": []
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://helloaivn.com/#website",
+      "name": "Hello AI Vietnam",
+      "url": "https://helloaivn.com/",
+      "inLanguage": "vi-VN",
+      "description": "Hãy học AI như một chủ doanh nghiệp. Kho prompt, skill, repo, lộ trình tự học AI, xếp hạng model AI và tin tức AI.",
+      "publisher": { "@id": "https://helloaivn.com/#org" }
+    }
+  ]
+}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Be+Vietnam+Pro:wght@300;400;500;600;700&family=Noto+Serif:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=duong-dan-1">
+</head>
+<body>
+<div class="shell mag">
+  <!-- Thanh menu trên đầu trang (chốt 04/12/2026): logo bên trái, menu có chữ bên phải -->
+  <aside class="rail">
+    <a class="rail-logo" href="/" aria-label="Hello AI Vietnam"><img class="mark" src="logo/hello-ai/bieu-tuong_den.svg" alt="Hello AI Vietnam" width="240" height="240"><img class="word" src="logo/hello-ai/ngang_den.svg" alt="Hello AI Vietnam" width="838" height="252"></a>
+    <nav class="rail-nav">
+      <a href="/tin/" class="r-red has-dot" data-route="tin" title="Tin tức AI">
+        <svg viewBox="0 0 24 24"><path d="M4 5h13v14a2 2 0 0 0 2 2H6a2 2 0 0 1-2-2z"/><path d="M17 9h3v10a2 2 0 0 1-4 0M7.5 9h6M7.5 13h6M7.5 17h3.5"/></svg><span class="rl">Tin tức</span></a>
+      <a href="/kho/" class="r-blue" data-route="kho" title="Kho AI · prompt, skill, repo">
+        <svg viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg><span class="rl">Kho AI</span></a>
+      <a href="/lop-5/" class="r-orange" data-route="lop-5" title="Học AI · AI từ bước 0">
+        <svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v15H6a2 2 0 0 0-2 2z"/><path d="M4 20a2 2 0 0 0 2 2h13v-4"/></svg><span class="rl">Học AI</span></a>
+      <a href="/model/" class="r-lime" data-route="model" title="Xếp hạng AI · bảng điểm model">
+        <svg viewBox="0 0 24 24"><path d="M7 3h10v6a5 5 0 0 1-10 0z"/><path d="M7 5H4.5v1.5A3.5 3.5 0 0 0 8 10M17 5h2.5v1.5A3.5 3.5 0 0 1 16 10"/><path d="M12 14v4M8 21h8M9.5 18h5"/></svg><span class="rl">Xếp hạng AI</span></a>
+      <a class="rail-help coin-link" href="/ho-tro/" data-route="ho-tro" title="Dịch vụ tích hợp AI">
+        <picture><source srcset="logo/icon-nguoi.png" media="(prefers-reduced-motion: reduce)"><img src="logo/icon-nguoi-lac.webp" alt=""></picture><span class="rl">Dịch vụ</span></a>
+    </nav>
+  </aside>
+
+  <!-- Cột giữa -->
+  <main class="main">
+    <a class="brand-bar" href="/" aria-label="Hello AI Vietnam · Trang chủ"><img src="logo/hello-ai/ngang_den.svg" alt="Hello AI Vietnam" width="838" height="252"></a>
+    <div id="app"><div class="ssr"><h1>Xếp hạng AI, ai đang dẫn đầu</h1><h2>Arena</h2>
+<p>nguon: https://arena.ai/leaderboard/text ngay: 22/11/2026 tong: 427 model · dữ liệu công khai của Arena trên Hugging Face (CC BY 4.0)</p>
+<ul><li>1 | Gemini 4 Carbon (High) | Google | 1527 | 0.09</li><li>2 | Gemini 4 Argon (High) | Google | 1520 | 0.04</li><li>3 | Gemini 4 Neon (High) | Google | 1512 | </li><li>4 | Muse Wonder (Max) | Meta | 1512 | 0.10</li><li>5 | Claude Opus 5.5 (High) | Anthropic | 1507 | 0.08</li><li>6 | Claude Fable 5 (High) | Anthropic | 1504 | 0.14</li><li>7 | Claude Opus 4.6 (High) | Anthropic | 1503 | 0.07</li><li>8 | Claude Fable 5.2 (Max) | Anthropic | 1502 | 0.25</li><li>9 | Claude Fable 5.1 (Max) | Anthropic | 1502 | 0.46</li><li>10 | Claude Opus 4.7 (High) | Anthropic | 1501 | 0.06</li><li>11 | Gemini 3.8 Flash (High) | Google | 1498 | 0.01</li><li>12 | Muse Spark 1.3 (Max) | Meta | 1498 | 0.02</li><li>13 | Claude Opus 4.6 | Anthropic | 1496 | 0.06</li><li>14 | Claude Opus 4.7 | Anthropic | 1494 | 0.06</li><li>15 | Muse Spark 1.2 (xHigh) | Meta | 1493 | 0.01</li><li>16 | Muse Spark 1.1 | Meta | 1491 | 0.02</li><li>17 | Gemini 4 Hydrogen (High) | Google | 1490 | </li><li>18 | Gemini 3.7 Flash (High) | Google | 1490 | 0.01</li><li>19 | Claude Opus 5 (High) | Anthropic | 1490 | 0.12</li><li>20 | Muse Spark | Meta | 1489 | </li><li>21 | Claude Opus 5 (Max) | Anthropic | 1489 | 0.16</li><li>22 | Kimi K3 (Max) | Kimi | 1488 | 0.06</li><li>23 | Gemini 3.1 Pro Preview | Google | 1487 | 0.04</li><li>24 | Gemini 3 Pro | Google | 1486 | </li><li>25 | GPT-5.6 Sol (xHigh) | OpenAI | 1485 | 0.07</li><li>26 | Qwen3.8-Max | Alibaba | 1484 | 0.02</li><li>27 | Kimi K3.1 Pro (Max) | Kimi | 1483 | 0.03</li><li>28 | Gemini 3.6 Flash (High) | Google | 1482 | 0.02</li><li>29 | GPT-6.1 Sol (Max) | OpenAI | 1482 | 0.04</li><li>30 | Claude Opus 4.8 (High) | Anthropic | 1482 | 0.07</li></ul>
+<h2>Artificial Analysis</h2>
+<p>nguon: https://artificialanalysis.ai/leaderboards/models ngay: 05/12/2026 tong: Intelligence Index v5</p>
+<ul><li>Claude Fable 5.2 Max | Anthropic | 65 | 26.54 | 42.2 | 213.20 | 1M</li><li>GPT-6.2 Astra Max | OpenAI | 62 | 4.00 | 18.2 | 201.77 | 1M</li><li>Gemini 4 Neon Xhigh | Google | 62 | 6.44 | 26.6 | 59.66 | 1M</li><li>Gemini 4 Carbon High | Google | 60 | 7.76 | 38.5 | 84.82 | 1M</li><li>Claude Opus 5.5 Max | Anthropic | 59 | 10.04 | 25.6 | 321.44 | 1M</li><li>GPT-6.2 Sol Max | OpenAI | 57 | 1.01 | 12.6 | 131.29 | 1M</li><li>Claude Sonnet 5.5 Max | Anthropic | 55 | 10.02 | 31.9 | 236.16 | 1M</li><li>Gemini 4 Hydrogen Xhigh | Google | 54 | 3.16 | 15.6 | 43.99 | 1M</li><li>GPT-6.1 Terra Max | OpenAI | 51 | 0.96 | 19.4 | 242.92 | 1M</li><li>Gemini 4 Argon High | Google | 51 | 7.06 | 25.2 | 34.42 | 1M</li><li>Muse Wonder Full Max | Meta | 50 |  |  |  | 1M</li><li>MiniMax-M4 | MiniMax | 47 | 1.74 | 16.9 | 60.44 | 1M</li><li>Kimi K3.1 Pro | Kimi | 47 | 3.68 | 38.6 | 171.15 | 1M</li><li>Muse Wonder Max | Meta | 44 | 6.95 | 18.1 | 27.46 | 1M</li><li>Qwen4 Max | Alibaba | 43 | 3.27 | 19.3 | 61.12 | 984k</li><li>GLM-5.4 Max | Z AI | 42 | 5.08 | 14.9 | 32.29 | 1M</li><li>Step 5 | StepFun | 40 | 1.48 | 7.9 | 27.31 | 1M</li><li>Amazon Ergo | Amazon | 38 | 1.67 | 7.8 | 16.59 | 1M</li><li>Claude Haiku 5.5 Max | Anthropic | 37 | 0.41 | 15.2 | 189.35 | 1M</li><li>Muse Spark 1.3 Max | Meta | 37 | 2.39 |  | 23.11 | </li><li>Muse Ember Max | Meta | 36 | 0.14 | 4.2 | 6.87 | 1M</li><li>Grok 4.7 Xhigh | SpaceXAI | 35 | 7.77 | 20.9 | 53.53 | 500k</li><li>Tencent Hy4 | Tencent | 35 | 1.03 | 13.5 | 84.46 | 1M</li><li>DeepSeek V4.1 Flash 1017 Max | DeepSeek | 32 | 0.60 | 14.2 | 42.38 | 1M</li><li>Gemini 3.8 Flash High | Google | 31 | 3.02 |  | 21.17 | </li><li>ERNIE 5.5 Flash Preview | Baidu | 31 | 1.14 | 15.2 | 13.95 | 1M</li><li>Inkling 2 Small | Thinking Machines | 31 | 1.18 | 23.6 | 38.42 | 1M</li><li>MiMo-V2.6-Pro | Xiaomi | 30 | 0.26 | 41.9 | 43.68 | 1M</li><li>Ling 3.1 Flash 1019 | InclusionAI | 30 | 3.19 |  |  | 1M</li><li>Step 5 Preview | StepFun | 29 | 3.94 |  | 34.52 | </li></ul></div></div>
+    <footer class="mg-foot">
+      <img src="logo/hello-ai/ngang_den.svg" alt="Hello AI Vietnam" width="838" height="252" loading="lazy">
+      <nav><a href="/tin/">Tin tức</a><a href="/kho/">Kho AI</a><a href="/bo-nang-cap/">Bộ nâng cấp</a><a href="/lop-5/">AI từ bước 0</a><a href="/model/">Xếp hạng AI</a><a href="/ho-tro/">Dịch vụ tích hợp AI</a></nav>
+      <p>© 2026 Billion Studio · <a href="llms.txt" target="_blank" rel="noopener">llms.txt</a></p>
+    </footer>
+  </main>
+
+</div>
+<!-- Kho tool: "thế giới" riêng, phóng ra khi bấm vào cổng Kho trên trang chủ -->
+<div class="kw o3" id="kho-world" hidden>
+  <div class="kw-shell">
+    <aside class="kw-side">
+      <div class="kw-brand"><img class="d" src="logo/hello-ai/bieu-tuong_den.svg" alt="" width="240" height="240"><b>Kho AI</b></div>
+      <nav class="kw-nav" id="kw-nav" aria-label="Các ngăn trong kho"></nav>
+      <a class="kw-exit" href="/" title="Thoát kho, về Hello AI (Esc)" aria-label="Thoát kho, về Hello AI">
+        <svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg><span>Về Hello AI</span></a>
+    </aside>
+    <main class="kw-main">
+      <div class="kw-top"><span class="kw-crumb">Hello AI <i>/</i> <b>Kho AI</b></span></div>
+      <div id="kho-app"></div>
+    </main>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+<script src="app.js?v=duong-dan-1"></script>
+</body>
+</html>

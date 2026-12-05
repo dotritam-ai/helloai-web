@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="vi" data-sb="3">
+<head>
+<!-- TỰ SINH bởi tools/tao-trang.py từ index.html. Đừng sửa tay: sửa index.html hoặc nội dung .md rồi chạy lại công cụ. -->
+<meta charset="utf-8">
+<!-- Mọi đường dẫn tương đối (logo/, docs/, *.md) tính từ gốc web, kể cả khi đang ở /tin/, /doc/... -->
+<base href="/">
+<script>document.documentElement.classList.add("js")</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Đọc số bán hàng trong Google Sheets · Hello AI Vietnam</title>
+<meta name="description" content="Bạn biết nhờ Gemini dựng bảng theo dõi, viết công thức, vẽ biểu đồ từ số bán hàng đơn giản và tự kiểm lại con số.">
+<link rel="icon" href="logo/hello-ai/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="logo/hello-ai/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="logo/hello-ai/favicon-180.png">
+<link rel="canonical" href="https://helloaivn.com/doc/gemini-cong-viec-04-bang-tinh-ban-hang/">
+<meta name="theme-color" content="#C6F264">
+<meta name="robots" content="index, follow">
+<!-- Thẻ chia sẻ link (Zalo, Facebook, Messenger, X, LinkedIn). Ảnh: og-image.png 1200×630, tạo lại bằng tools/og/tao-anh.sh -->
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Hello AI Vietnam">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:url" content="https://helloaivn.com/doc/gemini-cong-viec-04-bang-tinh-ban-hang/">
+<meta property="og:title" content="Đọc số bán hàng trong Google Sheets · Hello AI Vietnam">
+<meta property="og:description" content="Bạn biết nhờ Gemini dựng bảng theo dõi, viết công thức, vẽ biểu đồ từ số bán hàng đơn giản và tự kiểm lại con số.">
+<meta property="og:image" content="https://helloaivn.com/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Hello AI Vietnam: Hãy học AI như một chủ doanh nghiệp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Đọc số bán hàng trong Google Sheets · Hello AI Vietnam">
+<meta name="twitter:description" content="Bạn biết nhờ Gemini dựng bảng theo dõi, viết công thức, vẽ biểu đồ từ số bán hàng đơn giản và tự kiểm lại con số.">
+<meta name="twitter:image" content="https://helloaivn.com/og-image.png">
+<link rel="manifest" href="site.webmanifest">
+<!--
+  ===== CHỖ DÁN MÃ XÁC MINH VÀ THỐNG KÊ (chưa có mã, nên đang để trống) =====
+  1) Google Search Console: chọn cách xác minh "Thẻ HTML", Google đưa một dòng dạng
+       <meta name="google-site-verification" content="MÃ-CỦA-BẠN">
+     Dán dòng đó ngay dưới ghi chú này.
+  2) Cloudflare Web Analytics (khuyên dùng: miễn phí, không cookie, không cần bảng hỏi đồng ý):
+     Cloudflare đưa một dòng <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "..."}'></script>
+     Dán dòng đó ngay dưới ghi chú này.
+  3) Hoặc Google Analytics 4: Google đưa một khối <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXX"></script><script>...</script>
+     Dán cả khối ngay dưới ghi chú này. Web đổi trang bằng đường dẫn thật (/tin/, /kho/...) không tải lại,
+     GA4 tự đếm nhờ "Lượt xem trang dựa trên sự kiện lịch sử trình duyệt" (bật sẵn trong Enhanced measurement).
+-->
+<!-- Google Search Console: đã xác minh bằng file google4502ceadc033dee6.html ở gốc web (đừng xoá file đó) -->
+<!-- Google Analytics 4 · tài sản "Hello AI Vietnam" · mã G-H70317CD9X (dán 05/12/2026) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-H70317CD9X"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-H70317CD9X');
+</script>
+<!-- ===== HẾT CHỖ DÁN MÃ ===== -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://helloaivn.com/#org",
+      "name": "Hello AI Vietnam",
+      "alternateName": "Billion Studio",
+      "url": "https://helloaivn.com/",
+      "logo": "https://helloaivn.com/logo/hello-ai/favicon-180.png",
+      "image": "https://helloaivn.com/og-image.png",
+      "description": "Hello AI Vietnam của Billion Studio: bộ đồ nghề AI và lộ trình tự học AI cho chủ doanh nghiệp Việt.",
+      "sameAs": []
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://helloaivn.com/#website",
+      "name": "Hello AI Vietnam",
+      "url": "https://helloaivn.com/",
+      "inLanguage": "vi-VN",
+      "description": "Hãy học AI như một chủ doanh nghiệp. Kho prompt, skill, repo, lộ trình tự học AI, xếp hạng model AI và tin tức AI.",
+      "publisher": { "@id": "https://helloaivn.com/#org" }
+    }
+  ]
+}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Be+Vietnam+Pro:wght@300;400;500;600;700&family=Noto+Serif:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=duong-dan-1">
+</head>
+<body>
+<div class="shell mag">
+  <!-- Thanh menu trên đầu trang (chốt 04/12/2026): logo bên trái, menu có chữ bên phải -->
+  <aside class="rail">
+    <a class="rail-logo" href="/" aria-label="Hello AI Vietnam"><img class="mark" src="logo/hello-ai/bieu-tuong_den.svg" alt="Hello AI Vietnam" width="240" height="240"><img class="word" src="logo/hello-ai/ngang_den.svg" alt="Hello AI Vietnam" width="838" height="252"></a>
+    <nav class="rail-nav">
+      <a href="/tin/" class="r-red has-dot" data-route="tin" title="Tin tức AI">
+        <svg viewBox="0 0 24 24"><path d="M4 5h13v14a2 2 0 0 0 2 2H6a2 2 0 0 1-2-2z"/><path d="M17 9h3v10a2 2 0 0 1-4 0M7.5 9h6M7.5 13h6M7.5 17h3.5"/></svg><span class="rl">Tin tức</span></a>
+      <a href="/kho/" class="r-blue" data-route="kho" title="Kho AI · prompt, skill, repo">
+        <svg viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg><span class="rl">Kho AI</span></a>
+      <a href="/lop-5/" class="r-orange" data-route="lop-5" title="Học AI · AI từ bước 0">
+        <svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v15H6a2 2 0 0 0-2 2z"/><path d="M4 20a2 2 0 0 0 2 2h13v-4"/></svg><span class="rl">Học AI</span></a>
+      <a href="/model/" class="r-lime" data-route="model" title="Xếp hạng AI · bảng điểm model">
+        <svg viewBox="0 0 24 24"><path d="M7 3h10v6a5 5 0 0 1-10 0z"/><path d="M7 5H4.5v1.5A3.5 3.5 0 0 0 8 10M17 5h2.5v1.5A3.5 3.5 0 0 1 16 10"/><path d="M12 14v4M8 21h8M9.5 18h5"/></svg><span class="rl">Xếp hạng AI</span></a>
+      <a class="rail-help coin-link" href="/ho-tro/" data-route="ho-tro" title="Dịch vụ tích hợp AI">
+        <picture><source srcset="logo/icon-nguoi.png" media="(prefers-reduced-motion: reduce)"><img src="logo/icon-nguoi-lac.webp" alt=""></picture><span class="rl">Dịch vụ</span></a>
+    </nav>
+  </aside>
+
+  <!-- Cột giữa -->
+  <main class="main">
+    <a class="brand-bar" href="/" aria-label="Hello AI Vietnam · Trang chủ"><img src="logo/hello-ai/ngang_den.svg" alt="Hello AI Vietnam" width="838" height="252"></a>
+    <div id="app"><div class="ssr"><h1>Đọc số bán hàng trong Google Sheets</h1><p>Bạn biết nhờ Gemini dựng bảng theo dõi, viết công thức, vẽ biểu đồ từ số bán hàng đơn giản và tự kiểm lại con số.</p><h2>Bảng tính không cần giỏi công thức nữa</h2>
+<p>Chị Trâm bán quần áo online. Đơn hàng mỗi ngày chị ghi vào Google Sheets, công cụ bảng tính của Google: ngày, mẫu, cỡ, số lượng, tiền, kênh bán. Chị muốn biết mẫu nào bán chạy, kênh nào đem về nhiều tiền. Nhưng chị không rành công thức, nên bảng cứ dài ra mà chưa ai đọc.</p>
+<p>Với Gemini, bạn hỏi bảng tính bằng lời thường. Việc của bạn là hỏi cho đúng và kiểm lại câu trả lời.</p>
+<h2>Mở Gemini trong bảng tính</h2>
+<p><b>Ask Gemini trong Google Sheets.</b> Đây là nút &quot;hỏi Gemini&quot; ở phía trên bên phải bảng tính. Bấm vào, một khung trò chuyện mở ra bên cạnh bảng. Bạn gõ yêu cầu ở đó.</p>
+<p>Tính năng này cần một gói Google Workspace hoặc Google AI phù hợp, tức là tuỳ gói tài khoản Google của bạn. Không có thì bạn tải bảng về, đính kèm vào ứng dụng Gemini và hỏi y như vậy.</p>
+<p>Một lưu ý nhỏ: Gemini làm việc tốt nhất với bảng Google Sheets gốc. File Excel thì nên lưu thành Google Sheets trước.</p>
+<h2>Ba việc nên nhờ</h2>
+<p><b>Dựng bảng mới.</b> Bạn chưa có bảng theo dõi? Hãy tả thứ bạn cần: &quot;Tạo bảng theo dõi đơn hàng cho shop quần áo online, có cột ngày, mẫu, cỡ, số lượng, thành tiền, kênh bán, trạng thái giao.&quot; Gemini đưa ra một bảng mẫu. Bấm Insert (chèn) để đưa vào trang tính, hoặc Retry (thử lại) để xem bản khác.</p>
+<p><b>Viết công thức và dọn bảng.</b> Thay vì nhớ tên hàm, bạn nói điều mình muốn: &quot;Tính tổng tiền theo từng kênh bán.&quot; Gemini cũng làm được các thao tác như sắp xếp, lọc, thêm ô chọn sẵn, tô màu những ô thoả một điều kiện, hoặc tạo bảng tổng hợp. Ô công thức báo lỗi thì rê chuột vào và bấm Fix (sửa).</p>
+<p><b>Đọc số và vẽ biểu đồ.</b> Hỏi câu gắn với một quyết định: &quot;Tháng này mẫu nào bán chậm nhất? Mình đang tính xả hàng.&quot; Bạn cũng có thể nhờ vẽ biểu đồ doanh thu theo tuần. Biểu đồ được chèn vào một trang tính mới.</p>
+<h2>Hai điều dễ bị bất ngờ</h2>
+<p><b>Biểu đồ không tự cập nhật.</b> Biểu đồ Gemini tạo từ số liệu trong bảng sẽ đứng yên khi bạn thêm đơn mới. Tuần sau muốn xem thì nhờ vẽ lại.</p>
+<p><b>Cuộc trò chuyện không được giữ.</b> Tải lại trang hoặc đóng bảng tính là phần trao đổi trong khung bên mất. Thứ gì đáng giữ thì bấm Insert để chèn vào bảng ngay.</p>
+<h2>Kiểm con số trước khi quyết</h2>
+<p>Gemini có thể hiểu sai một cột, ví dụ tính cả đơn đã huỷ. Trước khi dựa vào kết quả, hãy:</p>
+<ul><li><b>Xem nó đã tính thế nào.</b> Mở phần Analysis steps (các bước phân tích) nếu có, hoặc hỏi thẳng: &quot;Bạn đã dùng cột nào, bỏ dòng nào?&quot;</li><li><b>Cộng tay một mẫu nhỏ.</b> Chọn một ngày, tự cộng, so với số của Gemini.</li><li><b>Nói rõ nghĩa của cột.</b> &quot;Thành tiền là sau giảm giá. Trạng thái Huỷ thì không tính.&quot;</li></ul>
+<p>Trước khi đính kèm bảng vào ứng dụng Gemini, hãy xoá cột tên và số điện thoại khách. Câu hỏi về doanh thu không cần những thứ đó.</p>
+<h2>Thử ngay</h2>
+<p>Mở bảng bán hàng của bạn, hoặc gõ nhanh mười dòng đơn hàng vào một bảng mới. Hỏi Gemini theo mẫu sau.</p>
+<pre><code>Đây là bảng bán hàng [khoảng thời gian] của [loại cửa hàng].
+Nghĩa các cột: [tên cột, nghĩa là gì]. Dòng có [điều kiện, ví dụ trạng thái Huỷ] thì không tính.
+Mình cần quyết định: [điều đang phân vân].
+Hãy cho mình: tổng tiền theo [mẫu / kênh / tuần], ba điều đáng chú ý nhất, và nói rõ bạn đã tính thế nào.</code></pre><p><a href="/hoc/gemini/">← Gemini Academy</a></p></div></div>
+    <footer class="mg-foot">
+      <img src="logo/hello-ai/ngang_den.svg" alt="Hello AI Vietnam" width="838" height="252" loading="lazy">
+      <nav><a href="/tin/">Tin tức</a><a href="/kho/">Kho AI</a><a href="/bo-nang-cap/">Bộ nâng cấp</a><a href="/lop-5/">AI từ bước 0</a><a href="/model/">Xếp hạng AI</a><a href="/ho-tro/">Dịch vụ tích hợp AI</a></nav>
+      <p>© 2026 Billion Studio · <a href="llms.txt" target="_blank" rel="noopener">llms.txt</a></p>
+    </footer>
+  </main>
+
+</div>
+<!-- Kho tool: "thế giới" riêng, phóng ra khi bấm vào cổng Kho trên trang chủ -->
+<div class="kw o3" id="kho-world" hidden>
+  <div class="kw-shell">
+    <aside class="kw-side">
+      <div class="kw-brand"><img class="d" src="logo/hello-ai/bieu-tuong_den.svg" alt="" width="240" height="240"><b>Kho AI</b></div>
+      <nav class="kw-nav" id="kw-nav" aria-label="Các ngăn trong kho"></nav>
+      <a class="kw-exit" href="/" title="Thoát kho, về Hello AI (Esc)" aria-label="Thoát kho, về Hello AI">
+        <svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg><span>Về Hello AI</span></a>
+    </aside>
+    <main class="kw-main">
+      <div class="kw-top"><span class="kw-crumb">Hello AI <i>/</i> <b>Kho AI</b></span></div>
+      <div id="kho-app"></div>
+    </main>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+<script src="app.js?v=duong-dan-1"></script>
+</body>
+</html>

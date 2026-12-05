@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="vi" data-sb="3">
+<head>
+<!-- TỰ SINH bởi tools/tao-trang.py từ index.html. Đừng sửa tay: sửa index.html hoặc nội dung .md rồi chạy lại công cụ. -->
+<meta charset="utf-8">
+<!-- Mọi đường dẫn tương đối (logo/, docs/, *.md) tính từ gốc web, kể cả khi đang ở /tin/, /doc/... -->
+<base href="/">
+<script>document.documentElement.classList.add("js")</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Việc lặp lại, dạy một lần với Skills · Hello AI Vietnam</title>
+<meta name="description" content="Bạn hiểu skill là gì, chọn được một việc lặp lại đáng biến thành skill và viết được bản mô tả các bước cho nó.">
+<link rel="icon" href="logo/hello-ai/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="logo/hello-ai/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="logo/hello-ai/favicon-180.png">
+<link rel="canonical" href="https://helloaivn.com/doc/bat-dau-chatgpt-08-skills-quy-trinh-luu-san/">
+<meta name="theme-color" content="#C6F264">
+<meta name="robots" content="index, follow">
+<!-- Thẻ chia sẻ link (Zalo, Facebook, Messenger, X, LinkedIn). Ảnh: og-image.png 1200×630, tạo lại bằng tools/og/tao-anh.sh -->
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Hello AI Vietnam">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:url" content="https://helloaivn.com/doc/bat-dau-chatgpt-08-skills-quy-trinh-luu-san/">
+<meta property="og:title" content="Việc lặp lại, dạy một lần với Skills · Hello AI Vietnam">
+<meta property="og:description" content="Bạn hiểu skill là gì, chọn được một việc lặp lại đáng biến thành skill và viết được bản mô tả các bước cho nó.">
+<meta property="og:image" content="https://helloaivn.com/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Hello AI Vietnam: Hãy học AI như một chủ doanh nghiệp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Việc lặp lại, dạy một lần với Skills · Hello AI Vietnam">
+<meta name="twitter:description" content="Bạn hiểu skill là gì, chọn được một việc lặp lại đáng biến thành skill và viết được bản mô tả các bước cho nó.">
+<meta name="twitter:image" content="https://helloaivn.com/og-image.png">
+<link rel="manifest" href="site.webmanifest">
+<!--
+  ===== CHỖ DÁN MÃ XÁC MINH VÀ THỐNG KÊ (chưa có mã, nên đang để trống) =====
+  1) Google Search Console: chọn cách xác minh "Thẻ HTML", Google đưa một dòng dạng
+       <meta name="google-site-verification" content="MÃ-CỦA-BẠN">
+     Dán dòng đó ngay dưới ghi chú này.
+  2) Cloudflare Web Analytics (khuyên dùng: miễn phí, không cookie, không cần bảng hỏi đồng ý):
+     Cloudflare đưa một dòng <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "..."}'></script>
+     Dán dòng đó ngay dưới ghi chú này.
+  3) Hoặc Google Analytics 4: Google đưa một khối <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXX"></script><script>...</script>
+     Dán cả khối ngay dưới ghi chú này. Web đổi trang bằng đường dẫn thật (/tin/, /kho/...) không tải lại,
+     GA4 tự đếm nhờ "Lượt xem trang dựa trên sự kiện lịch sử trình duyệt" (bật sẵn trong Enhanced measurement).
+-->
+<!-- Google Search Console: đã xác minh bằng file google4502ceadc033dee6.html ở gốc web (đừng xoá file đó) -->
+<!-- Google Analytics 4 · tài sản "Hello AI Vietnam" · mã G-H70317CD9X (dán 05/12/2026) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-H70317CD9X"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-H70317CD9X');
+</script>
+<!-- ===== HẾT CHỖ DÁN MÃ ===== -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://helloaivn.com/#org",
+      "name": "Hello AI Vietnam",
+      "alternateName": "Billion Studio",
+      "url": "https://helloaivn.com/",
+      "logo": "https://helloaivn.com/logo/hello-ai/favicon-180.png",
+      "image": "https://helloaivn.com/og-image.png",
+      "description": "Hello AI Vietnam của Billion Studio: bộ đồ nghề AI và lộ trình tự học AI cho chủ doanh nghiệp Việt.",
+      "sameAs": []
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://helloaivn.com/#website",
+      "name": "Hello AI Vietnam",
+      "url": "https://helloaivn.com/",
+      "inLanguage": "vi-VN",
+      "description": "Hãy học AI như một chủ doanh nghiệp. Kho prompt, skill, repo, lộ trình tự học AI, xếp hạng model AI và tin tức AI.",
+      "publisher": { "@id": "https://helloaivn.com/#org" }
+    }
+  ]
+}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Be+Vietnam+Pro:wght@300;400;500;600;700&family=Noto+Serif:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=duong-dan-1">
+</head>
+<body>
+<div class="shell mag">
+  <!-- Thanh menu trên đầu trang (chốt 04/12/2026): logo bên trái, menu có chữ bên phải -->
+  <aside class="rail">
+    <a class="rail-logo" href="/" aria-label="Hello AI Vietnam"><img class="mark" src="logo/hello-ai/bieu-tuong_den.svg" alt="Hello AI Vietnam" width="240" height="240"><img class="word" src="logo/hello-ai/ngang_den.svg" alt="Hello AI Vietnam" width="838" height="252"></a>
+    <nav class="rail-nav">
+      <a href="/tin/" class="r-red has-dot" data-route="tin" title="Tin tức AI">
+        <svg viewBox="0 0 24 24"><path d="M4 5h13v14a2 2 0 0 0 2 2H6a2 2 0 0 1-2-2z"/><path d="M17 9h3v10a2 2 0 0 1-4 0M7.5 9h6M7.5 13h6M7.5 17h3.5"/></svg><span class="rl">Tin tức</span></a>
+      <a href="/kho/" class="r-blue" data-route="kho" title="Kho AI · prompt, skill, repo">
+        <svg viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg><span class="rl">Kho AI</span></a>
+      <a href="/lop-5/" class="r-orange" data-route="lop-5" title="Học AI · AI từ bước 0">
+        <svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v15H6a2 2 0 0 0-2 2z"/><path d="M4 20a2 2 0 0 0 2 2h13v-4"/></svg><span class="rl">Học AI</span></a>
+      <a href="/model/" class="r-lime" data-route="model" title="Xếp hạng AI · bảng điểm model">
+        <svg viewBox="0 0 24 24"><path d="M7 3h10v6a5 5 0 0 1-10 0z"/><path d="M7 5H4.5v1.5A3.5 3.5 0 0 0 8 10M17 5h2.5v1.5A3.5 3.5 0 0 1 16 10"/><path d="M12 14v4M8 21h8M9.5 18h5"/></svg><span class="rl">Xếp hạng AI</span></a>
+      <a class="rail-help coin-link" href="/ho-tro/" data-route="ho-tro" title="Dịch vụ tích hợp AI">
+        <picture><source srcset="logo/icon-nguoi.png" media="(prefers-reduced-motion: reduce)"><img src="logo/icon-nguoi-lac.webp" alt=""></picture><span class="rl">Dịch vụ</span></a>
+    </nav>
+  </aside>
+
+  <!-- Cột giữa -->
+  <main class="main">
+    <a class="brand-bar" href="/" aria-label="Hello AI Vietnam · Trang chủ"><img src="logo/hello-ai/ngang_den.svg" alt="Hello AI Vietnam" width="838" height="252"></a>
+    <div id="app"><div class="ssr"><h1>Việc lặp lại, dạy một lần với Skills</h1><p>Bạn hiểu skill là gì, chọn được một việc lặp lại đáng biến thành skill và viết được bản mô tả các bước cho nó.</p><h2>Tờ quy trình dán cạnh quầy</h2>
+<p>Ở nhiều quán, cạnh quầy pha chế có một tờ giấy ép nhựa: các bước đóng ca. Kiểm két, lau máy, tắt đèn bảng hiệu, khóa tủ. Nhân viên nào đóng ca cũng làm đúng như nhau, chủ quán không phải dặn lại mỗi tối.</p>
+<p>Với ChatGPT thì sao? Việc quen nào bạn cũng đang phải dặn lại từ đầu.</p>
+<p><b>Skills.</b> Một skill là tờ quy trình như vậy, viết cho ChatGPT. Nó chỉ cho ChatGPT cách làm một việc cụ thể, để bạn định nghĩa cách làm một lần thay vì giải thích lại từ đầu mỗi lần. Skill có thể dùng lại và chia sẻ cho người khác.</p>
+<h2>Bên trong một skill có gì</h2>
+<p>Một skill thường gồm ba thứ:</p>
+<ul><li><b>Tên và mô tả ngắn.</b> Để ChatGPT biết lúc nào nên dùng skill này.</li><li><b>Các bước làm.</b> Viết tuần tự, rõ ràng.</li><li><b>Tài liệu đi kèm.</b> Mẫu có sẵn, ví dụ đã làm tốt.</li></ul>
+<p>Phần các bước nằm trong một tệp tên <b>SKILL.md.</b> Đây là một tệp chữ thuần, giống tờ hướng dẫn công việc. Nó ghi skill làm gì, cần đầu vào nào, làm theo bước nào, kết quả trình bày ra sao, và cần soát những gì trước khi coi là xong. Đuôi &quot;.md&quot; chỉ là một kiểu tệp chữ đơn giản, mở bằng trình soạn thảo nào cũng đọc được.</p>
+<h2>Từ ý tưởng đến skill dùng hằng ngày</h2>
+<p>Lấy ví dụ một trung tâm tiếng Anh cho thiếu nhi. Cuối mỗi tháng, cô quản lý viết nhận xét cho phụ huynh từng lớp. Việc này lặp lại, và cần giọng văn đồng đều.</p>
+<ol><li><b>Chọn việc.</b> Việc phải lặp lại và cần nhất quán. Xác định trước: đầu vào là gì (bảng điểm, ghi chú của giáo viên), kết quả là gì (thư nhận xét), điều gì cần giữ (không so sánh bé này với bé khác).</li><li><b>Viết hướng dẫn.</b> Mở một chat mới và nhờ ChatGPT dựng skill, kèm mô tả việc bạn muốn. Bạn cũng có thể soạn skill ở ngoài rồi tải lên.</li><li><b>Xem lại và cài.</b> ChatGPT đưa ra bản nháp. Đọc kỹ, chỉnh chỗ chưa đúng, rồi chọn Install để thêm skill vào không gian làm việc.</li><li><b>Dùng.</b> ChatGPT có thể tự áp dụng skill khi thấy phù hợp. Bạn cũng có thể gọi đích danh bằng cách gõ @ rồi tên skill.</li><li><b>Chia sẻ hoặc giữ riêng.</b> Nếu thiết lập của không gian làm việc cho phép, bạn chia sẻ skill cho đồng nghiệp. Chủ không gian làm việc quyết định ai được chia sẻ và cài skill.</li></ol>
+<h2>Skill, GPT và project khác nhau thế nào</h2>
+<p>Ba thứ này dễ lẫn. Mỗi thứ trả lời một câu hỏi riêng.</p>
+<table><tr><td>Tên</td><td>Trả lời câu hỏi</td><td>Ví dụ</td></tr><tr><td><b>Skill</b></td><td>Việc này làm theo cách nào?</td><td>Quy trình viết thư nhận xét cuối tháng</td></tr><tr><td><b>GPT</b> (bản ChatGPT tùy chỉnh)</td><td>Trợ lý này sinh ra để phục vụ mục tiêu gì?</td><td>Một trợ lý chuyên tư vấn chọn lớp cho phụ huynh</td></tr><tr><td><b>Project</b></td><td>Việc này cần tài liệu và bối cảnh nào?</td><td>Toàn bộ hồ sơ của khóa hè năm nay</td></tr></table>
+<p>Chúng dùng chung được với nhau: trong project khóa hè, bạn gọi skill viết thư nhận xét.</p>
+<h2>Việc nào đáng làm thành skill</h2>
+<p>Dấu hiệu nhận biết: bạn đã dán cùng một đoạn hướng dẫn dài vào chat từ ba lần trở lên. Vài ví dụ theo từng bộ phận:</p>
+<ul><li><b>Bán hàng.</b> Soạn báo giá theo đúng khuôn của công ty.</li><li><b>Chăm sóc khách.</b> Trả lời đánh giá một sao theo bốn bước cố định.</li><li><b>Kế toán.</b> Rà bảng chi tiêu tuần và đánh dấu khoản bất thường.</li><li><b>Nhân sự.</b> Viết tin tuyển dụng theo mẫu chung.</li></ul>
+<h2>Thử ngay</h2>
+<p>Dù bạn chưa dùng Skills, viết ra các bước của một việc lặp lại đã là nửa chặng đường. Gửi cho một chat AI bất kỳ:</p>
+<pre><code>Mình thường xuyên phải làm việc này: [mô tả việc lặp lại, ví dụ: trả lời đánh giá xấu trên Google Maps].
+Hãy phỏng vấn mình 4 câu ngắn để hiểu cách mình đang làm.
+Sau đó viết thành một tờ quy trình gồm: việc này để làm gì, cần đầu vào nào,
+các bước theo thứ tự, kết quả trình bày ra sao, và 3 điều cần soát trước khi xong.</code></pre>
+<p>Lưu tờ quy trình đó lại. Lần sau gặp việc này, dán nó vào đầu cuộc trò chuyện và xem kết quả có đều tay hơn không.</p><p><a href="/hoc/chatgpt/">← ChatGPT Academy</a></p></div></div>
+    <footer class="mg-foot">
+      <img src="logo/hello-ai/ngang_den.svg" alt="Hello AI Vietnam" width="838" height="252" loading="lazy">
+      <nav><a href="/tin/">Tin tức</a><a href="/kho/">Kho AI</a><a href="/bo-nang-cap/">Bộ nâng cấp</a><a href="/lop-5/">AI từ bước 0</a><a href="/model/">Xếp hạng AI</a><a href="/ho-tro/">Dịch vụ tích hợp AI</a></nav>
+      <p>© 2026 Billion Studio · <a href="llms.txt" target="_blank" rel="noopener">llms.txt</a></p>
+    </footer>
+  </main>
+
+</div>
+<!-- Kho tool: "thế giới" riêng, phóng ra khi bấm vào cổng Kho trên trang chủ -->
+<div class="kw o3" id="kho-world" hidden>
+  <div class="kw-shell">
+    <aside class="kw-side">
+      <div class="kw-brand"><img class="d" src="logo/hello-ai/bieu-tuong_den.svg" alt="" width="240" height="240"><b>Kho AI</b></div>
+      <nav class="kw-nav" id="kw-nav" aria-label="Các ngăn trong kho"></nav>
+      <a class="kw-exit" href="/" title="Thoát kho, về Hello AI (Esc)" aria-label="Thoát kho, về Hello AI">
+        <svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg><span>Về Hello AI</span></a>
+    </aside>
+    <main class="kw-main">
+      <div class="kw-top"><span class="kw-crumb">Hello AI <i>/</i> <b>Kho AI</b></span></div>
+      <div id="kho-app"></div>
+    </main>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+<script src="app.js?v=duong-dan-1"></script>
+</body>
+</html>

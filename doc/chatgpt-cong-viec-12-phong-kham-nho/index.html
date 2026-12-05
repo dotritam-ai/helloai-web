@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="vi" data-sb="3">
+<head>
+<!-- TỰ SINH bởi tools/tao-trang.py từ index.html. Đừng sửa tay: sửa index.html hoặc nội dung .md rồi chạy lại công cụ. -->
+<meta charset="utf-8">
+<!-- Mọi đường dẫn tương đối (logo/, docs/, *.md) tính từ gốc web, kể cả khi đang ở /tin/, /doc/... -->
+<base href="/">
+<script>document.documentElement.classList.add("js")</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ở phòng khám, AI lo giấy tờ, bác sĩ quyết định · Hello AI Vietnam</title>
+<meta name="description" content="Bạn biết những việc trong phòng khám mà ChatGPT có thể hỗ trợ, cách đặt yêu cầu cho rõ, và ranh giới không được vượt khi liên quan đến người bệnh.">
+<link rel="icon" href="logo/hello-ai/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="logo/hello-ai/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="logo/hello-ai/favicon-180.png">
+<link rel="canonical" href="https://helloaivn.com/doc/chatgpt-cong-viec-12-phong-kham-nho/">
+<meta name="theme-color" content="#C6F264">
+<meta name="robots" content="index, follow">
+<!-- Thẻ chia sẻ link (Zalo, Facebook, Messenger, X, LinkedIn). Ảnh: og-image.png 1200×630, tạo lại bằng tools/og/tao-anh.sh -->
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Hello AI Vietnam">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:url" content="https://helloaivn.com/doc/chatgpt-cong-viec-12-phong-kham-nho/">
+<meta property="og:title" content="Ở phòng khám, AI lo giấy tờ, bác sĩ quyết định · Hello AI Vietnam">
+<meta property="og:description" content="Bạn biết những việc trong phòng khám mà ChatGPT có thể hỗ trợ, cách đặt yêu cầu cho rõ, và ranh giới không được vượt khi liên quan đến người bệnh.">
+<meta property="og:image" content="https://helloaivn.com/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Hello AI Vietnam: Hãy học AI như một chủ doanh nghiệp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Ở phòng khám, AI lo giấy tờ, bác sĩ quyết định · Hello AI Vietnam">
+<meta name="twitter:description" content="Bạn biết những việc trong phòng khám mà ChatGPT có thể hỗ trợ, cách đặt yêu cầu cho rõ, và ranh giới không được vượt khi liên quan đến người bệnh.">
+<meta name="twitter:image" content="https://helloaivn.com/og-image.png">
+<link rel="manifest" href="site.webmanifest">
+<!--
+  ===== CHỖ DÁN MÃ XÁC MINH VÀ THỐNG KÊ (chưa có mã, nên đang để trống) =====
+  1) Google Search Console: chọn cách xác minh "Thẻ HTML", Google đưa một dòng dạng
+       <meta name="google-site-verification" content="MÃ-CỦA-BẠN">
+     Dán dòng đó ngay dưới ghi chú này.
+  2) Cloudflare Web Analytics (khuyên dùng: miễn phí, không cookie, không cần bảng hỏi đồng ý):
+     Cloudflare đưa một dòng <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "..."}'></script>
+     Dán dòng đó ngay dưới ghi chú này.
+  3) Hoặc Google Analytics 4: Google đưa một khối <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXX"></script><script>...</script>
+     Dán cả khối ngay dưới ghi chú này. Web đổi trang bằng đường dẫn thật (/tin/, /kho/...) không tải lại,
+     GA4 tự đếm nhờ "Lượt xem trang dựa trên sự kiện lịch sử trình duyệt" (bật sẵn trong Enhanced measurement).
+-->
+<!-- Google Search Console: đã xác minh bằng file google4502ceadc033dee6.html ở gốc web (đừng xoá file đó) -->
+<!-- Google Analytics 4 · tài sản "Hello AI Vietnam" · mã G-H70317CD9X (dán 05/12/2026) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-H70317CD9X"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-H70317CD9X');
+</script>
+<!-- ===== HẾT CHỖ DÁN MÃ ===== -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://helloaivn.com/#org",
+      "name": "Hello AI Vietnam",
+      "alternateName": "Billion Studio",
+      "url": "https://helloaivn.com/",
+      "logo": "https://helloaivn.com/logo/hello-ai/favicon-180.png",
+      "image": "https://helloaivn.com/og-image.png",
+      "description": "Hello AI Vietnam của Billion Studio: bộ đồ nghề AI và lộ trình tự học AI cho chủ doanh nghiệp Việt.",
+      "sameAs": []
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://helloaivn.com/#website",
+      "name": "Hello AI Vietnam",
+      "url": "https://helloaivn.com/",
+      "inLanguage": "vi-VN",
+      "description": "Hãy học AI như một chủ doanh nghiệp. Kho prompt, skill, repo, lộ trình tự học AI, xếp hạng model AI và tin tức AI.",
+      "publisher": { "@id": "https://helloaivn.com/#org" }
+    }
+  ]
+}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Be+Vietnam+Pro:wght@300;400;500;600;700&family=Noto+Serif:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=duong-dan-1">
+</head>
+<body>
+<div class="shell mag">
+  <!-- Thanh menu trên đầu trang (chốt 04/12/2026): logo bên trái, menu có chữ bên phải -->
+  <aside class="rail">
+    <a class="rail-logo" href="/" aria-label="Hello AI Vietnam"><img class="mark" src="logo/hello-ai/bieu-tuong_den.svg" alt="Hello AI Vietnam" width="240" height="240"><img class="word" src="logo/hello-ai/ngang_den.svg" alt="Hello AI Vietnam" width="838" height="252"></a>
+    <nav class="rail-nav">
+      <a href="/tin/" class="r-red has-dot" data-route="tin" title="Tin tức AI">
+        <svg viewBox="0 0 24 24"><path d="M4 5h13v14a2 2 0 0 0 2 2H6a2 2 0 0 1-2-2z"/><path d="M17 9h3v10a2 2 0 0 1-4 0M7.5 9h6M7.5 13h6M7.5 17h3.5"/></svg><span class="rl">Tin tức</span></a>
+      <a href="/kho/" class="r-blue" data-route="kho" title="Kho AI · prompt, skill, repo">
+        <svg viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg><span class="rl">Kho AI</span></a>
+      <a href="/lop-5/" class="r-orange" data-route="lop-5" title="Học AI · AI từ bước 0">
+        <svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v15H6a2 2 0 0 0-2 2z"/><path d="M4 20a2 2 0 0 0 2 2h13v-4"/></svg><span class="rl">Học AI</span></a>
+      <a href="/model/" class="r-lime" data-route="model" title="Xếp hạng AI · bảng điểm model">
+        <svg viewBox="0 0 24 24"><path d="M7 3h10v6a5 5 0 0 1-10 0z"/><path d="M7 5H4.5v1.5A3.5 3.5 0 0 0 8 10M17 5h2.5v1.5A3.5 3.5 0 0 1 16 10"/><path d="M12 14v4M8 21h8M9.5 18h5"/></svg><span class="rl">Xếp hạng AI</span></a>
+      <a class="rail-help coin-link" href="/ho-tro/" data-route="ho-tro" title="Dịch vụ tích hợp AI">
+        <picture><source srcset="logo/icon-nguoi.png" media="(prefers-reduced-motion: reduce)"><img src="logo/icon-nguoi-lac.webp" alt=""></picture><span class="rl">Dịch vụ</span></a>
+    </nav>
+  </aside>
+
+  <!-- Cột giữa -->
+  <main class="main">
+    <a class="brand-bar" href="/" aria-label="Hello AI Vietnam · Trang chủ"><img src="logo/hello-ai/ngang_den.svg" alt="Hello AI Vietnam" width="838" height="252"></a>
+    <div id="app"><div class="ssr"><h1>Ở phòng khám, AI lo giấy tờ, bác sĩ quyết định</h1><p>Bạn biết những việc trong phòng khám mà ChatGPT có thể hỗ trợ, cách đặt yêu cầu cho rõ, và ranh giới không được vượt khi liên quan đến người bệnh.</p><h2>Thời gian của bác sĩ đi đâu</h2>
+<p>Ở một phòng khám nha khoa ba ghế, bác sĩ cũng là chủ. Ngoài giờ khám, chị còn ghi hồ sơ, viết dặn dò sau nhổ răng, tra lại phác đồ (trình tự điều trị chuẩn cho một bệnh), và giải thích cho người nhà bệnh nhân.</p>
+<p>Tài liệu của OpenAI cho ngành y viết cho người hành nghề, không phải cho người bệnh tự chữa. Ý chính: AI giúp bớt thời gian tìm bằng chứng, đối chiếu hướng dẫn và ghi chép. Người khám và quyết định vẫn là bác sĩ.</p>
+<p><b>ChatGPT for Healthcare.</b> Một không gian làm việc riêng mà OpenAI giới thiệu cho cơ sở y tế, được thiết kế theo yêu cầu bảo mật dữ liệu y tế của Mỹ (gọi là HIPAA) và trả lời kèm trích dẫn từ nguồn y khoa. Bài này không bàn điều kiện sử dụng ở Việt Nam, vì trang gốc không nói.</p>
+<h2>Những chặng AI có thể hỗ trợ</h2>
+<p>Có ba nhóm việc, đi dọc theo một ca khám.</p>
+<p><b>Hỗ trợ suy nghĩ.</b> Gợi ý xét nghiệm nên cân nhắc, liệt kê các chẩn đoán có thể và điểm khác nhau giữa chúng, phác thảo kế hoạch điều trị để bác sĩ xem lại.</p>
+<p><b>Giấy tờ và giao tiếp.</b> Viết ghi chép ca khám theo mẫu hồ sơ, soạn lời dặn bệnh nhân bằng ngôn ngữ dễ hiểu, viết bản bàn giao khi chuyển bệnh nhân cho nơi khác.</p>
+<p><b>Tra cứu.</b> Đối chiếu một quyết định với bằng chứng và hướng dẫn chuyên môn, tìm lại tài liệu tham khảo, áp dụng quy trình nội bộ của chính phòng khám.</p>
+<h2>Đặt yêu cầu cho rõ</h2>
+<p>Một yêu cầu tốt trong ngành y cần bốn thứ:</p>
+<ul><li><b>Vai trò của bạn.</b> Bác sĩ răng hàm mặt, điều dưỡng, lễ tân.</li><li><b>Bối cảnh.</b> Phòng khám tư, khám ngoại trú, trang thiết bị có gì.</li><li><b>Thông tin ca bệnh ở mức cần thiết.</b> Tuổi, tình trạng, điều đang nghi ngờ.</li><li><b>Kết quả muốn nhận.</b> Danh sách xếp theo ưu tiên, ghi chép theo mẫu, hay tờ dặn dò.</li></ul>
+<p>Hai mẹo đáng dùng. Khi nhờ gợi ý xét nghiệm, hỏi thêm kết quả đó sẽ làm thay đổi cách xử trí ra sao. Khi viết cho bệnh nhân, nói rõ người đọc là ai, ví dụ người lớn tuổi, ít quen thuật ngữ, để lời văn vừa tầm.</p>
+<h2>Ranh giới không được vượt</h2>
+<p>Phần này là của riêng bài học này, vì trang gốc gần như không nhắc tới.</p>
+<ul><li><b>AI không khám bệnh.</b> Mọi gợi ý về chẩn đoán và điều trị phải được người có chứng chỉ hành nghề kiểm lại. Trách nhiệm chuyên môn không chuyển sang máy được.</li><li><b>Bảo vệ danh tính người bệnh.</b> Không dán họ tên, số điện thoại, số căn cước, ảnh chụp có mặt bệnh nhân vào ô chat. Mô tả ca bệnh không kèm thông tin nhận dạng.</li><li><b>Kiểm nguồn.</b> Câu trả lời có trích dẫn vẫn phải mở nguồn ra xem. Hướng dẫn nước ngoài chưa chắc khớp với quy định và thuốc đang lưu hành ở Việt Nam.</li><li><b>Tờ dặn dò phải được đọc lại.</b> Liều thuốc, thời gian kiêng, dấu hiệu cần quay lại khám: sai một chữ là có hậu quả.</li></ul>
+<h2>Thử ngay</h2>
+<p>Chọn một thủ thuật phòng khám bạn làm thường xuyên. Nhờ AI viết tờ dặn dò, rồi tự soát từng dòng trước khi in.</p>
+<pre><code>Mình là [vai trò] tại một [loại phòng khám].
+Hãy viết tờ dặn dò sau [tên thủ thuật] cho bệnh nhân là [mô tả người đọc, ví dụ người lớn tuổi].
+Yêu cầu: tối đa 150 chữ, câu ngắn, không dùng thuật ngữ, chia thành &quot;Nên làm&quot;, &quot;Tránh làm&quot;, &quot;Khi nào cần gọi phòng khám&quot;.
+Không ghi tên thuốc hay liều lượng. Để trống chỗ đó cho bác sĩ điền.
+Đánh dấu những câu bạn không chắc để mình kiểm lại.</code></pre><p><a href="/hoc/chatgpt/">← ChatGPT Academy</a></p></div></div>
+    <footer class="mg-foot">
+      <img src="logo/hello-ai/ngang_den.svg" alt="Hello AI Vietnam" width="838" height="252" loading="lazy">
+      <nav><a href="/tin/">Tin tức</a><a href="/kho/">Kho AI</a><a href="/bo-nang-cap/">Bộ nâng cấp</a><a href="/lop-5/">AI từ bước 0</a><a href="/model/">Xếp hạng AI</a><a href="/ho-tro/">Dịch vụ tích hợp AI</a></nav>
+      <p>© 2026 Billion Studio · <a href="llms.txt" target="_blank" rel="noopener">llms.txt</a></p>
+    </footer>
+  </main>
+
+</div>
+<!-- Kho tool: "thế giới" riêng, phóng ra khi bấm vào cổng Kho trên trang chủ -->
+<div class="kw o3" id="kho-world" hidden>
+  <div class="kw-shell">
+    <aside class="kw-side">
+      <div class="kw-brand"><img class="d" src="logo/hello-ai/bieu-tuong_den.svg" alt="" width="240" height="240"><b>Kho AI</b></div>
+      <nav class="kw-nav" id="kw-nav" aria-label="Các ngăn trong kho"></nav>
+      <a class="kw-exit" href="/" title="Thoát kho, về Hello AI (Esc)" aria-label="Thoát kho, về Hello AI">
+        <svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg><span>Về Hello AI</span></a>
+    </aside>
+    <main class="kw-main">
+      <div class="kw-top"><span class="kw-crumb">Hello AI <i>/</i> <b>Kho AI</b></span></div>
+      <div id="kho-app"></div>
+    </main>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+<script src="app.js?v=duong-dan-1"></script>
+</body>
+</html>
