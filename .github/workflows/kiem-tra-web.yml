@@ -35,15 +35,8 @@ jobs:
             echo "::error::LỖI  $url trả về '$code' hoặc thiếu nội dung '$can'"
             loi=1
           }
-          # HTTPS: chỉ bắt buộc khi GitHub Pages đã cấp chứng chỉ cho tên miền.
-          if curl -sS -o /dev/null --max-time 20 https://helloaivn.com/ 2>/dev/null; then
-            kiem "https://helloaivn.com/" "Hello AI Vietnam"
-            kiem "https://helloaivn.com/model-ai.md" "Artificial Analysis"
-            kiem "https://helloaivn.com/docs/index.json" '"id"'
-          else
-            echo "::warning::HTTPS của helloaivn.com chưa dùng được (chứng chỉ chưa cấp?). Kiểm tra bằng http."
-            kiem "http://helloaivn.com/" "Hello AI Vietnam"
-            kiem "http://helloaivn.com/model-ai.md" "Artificial Analysis"
-            kiem "http://helloaivn.com/docs/index.json" '"id"'
-          fi
+          # HTTPS bắt buộc: chứng chỉ hết hạn hoặc lỗi cũng tính là web sập.
+          kiem "https://helloaivn.com/" "Hello AI Vietnam"
+          kiem "https://helloaivn.com/model-ai.md" "Artificial Analysis"
+          kiem "https://helloaivn.com/docs/index.json" '"id"'
           exit $loi
