@@ -1,0 +1,6 @@
+# Hello AI Vietnam · helloaivn.com
+# Cho phép mọi công cụ tìm kiếm và trợ lý AI đọc web.
+User-agent: *
+Allow: /
+
+Sitemap: https://helloaivn.com/sitemap.xml

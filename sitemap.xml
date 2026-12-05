@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Web dùng đường dẫn có dấu # (#/tin, #/kho, #/lop-5...). Google coi mọi đường dẫn có # là cùng một trang,
+  nên sitemap chỉ ghi trang gốc. Các trang con chưa có đường dẫn riêng.
+  Khi đổi sang đường dẫn thật (/tin, /kho...) thì thêm từng trang vào đây.
+-->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://helloaivn.com/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>1.0</priority>
+  </url>
+</urlset>
