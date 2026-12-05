@@ -81,7 +81,8 @@
       "logo": "https://helloaivn.com/logo/hello-ai/favicon-180.png",
       "image": "https://helloaivn.com/og-image.png",
       "description": "Hello AI Vietnam của Billion Studio: bộ đồ nghề AI và lộ trình tự học AI cho chủ doanh nghiệp Việt.",
-      "sameAs": []
+      "sameAs": [],
+      "contactPoint": { "@type": "ContactPoint", "contactType": "sales", "email": "business@helloaivn.com", "availableLanguage": ["vi"] }
     },
     {
       "@type": "WebSite",
@@ -120,7 +121,7 @@
     document.head.appendChild(l);
   })();
 </script>
-<link rel="stylesheet" href="style.css?v=than-thien-8">
+<link rel="stylesheet" href="style.css?v=than-thien-9">
 <!-- Ba tệp dữ liệu app.js luôn lấy đầu tiên trên mọi trang: tải song song với app.js, không chờ app.js chạy xong mới xin.
      (crossorigin là bắt buộc để fetch() trong app.js dùng lại đúng bản đã tải, không tải hai lần.) -->
 <link rel="preload" href="docs/index.json" as="fetch" crossorigin>
@@ -167,6 +168,12 @@ chừa khoảng trống bên phải để đặt chữ.</code></pre>
 <ul><li>Chữ trên ảnh <b>tối đa 4 chữ</b>, to, đọc được trên điện thoại</li><li>Có <b>một khuôn mặt</b> với cảm xúc rõ</li><li>Màu chữ và màu nền <b>khác hẳn nhau</b></li><li>Làm 2 bản, sau 2 ngày xem bản nào được bấm nhiều hơn</li></ul>
 <blockquote>AI vẽ đẹp nhưng chưa chắc đúng chữ tiếng Việt. Thường nên nhờ AI vẽ hình, còn chữ thì tự thêm bằng Canva hoặc CapCut.</blockquote><p><a href="/hoc/buoc-0/">← AI từ bước 0</a></p></div></div>
     <footer class="mg-foot">
+      <!-- Liên hệ phòng kinh doanh (05/12/2026). Đổi địa chỉ thư thì sửa cả JSON-LD "contactPoint" phía trên. -->
+      <div class="foot-biz">
+        <div><span class="foot-biz-k">Hợp tác kinh doanh</span>
+          <p class="foot-biz-t">Muốn hợp tác hoặc làm dự án AI cùng Hello AI Vietnam? Gửi thư cho phòng kinh doanh của Billion Studio.</p></div>
+        <a class="foot-biz-mail" href="mailto:business@helloaivn.com"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg>business@helloaivn.com</a>
+      </div>
       <img src="logo/hello-ai/ngang_den.svg" alt="Hello AI Vietnam" width="838" height="252" loading="lazy">
       <nav><a href="/tin/">Tin tức</a><a href="/kho/">Kho AI</a><a href="/bo-nang-cap/">Bộ nâng cấp</a><a href="/lop-5/">AI từ bước 0</a><a href="/model/">Xếp hạng AI</a><a href="/ho-tro/">Dịch vụ tích hợp AI</a><a href="/chinh-sach-bao-mat/">Chính sách bảo mật</a></nav>
       <p>© 2026 Billion Studio · <a href="llms.txt" target="_blank" rel="noopener">llms.txt</a></p>
@@ -190,6 +197,6 @@ chừa khoảng trống bên phải để đặt chữ.</code></pre>
   </div>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="app.js?v=than-thien-8"></script>
+<script src="app.js?v=than-thien-9"></script>
 </body>
 </html>

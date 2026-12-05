@@ -1954,3 +1954,19 @@ html.lg-open { overflow:hidden; }
 .sv2 .sv-hero .xp-hr { gap:12px; }
 @media (max-width:760px) { .sv2 .xp-cta { font-size:14.5px; padding-left:16px; padding-right:16px; } }
 @media (min-width:761px) { .sv2 .sv-hero .xp-hr { align-items:stretch; } .sv2 .sv-hero .xp-cta { justify-content:center; } }
+
+/* ===== CHÂN TRANG · liên hệ phòng kinh doanh (05/12/2026) =====
+   Một dải riêng trên hàng logo + menu chân trang: nhãn nhỏ, một câu, nút thư nền đen chữ xanh chanh (cùng kiểu mục đang mở trên menu). */
+.mg-foot .foot-biz { flex:1 1 100%; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:16px 32px; margin:0 0 14px; padding:24px 28px; border-radius:24px; background:var(--side); }
+.foot-biz-k { display:block; margin-bottom:4px; font-size:12px; font-weight:600; letter-spacing:.07em; text-transform:uppercase; color:#3b7f20; }
+.mg-foot .foot-biz-t { margin:0; max-width:36em; font-size:16px; line-height:1.5; font-weight:500; color:var(--ink); }
+.foot-biz-mail { display:inline-flex; align-items:center; gap:10px; min-height:48px; padding:0 22px; border-radius:999px; background:#0b0c09; color:var(--lime); font-size:15px; font-weight:600; letter-spacing:-.005em; white-space:nowrap; transition:transform .2s, box-shadow .2s; }
+.foot-biz-mail svg { width:20px; height:20px; fill:none; stroke:currentColor; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round; }
+.foot-biz-mail:hover { transform:translateY(-2px); box-shadow:var(--gneon); color:var(--lime); }
+.foot-biz-mail:focus-visible { outline:2px solid #0b0c09; outline-offset:3px; }
+@media (max-width:760px) {
+  .mg-foot .foot-biz { padding:22px 20px; border-radius:20px; }
+  .foot-biz-mail { width:100%; justify-content:center; min-height:52px; }
+  .mg-foot .foot-biz-t { font-size:15px; }
+}
+@media (prefers-reduced-motion: reduce) { .foot-biz-mail { transition:none; } }

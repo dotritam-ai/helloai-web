@@ -81,7 +81,8 @@
       "logo": "https://helloaivn.com/logo/hello-ai/favicon-180.png",
       "image": "https://helloaivn.com/og-image.png",
       "description": "Hello AI Vietnam của Billion Studio: bộ đồ nghề AI và lộ trình tự học AI cho chủ doanh nghiệp Việt.",
-      "sameAs": []
+      "sameAs": [],
+      "contactPoint": { "@type": "ContactPoint", "contactType": "sales", "email": "business@helloaivn.com", "availableLanguage": ["vi"] }
     },
     {
       "@type": "WebSite",
@@ -120,7 +121,7 @@
     document.head.appendChild(l);
   })();
 </script>
-<link rel="stylesheet" href="style.css?v=than-thien-8">
+<link rel="stylesheet" href="style.css?v=than-thien-9">
 <!-- Ba tệp dữ liệu app.js luôn lấy đầu tiên trên mọi trang: tải song song với app.js, không chờ app.js chạy xong mới xin.
      (crossorigin là bắt buộc để fetch() trong app.js dùng lại đúng bản đã tải, không tải hai lần.) -->
 <link rel="preload" href="docs/index.json" as="fetch" crossorigin>
@@ -152,6 +153,12 @@
     <a class="brand-bar" href="/" aria-label="Hello AI Vietnam · Trang chủ"><img src="logo/hello-ai/ngang_den.svg" alt="Hello AI Vietnam" width="838" height="252"></a>
     <div id="app"><div class="ssr"><h1>Tin tức AI</h1><ul><li><b>Computex: hội chợ máy tính lớn nhất châu Á ở Đài Bắc</b> (Tháng 6). Mỗi năm, các hãng chip và máy tính đổ về Đài Loan. Jensen Huang, CEO của NVIDIA, thường lên sân khấu giới thiệu chip AI mới. Hiểu nhanh: Chip AI mạnh hơn và rẻ hơn thì các app AI bạn dùng hằng ngày cũng chạy nhanh hơn, rẻ hơn.</li><li><b>CES ở Las Vegas: nơi khoe đồ công nghệ mới đầu năm</b> (Tháng 1). Hàng nghìn hãng mang TV, xe điện, robot và thiết bị có AI tới trưng bày. Đây là nơi xem trước công nghệ của cả năm. Hiểu nhanh: Nhiều đồ trong nhà như TV, tủ lạnh, xe hơi sẽ có sẵn AI. Bạn sẽ ra lệnh bằng giọng nói thay vì bấm nút.</li><li><b>Sundar Pichai: CEO dẫn dắt Google bước vào thời AI</b> (Nhân vật). Ông lãnh đạo Google từ năm 2015. Dưới thời ông, Google ra mắt trợ lý AI Gemini và đưa AI vào Tìm kiếm, Gmail, YouTube. Hiểu nhanh: Nếu bạn dùng Gmail, Google Drive hay YouTube thì bạn đã có thể thử AI miễn phí ngay hôm nay.</li><li><b>Sam Altman: người đứng sau ChatGPT</b> (Nhân vật). Ông là CEO của OpenAI, công ty ra mắt ChatGPT cuối năm 2022 và làm cả thế giới bắt đầu nói chuyện với AI. Hiểu nhanh: ChatGPT là cách dễ nhất để bắt đầu với AI: mở web, gõ câu hỏi như nhắn tin, không cần cài gì.</li><li><b>WWDC: hội nghị lập trình viên hằng năm của Apple</b> (Tháng 6). Apple công bố phiên bản mới của iPhone, iPad và Mac. Những tính năng AI mới thường được giới thiệu ở đây. Hiểu nhanh: Người dùng iPhone sẽ có thêm tính năng AI qua các bản cập nhật, chỉ cần cập nhật máy là dùng được.</li><li><b>Web Summit ở Lisbon: hội nghị công nghệ lớn của châu Âu</b> (Tháng 11). Hàng chục nghìn người khởi nghiệp, nhà đầu tư và nhà báo gặp nhau để bàn về AI và công nghệ mới. Hiểu nhanh: Các startup AI mọc lên rất nhanh. Rất nhiều công cụ miễn phí đáng thử ra đời từ những hội nghị như thế này.</li></ul></div></div>
     <footer class="mg-foot">
+      <!-- Liên hệ phòng kinh doanh (05/12/2026). Đổi địa chỉ thư thì sửa cả JSON-LD "contactPoint" phía trên. -->
+      <div class="foot-biz">
+        <div><span class="foot-biz-k">Hợp tác kinh doanh</span>
+          <p class="foot-biz-t">Muốn hợp tác hoặc làm dự án AI cùng Hello AI Vietnam? Gửi thư cho phòng kinh doanh của Billion Studio.</p></div>
+        <a class="foot-biz-mail" href="mailto:business@helloaivn.com"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg>business@helloaivn.com</a>
+      </div>
       <img src="logo/hello-ai/ngang_den.svg" alt="Hello AI Vietnam" width="838" height="252" loading="lazy">
       <nav><a href="/tin/">Tin tức</a><a href="/kho/">Kho AI</a><a href="/bo-nang-cap/">Bộ nâng cấp</a><a href="/lop-5/">AI từ bước 0</a><a href="/model/">Xếp hạng AI</a><a href="/ho-tro/">Dịch vụ tích hợp AI</a><a href="/chinh-sach-bao-mat/">Chính sách bảo mật</a></nav>
       <p>© 2026 Billion Studio · <a href="llms.txt" target="_blank" rel="noopener">llms.txt</a></p>
@@ -175,6 +182,6 @@
   </div>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="app.js?v=than-thien-8"></script>
+<script src="app.js?v=than-thien-9"></script>
 </body>
 </html>
