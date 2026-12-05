@@ -1970,3 +1970,7 @@ html.lg-open { overflow:hidden; }
   .mg-foot .foot-biz-t { font-size:15px; }
 }
 @media (prefers-reduced-motion: reduce) { .foot-biz-mail { transition:none; } }
+/* chân trang: dải liên hệ rút gọn còn một dòng "Hợp tác kinh doanh liên hệ: <thư>" (05/12/2026) */
+.mg-foot .foot-biz { justify-content:flex-start; gap:12px 18px; padding:16px 18px 16px 24px; }
+.mg-foot .foot-biz-t { font-size:16px; font-weight:600; }
+@media (max-width:760px) { .mg-foot .foot-biz { padding:18px 18px 18px; } }
