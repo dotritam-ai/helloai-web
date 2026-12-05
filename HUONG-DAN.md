@@ -107,3 +107,30 @@ python3 tools/tao-trang.py
 ```
 
 Quên chạy cũng không sao: khi đẩy lên GitHub, lịch "Sinh trang tĩnh" tự chạy hai lệnh này. Đừng sửa tay các file trong thư mục `tin/`, `doc/`, `hoc/`, `kho/<ngăn>/`... (có dòng ghi "TỰ SINH").
+
+## Đăng nhập để học (05/12/2026)
+
+Bấm vào một lộ trình hay một bài học trong Học AI mà chưa đăng nhập thì web hiện hộp "Vào học miễn phí" với hai cách:
+
+- **Tiếp tục với Google**: tiến độ học lưu trên tài khoản, mở máy nào cũng học tiếp được.
+- **Chọn một con vật** (ví dụ "Tê giác #4821"): không cần tài khoản, hồ sơ chỉ nằm trên máy đó. **30 ngày không vào học thì hồ sơ và tiến độ tự xoá.** Người học có thể bấm "Lưu lên Google" để chuyển sang tài khoản Google mà không mất bài đã học.
+
+Trang chủ, trang Học AI (`/lop-5/`), Tin tức, Kho AI, Xếp hạng AI vẫn xem tự do. Google vẫn đọc được bài học (phần chữ có sẵn trong file sinh tĩnh).
+
+Mở web trong Zalo hay Facebook thì Google không cho đăng nhập. Hộp đăng nhập tự nhận ra và chỉ người xem bấm ⋯ → "Mở bằng trình duyệt", hoặc chọn con vật.
+
+### Bật nút Google (làm một lần, khoảng 10 phút, miễn phí)
+
+Chưa làm bước này thì nút Google báo "sắp có", cách chọn con vật vẫn dùng được.
+
+1. Vào https://console.firebase.google.com bằng tài khoản Google của Billion Studio, bấm **Tạo dự án** (Create a project), đặt tên ví dụ `helloai-web`. Có thể tắt Google Analytics cho dự án này (web đã có GA4 riêng). Gói mặc định Spark miễn phí, không cần thẻ.
+2. Trong dự án: **Build → Authentication → Get started → Sign-in method → Google → Enable**, chọn email hỗ trợ, bấm Save.
+3. Vẫn trong Authentication: **Settings → Authorized domains → Add domain**, thêm `helloaivn.com` (localhost có sẵn để thử trên máy).
+4. **Build → Firestore Database → Create database**, chọn vùng `asia-southeast1` (Singapore), chế độ **production**. Sang tab **Rules**, xoá hết rồi dán nội dung file `firebase/firestore.rules`, bấm **Publish**.
+5. **Project settings** (bánh răng) → **Your apps** → bấm biểu tượng `</>` (Web), đặt tên `helloai-web`, không cần Hosting. Firebase hiện một đoạn `const firebaseConfig = { apiKey: ..., authDomain: ..., projectId: ..., ... }`.
+6. Mở `app.js`, tìm dòng `const FIREBASE = null;`, thay `null` bằng phần trong ngoặc nhọn, ví dụ:
+   `const FIREBASE = { apiKey: "AIza...", authDomain: "helloai-web.firebaseapp.com", projectId: "helloai-web", appId: "1:...:web:..." };`
+   Đoạn cấu hình này không phải mật khẩu, để công khai trong web là bình thường; dữ liệu được bảo vệ bằng luật ở bước 4.
+7. Tăng số `?v=` của `app.js` trong `index.html`, commit, đẩy lên.
+
+Xem ai đã đăng nhập: Firebase → Authentication → Users. Tiến độ: Firestore → bảng `hoc` (mỗi người một dòng, chỉ có danh sách bài đã học). Số người chọn Google hay con vật: GA4, sự kiện `dang_nhap` (tham số `cach`).
