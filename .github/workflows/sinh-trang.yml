@@ -1,0 +1,45 @@
+# Sinh lại file HTML cho từng trang con (/tin/, /kho/, /doc/<id>/...) và sitemap.xml.
+# Chạy khi đẩy nội dung mới lên main, và mỗi sáng sau khi Xếp hạng AI tự cập nhật số liệu.
+name: Sinh trang tĩnh
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "index.html"
+      - "docs/**"
+      - "kho/*.md"
+      - "*.md"
+      - "hoc-ai.json"
+      - "tools/tao-trang.py"
+      - "tools/cap-nhat-muc-luc.py"
+  schedule:
+    - cron: "30 1 * * *"   # 8h30 sáng giờ Việt Nam
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sinh-trang
+  cancel-in-progress: false
+
+jobs:
+  sinh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Cập nhật mục lục và sinh trang
+        run: |
+          python3 tools/cap-nhat-muc-luc.py
+          python3 tools/tao-trang.py
+      - name: Lưu lại nếu có thay đổi
+        run: |
+          git add -A docs/index.json llms.txt sitemap.xml tin kho bo-nang-cap lop-5 hoc model ho-tro doc
+          if git diff --cached --quiet; then echo "Không có gì mới."; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Tự sinh lại trang tĩnh"
+          git pull --rebase
+          git push

@@ -94,3 +94,16 @@ Gói miễn phí không có "thời gian mỗi việc" và "ngữ cảnh"; Arena
 - **Sitemap**: `sitemap.xml` chỉ có trang chủ, vì các trang con dùng đường dẫn có dấu `#` mà Google coi là cùng một trang. Gửi `https://helloaivn.com/sitemap.xml` trong Search Console.
 - **Trang lỗi**: `404.html` hiện khi ai đó gõ sai đường dẫn.
 - **Theo dõi web sập**: lịch GitHub "Kiểm tra web còn chạy" (`.github/workflows/kiem-tra-web.yml`) mở thử web mỗi 30 phút. Web lỗi thì GitHub gửi email cho chủ kho. Xem kết quả ở tab Actions của kho.
+
+## Đường dẫn thật cho từng trang (05/12/2026)
+
+Mỗi trang có địa chỉ riêng: `helloaivn.com/tin/`, `/kho/`, `/lop-5/`, `/hoc/claude/`, `/model/`, `/ho-tro/`, mỗi bài là `/doc/<tên-file>/`. Link cũ có dấu `#` (ví dụ `helloaivn.com/#/tin`) vẫn mở được và tự chuyển sang địa chỉ mới.
+
+Mỗi địa chỉ có một file `index.html` sinh sẵn (để Google đọc được). Sau khi thêm hay sửa bài, sửa `index.html` hay `hoc-ai.json`, chạy:
+
+```
+python3 tools/cap-nhat-muc-luc.py
+python3 tools/tao-trang.py
+```
+
+Quên chạy cũng không sao: khi đẩy lên GitHub, lịch "Sinh trang tĩnh" tự chạy hai lệnh này. Đừng sửa tay các file trong thư mục `tin/`, `doc/`, `hoc/`, `kho/<ngăn>/`... (có dòng ghi "TỰ SINH").
