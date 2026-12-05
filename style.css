@@ -1850,3 +1850,100 @@ html.lg-open { overflow:hidden; }
 /* Chuẩn thân thiện cho phần đăng nhập để học (05/12/2026): chữ nhỏ nhất 12px, nút trên điện thoại cao 44px */
 .hs-t small { font-size:12px; }
 @media (max-width: 760px) { .hs-chip button, .lg-x { min-height:44px; min-width:44px; } }
+
+/* ===== TRAU CHUỐT ĐIỆN THOẠI (05/12/2026, theo góp ý chủ web): thanh menu nổi, chữ trên nút, ô chọn =====
+   1) Thanh menu khi cuộn: trước là nền cùng màu trang nên hai đầu bo tròn "lẫn" vào trang. Nay là một thanh kính trắng nổi hẳn lên
+      (viền mảnh + bóng đổ), bo góc 20px thay vì viên thuốc, nên hai đầu gọn và tách khỏi nội dung phía dưới.
+   2) Chữ menu 12px đều nhau, mỗi mục có khoảng thở; màn dưới 420px logo thu về biểu tượng để nhường chỗ cho chữ.
+   3) Chữ trên nút dùng cùng phông Montserrat với cả trang (trước là Be Vietnam Pro nên lệch tông).
+   4) Ô chọn: bo mềm, viền mảnh; khi chọn là ô đen dấu tích xanh chanh (cùng ngôn ngữ với mục đang mở trên menu). */
+[data-theme="hello-ai"] .btn, [data-theme="hello-ai"] .os button, [data-theme="hello-ai"] .act { font-family:"Montserrat", "Be Vietnam Pro", system-ui, sans-serif; letter-spacing:-.005em; }
+[data-theme="hello-ai"] .btn { font-size:14px; padding:11px 20px; }
+[data-theme="hello-ai"] .btn.sm { font-size:13px; padding:8px 14px; }
+
+[data-theme="hello-ai"] .row input[type="checkbox"] { border-radius:14px; transition:transform .12s ease;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22'%3E%3Crect x='1' y='1' width='20' height='20' rx='6.5' fill='%23fff' stroke='%23B9C2AA' stroke-width='1.5'/%3E%3C/svg%3E") center / 22px 22px no-repeat; }
+[data-theme="hello-ai"] .row:hover input[type="checkbox"]:not(:checked) { background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22'%3E%3Crect x='1' y='1' width='20' height='20' rx='6.5' fill='%23fff' stroke='%230B0C09' stroke-width='1.5'/%3E%3C/svg%3E"); }
+[data-theme="hello-ai"] .row input[type="checkbox"]:checked { background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22'%3E%3Crect width='22' height='22' rx='7' fill='%230B0C09'/%3E%3Cpath d='M6.4 11.5l3.1 3.1 6.2-6.9' fill='none' stroke='%23C6F264' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
+[data-theme="hello-ai"] .row input[type="checkbox"]:active { transform:scale(.9); }
+[data-theme="hello-ai"] .row { gap:14px; }
+
+@media (max-width:760px) {
+  [data-sb] .rail { top:8px; padding:5px 6px 5px 14px; border-radius:20px; align-items:center;
+    background:rgba(255,255,255,.86) !important; -webkit-backdrop-filter:saturate(1.6) blur(18px); backdrop-filter:saturate(1.6) blur(18px);
+    box-shadow:0 0 0 1px rgba(11,12,9,.06), 0 10px 28px -6px rgba(20,32,8,.18), 0 2px 6px rgba(20,32,8,.06); }
+  [data-sb] .rail-nav { gap:2px; }
+  [data-sb] .rail-nav a { min-width:48px; padding:7px 6px 6px; gap:4px; border-radius:14px; }
+  [data-sb] .rail-nav a svg, [data-sb] .rail-nav a img { width:22px; height:22px; }
+  [data-sb] .rl { font-size:12px; font-weight:600; letter-spacing:-.01em; line-height:1.15; }
+  [data-sb] .rail-nav a.has-dot::after { top:5px; right:calc(50% - 16px); }
+  [data-sb] .rail-logo .word { height:22px; margin-left:0; }
+}
+/* dưới 420px: logo chỉ còn biểu tượng, để 5 tên mục giữ được 12px và có khoảng thở */
+@media (max-width:419px) {
+  [data-sb] .rail { padding-left:10px; }
+  [data-sb] .rail-logo .word { display:none; }
+  [data-sb] .rail-logo .mark { display:block; width:32px; height:32px; }
+  [data-sb] .rail-nav { gap:clamp(0px, calc((100vw - 372px) / 4), 4px); }
+  [data-sb] .rail-nav a { padding:7px clamp(3px, calc((100vw - 330px) / 10), 6px) 6px; }
+}
+@media (max-width:359px) { [data-sb] .rl { font-size:11px; } [data-sb] .rail-nav a { min-width:44px; padding:7px 2px 6px; } }
+
+/* ===== DỊCH VỤ TÍCH HỢP AI · thiết kế lại cho đồng bộ với Học AI (05/12/2026) =====
+   Khối đầu dùng lại .xp-hero (nền đen ánh xanh, chữ đậm chuyển sắc, nút phát sáng). Tiêu đề mục như tiêu đề "Chặng".
+   Thẻ dịch vụ: nền sương, số lớn, rê chuột có viền neon. Cách làm việc: con đường 3 bước có vệt sáng. Liên hệ: khối xanh đen viền neon. */
+.sv2 .sv-hero { margin-bottom:8px; }
+.sv2 .sv-hero h1 { font-size:clamp(32px, 4.6vw, 62px); line-height:1.05; letter-spacing:-.04em; }
+.sv2 .sv-hero h1 b { display:block; }
+.sv2 .sv-hero .xp-hr { align-items:flex-start; }
+.sv2 .sv-hero .xp-logo img { width:64%; height:64%; }
+.sv-sec { margin:44px 0 0; }
+.sv-h { margin:0 0 20px; padding-bottom:12px; border-bottom:1px solid rgba(0,0,0,.08); font-size:clamp(24px, 2.6vw, 30px); line-height:1.15; font-weight:700; letter-spacing:-.03em; }
+.sv-grid { display:grid; grid-template-columns:repeat(6, minmax(0,1fr)); gap:14px; }
+.sv-card { grid-column:span 2; position:relative; overflow:hidden; display:flex; flex-direction:column; gap:8px; min-height:210px; padding:24px 24px 22px; border-radius:26px; background:var(--side); transition:transform .2s, box-shadow .2s, background .2s; }
+.sv-card:nth-child(-n+2) { grid-column:span 3; }
+.sv-card:hover { transform:translateY(-3px); background:#fff; box-shadow:var(--gneon); }
+.sv-ic { display:grid; place-items:center; width:52px; height:52px; border-radius:16px; background:#fff; box-shadow:0 2px 10px rgba(20,32,8,.08); margin-bottom:auto; }
+.sv-ic svg { width:24px; height:24px; fill:none; stroke:var(--g4); stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round; }
+.sv-card:hover .sv-ic { background:#0b0c09; } .sv-card:hover .sv-ic svg { stroke:var(--g1); }
+.sv-no { position:absolute; top:14px; right:22px; font-size:56px; line-height:1; font-weight:700; letter-spacing:-.05em; background:linear-gradient(160deg, var(--g2), var(--g3)); -webkit-background-clip:text; background-clip:text; color:transparent; opacity:.34; transition:opacity .2s; }
+.sv-card:hover .sv-no { opacity:1; }
+.sv-card h3 { margin:18px 0 0; font-size:22px; line-height:1.2; font-weight:700; letter-spacing:-.03em; }
+.sv-card p { margin:0; font-size:15px; line-height:1.55; color:var(--muted); }
+.sv-who { display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:14px; }
+.sv-w { display:grid; grid-template-columns:48px 1fr; column-gap:14px; row-gap:2px; align-items:center; padding:18px 20px; border-radius:22px; background:#fff; box-shadow:inset 0 0 0 1px rgba(11,12,9,.09); font-size:14.5px; line-height:1.5; color:var(--muted); }
+.sv-wic { grid-row:span 2; display:grid; place-items:center; width:48px; height:48px; border-radius:50%; background:var(--lime); }
+.sv-wic svg { width:22px; height:22px; fill:none; stroke:#0b0c09; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round; }
+.sv-w b { align-self:end; font-size:17px; font-weight:700; letter-spacing:-.02em; color:var(--ink); }
+.sv-w > span:last-child { align-self:start; }
+/* con đường 3 bước: vệt sáng chạy ngang qua các chấm số */
+.sv-road { list-style:none; margin:0; padding:0; position:relative; display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:28px; }
+.sv-road::before { content:""; position:absolute; left:22px; right:12%; top:20px; height:5px; border-radius:5px; background:linear-gradient(90deg, var(--g1) 0, var(--g2) 30%, var(--g3) 62%, #cfd6c2 88%, transparent); box-shadow:0 0 18px rgba(139,209,60,.55); }
+.sv-road li { position:relative; display:flex; flex-direction:column; gap:6px; }
+.sv-dot { position:relative; display:grid; place-items:center; width:46px; height:46px; margin-bottom:10px; border-radius:50%; background:#fff; border:2px solid var(--g3); font-size:17px; font-weight:700; color:var(--g4); }
+.sv-road .now .sv-dot { background:#0b0c09; border-color:#0b0c09; color:var(--g1); box-shadow:0 0 0 3px var(--g1), 0 0 24px rgba(198,242,100,.9); }
+.sv-road small { font-size:12px; font-weight:600; letter-spacing:.07em; text-transform:uppercase; color:#3b7f20; }
+.sv-road b { font-size:17px; line-height:1.4; font-weight:600; letter-spacing:-.01em; max-width:20em; }
+/* khối liên hệ cuối trang */
+.sv-end { margin:52px 0 0; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:22px 40px; padding:38px 44px; border-radius:28px; background:var(--gdark); color:#fff; box-shadow:var(--gneon); }
+.sv-end h2 { margin:0 0 6px; font-size:clamp(26px, 3vw, 36px); line-height:1.1; font-weight:700; letter-spacing:-.03em; background:linear-gradient(100deg, #fff 0%, #e6f9bf 60%, var(--g1) 100%); -webkit-background-clip:text; background-clip:text; color:transparent; }
+.sv-end p { margin:0; max-width:34em; font-size:16px; line-height:1.55; color:rgba(255,255,255,.74); }
+.sv-end-go { display:flex; flex-wrap:wrap; gap:10px; }
+@media (max-width:900px) {
+  .sv-grid { grid-template-columns:repeat(2, minmax(0,1fr)); } .sv-card, .sv-card:nth-child(-n+2) { grid-column:auto; } .sv-card:last-child:nth-child(odd) { grid-column:1 / -1; }
+  .sv-who { grid-template-columns:1fr; }
+}
+@media (max-width:760px) {
+  .sv-sec { margin-top:36px; }
+  .sv-grid { grid-template-columns:1fr; gap:12px; } .sv-card { min-height:0; padding:22px 20px 20px; border-radius:22px; } .sv-card:last-child:nth-child(odd) { grid-column:auto; }
+  .sv-card h3 { font-size:20px; }
+  .sv2 .sv-hero .xp-cta, .sv-end .xp-cta { width:100%; justify-content:center; min-height:52px; }
+  .sv2 .sv-hero .xp-hr { align-items:stretch; }
+  /* con đường dựng dọc: vệt sáng chạy bên trái */
+  .sv-road { grid-template-columns:1fr; gap:22px; }
+  .sv-road::before { left:21px; right:auto; top:22px; bottom:30px; width:5px; height:auto; background:linear-gradient(180deg, var(--g1) 0, var(--g2) 30%, var(--g3) 62%, #cfd6c2 90%, transparent); }
+  .sv-road li { display:grid; grid-template-columns:46px 1fr; column-gap:16px; row-gap:2px; align-items:center; }
+  .sv-dot { grid-row:span 2; margin:0; } .sv-road small { align-self:end; } .sv-road b { align-self:start; font-size:16px; }
+  .sv-end { padding:28px 22px; border-radius:24px; } .sv-end-go { width:100%; }
+}
+@media (prefers-reduced-motion: reduce) { .sv-card { transition:none; } }

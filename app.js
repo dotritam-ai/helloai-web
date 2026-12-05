@@ -1013,25 +1013,36 @@
     const secs = raw.split(/^##\s+/m).slice(1).map((s) => { const [h, ...b] = s.split("\n"); return { h: h.trim(), body: b.join("\n").trim() }; });
     const items = (b) => [...b.matchAll(/^\s*-\s+\*\*(.+?)\*\*\s*(.*)$/gm)].map((m) => ({ name: m[1].replace(/[.:]\s*$/, ""), desc: m[2] }));
 
+    /* Thiết kế lại 05/12/2026 cho đồng bộ với Học AI: khối đầu nền đen ánh xanh (xp-hero), tiêu đề mục kiểu "Chặng",
+       thẻ dịch vụ có số lớn, "Cách làm việc" là một con đường 3 chặng phát sáng, khối liên hệ nền xanh đen viền neon.
+       Nội dung vẫn lấy nguyên từ ho-tro.md, không thêm lời mời chào. */
+    const links = (b) => [...b.matchAll(/\[(.+?)\]\((.+?)\)/g)].map((m) => `<a class="xp-cta" href="${esc(m[2])}"${/^https?:/.test(m[2]) ? ' target="_blank" rel="noopener"' : ""}>${esc(m[1])} <i>→</i></a>`).join("");
+    const find = (key) => secs.find((x) => slug(x.h).includes(key));
+    const who = find("danh-cho"), contact = find("lien-he");
+    const head = (h) => `<h2 class="sv-h">${esc(h)}</h2>`;
     const part = (s) => {
       const k = slug(s.h);
-      if (k.includes("dich-vu")) return `<section class="svc-sec"><h2>${esc(s.h)}</h2><div class="svc-grid">${items(s.body).map((x, i) => `
-        <article class="svc-card k${i % 5 + 1}"><span class="svc-ic">${ic(SVC_IC[i % SVC_IC.length])}</span><span class="svc-no">${String(i + 1).padStart(2, "0")}</span>
+      if (k.includes("dich-vu")) return `<section class="sv-sec">${head(s.h)}<div class="sv-grid">${items(s.body).map((x, i) => `
+        <article class="sv-card"><span class="sv-no" aria-hidden="true">${String(i + 1).padStart(2, "0")}</span><span class="sv-ic">${ic(SVC_IC[i % SVC_IC.length])}</span>
           <h3>${esc(x.name)}</h3><p>${inline(x.desc)}</p></article>`).join("")}</div></section>`;
-      if (k.includes("danh-cho")) return `<section class="svc-sec"><h2>${esc(s.h)}</h2><div class="who-grid">${items(s.body).map((x, i) => `
-        <div class="who"><span class="who-ic">${ic(WHO_IC[i % WHO_IC.length])}</span><b>${esc(x.name)}</b><span>${inline(x.desc)}</span></div>`).join("")}</div></section>`;
-      if (k.includes("cach-lam")) return `<section class="svc-sec"><h2>${esc(s.h)}</h2><ol class="steps">${[...s.body.matchAll(/^\s*\d+\.\s+(.+)$/gm)].map((m) => `<li>${inline(m[1])}</li>`).join("")}</ol></section>`;
-      if (k.includes("lien-he")) return `<section class="svc-cta"><h2>${esc(s.h)}</h2><div class="cta-links">${[...s.body.matchAll(/\[(.+?)\]\((.+?)\)/g)].map((m) => `<a href="${esc(m[2])}"${/^https?:/.test(m[2]) ? ' target="_blank" rel="noopener"' : ""}>${esc(m[1])}</a>`).join("")}</div></section>`;
-      return `<section class="svc-sec"><h2>${esc(s.h)}</h2><article class="md">${markdown(s.body).html}</article></section>`;
+      if (k.includes("danh-cho")) return `<section class="sv-sec">${head(s.h)}<div class="sv-who">${items(s.body).map((x, i) => `
+        <div class="sv-w"><span class="sv-wic">${ic(WHO_IC[i % WHO_IC.length])}</span><b>${esc(x.name)}</b><span>${inline(x.desc)}</span></div>`).join("")}</div></section>`;
+      if (k.includes("cach-lam")) return `<section class="sv-sec">${head(s.h)}<ol class="sv-road">${[...s.body.matchAll(/^\s*\d+\.\s+(.+)$/gm)].map((m, i) => `<li${i ? "" : ' class="now"'}><span class="sv-dot">${i + 1}</span><small>Bước ${i + 1}</small><b>${inline(m[1])}</b></li>`).join("")}</ol></section>`;
+      if (k.includes("lien-he")) return `<section class="sv-end"><div><h2>${esc(s.h)}</h2>${intro ? `<p>${inline(intro.split(/(?<=\.)\s+/).slice(-1)[0])}</p>` : ""}</div><div class="sv-end-go">${links(s.body)}</div></section>`;
+      return `<section class="sv-sec">${head(s.h)}<article class="md">${markdown(s.body).html}</article></section>`;
     };
+    const cut = title.indexOf(" cho ");
+    const h1 = cut > 0 ? `${esc(title.slice(0, cut))} <b>${esc(title.slice(cut + 1))}</b>` : esc(title);
     document.title = `${title} · Hello AI Vietnam`;
     app.innerHTML = `
-      <div class="svc">
-        <header class="svc-head">
-          <span class="svc-eyebrow"><img src="logo/icon-nguoi.png" alt="" width="22" height="22">Dịch vụ tích hợp AI</span>
-          <h1>${esc(title)}</h1>
-          ${intro ? `<p>${inline(intro)}</p>` : ""}
-        </header>
+      <div class="svc sv2">
+        <section class="xp-hero h-lime sv-hero">
+          <div class="xp-hl"><span class="xp-brand"><span class="xp-logo"><img src="logo/hello-ai/bieu-tuong_den.svg" alt="" width="240" height="240"></span>Dịch vụ tích hợp AI · Billion Studio</span>
+            <h1>${h1}</h1>
+            ${intro ? `<p>${inline(intro)}</p>` : ""}
+            ${who ? `<div class="xp-chips">${items(who.body).map((x) => `<span>${esc(x.name)}</span>`).join("")}</div>` : ""}</div>
+          ${contact ? `<div class="xp-hr">${links(contact.body)}</div>` : ""}
+        </section>
         ${secs.map(part).join("")}
       </div>`;
     toTop(app);
