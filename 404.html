@@ -6,7 +6,7 @@
   // Đường dẫn của web mà chưa có file sinh sẵn (ví dụ bài mới chưa chạy tools/tao-trang.py): mở web và để app.js vẽ trang đó.
   (function () {
     var p = location.pathname;
-    if (/^\/(tin|kho|bo-nang-cap|lop-5|hoc|doc|model|ho-tro)(\/|$)/.test(p) && !/\.[a-z0-9]+$/i.test(p))
+    if (/^\/(tin|kho|bo-nang-cap|lop-5|hoc|doc|model|ho-tro|chinh-sach-bao-mat)(\/|$)/.test(p) && !/\.[a-z0-9]+$/i.test(p))
       location.replace("/?p=" + encodeURIComponent(p) + location.search.replace(/^\?/, "&") + location.hash);
   })();
 </script>

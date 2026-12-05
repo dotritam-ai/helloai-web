@@ -36,12 +36,23 @@
     t.textContent = msg; t.classList.add("show");
     clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove("show"), 1800);
   }
+  /* ---------- đo sự kiện bằng Google Analytics 4 (05/12/2026): bam_zalo, click_kho_link, sao_chep, tai_file ---------- */
+  const track = (name, params) => { try { if (typeof window.gtag === "function") window.gtag("event", name, Object.assign({ page_path: location.pathname }, params || {})); } catch (e) {} };
+  document.addEventListener("click", (e) => {
+    const a = e.target.closest && e.target.closest("a[href]");
+    if (!a) return;
+    let u; try { u = new URL(a.href, location.href); } catch (err) { return; }
+    if (/(^|\.)zalo\.me$/i.test(u.hostname)) track("bam_zalo", { link_url: u.href });
+    else if (u.origin !== location.origin && a.closest("#kho-world")) track("click_kho_link", { link_url: u.href, link_text: (a.textContent || "").trim().slice(0, 80) });
+  }, true);
   async function copy(s, msg) {
+    track("sao_chep", { noi_dung: (msg || "Đã sao chép").slice(0, 80) });
     try { await navigator.clipboard.writeText(s); }
     catch (e) { const a = document.createElement("textarea"); a.value = s; document.body.appendChild(a); a.select(); document.execCommand("copy"); a.remove(); }
     toast(msg || "Đã sao chép");
   }
   function download(name, content) {
+    track("tai_file", { file_name: name });
     const a = document.createElement("a");
     a.href = URL.createObjectURL(new Blob([content], { type: "text/markdown;charset=utf-8" }));
     a.download = name; document.body.appendChild(a); a.click(); a.remove();
@@ -887,6 +898,19 @@
     toTop(app);
   }
 
+  /* ---------- Chính sách bảo mật (trang /chinh-sach-bao-mat/, nội dung ở chinh-sach-bao-mat.md) ---------- */
+  async function policy() {
+    const app = cur;
+    const raw = stripMeta((await text("chinh-sach-bao-mat.md")).replace(/\r/g, "")).replace(/<!--[\s\S]*?-->/g, "");
+    const title = (raw.match(/^#\s+(.+)$/m) || [])[1] || "Chính sách bảo mật";
+    document.title = `${title} · Hello AI Vietnam`;
+    app.innerHTML = `<a class="back" href="#/">← Trang chủ</a>
+      <div class="doc-head t-guide"><h1>${esc(title)}</h1></div>
+      <article class="md">${markdown(raw.replace(/^#\s+.+$/m, "")).html}</article>`;
+    app.querySelectorAll('article.md a[href^="http"]').forEach((a) => { a.target = "_blank"; a.rel = "noopener"; });
+    toTop(app);
+  }
+
   /* ---------- KHO TOOL: một "thế giới" riêng phủ lên trang ----------
      Trang chủ chỉ có một cổng vào (khoHub, kiểu thư mục logo). Bấm vào, kho phóng ra từ chỗ bấm
      thành lớp #kho-world nền đen có điều hướng riêng (chốt 04/12/2026: Option 3). */
@@ -947,7 +971,7 @@
   /* ---------- điều hướng: đường dẫn thật (/tin/, /kho/, /doc/<id>/...) từ 05/12/2026 ----------
      Bên trong code vẫn gọi trang bằng chuỗi kiểu "#/tin" cho gọn; toPath/fromPath đổi qua lại với đường dẫn thật.
      Link cũ dạng helloaivn.com/#/tin tự chuyển sang /tin/. Mỗi trang có file HTML thật do tools/tao-trang.py sinh ra. */
-  const ROUTE_RE = /^\/(tin|kho|bo-nang-cap|lop-5|hoc|doc|model|ho-tro)(\/|$)/;
+  const ROUTE_RE = /^\/(tin|kho|bo-nang-cap|lop-5|hoc|doc|model|ho-tro|chinh-sach-bao-mat)(\/|$)/;
   const toPath = (h) => { const p = String(h || "#/").replace(/^#/, "").replace(/\/+$/, ""); return p ? p + "/" : "/"; };
   const fromPath = (p) => "#" + (String(p || "/").replace(/\/+$/, "") || "/");
   const curH = () => fromPath(location.pathname);
@@ -1015,6 +1039,7 @@
     const m = h.match(/^#\/doc\/(.+)$/);
     if (m) { setNav("lop-5"); return reader(decodeURIComponent(m[1])); }
     if (h === "#/ho-tro") { setNav("ho-tro"); return support(); }
+    if (h === "#/chinh-sach-bao-mat") { setNav(""); return policy(); }
     if (h === "#/tin") { setNav("tin"); return newsPage(); }
     const mk = h.match(/^#\/model(?:\/(\d))?$/);
     if (mk) { setNav("model"); return modelPage(mk[1] || "3"); }

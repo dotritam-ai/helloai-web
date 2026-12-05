@@ -165,6 +165,9 @@ add("/model/", f"Xếp hạng AI · {BRAND}", "Xếp hạng model AI cập nhậ
 add("/ho-tro/", f"Dịch vụ tích hợp AI · {BRAND}", "Billion Studio tích hợp AI cho doanh nghiệp, tổ chức và cá nhân: cài đặt ChatGPT, Claude, dựng quy trình video AI, tự động hoá, làm web.",
     re.sub(r'<h2 class="t">(.*?)</h2>', r"<h1>\1</h1>", md((ROOT / "ho-tro.md").read_text(encoding="utf-8")), count=1))
 
+add("/chinh-sach-bao-mat/", f"Chính sách bảo mật · {BRAND}", "Hello AI Vietnam thu thập gì và dùng để làm gì: không có form, đếm lượt xem ẩn danh bằng Google Analytics, liên hệ Billion Studio qua Zalo.",
+    re.sub(r'<h2 class="t">(.*?)</h2>', r"<h1>\1</h1>", md((ROOT / "chinh-sach-bao-mat.md").read_text(encoding="utf-8")), count=1))
+
 # Từng bài / từng món
 for d in ITEMS:
     src = ROOT / d["file"]
