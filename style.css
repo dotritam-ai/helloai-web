@@ -1974,3 +1974,34 @@ html.lg-open { overflow:hidden; }
 .mg-foot .foot-biz { justify-content:flex-start; gap:12px 18px; padding:16px 18px 16px 24px; }
 .mg-foot .foot-biz-t { font-size:16px; font-weight:600; }
 @media (max-width:760px) { .mg-foot .foot-biz { padding:18px 18px 18px; } }
+
+/* ===== ĐIỆN THOẠI: MENU DƯỚI ĐÁY NHƯ ỨNG DỤNG (chủ web chọn 05/12/2026, thay thanh menu trên) =====
+   Trên cùng chỉ còn logo đầy đủ (không dính khi cuộn). Năm mục menu nằm ở thanh kính nổi dưới đáy màn hình, chia đều bề ngang,
+   vừa tầm ngón cái. Mục đang mở: viên xanh chanh sau biểu tượng + chữ đậm (bỏ khối đen). Mục khác: chữ xám.
+   Lưu ý kỹ thuật: .rail không được có backdrop-filter ở điện thoại, vì khi đó thanh đáy (position:fixed) sẽ bám theo .rail chứ không bám màn hình.
+   Máy tính (từ 761px) giữ nguyên thanh menu trên. Mục "Xếp hạng AI" trên menu nay ghi "Top AI". */
+@media (max-width:760px) {
+  [data-sb] .shell.mag, [data-sb] .shell { padding-bottom:calc(96px + env(safe-area-inset-bottom, 0px)); }
+  [data-sb] .rail { position:static; padding:8px 10px 2px; border-radius:0; background:none !important; -webkit-backdrop-filter:none; backdrop-filter:none; box-shadow:none; }
+  [data-sb] .rail-logo { min-width:0; min-height:44px; margin-left:0; justify-content:flex-start; }
+  [data-sb] .rail-logo .mark { display:none; }
+  [data-sb] .rail-logo .word { display:block; width:auto; height:28px; margin-left:0; }
+  [data-sb] .rail-nav { position:fixed; z-index:30; left:10px; right:10px; bottom:calc(10px + env(safe-area-inset-bottom, 0px)); margin:0; padding:6px 6px; gap:0;
+    display:flex; flex-direction:row; justify-content:space-between; border-radius:24px;
+    background:rgba(255,255,255,.9); -webkit-backdrop-filter:saturate(1.6) blur(18px); backdrop-filter:saturate(1.6) blur(18px);
+    box-shadow:0 0 0 1px rgba(11,12,9,.07), 0 -4px 24px -8px rgba(20,32,8,.16), 0 12px 30px -6px rgba(20,32,8,.22); }
+  [data-sb] .rail-nav a, [data-sb] .rail-nav a.rail-help { position:relative; isolation:isolate; flex:1 1 0; min-width:0; width:auto; height:auto; min-height:56px; margin:0; padding:7px 0 6px; gap:5px;
+    display:flex; flex-direction:column; align-items:center; justify-content:center; border-radius:18px; background:none !important; transform:none; }
+  [data-sb] .rail-nav a svg, [data-sb] .rail-nav a img { width:23px; height:23px; }
+  [data-sb] .rl { font-size:12px; font-weight:500; letter-spacing:-.01em; line-height:1.15; color:#5b6253; }
+  /* mục đang mở: viên xanh chanh ôm biểu tượng, chữ đậm màu mực */
+  [data-sb] .rail-nav a::before { content:""; position:absolute; z-index:-1; top:4px; left:50%; width:58px; height:30px; margin-left:-29px; border-radius:999px; background:var(--lime); opacity:0; transform:scaleX(.6); transition:opacity .18s, transform .22s cubic-bezier(.2,.7,.2,1); }
+  [data-sb] .rail-nav a.on, [data-sb] .rail-nav a.rail-help.coin-link.on { background:none !important; color:#0b0c09 !important; }
+  [data-sb] .rail-nav a.on::before { opacity:1; transform:none; }
+  [data-sb] .rail-nav a.on .rl { color:#0b0c09; font-weight:700; }
+  [data-sb] .rail-nav a.has-dot::after { top:5px; left:calc(50% + 9px); right:auto; box-shadow:0 0 0 2px #fff; }
+  [data-sb] .rail-nav a.on.has-dot::after { box-shadow:0 0 0 2px var(--lime); }
+  [data-sb] .rail-nav a:active::before { opacity:.5; transform:none; }
+  .toast { bottom:calc(98px + env(safe-area-inset-bottom, 0px)); }
+}
+@media (max-width:760px) and (prefers-reduced-motion: reduce) { [data-sb] .rail-nav a::before { transition:none; } }
