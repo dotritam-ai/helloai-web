@@ -1693,3 +1693,107 @@ a.ac-card:not(.cur):hover { box-shadow:var(--gneon); }
 .ssr { max-width:760px; line-height:1.6; }
 .ssr h1 { font-size:32px; line-height:1.2; margin:0 0 12px; }
 .ssr ul { padding-left:20px; }
+
+/* ===== CHUẨN THÂN THIỆN (05/12/2026): vùng bấm, cỡ chữ, tương phản =====
+   Mục tiêu: vùng bấm ≥ 44×44px trên điện thoại (Apple HIG, WCAG 2.5.5), ≥ 24×24px trên máy tính (WCAG 2.5.8);
+   chữ nhỏ nhất 12px (trừ bảng điện .rvs / .b3-* do chủ web tự chỉnh); chữ bài đọc 16px; tương phản chữ ≥ 4.5:1.
+   Cách làm: nới vùng bấm bằng padding rồi bù lại bằng margin âm, nên hình nhìn thấy gần như không đổi.
+   KHÔNG đụng: bảng điện, phần bài "phía trước" mờ dần trên đường mòn Học AI (.ahead), màu thương hiệu, bố cục. */
+
+/* --- 1. Liên kết bỏ qua menu + chữ chỉ dành cho máy đọc màn hình --- */
+.skip-link { position:fixed; left:12px; top:12px; z-index:1000; padding:12px 20px; border-radius:999px; background:#000; color:#C6F264; font-weight:600; font-size:15px; line-height:1.35; text-decoration:none; box-shadow:0 8px 24px rgba(0,0,0,.25); transform:translateY(-200%); }
+.skip-link:focus, .skip-link:focus-visible { transform:none; outline:2px solid #C6F264; outline-offset:-5px; box-shadow:0 0 0 2px #fff, 0 8px 24px rgba(0,0,0,.25); }
+.sr-only { position:absolute !important; width:1px; height:1px; margin:-1px; padding:0; border:0; overflow:hidden; clip:rect(0 0 0 0); clip-path:inset(50%); white-space:nowrap; }
+#app:focus, #kho-app:focus { outline:none; }
+
+/* --- 2. Viền báo tiêu điểm khi dùng bàn phím: 2px, đen trên nền sáng, xanh chanh trên nền đen --- */
+:focus-visible { outline:2px solid #000; outline-offset:2px; }
+.hc-card:focus-visible, .hc-row:focus-visible, .xp-t.ahead:focus-visible, .xp-s.ahead a:focus-visible, .hh-road .ahead a:focus-visible, .nx-cells a:focus-visible, .rail-help.coin-link:focus-visible { outline:2px solid #000; outline-offset:2px; }
+/* phần tử nằm trên nền đen: thanh Kho AI, khung lệnh / prompt, khối mở đầu trang Học AI */
+.kw-side :focus-visible, .prompt :focus-visible, .xp-hero :focus-visible, .nx :focus-visible, .nx-cells a:focus-visible { outline-color:#C6F264; }
+
+/* --- 3. Vùng bấm, mọi cỡ màn (≥ 24px; phần lớn nới luôn tới 44px vì không đổi hình) --- */
+.mg-act { padding:6px 0; margin:6px 0 -6px; }
+.mg-credit a { padding:6px 0; }
+.back { padding:11px 0; margin:-11px 0 11px; }
+.soft-link { padding:11px 0; margin:17px 0 -11px; }
+.row .lk { padding:13px 8px; margin:-13px -8px -13px auto; }
+.mg-foot nav a { padding:3px 0; margin:-3px 0; }
+/* ô chọn ở Bộ nâng cấp: ô vẽ vẫn 18px, vùng bấm 44px (cả hàng là <label> nên bấm vào chữ cũng được) */
+[data-theme="hello-ai"] .row input[type="checkbox"] { -webkit-appearance:none; appearance:none; width:44px; height:44px; margin:-11px -13px -13px; border:0; border-radius:14px; background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Crect x='.75' y='.75' width='16.5' height='16.5' rx='3.25' fill='%23fff' stroke='%23767676' stroke-width='1.5'/%3E%3C/svg%3E") center / 18px 18px no-repeat; }
+[data-theme="hello-ai"] .row input[type="checkbox"]:checked { background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Crect width='18' height='18' rx='3.5'/%3E%3Cpath d='M4.6 9.4l3 3 5.8-6.4' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
+[data-theme="hello-ai"] .row input[type="checkbox"]:focus-visible { outline-offset:-10px; }
+@media (forced-colors: active) { [data-theme="hello-ai"] .row input[type="checkbox"] { -webkit-appearance:auto; appearance:auto; width:24px; height:24px; margin:-1px -3px -3px; background:none; } }
+
+/* --- 4. Cỡ chữ tối thiểu 12px --- */
+.mg-tags span { font-size:12px; padding:1px 9px; }
+.mg-card p.mg-credit { font-size:12px; display:block; overflow:visible; -webkit-line-clamp:unset; }
+.tool-cat { font-size:12px; }
+.ac-next small { font-size:12px; }
+.rv-kicker { font-size:12px; }
+.rv3-facts dt { font-size:12px; }
+.rv3-ring small, .rv3-ring.big small { font-size:12px; }
+.row .orig, .row .manual { font-size:12px; }
+
+/* --- 5. Chữ bài đọc 16px (dòng vẫn khoảng 70 ký tự trên máy tính, giãn dòng 1.6) --- */
+.md p, .md li { font-size:16px; }
+
+/* --- 6. Tương phản chữ ≥ 4.5:1, đậm vừa đủ, giữ tông --- */
+.ac-next small { color:#2f6a1e; }
+.t-prompt .mg-tags span:first-child, [data-theme="hello-ai"] .doc-head.t-prompt .card-top .t { color:#175ac8; }
+.t-guide .mg-tags span:first-child, [data-theme="hello-ai"] .doc-head.t-guide .card-top .t { color:#a34b08; }
+
+/* --- 7. Điện thoại (≤ 760px): vùng bấm ≥ 44×44px --- */
+@media (max-width:760px) {
+  /* thanh menu: mỗi mục rộng tối thiểu 44px, tên 12px, vẫn 5 mục + logo trên một hàng.
+     Logo thấp đi 2px (22 → 20px) lấy chỗ cho chữ; khe giữa các mục tự nới theo bề ngang màn, tối đa 6px. */
+  [data-sb] .rail-nav { gap:clamp(0px, calc((100vw - 377px) / 4), 6px); }
+  [data-sb] .rail-nav a { min-width:44px; padding:5px 2px 4px; }
+  [data-sb] .rl { font-size:12px; }
+  [data-sb] .rail-logo { display:flex; align-items:center; min-height:44px; }
+  [data-sb] .rail-logo .word { height:20px; }
+  /* thanh điều hướng trong Kho AI: 6 mục một hàng, tên 11px (12px từ màn 412px trở lên) */
+  .kw.o3 .kw-side { padding:6px 4px; gap:clamp(0px, calc((100vw - 362px) / 5), 6px); }
+  .kw.o3 .kw-nav { gap:clamp(0px, calc((100vw - 362px) / 5), 6px); }
+  .kw.o3 .kw-nav a, .kw.o3 .kw-exit { min-width:44px; font-size:11px; padding:5px 1px 6px; }
+  .mg-act { padding:12px 0; margin:0 0 -12px; }
+  .mg-credit a { padding:15px 0; }
+  .mg-more { border-bottom:0; padding:9px 0 13px; margin-top:17px; margin-bottom:-9px; background:linear-gradient(var(--lime), var(--lime)) 0 calc(100% - 9px) / 100% 2px no-repeat; }
+  .mg-more:hover { background-image:linear-gradient(#000, #000); }
+  .lo-side .mg-more, .lo-box .mg-more { margin-top:5px; }
+  .btn, .btn.sm, .os button { min-height:44px; }
+  .cta-links a { padding:11px 16px; }
+  .mg-foot nav { gap:0 20px; }
+  .mg-foot nav a { padding:12px 0; margin:0; min-width:44px; }
+  /* mục lục đầu bài: viên nhìn thấy cao 37px, vùng bấm 45px */
+  .toc-chips { gap:8px 6px; }
+  .toc-chips a { position:relative; isolation:isolate; min-width:44px; text-align:center; background:none; padding:12px; margin:-4px 0; }
+  .toc-chips a::before { content:""; position:absolute; inset:4px 0; z-index:-1; border-radius:999px; background:#fff; }
+  .xp-ring span { font-size:12px; }
+}
+@media (min-width:412px) and (max-width:760px) {
+  .kw.o3 .kw-side, .kw.o3 .kw-nav { gap:clamp(0px, calc((100vw - 384px) / 5), 6px); }
+  .kw.o3 .kw-nav a, .kw.o3 .kw-exit { font-size:12px; }
+}
+/* màn hẹp (360–389px): tên mục menu 11px để không tràn ngang */
+@media (max-width:389px) {
+  [data-sb] .rail-nav { gap:clamp(0px, calc((100vw - 364px) / 4), 6px); }
+  [data-sb] .rl { font-size:11px; }
+}
+@media (max-width:379px) {
+  .kw.o3 .kw-side { padding:6px 2px; }
+  .kw.o3 .kw-side, .kw.o3 .kw-nav { gap:clamp(0px, calc((100vw - 353px) / 5), 6px); }
+  .kw.o3 .kw-nav a, .kw.o3 .kw-exit { letter-spacing:-.01em; }
+}
+/* dưới 360px (máy gập, máy rất cũ): giữ nguyên hai thanh menu như trước, vì 5 mục + logo vốn đã chật ở cỡ này */
+@media (max-width:359px) {
+  [data-sb] .rail-nav { gap:0; }
+  [data-sb] .rail-nav a { min-width:40px; padding:6px 3px 5px; }
+  [data-sb] .rl { font-size:9.5px; }
+  [data-sb] .rail-logo .word { height:22px; }
+  .kw.o3 .kw-side { padding:6px 8px; }
+  .kw.o3 .kw-side, .kw.o3 .kw-nav { gap:2px; }
+  .kw.o3 .kw-nav a, .kw.o3 .kw-exit { min-width:0; font-size:9.5px; letter-spacing:0; padding:5px 3px 6px; }
+}
+/* máy tính bảng: tên mục trong Kho AI */
+@media (min-width:761px) and (max-width:980px) { .kw.o3 .kw-nav a, .kw.o3 .kw-exit { font-size:12px; } }

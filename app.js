@@ -9,6 +9,7 @@
   "use strict";
   // Hai "thế giới": trang chính (#app) và Kho tool (#kho-app, nằm trong lớp #kho-world phủ lên trang)
   const mainApp = document.getElementById("app"), kapp = document.getElementById("kho-app");
+  [mainApp, kapp].forEach((a) => { if (!a.hasAttribute("tabindex")) a.tabIndex = -1; });   // để đưa được tiêu điểm vào vùng nội dung, kể cả ở trang HTML sinh sẵn bản cũ
   let cur = mainApp;   // nơi trang hiện tại vẽ vào; mỗi hàm vẽ chụp lại ngay từ đầu (const app = cur)
   let ITEMS = [];
   const state = { q: "", type: "Tất cả" };
@@ -34,7 +35,9 @@
   function toast(msg) {
     const t = document.getElementById("toast");
     t.textContent = msg; t.classList.add("show");
-    clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove("show"), 1800);
+    // #toast có role="status": xoá chữ sau khi ẩn để lần báo sau (dù cùng câu) vẫn được máy đọc màn hình đọc lên
+    clearTimeout(t._h); clearTimeout(t._c);
+    t._h = setTimeout(() => { t.classList.remove("show"); t._c = setTimeout(() => { t.textContent = ""; }, 600); }, 1800);
   }
   /* ---------- đo sự kiện bằng Google Analytics 4 (05/12/2026): bam_zalo, click_kho_link, sao_chep, tai_file ---------- */
   const track = (name, params) => { try { if (typeof window.gtag === "function") window.gtag("event", name, Object.assign({ page_path: location.pathname }, params || {})); } catch (e) {} };
@@ -47,9 +50,19 @@
   }, true);
   async function copy(s, msg) {
     track("sao_chep", { noi_dung: (msg || "Đã sao chép").slice(0, 80) });
+    let ok = true;
     try { await navigator.clipboard.writeText(s); }
-    catch (e) { const a = document.createElement("textarea"); a.value = s; document.body.appendChild(a); a.select(); document.execCommand("copy"); a.remove(); }
-    toast(msg || "Đã sao chép");
+    catch (e) {
+      // đường lui khi trình duyệt không cho dùng navigator.clipboard: ô chữ ẩn, không làm trang cuộn, trả tiêu điểm về chỗ cũ
+      const back = document.activeElement, a = document.createElement("textarea");
+      a.value = s; a.setAttribute("readonly", ""); a.setAttribute("aria-hidden", "true"); a.tabIndex = -1;
+      a.style.cssText = "position:fixed;top:0;left:0;width:1px;height:1px;opacity:0;pointer-events:none";
+      document.body.appendChild(a); a.focus({ preventScroll: true }); a.select();
+      try { ok = document.execCommand("copy"); } catch (err) { ok = false; }
+      a.remove();
+      if (back && back.focus && document.contains(back)) back.focus({ preventScroll: true });
+    }
+    toast(ok ? msg || "Đã sao chép" : "Chưa sao chép được. Hãy bôi đen rồi sao chép bằng tay.");
   }
   function download(name, content) {
     track("tai_file", { file_name: name });
@@ -178,13 +191,21 @@
   // ẢNH MẪU: ảnh thật lấy từ picsum.photos theo "seed" (cùng seed luôn ra cùng ảnh). Thay bằng ảnh thật của bài khi có nội dung.
   // ảnh Wikimedia: tải không kèm cookie (tránh cookie bên thứ ba), Wikimedia cho phép CORS
   const xo = (u) => /\.wikimedia\.org\//.test(u) ? ' crossorigin="anonymous"' : "";
+  // ảnh Wikimedia dạng ".../thumb/.../960px-<tên>": thêm bản 330px và 500px (các bề rộng chuẩn Wikimedia phục vụ) để máy chỉ tải bản vừa khung
+  const WM_RE = /^(https:\/\/upload\.wikimedia\.org\/.+\/thumb\/.+\/)960px-([^\/]+)$/;
+  const wmSet = (u, sizes) => { const m = WM_RE.exec(u || ""); return m ? ` srcset="${m[1]}330px-${m[2]} 330w, ${m[1]}500px-${m[2]} 500w, ${u} 960w" sizes="${sizes}"` : ""; };
+  const CARD_SIZES = "(max-width: 760px) calc(100vw - 56px), (max-width: 1100px) 40vw, 362px";   // bề rộng thẻ trong lưới 1 / 2 / 3 cột
+  const firstRow = () => window.innerWidth <= 760 ? 1 : window.innerWidth <= 1100 ? 2 : 3;        // số thẻ ở hàng đầu của lưới
+  const lazy = ' loading="lazy" decoding="async"';
+  const AV = '<img class="mg-av" src="logo/hello-ai/bieu-tuong_den.svg" alt="" width="26" height="26" loading="lazy">';
   const photo = (seed, w = 720, h = 860) => `https://picsum.photos/seed/${slug(seed) || "ai"}/${w}/${h}`;
-  const thumb = (cls, big, small, icon, img, chip) => img
-    ? `<div class="mg-thumb has-photo ${cls}"><img class="mg-photo" src="${img}" alt="" loading="lazy" decoding="async"${xo(img)}>
-        ${chip ? `<span class="mg-chip">${chip}</span>` : ""}<img class="mg-av" src="logo/hello-ai/bieu-tuong_den.svg" alt=""></div>`
+  // eager === true: ảnh nằm trong màn hình đầu (hàng thẻ đầu của trang Tin tức), tải ngay; còn lại tải khi cuộn tới
+  const thumb = (cls, big, small, icon, img, chip, eager) => img
+    ? `<div class="mg-thumb has-photo ${cls}"><img class="mg-photo" src="${img}"${wmSet(img, CARD_SIZES)} alt="" width="400" height="340"${eager === true ? ' decoding="async"' : lazy}${xo(img)}>
+        ${chip ? `<span class="mg-chip">${chip}</span>` : ""}${AV}</div>`
     : `<div class="mg-thumb ${cls}">
       <span class="mg-big${String(big).length > 8 ? " long" : ""}">${big}</span>${small ? `<span class="mg-small">${small}</span>` : ""}
-      <span class="mg-ic">${svg(icon)}</span><img class="mg-av" src="logo/hello-ai/bieu-tuong_den.svg" alt=""></div>`;
+      <span class="mg-ic">${svg(icon)}</span>${AV}</div>`;
   const tags = (arr) => `<div class="mg-tags">${arr.filter(Boolean).map((t) => `<span>${esc(t)}</span>`).join("")}</div>`;
   /* ---------- Kho tool: logo thật của tool, không có thì tên + biểu tượng chung theo nhóm ---------- */
   // Logo lấy từ ảnh đại diện tổ chức trên GitHub (github.com/<tên>.png). Thêm tool mới có logo: thêm một dòng vào đây.
@@ -211,25 +232,26 @@
     [/lặp|tự động|robot/, "auto"], [/tải video|tải về/, "download"], [/trò chuyện|chat/, "chat"], [/sách|học|câu lệnh mẫu/, "learn"],
     [/nhớ|dặn|kỹ năng|skill/, "memory"], [/viết|giọng/, "write"], [/code|lập trình/, "code"]];
   const catOf = (d) => { const s = norm(`${d.title} ${d.desc}`); const r = CAT_RULES.find(([re]) => re.test(s) || re.test(`${d.title} ${d.desc}`.toLowerCase())); return r ? r[1] : "chat"; };
-  function toolThumb(d) {
+  function toolThumb(d, i) {
     const t = typeOf(d.type), c = CAT[catOf(d)], owner = LOGO[d.ten];
     const name = d.ten || t.label;
     return `<div class="mg-thumb tool-thumb ${t.cls}">
       <span class="tool-cat">${svg2(c[1])}${c[0]}</span>
-      ${owner ? `<img class="tool-logo" src="https://github.com/${owner}.png?size=200" alt="Logo ${esc(name)}">` : `<span class="tool-ic">${svg2(c[1])}</span>`}
+      ${owner ? `<img class="tool-logo" src="https://github.com/${owner}.png?size=200" alt="Logo ${esc(name)}" width="96" height="96"${i >= firstRow() ? lazy : ' decoding="async"'}>` : `<span class="tool-ic">${svg2(c[1])}</span>`}
       <span class="tool-name${owner || d.ten ? "" : " sm"}">${esc(owner ? name : d.ten || d.title)}</span></div>`;
   }
   const svg2 = (p) => `<svg viewBox="0 0 24 24">${p}</svg>`;
-  function card(d) {
+  // i: thứ tự thẻ trong lưới (từ thẻ thứ 4 ảnh mới tải khi cuộn tới) · lv === 2: thẻ nằm ngay dưới tiêu đề trang (trong kho), báo cho máy đọc là tiêu đề cấp 2
+  function card(d, i, lv) {
     const t = typeOf(d.type);
     const no = String(d.bai || d.top || (d.id.match(/-(\d+)/) || [])[1] || "").padStart(2, "0");
     const big = d.type === "Hướng dẫn" ? `Bài ${no}` : d.ten ? esc(d.ten) : no;
     const act = d.type === "Skill & .md" && d.tenfile && d.tenfile.length <= 12 ? `Tải ${d.tenfile}` : t.act;
     const who = d.type === "Hướng dẫn" ? `${d.minutes} phút đọc` : d.for || "";
     return `<article class="mg-card ${t.cls}" data-open="${esc(d.id)}" tabindex="0">
-      ${d.type === "Hướng dẫn" ? thumb(t.cls, big, "", t.ic, photo(d.id, 720, 600)) : toolThumb(d)}
+      ${d.type === "Hướng dẫn" ? thumb(t.cls, big, "", t.ic, photo(d.id, 720, 600)) : toolThumb(d, +i || 0)}
       ${tags([t.label, who])}
-      <h3>${heading(d)}</h3>
+      <h3${lv === 2 ? ' aria-level="2"' : ""}>${heading(d)}</h3>
       <p>${esc(d.desc)}</p>
       <button class="mg-act" data-act="${esc(d.id)}">${esc(act)} →</button>
     </article>`;
@@ -291,17 +313,19 @@
     } catch (e) { NEWS = []; }
     return NEWS;
   }
-  const newsCard = (n) => {
+  // top === true: thẻ ở trang Tin tức (tiêu đề thẻ là cấp 2) · i: thứ tự thẻ, hàng đầu của trang Tin tức tải ảnh ngay
+  const newsCard = (n, i, top) => { top = top === true;
     const [dd, mm] = (n.date || "").split("/");
     // ảnh của tin (có giấy phép, xem quy tắc trong tin-hot.md); chưa có thì dùng ảnh mẫu
     const credit = n.credit ? `<p class="mg-credit">Ảnh: ${n.imgPage && !n.url ? `<a href="${esc(n.imgPage)}" target="_blank" rel="noopener">${esc(n.credit)}</a>` : esc(n.credit)}</p>` : "";
-    const inner = `${thumb(newsTone(n.tag), esc(dd || "AI"), mm ? `tháng ${esc(mm)}` : "", "arrow", n.img || photo("tin-" + n.title.slice(0, 24)))}
-      ${tags([n.tag, n.date])}<h3>${esc(n.title)}</h3>${n.sum ? `<p>${esc(n.sum)}</p>` : ""}${n.hn ? `<div class="mg-hn"><b>Hiểu nhanh:</b> ${esc(n.hn)}</div>` : ""}${credit}`;
+    const inner = `${thumb(newsTone(n.tag), esc(dd || "AI"), mm ? `tháng ${esc(mm)}` : "", "arrow", n.img || photo("tin-" + n.title.slice(0, 24)), "", top && i < firstRow())}
+      ${tags([n.tag, n.date])}<h3${top ? ' aria-level="2"' : ""}>${esc(n.title)}</h3>${n.sum ? `<p>${esc(n.sum)}</p>` : ""}${n.hn ? `<div class="mg-hn"><b>Hiểu nhanh:</b> ${esc(n.hn)}</div>` : ""}${credit}`;
     return n.url ? `<a class="mg-card" href="${esc(n.url)}" target="_blank" rel="noopener">${inner}</a>` : `<div class="mg-card">${inner}</div>`;
   };
 
   // tiêu đề mục kiểu "See what we've / written lately": dòng nhạt + dòng đậm
-  const secHead = (light, bold, right) => `<div class="mg-sec-head"><h2>${esc(light)}<br><b>${esc(bold)}</b></h2>${right || ""}</div>`;
+  // top === true: đây là tiêu đề lớn đầu trang (Tin tức, Xếp hạng AI, Kho AI): vẫn là thẻ h2 cho đúng kiểu chữ, nhưng báo cho máy đọc màn hình là tiêu đề cấp 1
+  const secHead = (light, bold, right, top) => `<div class="mg-sec-head"><h2${top === true ? ' role="heading" aria-level="1"' : ""}>${esc(light)}<br><b>${esc(bold)}</b></h2>${right || ""}</div>`;
   const more = (href, n) => `<a class="mg-more" href="${href}">Xem tất cả${n ? ` ${n}` : ""} →</a>`;
 
   /* ---------- Review model: số liệu thật từ Arena và Artificial Analysis (model-ai.md) ---------- */
@@ -316,7 +340,7 @@
     [/kimi/i, "kimi.com"], [/qwen/i, "chat.qwen.ai"], [/^step/i, "stepfun.com"], [/grok/i, "grok.com"], [/deepseek/i, "chat.deepseek.com"], [/mistral|le chat/i, "chat.mistral.ai"],
     [/minimax/i, "minimax.io"], [/^glm/i, "z.ai"], [/tencent|^hy\d/i, "yuanbao.tencent.com"], [/ernie/i, "baidu.com"], [/mimo/i, "mi.com"], [/inkling/i, "thinkingmachines.ai"], [/^amazon|nova/i, "aws.amazon.com"]];
   const modelLogo = (name, org) => { const m = MODEL_SITE.find(([re]) => re.test(name)); return m ? `https://www.google.com/s2/favicons?domain=${m[1]}&sz=128` : orgLogo(org); };
-  const modelIcon = (x) => { const u = modelLogo(x.name, x.org); return u ? `<img class="org-dot" src="${u}" alt="${esc(x.name)}" title="${esc(x.name)}">` : orgDot(x.org); };
+  const modelIcon = (x, lz) => { const u = modelLogo(x.name, x.org); return u ? `<img class="org-dot" src="${u}" alt="${esc(x.name)}" title="${esc(x.name)}" width="26" height="26"${lz === true ? lazy : ""}>` : orgDot(x.org, lz); };
   const baseName = (n) => norm(n).replace(/\(.*?\)/g, " ").replace(/\b(max|high|xhigh|low|full|default fallback|default|fallback)\b/g, " ").replace(/\s+/g, " ").trim();
   async function loadModels() {
     if (MODELS) return MODELS;
@@ -340,7 +364,7 @@
     return MODELS;
   }
   const money = (v) => v == null ? "—" : `$${v.toFixed(2)}`;
-  const orgDot = (o) => orgLogo(o) ? `<img class="org-dot" src="${orgLogo(o)}" alt="${esc(o)}" title="${esc(o)}">` : `<i class="org-dot" style="--o:${orgColor(o)}">${esc(o[0])}</i>`;
+  const orgDot = (o, lz) => orgLogo(o) ? `<img class="org-dot" src="${orgLogo(o)}" alt="${esc(o)}" title="${esc(o)}" width="26" height="26"${lz === true ? lazy : ""}>` : `<i class="org-dot" style="--o:${orgColor(o)}">${esc(o[0])}</i>`;
   const srcLine = (s, label) => s.url ? `<p class="rv-src">Nguồn: <a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(label)}</a>${s.date ? ` · số liệu ngày ${esc(s.date)}` : ""}${s.total ? ` · ${esc(s.total)}` : ""}</p>` : "";
   // thẻ ở trang chủ: model mạnh nhất của mỗi hãng theo Intelligence Index
   const topByOrg = (rows) => rows.filter((r, i) => rows.findIndex((x) => x.org === r.org) === i);
@@ -354,8 +378,8 @@
         <div><span>Chi phí/việc</span><i style="--v:${x.cost == null ? 0 : Math.min(100, x.cost * 4)}%"></i><b>${x.cost == null ? "—" : "$" + Math.round(x.cost)}</b></div>
       </div>
     </div>`;
-  const faces = (rows) => `<div class="mg-faces">${topByOrg(rows).slice(0, 7).map((x) => `<img src="${modelLogo(x.name, x.org)}" alt="${esc(x.name)}" title="${esc(x.name)}">`).join("")}</div>`;
-  const facesOrg = (rows) => `<div class="mg-faces">${[...new Set(rows.map((r) => r.org))].slice(0, 7).map((o) => orgLogo(o) ? `<img src="${orgLogo(o)}" alt="${esc(o)}" title="${esc(o)}">` : `<span style="background:${orgColor(o)};color:#fff" title="${esc(o)}">${esc(o[0])}</span>`).join("")}</div>`;
+  const faces = (rows) => `<div class="mg-faces">${topByOrg(rows).slice(0, 7).map((x) => `<img src="${modelLogo(x.name, x.org)}" alt="${esc(x.name)}" title="${esc(x.name)}" width="36" height="36">`).join("")}</div>`;
+  const facesOrg = (rows) => `<div class="mg-faces">${[...new Set(rows.map((r) => r.org))].slice(0, 7).map((o) => orgLogo(o) ? `<img src="${orgLogo(o)}" alt="${esc(o)}" title="${esc(o)}" width="36" height="36">` : `<span style="background:${orgColor(o)};color:#fff" title="${esc(o)}">${esc(o[0])}</span>`).join("")}</div>`;
   // bảng theo dõi nhỏ ở trang chủ: 2 cột, mỗi cột 5 model
   function tracker(M) {
     const col = (title, sub, rows, val, href) => `<div class="trk-col"><div class="trk-h"><b>${title}</b><span>${sub}</span></div>
@@ -373,11 +397,11 @@
   function rvArena(M) {
     const a = M.arena, top = a.rows[0]?.score || 1, low = Math.min(...a.rows.map((r) => r.score)) - 10;
     return `<div class="rv1">
-      <div class="rv1-head"><div><span class="rv-kicker">Text Arena</span><h3>Người dùng thật chấm điểm</h3><p>Hai AI trả lời cùng một câu hỏi, người dùng chọn câu hay hơn. Thắng nhiều thì điểm cao.</p></div>
+      <div class="rv1-head"><div><span class="rv-kicker">Text Arena</span><h3 aria-level="2">Người dùng thật chấm điểm</h3><p>Hai AI trả lời cùng một câu hỏi, người dùng chọn câu hay hơn. Thắng nhiều thì điểm cao.</p></div>
         <div class="rv1-stat"><b>${esc((a.total.split("·")[0] || "").trim())}</b><span>${esc((a.total.split("·")[1] || "").trim())}</span></div></div>
       <div class="rv1-tabs"><span class="on">Chữ</span><span>Lập trình web</span><span>Nhìn ảnh</span><span>Tạo ảnh</span><span>Tạo video</span></div>
       <table class="rv1-table"><thead><tr><th>Hạng</th><th>Model</th><th>Điểm</th><th class="hide-m"></th><th>Chi phí mỗi việc</th></tr></thead><tbody>
-      ${a.rows.map((r) => `<tr${r.rank <= 3 ? ` class="top"` : ""}><td><span class="rk">${r.rank}</span></td><td>${modelIcon(r)}<b>${esc(r.name)}</b><small>${esc(r.org)}</small></td>
+      ${a.rows.map((r) => `<tr${r.rank <= 3 ? ` class="top"` : ""}><td><span class="rk">${r.rank}</span></td><td>${modelIcon(r, r.rank > 8)}<b>${esc(r.name)}</b><small>${esc(r.org)}</small></td>
         <td class="sc">${r.score.toLocaleString("vi-VN")}</td><td class="hide-m"><i class="bar" style="--v:${((r.score - low) / (top - low)) * 100}%;--o:${orgColor(r.org)}"></i></td><td>${money(r.cost)}</td></tr>`).join("")}
       </tbody></table>${srcLine(a, "Arena (arena.ai)")}</div>`;
   }
@@ -396,7 +420,7 @@
     return `<div class="rv2">
       <div class="rv2-tabs">${RV2.map((x, i) => `<button data-rv2="${i}" class="${i === metric ? "on" : ""}">${x.t}</button>`).join("")}</div>
       <div class="rv2-card">
-        <div class="rv2-title"><div><h3>${m.t}</h3><p>${m.d}</p></div><span class="rv2-better">${m.better}</span></div>
+        <div class="rv2-title"><div><h3 aria-level="2">${m.t}</h3><p>${m.d}</p></div><span class="rv2-better">${m.better}</span></div>
         <div class="rv2-chart">${rows.map((r) => `<div class="rv2-row"><span class="rv2-name">${esc(r.name)}</span>
           <span class="rv2-track"><i style="--v:${(r[m.k] / max) * 100}%;--o:${orgColor(r.org)}"></i></span><b>${m.fmt(r[m.k])}</b></div>`).join("")}</div>
         <div class="rv2-legend">${orgs.map((o) => `<span><i style="background:${orgColor(o)}"></i>${esc(o)}</span>`).join("")}</div>
@@ -413,9 +437,9 @@
     return `<div class="rv3">
       <article class="rv3-hero no-photo">${ring(hero.index, true)}
         <div class="rv3-hero-body"><span class="rv-kicker">${modelIcon(hero)}Thông minh nhất hiện nay</span>
-          <h3>${esc(hero.name)}</h3><p>${esc(hero.org)} · ngữ cảnh ${esc(hero.ctx)}</p>${facts(hero)}</div></article>
-      <div class="rv3-grid">${rest.map((x) => `<article class="rv3-card"><div class="rv3-top">${modelIcon(x)}<span>${esc(x.org)}</span>${ring(x.index)}</div>
-        <h3>${esc(x.name)}</h3>${facts(x)}</article>`).join("")}</div>
+          <h3 aria-level="2">${esc(hero.name)}</h3><p>${esc(hero.org)} · ngữ cảnh ${esc(hero.ctx)}</p>${facts(hero)}</div></article>
+      <div class="rv3-grid">${rest.map((x, i) => `<article class="rv3-card"><div class="rv3-top">${modelIcon(x, i >= 3)}<span>${esc(x.org)}</span>${ring(x.index)}</div>
+        <h3 aria-level="2">${esc(x.name)}</h3>${facts(x)}</article>`).join("")}</div>
       ${srcLine(M.aa, "Artificial Analysis")}${srcLine(M.arena, "Arena (arena.ai)")}</div>`;
   }
 
@@ -424,7 +448,7 @@
     const app = cur;
     document.title = "Xếp hạng AI · Hello AI Vietnam";
     const M = await loadModels();
-    app.innerHTML = `${secHead("Xếp hạng AI,", "ai đang dẫn đầu", faces(M.aa.rows))}
+    app.innerHTML = `${secHead("Xếp hạng AI,", "ai đang dẫn đầu", faces(M.aa.rows), true)}
       <div class="rv-switch"${kieu === "3" ? " hidden" : ""}>${RV_KIEU.map(([k, t, s]) => `<a href="#/model/${k}" class="${k === kieu ? "on" : ""}"><b>Option ${k}.</b> ${t} <small>${s}</small></a>`).join("")}</div>
       <div id="rv-body">${kieu === "2" ? rvChart(M) : kieu === "3" ? rvCards(M) : rvArena(M)}</div>`;
     if (!modelPage.bound) {
@@ -528,7 +552,7 @@
   const loBar = (lo) => `<nav class="lo-bar" aria-label="Phương án layout trang chủ">${LO.map(([k, n, s]) =>
     `<a href="?lo=${k}"${k === lo ? ' class="on"' : ""}><b>Option ${k}.</b> ${n}, ${s}</a>`).join("")}<a href="./">Bản đang dùng</a></nav>`;
   const newsRow = (n) => {
-    const inner = `<img src="${esc(n.img || photo("tin-" + n.title.slice(0, 24), 240, 240))}" alt="" loading="lazy" decoding="async"${xo(n.img || "")}>
+    const inner = `<img src="${esc(n.img || photo("tin-" + n.title.slice(0, 24), 240, 240))}"${wmSet(n.img, "84px")} alt="" width="84" height="84"${lazy}${xo(n.img || "")}>
       <div>${tags([n.tag, n.date])}<b>${esc(n.title)}</b>${n.hn ? `<small><b>Hiểu nhanh:</b> ${esc(n.hn)}</small>` : ""}</div>`;
     return n.url ? `<a class="lo-nr" href="${esc(n.url)}" target="_blank" rel="noopener">${inner}</a>` : `<a class="lo-nr" href="#/tin">${inner}</a>`;
   };
@@ -586,7 +610,7 @@
     const app = cur;
     document.title = "Tin tức · Hello AI Vietnam";
     const news = await loadNews();
-    app.innerHTML = `${secHead("Tin tức,", "AI mới nhất")}<div class="mg-grid">${news.map(newsCard).join("")}</div>`;
+    app.innerHTML = `${secHead("Tin tức,", "AI mới nhất", "", true)}<div class="mg-grid">${news.map((n, i) => newsCard(n, i, true)).join("")}</div>`;
     toTop(app);
   }
   const acStat = (a) => { const L = acOrdered(a), k = (a.courses || []).filter((c) => acLessons(a.id, c.id).length).length;
@@ -612,7 +636,7 @@
     const live = ACADEMY.filter((a) => !a.soon && acOrdered(a).length), all = live.flatMap((a) => acOrdered(a)), done = xpDone(), n = all.filter((d) => done.has(d.id)).length;
     const cont = live.find((a) => { const S = xpState(a); return S.n && S.at < S.L.length; }) || live[0], CS = cont ? xpState(cont) : null, nx = CS ? CS.L[CS.at] : null;
     app.innerHTML = `<section class="xp-hero hub h-lime">
-        <div class="xp-hl"><span class="xp-brand"><span class="xp-logo"><img src="logo/hello-ai/bieu-tuong_den.svg" alt=""></span>Học AI · Hello AI Vietnam</span>
+        <div class="xp-hl"><span class="xp-brand"><span class="xp-logo"><img src="logo/hello-ai/bieu-tuong_den.svg" alt="" width="240" height="240"></span>Học AI · Hello AI Vietnam</span>
           <h1>Học AI, <b>đi tới đâu sáng tới đó</b></h1>
           <p>Mỗi lộ trình là một con đường. Bạn chọn một đường, đi từng bài ngắn, và quay lại lúc nào cũng thấy mình đang ở đâu.</p>
           <div class="xp-chips"><span>${live.length} lộ trình</span><span>${all.length} bài</span><span>Miễn phí</span><span>Không cần biết lập trình</span></div></div>
@@ -622,7 +646,7 @@
       <div class="ac-grid xp-hubg">${ACADEMY.map((a) => { const L = acOrdered(a), t = L.length, soon = a.soon || !t, S = soon ? null : xpState(a), d = S ? S.L[S.at] : null;
         return `<${soon ? "div" : `a href="#/hoc/${esc(a.id)}"`} class="ac-card ${esc(a.tone || "h-lime")}${soon ? " soon" : ""}${a === cont ? " cur" : ""}">
           <div class="ac-top"><span class="ac-logo">${acLogo(a)}</span>${soon ? `<span class="ac-tag">Sắp có</span>` : `<span class="ac-tag on">${S.n ? `${S.n}/${t} bài` : "Miễn phí"}</span>`}</div>
-          <h3>${esc(a.name)}</h3><p>${esc(a.desc || "")}</p>
+          <h3 aria-level="2">${esc(a.name)}</h3><p>${esc(a.desc || "")}</p>
           <div class="ac-meta">${soon ? `<span>${esc(a.by || "Đang chuẩn bị")}</span>` : acStat(a).map((x) => `<span>${x}</span>`).join("")}</div>
           ${soon ? "" : `<span class="ac-trail">${L.slice(0, 14).map((x, i) => `<i class="${done.has(x.id) ? "d" : i === S.at ? "n" : ""}"></i>`).join("")}${t > 14 ? `<em>+${t - 14}</em>` : ""}</span>
           ${d ? `<span class="ac-next"><small>${S.n ? "Bài tiếp theo" : "Bài đầu tiên"}</small>${esc(d.title)}</span>` : `<span class="ac-next"><small>Đã đi hết</small>Bấm để ôn lại</span>`}
@@ -636,7 +660,9 @@
   const xpMark = (id) => { try { const s = xpDone(); s.add(id); localStorage.setItem(XP_KEY, JSON.stringify([...s])); } catch (e) {} };
   const xpReset = (ids) => { try { const s = xpDone(); ids.forEach((i) => s.delete(i)); localStorage.setItem(XP_KEY, JSON.stringify([...s])); } catch (e) {} };
   /* logo của đúng chủ khoá học: academy có "logo" thì lấy biểu tượng hãng đó, không thì là biểu tượng Hello AI */
-  const acLogo = (a) => a && a.logo ? `<img class="lg-full" style="--ls:${+a.logoScale || 0.88}" src="https://www.google.com/s2/favicons?domain=${esc(a.logo)}&sz=256" alt="${esc(a.name || "")}" loading="lazy">` : `<img class="lg-mark" src="logo/hello-ai/bieu-tuong_den.svg" alt="Hello AI" loading="lazy">`;
+  // now === true: logo nằm trong màn hình đầu (khối đầu trang của một academy), tải ngay; còn lại tải khi cuộn tới
+  const acLogo = (a, now) => { const lz = now === true ? "" : lazy;
+    return a && a.logo ? `<img class="lg-full" style="--ls:${+a.logoScale || 0.88}" src="https://www.google.com/s2/favicons?domain=${esc(a.logo)}&sz=256" alt="${esc(a.name || "")}" width="256" height="256"${lz}>` : `<img class="lg-mark" src="logo/hello-ai/bieu-tuong_den.svg" alt="Hello AI" width="240" height="240"${lz}>`; };
   const xpState = (A) => { const L = acOrdered(A), done = xpDone(), at = L.findIndex((d) => !done.has(d.id));
     return { L, done, at: at < 0 ? L.length : at, n: L.filter((d) => done.has(d.id)).length }; };
   const xpRing = (n, t) => { const r = 52, c = 2 * Math.PI * r, p = t ? n / t : 0;
@@ -659,8 +685,8 @@
     document.title = `${A.name} · Hello AI Vietnam`;
     app.innerHTML = `<a class="back" href="#/lop-5">← Học AI</a>
       <section class="xp-hero ${esc(A.tone || "h-lime")}">
-        <span class="xp-wm" aria-hidden="true">${acLogo(A)}</span>
-        <div class="xp-hl"><span class="xp-brand"><span class="xp-logo">${acLogo(A)}</span>${multi ? "Academy" : "Khoá học"} · ${esc(A.by || "Hello AI")}</span>
+        <span class="xp-wm" aria-hidden="true">${acLogo(A, true)}</span>
+        <div class="xp-hl"><span class="xp-brand"><span class="xp-logo">${acLogo(A, true)}</span>${multi ? "Academy" : "Khoá học"} · ${esc(A.by || "Hello AI")}</span>
           <h1>${esc(words[0])} <b>${esc(words.slice(1).join(" "))}</b></h1>
           <p>${esc(A.desc || "")}</p>
           <div class="xp-chips">${acStat(A).map((x) => `<span>${x}</span>`).join("")}<span>Miễn phí</span><span>Không cần biết lập trình</span></div></div>
@@ -683,9 +709,10 @@
     const t = state.type === "Tất cả" ? null : typeOf(state.type);
     document.title = `${t ? t.label + " · " : ""}Kho AI · Hello AI Vietnam`;
     app.innerHTML = `
-      ${t ? secHead(`${t.sec},`, t.ex) : secHead("Kho AI,", "cài một lần, dùng mãi")}
-      <div class="tools"><label class="search">${svg("search")}<input id="q" type="search" placeholder="Tìm prompt, skill, repo…" value="${esc(state.q)}" autocomplete="off"></label></div>
+      ${t ? secHead(`${t.sec},`, t.ex, "", true) : secHead("Kho AI,", "cài một lần, dùng mãi", "", true)}
+      <div class="tools"><label class="search">${svg("search")}<input id="q" type="search" aria-label="Tìm trong Kho AI" placeholder="Tìm prompt, skill, repo…" value="${esc(state.q)}" autocomplete="off"></label></div>
       ${t ? "" : `<a class="mg-promo" href="#/bo-nang-cap" style="margin:0 0 34px"><span class="bolt">${svg("bolt")}</span><span><b>Bộ nâng cấp AI.</b> Chọn món, web tạo sẵn lệnh cài cho cả máy.</span><span class="go">→</span></a>`}
+      <p class="sr-only" id="list-status" role="status" aria-live="polite"></p>
       <div id="list"></div>`;
     const q = document.getElementById("q");
     q.addEventListener("input", () => { state.q = q.value; renderList(); });
@@ -697,18 +724,21 @@
     const match = (d) => !k || norm(`${d.ten || ""} ${d.title} ${d.desc} ${d.type} ${typeOf(d.type).label} ${d.for || ""} ${d.repo || ""} ${cache[d.id] || ""}`).includes(k);
     const pool = k ? ITEMS : TOOLS();                       // tìm kiếm thì tìm cả bài học lớp 5
     const list = pool.filter((d) => (state.type === "Tất cả" || d.type === state.type) && match(d));
-    const box = document.getElementById("list");
+    const box = document.getElementById("list"), card2 = (d, i) => card(d, i, 2);
+    // báo kết quả tìm cho máy đọc màn hình (vùng role="status" ẩn, chỉ đổi chữ khi đang tìm)
+    const say = document.getElementById("list-status");
+    if (say) say.textContent = !k ? "" : list.length ? `Kết quả tìm kiếm: ${list.length} mục` : `Chưa có mục nào khớp với "${state.q}".`;
     if (!list.length) { box.innerHTML = `<p class="empty">Chưa có mục nào khớp với "${esc(state.q)}".</p>`; return; }
     if (state.type === "Tất cả" && !k) {
       box.innerHTML = Object.keys(TYPE).map((t) => {
         const g = list.filter((d) => d.type === t); if (!g.length) return "";
         return `<section class="sec ${typeOf(t).cls}"><p class="sec-title"><span class="st"><b>${esc(typeOf(t).sec)}.</b> <span class="ex">${esc(typeOf(t).ex)}</span></span><span>${g.length} mục</span></p>
-          <div class="mg-grid">${g.map(card).join("")}</div></section>`;
+          <div class="mg-grid">${g.map(card2).join("")}</div></section>`;
       }).join("");
     } else if (!k) {
-      box.innerHTML = `<div class="mg-grid">${list.map(card).join("")}</div>`;   // tiêu đề ngăn đã nằm ở đầu trang
+      box.innerHTML = `<div class="mg-grid">${list.map(card2).join("")}</div>`;   // tiêu đề ngăn đã nằm ở đầu trang
     } else {
-      box.innerHTML = `<p class="sec-title ${k || state.type === "Tất cả" ? "t-all" : typeOf(state.type).cls}"><span class="st">${k ? "<b>Kết quả tìm kiếm</b>" : `<b>${esc(typeOf(state.type).sec)}.</b> <span class="ex">${esc(typeOf(state.type).ex)}</span>`}</span><span>${list.length} mục</span></p><div class="mg-grid">${list.map(card).join("")}</div>`;
+      box.innerHTML = `<p class="sec-title ${k || state.type === "Tất cả" ? "t-all" : typeOf(state.type).cls}"><span class="st">${k ? "<b>Kết quả tìm kiếm</b>" : `<b>${esc(typeOf(state.type).sec)}.</b> <span class="ex">${esc(typeOf(state.type).ex)}</span>`}</span><span>${list.length} mục</span></p><div class="mg-grid">${list.map(card2).join("")}</div>`;
     }
   }
   [mainApp, kapp].forEach((app) => app.addEventListener("click", (e) => {
@@ -823,7 +853,7 @@
       document.getElementById("groups").innerHTML = groups.map((g) => {
         const rows = g.items.filter(visible);
         if (!rows.length) return "";
-        return `<div class="group"><h3>${esc(g.title)}</h3>${rows.map((x) => `
+        return `<div class="group"><h3 aria-level="2">${esc(g.title)}</h3>${rows.map((x) => `
           <label class="row"><input type="checkbox" data-key="${x.key}"${picked.includes(x.key) ? " checked" : ""}>
             <span>${x.ten ? `<span class="nm">${esc(x.ten)}.</span> <span class="ex">${esc(x.name)}</span>` : `<span class="nm">${esc(x.name)}</span>`}${x[OS] ? "" : `<span class="manual">Cài bằng tay</span>`}<div class="ds">${esc(x.desc)}</div></span>
             ${x.url ? `<a class="lk" href="${esc(x.url)}" target="_blank" rel="noopener">Trang chủ</a>` : ""}</label>`).join("")}</div>`;
@@ -889,7 +919,7 @@
     app.innerHTML = `
       <div class="svc">
         <header class="svc-head">
-          <span class="svc-eyebrow"><img src="logo/icon-nguoi.png" alt="">Dịch vụ tích hợp AI</span>
+          <span class="svc-eyebrow"><img src="logo/icon-nguoi.png" alt="" width="22" height="22">Dịch vụ tích hợp AI</span>
           <h1>${esc(title)}</h1>
           ${intro ? `<p>${inline(intro)}</p>` : ""}
         </header>
@@ -924,7 +954,7 @@
     const d = m && ITEMS.find((x) => x.id === decodeURIComponent(m[1]));
     return !!d && d.type !== "Hướng dẫn";
   }
-  const ghLogo = (o, sz = 120) => `<img src="https://github.com/${o}.png?size=${sz}" alt="" loading="lazy" decoding="async">`;
+  const ghLogo = (o, sz = 120) => `<img src="https://github.com/${o}.png?size=${sz}" alt="" width="${sz}" height="${sz}" decoding="async">`;   // cổng kho nằm trong màn hình đầu của trang chủ: tải ngay
   function khoHub() {
     const all = TOOLS(), n = (t) => all.filter((d) => d.type === t).length;
     const owners = [...new Set(all.map((d) => LOGO[d.ten]).filter(Boolean))];
@@ -942,12 +972,24 @@
       ...Object.entries(KHO_KEYS).map(([k, t]) => [`#/kho/${k}`, typeOf(t).label, typeOf(t).ic, typeOf(t).cls, TOOLS().filter((d) => d.type === t).length]),
       ["#/bo-nang-cap", "Bộ nâng cấp", "bolt", "t-kit", ""]];
     document.getElementById("kw-nav").innerHTML = nav.map(([href, label, icn, cls, cnt]) =>
-      `<a href="${href}" class="${cls}${href === on ? " on" : ""}" title="${esc(label)}"><span class="ic">${svg(icn)}</span><span class="tx">${esc(label)}</span><span class="cnt">${cnt}</span></a>`).join("");
+      `<a href="${href}" class="${cls}${href === on ? " on" : ""}"${href === on ? ' aria-current="page"' : ""} title="${esc(label)}"><span class="ic">${svg(icn)}</span><span class="tx">${esc(label)}</span><span class="cnt">${cnt}</span></a>`).join("");
     KW.querySelectorAll(".kw-exit").forEach((a) => { a.href = toPath(lastMain); });
   }
+  /* Trợ năng (05/12/2026): kho là hộp thoại phủ kín trang. Khi kho mở, trang nền (.shell) được đặt inert để phím Tab và máy đọc
+     màn hình không lọt xuống dưới; khi đóng thì gỡ inert, trả tiêu điểm về phần tử đã mở kho và trả trang nền về đúng vị trí cuộn cũ. */
+  const SHELL = document.querySelector(".shell");
+  let khoFrom = null, khoY = 0, lastHit = null;
+  const jumpY = (y) => window.scrollTo({ top: y, left: 0, behavior: "instant" });
+  // Trang nền không được trôi khi kho đang mở (trình duyệt có thể tự cuộn nền khi đưa tiêu điểm vào ô trong kho)
+  window.addEventListener("scroll", () => { if (inKho && Math.abs(window.scrollY - khoY) > 1) jumpY(khoY); }, { passive: true });
   function openKho() {
     clearTimeout(kwTimer);
-    if (!inKho) mainTitle = document.title;
+    if (!inKho) {
+      mainTitle = document.title; khoY = window.scrollY;
+      const a = document.activeElement;
+      khoFrom = a && a !== document.body && SHELL.contains(a) ? a : lastHit;
+    }
+    SHELL.inert = true; SHELL.setAttribute("inert", "");
     KW.style.setProperty("--ox", ox); KW.style.setProperty("--oy", oy);
     KW.classList.remove("enter", "leave");
     KW.hidden = false; inKho = true;
@@ -957,12 +999,29 @@
   }
   function closeKho() {
     clearTimeout(kwTimer); inKho = false; document.title = mainTitle;
+    SHELL.inert = false; SHELL.removeAttribute("inert");
+    if (Math.abs(window.scrollY - khoY) > 1) jumpY(khoY);
     KW.style.setProperty("--ox", ox); KW.style.setProperty("--oy", oy);
     KW.classList.remove("enter"); KW.classList.add("leave");
     document.documentElement.classList.remove("in-kho");
     kwTimer = setTimeout(() => { KW.hidden = true; KW.classList.remove("leave"); }, 520);
   }
   document.addEventListener("pointerdown", (e) => { ox = `${e.clientX}px`; oy = `${e.clientY}px`; }, true);
+  // nhớ phần tử vừa được bấm ở trang nền (Safari không đưa tiêu điểm vào link khi bấm chuột) để lúc đóng kho trả tiêu điểm về đó
+  document.addEventListener("click", (e) => { const t = e.target.closest && e.target.closest("a[href], button, [data-open]"); if (t && SHELL.contains(t)) lastHit = t; }, true);
+  // Link "Bỏ qua menu, tới nội dung": đưa tiêu điểm vào vùng nội dung (trong kho thì là nội dung kho), không đổi đường dẫn
+  document.addEventListener("click", (e) => {
+    const a = e.target.closest && e.target.closest("a[data-skip]");
+    if (!a) return;
+    e.preventDefault();
+    const t = inKho ? kapp : mainApp;
+    t.focus({ preventScroll: true });
+    if (inKho) return KW.scrollTo(0, 0);
+    const rail = document.querySelector(".rail"), r = rail ? rail.getBoundingClientRect() : null;
+    const pin = r && /sticky|fixed/.test(getComputedStyle(rail).position) && r.top < window.innerHeight / 2 ? r.height : 0;   // thanh menu dính trên đầu che mất một đoạn
+    const y = t.getBoundingClientRect().top + window.scrollY - pin - 8;
+    if (t.getBoundingClientRect().top < pin || t.getBoundingClientRect().top > window.innerHeight * 0.6) window.scrollTo(0, Math.max(0, y));
+  }, true);
   document.addEventListener("click", (e) => {
     if (e.target.closest("[data-kho-exit]")) go(lastMain);
   });
@@ -1016,9 +1075,27 @@
 
   /* ---------- điều hướng ---------- */
   function setNav(route) {
-    document.querySelectorAll(".rail [data-route]").forEach((a) => a.classList.toggle("on", a.dataset.route === route));
+    document.querySelectorAll(".rail [data-route]").forEach((a) => {
+      const on = a.dataset.route === route;
+      a.classList.toggle("on", on);
+      if (on) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
+    });
   }
+  /* Sau khi vẽ xong trang: đưa tiêu điểm tới vùng nội dung để máy đọc màn hình biết trang đã đổi (không làm trang cuộn).
+     Lần tải đầu thì không đụng tiêu điểm, trừ khi vào thẳng kho (kho là hộp thoại nên tiêu điểm phải nằm trong đó). */
+  let routed = false;
   function route() {
+    const first = !routed, wasKho = inKho, before = shownMain; routed = true;
+    const done = () => {
+      if (inKho) return kapp.focus({ preventScroll: true });
+      if (first) return;
+      if (wasKho && before === shownMain && khoFrom && document.contains(khoFrom) && SHELL.contains(khoFrom)) return khoFrom.focus({ preventScroll: true });
+      mainApp.focus({ preventScroll: true });
+    };
+    const p = draw();
+    if (p && p.then) p.then(done, done); else done();
+  }
+  function draw() {
     const h = curH();
     setMeta(h);
     if (isKho(h)) {
@@ -1032,7 +1109,7 @@
     }
     lastMain = h;
     if (inKho) closeKho();
-    if (shownMain !== h) mainRoute(h);
+    if (shownMain !== h) return mainRoute(h);
   }
   function mainRoute(h) {
     cur = mainApp; shownMain = h;
@@ -1046,7 +1123,8 @@
     if (h === "#/lop-5") { setNav("lop-5"); return hocHub(); }
     const mh = h.match(/^#\/hoc\/([\w-]+)$/);
     if (mh) { setNav("lop-5"); return lessonsPage(mh[1]); }
-    setNav(""); home(); window.scrollTo(0, 0);
+    setNav(""); const p = home(); window.scrollTo(0, 0);
+    return p;
   }
   document.addEventListener("click", (e) => {
     const k = e.target.closest(".rail-logo");
