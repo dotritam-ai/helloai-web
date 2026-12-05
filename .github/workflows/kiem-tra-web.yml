@@ -23,11 +23,10 @@ jobs:
           set -u
           loi=0
           kiem() {  # kiem <địa chỉ> <chữ phải có trong trang>
-            local url="$1" can="$2" code body
+            local url="$1" can="$2" code
             for lan in 1 2 3; do
-              body=$(curl -sS -L --max-time 20 -w '\n%{http_code}' "$url" 2>&1) || true
-              code=$(printf '%s' "$body" | tail -n1)
-              if [ "$code" = "200" ] && printf '%s' "$body" | grep -q "$can"; then
+              code=$(curl -sS -L --max-time 20 -o /tmp/trang -w '%{http_code}' "$url" 2>/dev/null) || code="lỗi mạng/SSL"
+              if [ "$code" = "200" ] && grep -q -- "$can" /tmp/trang; then
                 echo "OK   $code  $url"; return 0
               fi
               sleep 10
