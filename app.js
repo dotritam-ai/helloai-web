@@ -165,9 +165,11 @@
   const TCLS = { "Prompt": "t-prompt", "Skill & .md": "t-skill", "Repo": "t-repo", "Hướng dẫn": "t-guide" };
   // ảnh bìa không cần file ảnh: nền màu theo loại + chữ lớn + biểu tượng
   // ẢNH MẪU: ảnh thật lấy từ picsum.photos theo "seed" (cùng seed luôn ra cùng ảnh). Thay bằng ảnh thật của bài khi có nội dung.
+  // ảnh Wikimedia: tải không kèm cookie (tránh cookie bên thứ ba), Wikimedia cho phép CORS
+  const xo = (u) => /\.wikimedia\.org\//.test(u) ? ' crossorigin="anonymous"' : "";
   const photo = (seed, w = 720, h = 860) => `https://picsum.photos/seed/${slug(seed) || "ai"}/${w}/${h}`;
   const thumb = (cls, big, small, icon, img, chip) => img
-    ? `<div class="mg-thumb has-photo ${cls}"><img class="mg-photo" src="${img}" alt="" decoding="async">
+    ? `<div class="mg-thumb has-photo ${cls}"><img class="mg-photo" src="${img}" alt="" loading="lazy" decoding="async"${xo(img)}>
         ${chip ? `<span class="mg-chip">${chip}</span>` : ""}<img class="mg-av" src="logo/hello-ai/bieu-tuong_den.svg" alt=""></div>`
     : `<div class="mg-thumb ${cls}">
       <span class="mg-big${String(big).length > 8 ? " long" : ""}">${big}</span>${small ? `<span class="mg-small">${small}</span>` : ""}
@@ -491,7 +493,7 @@
         <span class="tier t-${k}">${w}${x.cost != null ? ` <small>${fmtCost(x.cost)}</small>` : ""}</span></span>`; };
     const run = (inner) => `<span class="rvs-mq"><span class="rvs-run">${inner}<span class="rvs-dup" aria-hidden="true">${inner}</span></span></span>`;
     if (new URLSearchParams(location.search).get("bd") === "1") {   // kiểu Op1 cũ, vẫn xem được qua ?bd=1
-      return `<a class="rvs rvb" href="#/model" aria-label="${info}"><span class="rvs-info" title="${info}">${MI.info}</span>${run(rows.map(item).join(""))}</a>`;
+      return `<a class="rvs rvb" href="#/model" title="${info}"><span class="rvs-info" title="${info}">${MI.info}</span>${run(rows.map(item).join(""))}</a>`;
     }
     // Mặc định (04/12/2026): model số 1 ghim cố định bên trái, các model còn lại chạy qua; mỗi model có số hạng và nhãn dễ hiểu.
     const top = rows[0], rest = rows.slice(1);
@@ -506,7 +508,7 @@
         <span class="b3-sc">${x.index}<small>điểm</small></span>${t ? `<span class="b3-tag g-${t[0]}">${t[1]}</span>` : ""}</span>`; };
     const pin = `<span class="b3-pin" title="${tip(top)}"><span class="b3-ic">${modelIcon(top)}<em class="b3-rk b3-rk1" title="Hạng 1"><small>#</small>1</em></span>
         <span class="b3-pt"><b>${esc(shortName(top.name))}</b><span>${top.index} điểm · ${fmtCost(top.cost)}/việc</span></span></span>`;
-    return `<a class="rvs rvb rvb3" href="#/model" aria-label="${info}">${pin}${run(rest.map(b3).join(""))}</a>`;
+    return `<a class="rvs rvb rvb3" href="#/model" title="${info}">${pin}${run(rest.map(b3).join(""))}</a>`;
   }
   /* ---------- 3 phương án layout trang chủ (04/12/2026): xem qua ?lo=1 | ?lo=2 | ?lo=3 ----------
      Không có ?lo thì trang chủ vẫn là bản đã chốt. Mọi phương án giữ nguyên cụm đầu trang (tiêu đề + bảng điện),
@@ -515,7 +517,7 @@
   const loBar = (lo) => `<nav class="lo-bar" aria-label="Phương án layout trang chủ">${LO.map(([k, n, s]) =>
     `<a href="?lo=${k}"${k === lo ? ' class="on"' : ""}><b>Option ${k}.</b> ${n}, ${s}</a>`).join("")}<a href="./">Bản đang dùng</a></nav>`;
   const newsRow = (n) => {
-    const inner = `<img src="${esc(n.img || photo("tin-" + n.title.slice(0, 24), 240, 240))}" alt="" loading="lazy" decoding="async">
+    const inner = `<img src="${esc(n.img || photo("tin-" + n.title.slice(0, 24), 240, 240))}" alt="" loading="lazy" decoding="async"${xo(n.img || "")}>
       <div>${tags([n.tag, n.date])}<b>${esc(n.title)}</b>${n.hn ? `<small><b>Hiểu nhanh:</b> ${esc(n.hn)}</small>` : ""}</div>`;
     return n.url ? `<a class="lo-nr" href="${esc(n.url)}" target="_blank" rel="noopener">${inner}</a>` : `<a class="lo-nr" href="#/tin">${inner}</a>`;
   };

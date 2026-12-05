@@ -662,7 +662,7 @@ svg { width:22px; height:22px; fill:none; stroke:currentColor; stroke-width:1.7;
 
 /* chân trang */
 .mg-foot { margin-top:80px; padding-top:26px; border-top:1px solid var(--line); display:flex; flex-wrap:wrap; align-items:center; gap:14px 28px; font-size:13px; color:var(--muted); }
-.mg-foot img { height:26px; }
+.mg-foot img { height:26px; width:auto; }
 .mg-foot nav { display:flex; flex-wrap:wrap; gap:6px 20px; }
 .mg-foot nav a:hover { color:#000; }
 .mg-foot p { margin:0 0 0 auto; }
@@ -852,7 +852,7 @@ img.org-dot { object-fit:contain; }
 @media (max-width: 760px) { .mg-track.rv { grid-auto-columns:60%; } }
 
 /* dòng ghi nguồn ảnh dưới thẻ tin */
-.mg-card p.mg-credit { margin-top:8px; font-size:11px; color:#8a8f84; -webkit-line-clamp:2; }
+.mg-card p.mg-credit { margin-top:8px; font-size:11px; color:#5f6459; -webkit-line-clamp:2; }
 .mg-credit a { text-decoration:underline; text-underline-offset:2px; }
 .mg-credit a:hover { color:#000; }
 .mg-photo { object-position:center 30%; }
@@ -1606,7 +1606,7 @@ img.lg-mark, .xp-dot img.lg-mark, .xp-s.now .xp-dot img.lg-mark, .hh-road .now .
 .hh2 .hh-road .ahead a:hover .xp-dot, .hh2 .hh-road .ahead a:focus-visible .xp-dot { background:var(--g1); border-color:var(--g2); }
 .hh2 .hh-ac a.cur { border-color:var(--g2); box-shadow:0 0 0 1.5px var(--g2), 0 0 18px rgba(139,209,60,.6); }
 .hh2 .hh-ac a:hover { border-color:var(--g2); }
-.hh2 .hh-ac a.cur small { color:var(--g3); }
+.hh2 .hh-ac a.cur small { color:#2f6a1e; }
 
 /* ================= TONE XANH & GLOW CHO CÁC TRANG HỌC AI BÊN TRONG (05/12/2026) =================
    Cùng lớp màu với mục Học AI ở trang chủ; bố cục Đường mòn giữ nguyên. */
@@ -1677,3 +1677,11 @@ a.ac-card:not(.cur):hover { box-shadow:var(--gneon); }
 .xp2 .xp-s.now u { padding:7px 16px; font-size:13.5px; box-shadow:0 0 12px rgba(139,209,60,.5); }
 .xp2 .xp-s.now .xp-min { box-shadow:none; }
 @media (max-width:900px) { .xp-mile { margin-left:40px; } .xp2 .xp-s.now a { margin-left:-26px; padding:10px 0; } .xp2 .xp-s.now .xp-dot { width:52px; height:52px; } .xp2 .xp-s.now p { -webkit-line-clamp:2; } }
+
+/* ===== HẬU KỲ 05/12/2026: chống nhảy bố cục khi trang đang tải (Lighthouse CLS) =====
+   Lúc app.js chưa vẽ xong, #app còn trống: giữ chỗ một màn hình để chân trang không bị đẩy xuống. */
+#app:empty { min-height:100vh; }
+/* Tương phản chữ nhỏ đủ chuẩn đọc (WCAG 4.5:1), giữ nguyên tông màu */
+.kw.o3 .kw-nav .cnt { opacity:.8; }
+.xp-mile span { color:#3b7f20; }
+.xp2 .xp-s.now small { color:#2f6a1e; }
