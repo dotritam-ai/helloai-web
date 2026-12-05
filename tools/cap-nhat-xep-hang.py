@@ -132,12 +132,41 @@ def fetch_aa(key, old_rows):
     def idx(m):
         return ((m.get("evaluations") or {}).get("artificial_analysis_intelligence_index"))
 
+    # API ghi mỗi mức suy nghĩ thành một dòng: "Claude Fable 5.2 (Max, Default Fallback)", "(Xhigh)"...
+    # Trang web của AA chỉ hiện một dòng mỗi model, nên giữ mức điểm cao nhất và viết tên như trang web:
+    # "Claude Fable 5.2 Max". Chữ "Default Fallback" bỏ đi; chữ khác mức suy nghĩ (vd "Full") giữ lại.
+    EFFORT = {"max", "xhigh", "high", "medium", "low", "minimal", "none"}
+
+    def tidy(name):
+        m = re.match(r"^(.*?)\s*\(([^)]*)\)\s*$", name)
+        if not m:
+            return name, name
+        base = m.group(1).strip()
+        tags = [t.strip() for t in m.group(2).split(",") if t.strip() and not re.search(r"default|fallback", t, re.I)]
+        key = " ".join([base] + [t for t in tags if t.lower() not in EFFORT])
+        return " ".join([base] + tags), key
+
     models = [m for m in models if idx(m) is not None]
-    models.sort(key=lambda m: -idx(m))
+    order = ["max", "xhigh", "high", "medium", "low", "minimal", "none"]
+
+    def effort(m):  # cùng điểm thì ưu tiên mức suy nghĩ cao hơn
+        tags = (re.search(r"\(([^)]*)\)", m.get("name") or "") or [None, ""])[1].lower()
+        return min([order.index(t.strip()) for t in tags.split(",") if t.strip() in order] or [9])
+
+    models.sort(key=lambda m: (-idx(m), effort(m)))
+    seen, uniq = set(), []
+    for m in models:
+        shown, key = tidy(m.get("name") or m.get("slug") or "")
+        if key.lower() in seen:
+            continue
+        seen.add(key.lower())
+        m["_shown"] = shown
+        uniq.append(m)
+    models = uniq
     old = {r[0]: r for r in old_rows}
     out = []
     for m in models[:TOP]:
-        name = m.get("name") or m.get("slug") or ""
+        name = m["_shown"]
         org = (m.get("model_creator") or {}).get("name", "")
         cost = (((m.get("artificial_analysis_intelligence_index_cost") or {}).get("cost_per_task") or {}).get("total_cost"))
         perf = m.get("performance_v3") or {}
