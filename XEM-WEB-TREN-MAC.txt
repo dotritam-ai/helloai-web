@@ -1,0 +1,11 @@
+Xem web Hello AI trên máy Mac
+
+1. Giải nén file zip, được thư mục HelloAI-web.
+2. Mở Terminal, gõ cd và một dấu cách, kéo thư mục HelloAI-web vào cửa sổ Terminal rồi nhấn Enter.
+3. Gõ: python3 -m http.server 5181   rồi nhấn Enter.
+   (Nếu Mac hỏi cài Command Line Tools thì đồng ý, cài xong chạy lại lệnh.)
+4. Mở trình duyệt: http://localhost:5181
+   3 phương án layout: http://localhost:5181/?lo=1  ,  ?lo=2  ,  ?lo=3
+
+Không mở thẳng file index.html vì trình duyệt sẽ chặn việc đọc file .md.
+Bối cảnh dự án và các quyết định đã chốt: xem CLAUDE.md.

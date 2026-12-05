@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>BS. CEO Học AI · mẫu 03 · phối màu</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root { --paper:#f3f3f1; --ink:#3a3a3a; --muted:#9a9a9a; }
+  body.toi { --paper:#141414; --ink:#f2f2f2; --muted:#777; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--paper); }
+  .sheet { width:1000px; padding:40px 30px 20px; display:grid; grid-template-columns:repeat(3,1fr); }
+  .cell { height:170px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:16px; }
+  .cell small { font:500 11px Barlow, sans-serif; color:var(--muted); letter-spacing:.06em; text-align:center; }
+  svg { display:block; overflow:visible; }
+  text { font-family:Barlow, sans-serif; font-weight:500; fill:var(--ink); letter-spacing:.02em; }
+</style>
+</head>
+<body>
+<div class="sheet" id="sheet"></div>
+<script>
+// Mẫu 03: một dòng chữ, khối đùn xuống-trái → 2 mặt: cạnh trái (side) + đáy (bottom).
+// side/bottom: màu đặc hoặc 'g:<id>' = dải chuyển màu · dot: tô màu riêng cho "BS."
+const GRAD = {
+  bs:     ['#9b6bff','#4f6bff','#2a5bff'],          // dải tím → xanh của BS Social
+  gemini: ['#4285f4','#9b72cb','#d96570'],          // xanh → tím → hồng
+  hoang:  ['#ff8a7a','#f0426a','#9b6bff'],          // san hô → hồng → tím
+};
+const WAYS = [
+  { ten:'San hô BS',              side:'#f0426a', bottom:'#f0426a' },
+  { ten:'Dải tím → xanh BS',      side:'g:bs', bottom:'g:bs' },
+  { ten:'Đen BS + chấm san hô',   side:'#141414', bottom:'#141414', bsColor:'#f0426a' },
+
+  { ten:'Gấp giấy · san hô',      side:'#b8233f', bottom:'#f0426a' },
+  { ten:'Gấp giấy · xanh tím',    side:'#2a3db0', bottom:'#4f6bff' },
+  { ten:'Hai màu BS',             side:'#f0426a', bottom:'#4f6bff' },
+
+  { ten:'Xanh Gemini',            side:'#0b57d0', bottom:'#0b57d0' },
+  { ten:'Dải Gemini',             side:'g:gemini', bottom:'g:gemini' },
+  { ten:'Dải hoàng hôn',          side:'g:hoang', bottom:'g:hoang' },
+
+  { ten:'Xanh đêm + BS san hô',   side:'#1f2a44', bottom:'#1f2a44', bsColor:'#f0426a' },
+  { ten:'Tím + BS tím',           side:'#7c4dff', bottom:'#7c4dff', bsColor:'#7c4dff' },
+  { ten:'Cam + xanh đêm',         side:'#1f2a44', bottom:'#ff7a3d' },
+];
+const TEXT = 'BS. CEO HỌC AI', FS = 26, CAP = 0.7*FS, PAD = { l:5, r:5, t:5, b:6 }, V = [-8, 9], SCALE = 1.6;
+const NS = 'http://www.w3.org/2000/svg';
+const el = (n, a={}) => { const e = document.createElementNS(NS, n); for (const k in a) e.setAttribute(k, a[k]); return e; };
+
+function build(W, i) {
+  const cell = document.createElement('div'); cell.className = 'cell';
+  const svg = el('svg'); cell.appendChild(svg);
+  const lab = document.createElement('small'); lab.textContent = String(i+1).padStart(2,'0') + ' · ' + W.ten; cell.appendChild(lab);
+  document.getElementById('sheet').appendChild(cell);
+
+  const t = el('text', { x:0, y:0 });
+  TEXT.split(/(BS\.)/).filter(Boolean).forEach(p => {
+    const a = p === 'BS.' ? { 'font-weight':600 } : {};
+    if (p === 'BS.' && W.bsColor) a.style = `fill:${W.bsColor}`;
+    const s = el('tspan', a); s.textContent = p; t.appendChild(s);
+  });
+  svg.appendChild(t);
+  const w = t.getComputedTextLength();
+  const [x0, y0, x1, y1] = [-PAD.l, -CAP-PAD.t, w+PAD.r, PAD.b], [a, b] = V;
+
+  const defs = el('defs');
+  const fill = (c, key) => {
+    if (!c.startsWith('g:')) return c;
+    const id = `g${i}${key}`, stops = GRAD[c.slice(2)];
+    const g = el('linearGradient', { id, gradientUnits:'userSpaceOnUse', x1:x0+a, y1:0, x2:x1, y2:0 });
+    stops.forEach((s, k) => g.appendChild(el('stop', { offset: k/(stops.length-1), 'stop-color': s })));
+    defs.appendChild(g); return `url(#${id})`;
+  };
+  // mặt cạnh trái và mặt đáy; nới 0.6 vào trong tấm để không lộ viền mảnh, phần thừa bị mặt chữ che
+  const mask = el('mask', { id:'m'+i, maskUnits:'userSpaceOnUse', x:-500, y:-500, width:1500, height:1500 });
+  mask.appendChild(el('rect', { x:-500, y:-500, width:1500, height:1500, fill:'#fff' }));
+  mask.appendChild(el('path', { fill:'#000', d:`M${x0} ${y0-.6}H${x1+.6}V${y1}H${x0}Z` }));
+  defs.appendChild(mask);
+  const g = el('g', { mask:`url(#m${i})` });
+  const P = pts => pts.map(p => p.join(',')).join(' ');
+  g.appendChild(el('polygon', { fill: fill(W.side,'s'),   points: P([[x0+.6,y0],[x0+.6,y1],[x0+a,y1+b],[x0+a,y0+b]]) }));
+  g.appendChild(el('polygon', { fill: fill(W.bottom,'b'), points: P([[x0,y1-.6],[x1,y1-.6],[x1+a,y1+b],[x0+a,y1+b]]) }));
+  svg.insertBefore(g, t); svg.insertBefore(defs, g);
+
+  const vx = x0 + a, vy = y0, vw = x1 - vx, vh = y1 + b - vy;
+  svg.setAttribute('viewBox', `${vx} ${vy} ${vw} ${vh}`);
+  svg.setAttribute('width', vw*SCALE); svg.setAttribute('height', vh*SCALE);
+}
+if (new URLSearchParams(location.search).has('toi')) document.body.classList.add('toi');
+document.fonts.load(`500 ${FS}px Barlow`, TEXT).then(() => WAYS.forEach(build));
+</script>
+</body>
+</html>

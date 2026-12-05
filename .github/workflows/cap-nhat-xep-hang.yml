@@ -1,0 +1,38 @@
+# Tự cập nhật số liệu Xếp hạng AI mỗi ngày lúc 7h sáng giờ Việt Nam (00:00 UTC).
+# Chạy tools/cap-nhat-xep-hang.py, nếu model-ai.md có số mới thì tự lưu (commit) vào kho.
+# Cần cài 1 bí mật trong GitHub: Settings → Secrets and variables → Actions → New repository secret
+#   Tên: AA_API_KEY   Giá trị: mã khoá API của Artificial Analysis (gói miễn phí).
+# Chưa cài thì phần Arena vẫn tự cập nhật, phần Artificial Analysis giữ số cũ.
+name: Cập nhật Xếp hạng AI
+
+on:
+  schedule:
+    - cron: "0 0 * * *"
+  workflow_dispatch: {}   # cho phép bấm chạy tay trong tab Actions
+
+permissions:
+  contents: write
+
+jobs:
+  cap-nhat:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Lấy số liệu mới
+        env:
+          AA_API_KEY: ${{ secrets.AA_API_KEY }}
+        run: python3 tools/cap-nhat-xep-hang.py
+      - name: Lưu nếu có thay đổi
+        run: |
+          if git diff --quiet -- model-ai.md; then
+            echo "Không có số liệu mới."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add model-ai.md
+          git commit -m "Tự cập nhật số liệu Xếp hạng AI"
+          git push

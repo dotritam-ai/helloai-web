@@ -1,0 +1,106 @@
+[
+  {
+    "id": "buoc-0",
+    "name": "AI từ bước 0",
+    "by": "Hello AI",
+    "desc": "Bài ngắn, mỗi bài một phút, cho người mới gặp AI lần đầu.",
+    "tone": "h-lime"
+  },
+  {
+    "id": "claude",
+    "name": "Claude Academy",
+    "by": "Hello AI viết theo lộ trình Claude Academy của Anthropic",
+    "desc": "Học dùng Claude từ đầu, theo đúng thứ tự các khoá chính thức của Anthropic, viết bằng tiếng Việt cho chủ doanh nghiệp.",
+    "logo": "claude.ai",
+    "tone": "h-peach",
+    "src": "https://academy.claude.com",
+    "srcName": "Claude Academy của Anthropic",
+    "courses": [
+      {
+        "id": "ai-fluency-doanh-nghiep-nho",
+        "name": "Dùng AI cho doanh nghiệp nhỏ",
+        "desc": "Bắt đầu từ việc của chính cửa hàng bạn: việc nào nên giao cho AI, giao thế nào, kiểm tra ra sao.",
+        "src": "https://academy.claude.com/courses/ai-fluency-for-small-businesses",
+        "srcName": "AI Fluency for small businesses"
+      },
+      {
+        "id": "claude-101",
+        "name": "Claude 101",
+        "desc": "Làm quen với Claude: từ câu hỏi đầu tiên đến các tính năng dùng trong công việc hằng ngày.",
+        "src": "https://academy.claude.com/courses/claude-101",
+        "srcName": "Claude 101"
+      },
+      {
+        "id": "ai-fluency",
+        "name": "Bốn kỹ năng dùng AI",
+        "desc": "Bốn kỹ năng để làm việc với AI hiệu quả và có trách nhiệm, theo khung AI Fluency (gọi tắt là 4D) của Rick Dakan và Joseph Feller.",
+        "src": "https://academy.claude.com/courses/ai-fluency-framework-foundations",
+        "srcName": "AI Fluency: Framework and foundations"
+      }
+    ],
+    "logoScale": 0.74
+  },
+  {
+    "id": "chatgpt",
+    "name": "ChatGPT Academy",
+    "by": "Hello AI viết theo các hướng dẫn của OpenAI Academy",
+    "desc": "Học dùng ChatGPT từ đầu, theo thứ tự các hướng dẫn chính thức của OpenAI, viết bằng tiếng Việt cho chủ doanh nghiệp.",
+    "logo": "chatgpt.com",
+    "tone": "h-fog",
+    "src": "https://openai.com/academy/",
+    "srcName": "OpenAI Academy",
+    "courses": [
+      {
+        "id": "nen-tang-ai",
+        "name": "Nền tảng AI",
+        "desc": "AI là gì, đến với bạn qua những sản phẩm nào, và dùng sao cho an toàn.",
+        "src": "https://openai.com/academy/ai-fundamentals/",
+        "srcName": "AI fundamentals"
+      },
+      {
+        "id": "bat-dau-chatgpt",
+        "name": "Bắt đầu với ChatGPT",
+        "desc": "Từ cuộc trò chuyện đầu tiên đến các tính năng dùng hằng ngày.",
+        "src": "https://openai.com/academy/using-chatgpt/",
+        "srcName": "Getting started with ChatGPT"
+      },
+      {
+        "id": "chatgpt-cong-viec",
+        "name": "ChatGPT cho công việc",
+        "desc": "Viết, lên ý tưởng, đọc số liệu, và từng mảng việc trong một doanh nghiệp nhỏ.",
+        "src": "https://openai.com/academy/chatgpt-for-work/",
+        "srcName": "ChatGPT for work"
+      }
+    ],
+    "logoScale": 0.82
+  },
+  {
+    "id": "gemini",
+    "name": "Gemini Academy",
+    "by": "Lộ trình do Hello AI tự soạn",
+    "desc": "Học dùng Gemini của Google từ đầu: làm quen, rồi đưa vào email, tài liệu, bảng tính và bài trình bày.",
+    "logo": "gemini.google.com",
+    "tone": "h-sky",
+    "own": true,
+    "note": "Lộ trình này do Hello AI tự soạn cho chủ doanh nghiệp Việt, không phải khoá học của Google và không đi theo khoá nào của Google. Thông tin về tính năng được đối chiếu với trang trợ giúp công khai của Google; tính năng có thể thay đổi theo thời gian và theo gói tài khoản.",
+    "src": "https://support.google.com/gemini/",
+    "srcName": "Trung tâm trợ giúp Gemini của Google",
+    "courses": [
+      {
+        "id": "gemini-lam-quen",
+        "name": "Làm quen với Gemini",
+        "desc": "Gemini là gì, hỏi sao cho trúng, đưa tệp, tra cứu có nguồn, lưu trợ lý riêng và giữ an toàn thông tin.",
+        "src": "https://support.google.com/gemini/",
+        "srcName": "Trung tâm trợ giúp Gemini của Google"
+      },
+      {
+        "id": "gemini-cong-viec",
+        "name": "Gemini trong công việc",
+        "desc": "Email, tài liệu, tóm tắt, bảng tính, bài trình bày, hình ảnh: từng việc văn phòng một.",
+        "src": "https://support.google.com/a/users/answer/14506784",
+        "srcName": "Trung tâm học tập Google Workspace"
+      }
+    ],
+    "logoScale": 0.8
+  }
+]

@@ -1,0 +1,15 @@
+# Bản sao lưu trước mỗi lần đổi giao diện: chỉ giữ trên máy
+_ban-sao_*/
+# Ảnh mẫu layout và ghi chú nội bộ viết bài: không đưa lên mạng
+anh-demo/
+ghi-chu-hoc-ai/
+# Cài đặt riêng của Claude trên máy này
+.claude/settings.local.json
+# Rác của hệ điều hành và Python
+.DS_Store
+Thumbs.db
+__pycache__/
+*.pyc
+.env
+# Ghi chú làm web cho Claude: chỉ giữ trên máy
+CLAUDE.md

@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Hệ logo BS · CEO Học AI (bản 2, theo mẫu Boon)</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@700&family=Noto+Serif:wght@900&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root { --fg:#fff; --bg:#0b0b0b; }
+  body.light { --fg:#141414; --bg:#ffffff; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg); font-family:Montserrat, sans-serif; }
+  .grid { display:grid; grid-template-columns:repeat(3, 1fr); width:1200px; padding:30px 40px; }
+  .cell { height:300px; display:flex; align-items:center; justify-content:center; }
+  svg { display:block; overflow:visible; }
+  .round { font-family:Fredoka, sans-serif; font-weight:700; }
+  .serif { font-family:"Noto Serif", serif; font-weight:900; }
+  .tag { font-family:Montserrat, sans-serif; }
+</style>
+</head>
+<body>
+<div class="grid">
+
+  <!-- 1 · Khối chữ B, tên kênh xoay dọc trong thân chữ -->
+  <div class="cell">
+    <svg width="130" height="130" viewBox="0 0 130 130">
+      <path fill="var(--fg)" d="M8 0H78A31 31 0 0 1 78 62H82A34 34 0 0 1 82 130H8A8 8 0 0 1 0 122V8A8 8 0 0 1 8 0Z"/>
+      <g transform="translate(36 118) rotate(-90)" fill="var(--bg)" class="tag">
+        <text x="0" y="0" font-size="17" font-weight="700" letter-spacing="-.3">CEO</text>
+        <text x="0" y="21" font-size="17" font-weight="700" letter-spacing="-.3">Học AI</text>
+      </g>
+    </svg>
+  </div>
+
+  <!-- 2 · bs. chữ thường bo tròn + tên kênh nhỏ -->
+  <div class="cell">
+    <svg width="300" height="110" viewBox="0 0 300 110">
+      <text class="round" x="0" y="92" font-size="118" fill="var(--fg)" letter-spacing="-3">bs</text>
+      <circle cx="126" cy="83" r="10" fill="var(--fg)"/>
+      <g class="tag" fill="var(--fg)" font-weight="700" font-size="13">
+        <text x="146" y="50">CEO</text><text x="146" y="66">Học AI</text>
+      </g>
+    </svg>
+  </div>
+
+  <!-- 3 · BS khối hình học, gạch dưới S, tên kênh nhỏ -->
+  <div class="cell">
+    <svg width="190" height="126" viewBox="0 0 190 126">
+      <text x="0" y="98" font-family="Montserrat" font-weight="900" font-size="122" letter-spacing="-9" fill="var(--fg)">BS</text>
+      <rect x="98" y="106" width="52" height="4" fill="var(--fg)"/>
+      <text class="tag" x="150" y="122" text-anchor="end" font-size="10" font-weight="500" fill="var(--fg)">CEO Học AI</text>
+    </svg>
+  </div>
+
+  <!-- 4 · Lưới 2x2: B, S, vòng tròn rỗng, khối đặc -->
+  <div class="cell">
+    <svg width="130" height="130" viewBox="0 0 130 130">
+      <path fill="var(--fg)" d="M0 0H40A15 15 0 0 1 40 30H42A16 16 0 0 1 42 62H0Z"/>
+      <text x="66" y="62" font-family="Montserrat" font-weight="900" font-size="86" letter-spacing="-2" fill="var(--fg)">S</text>
+      <circle cx="31" cy="99" r="29" fill="none" stroke="var(--fg)" stroke-width="4"/>
+      <text class="tag" x="68" y="84" font-size="17" font-weight="700" fill="var(--fg)" letter-spacing="-.3">CEO</text>
+      <text class="tag" x="68" y="104" font-size="17" font-weight="700" fill="var(--fg)" letter-spacing="-.3">HỌC</text>
+      <text class="tag" x="68" y="124" font-size="17" font-weight="700" fill="var(--fg)" letter-spacing="-.3">AI</text>
+    </svg>
+  </div>
+
+  <!-- 5 · BS. chữ có chân, đường kẻ, tên kênh giãn chữ -->
+  <div class="cell">
+    <svg width="230" height="120" viewBox="0 0 230 120">
+      <text class="serif" x="115" y="76" text-anchor="middle" font-size="92" fill="var(--fg)" letter-spacing="-2">BS.</text>
+      <rect x="45" y="88" width="140" height="2.2" fill="var(--fg)"/>
+      <text class="tag" x="115" y="110" text-anchor="middle" font-size="10" font-weight="600" letter-spacing="4" fill="var(--fg)">CEO HỌC AI</text>
+    </svg>
+  </div>
+
+  <!-- 6 · bs nằm ngang, vạch chia, tên kênh chữ mảnh -->
+  <div class="cell">
+    <svg width="300" height="110" viewBox="0 0 300 110">
+      <text class="round" x="0" y="92" font-size="112" fill="var(--fg)" letter-spacing="-3">bs</text>
+      <rect x="132" y="18" width="2.5" height="78" fill="var(--fg)"/>
+      <g class="tag" fill="var(--fg)" font-weight="400" font-size="28" letter-spacing="-.5">
+        <text x="152" y="52">CEO</text><text x="152" y="88">Học AI</text>
+      </g>
+    </svg>
+  </div>
+
+</div>
+</body>
+</html>
