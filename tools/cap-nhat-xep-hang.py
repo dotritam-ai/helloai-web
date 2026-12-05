@@ -172,21 +172,16 @@ def fetch_aa(key, old_rows):
         if f not in newest or (m.get("release_date") or "") > (newest[f].get("release_date") or ""):
             newest[f] = m
     models = [m for m in uniq if newest[family(m)] is m]
-    if "--thu" in sys.argv:
-        for m in models[:40]:
-            p = m.get("performance") or {}
-            v3 = m.get("performance_v3")
-            print("[xem thử]", m["_shown"], "|", m.get("release_date"), "| ttft", p.get("median_time_to_first_token_seconds"),
-                  "| ttfat", p.get("median_time_to_first_answer_token_seconds"), "| e2e", p.get("median_end_to_end_response_time_seconds"),
-                  "| v3", json.dumps(v3)[:200] if v3 else None)
     old = {r[0]: r for r in old_rows}
     out = []
     for m in models[:TOP]:
         name = m["_shown"]
         org = (m.get("model_creator") or {}).get("name", "")
         cost = (((m.get("artificial_analysis_intelligence_index_cost") or {}).get("cost_per_task") or {}).get("total_cost"))
-        perf = m.get("performance_v3") or {}
-        ttft = perf.get("mean_time_to_first_token_seconds")
+        # "chờ chữ đầu" trên trang web = thời gian tới chữ TRẢ LỜI đầu tiên (tính cả lúc AI nghĩ thầm)
+        ttft = (m.get("performance_v3") or {}).get("mean_time_to_first_answer_token_seconds")
+        if ttft is None:
+            ttft = (m.get("performance") or {}).get("median_time_to_first_answer_token_seconds")
         prev = old.get(name, [])
         time_ = prev[4] if len(prev) > 4 else ""   # gói miễn phí không có "thời gian mỗi việc": giữ số cũ
         ctx = prev[6] if len(prev) > 6 else ""     # gói miễn phí không có "ngữ cảnh": giữ số cũ
