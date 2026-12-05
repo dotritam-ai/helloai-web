@@ -7,7 +7,7 @@ title: Tích hợp AI cho doanh nghiệp, tổ chức và cá nhân
   - Mục "Các dịch vụ": mỗi dòng "- **Tên.** Giải thích." hiện thành một thẻ.
     Thứ tự dòng quyết định biểu tượng: 1 căn bản, 2 video, 3 tự động hóa, 4 chương trình, 5 web.
   - Mục "Dành cho": mỗi dòng hiện thành một ô nhỏ.
-  - Thay các link liên hệ ở cuối trang bằng link thật của bạn (Zalo, email, Messenger...).
+  - Link liên hệ ở cuối trang. Hiện chỉ có Zalo; có email / Messenger thì thêm dạng [Gửi email](mailto:...) · [Nhắn Messenger](https://m.me/...).
 -->
 
 # Tích hợp AI cho doanh nghiệp, tổ chức và cá nhân
@@ -36,4 +36,4 @@ Kho AI dành cho việc tự học. Khi cần AI chạy trong công việc hằn
 
 ## Liên hệ
 
-[Nhắn Zalo](#) · [Gửi email](#) · [Nhắn Messenger](#)
+[Nhắn Zalo 0905 481 381](https://zalo.me/0905481381)
