@@ -1947,3 +1947,4 @@ html.lg-open { overflow:hidden; }
   .sv-end { padding:28px 22px; border-radius:24px; } .sv-end-go { width:100%; }
 }
 @media (prefers-reduced-motion: reduce) { .sv-card { transition:none; } }
+@media (max-width:419px) { [data-sb] .rail-logo { min-width:44px; justify-content:center; margin-left:-4px; } }
