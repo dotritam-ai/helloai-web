@@ -1948,3 +1948,9 @@ html.lg-open { overflow:hidden; }
 }
 @media (prefers-reduced-motion: reduce) { .sv-card { transition:none; } }
 @media (max-width:419px) { [data-sb] .rail-logo { min-width:44px; justify-content:center; margin-left:-4px; } }
+/* Dịch vụ: nút liên hệ thứ hai trở đi (email…) là nút viền, để nút đầu (Zalo) vẫn là nút chính */
+.sv2 .xp-cta + .xp-cta { background:transparent; color:#fff; box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.34); }
+.sv2 .xp-cta + .xp-cta:hover { box-shadow:inset 0 0 0 1.5px var(--g1); color:var(--g1); }
+.sv2 .sv-hero .xp-hr { gap:12px; }
+@media (max-width:760px) { .sv2 .xp-cta { font-size:14.5px; padding-left:16px; padding-right:16px; } }
+@media (min-width:761px) { .sv2 .sv-hero .xp-hr { align-items:stretch; } .sv2 .sv-hero .xp-cta { justify-content:center; } }

@@ -36,4 +36,4 @@ Kho AI dành cho việc tự học. Khi cần AI chạy trong công việc hằn
 
 ## Liên hệ
 
-[Nhắn Zalo 0905 481 381](https://zalo.me/0905481381)
+[Nhắn Zalo 0905 481 381](https://zalo.me/0905481381) · [Email business@helloaivn.com](mailto:business@helloaivn.com)
