@@ -31,6 +31,7 @@ ROOT = Path(__file__).resolve().parent.parent
 FILE = ROOT / "model-ai.md"
 TOP = 30          # số dòng mỗi nguồn
 MIN_ROWS = 10     # lấy được ít hơn số này thì coi là lỗi, không ghi đè file
+AA_CALLS = [0]   # số lượt gọi API Artificial Analysis (gói miễn phí: 100 lượt/ngày)
 UA = {"User-Agent": "hello-ai-leaderboard-updater/1.0"}
 
 ORG_NAME = {  # tên hãng trong bộ dữ liệu Arena viết thường, đổi lại cho đẹp
@@ -108,6 +109,7 @@ def fetch_aa(key, old_rows):
     models, page, version = [], 1, ""
     while page <= 20:
         try:
+            AA_CALLS[0] += 1
             d = get_json(f"{url}?page={page}", {"x-api-key": key})
         except urllib.error.HTTPError as e:
             body = e.read().decode("utf-8", "replace")[:300]
@@ -233,7 +235,7 @@ def main():
             aa["meta"]["ngay"] = dt.datetime.now(dt.timezone(dt.timedelta(hours=7))).strftime("%d/%m/%Y")
             if version:
                 aa["meta"]["tong"] = f"Intelligence Index v{version}"
-            report.append(f"Artificial Analysis: {len(rows)} dòng")
+            report.append(f"Artificial Analysis: {len(rows)} dòng, dùng {AA_CALLS[0]} lượt API")
         except Exception as e:
             report.append(f"Artificial Analysis: LỖI, giữ số cũ ({e})")
 

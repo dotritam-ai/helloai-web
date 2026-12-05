@@ -1,4 +1,4 @@
-# Hướng dẫn quản lý web CEO Học AI
+# Hướng dẫn quản lý web Hello AI Vietnam
 
 Mọi nội dung là file `.md`. Web chỉ đọc và hiển thị, bạn không cần sửa code.
 

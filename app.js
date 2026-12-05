@@ -1,4 +1,4 @@
-/* CEO Học AI — Bộ đồ nghề AI
+/* Hello AI Vietnam — Bộ đồ nghề AI
    Nội dung là file .md, web chỉ đọc và hiển thị:
    - kho/*.md, docs/*.md  → mục lục docs/index.json (chạy tools/cap-nhat-muc-luc.py)
    - bo-nang-cap.md       → trang Bộ nâng cấp AI
