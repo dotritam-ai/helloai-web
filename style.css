@@ -2032,3 +2032,22 @@ html.lg-open { overflow:hidden; }
   .toast { bottom:calc(98px + env(safe-area-inset-bottom, 0px)); }
 }
 @media (max-width:760px) and (prefers-reduced-motion: reduce) { [data-sb] .rail-nav a::before { transition:none; } }
+
+/* ===== BẢNG ĐIỆN TRÊN ĐIỆN THOẠI (chủ web yêu cầu 05/12/2026): luôn thấy model số 1 + ít nhất 3 model đang chạy =====
+   Màn hẹp không đủ chỗ cho tên và nhãn, nên mỗi model thu về: logo (kèm số hạng trên góc) + điểm. Tên đầy đủ vẫn có trong
+   title / nhãn cho máy đọc; bấm vào bảng là sang trang xếp hạng. Máy tính giữ nguyên bảng đầy đủ. */
+.b3-ps { display:none; }
+@media (max-width:760px) {
+  .b3-pin { gap:8px; padding:6px 11px 6px 13px; }
+  .b3-pt { display:none; }
+  .b3-ps { display:block; font-size:19px; font-weight:800; line-height:1; letter-spacing:-.02em; }
+  .b3-i { gap:7px; padding:10px 10px 4px 13px; }
+  .b3-i .b3-nm, .b3-i .b3-tag, .b3-sc small { display:none; }
+  .rvs .b3-i .org-dot { width:25px; height:25px; }
+  .b3-sc { font-size:18px; }
+}
+@media (max-width:760px) {
+  .b3-pin { gap:7px; padding:6px 9px 6px 12px; }
+  .b3-i { gap:5px; padding:10px 8px 4px 12px; }
+  .rvs .b3-i .org-dot { width:23px; height:23px; }
+}

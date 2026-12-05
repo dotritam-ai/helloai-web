@@ -542,7 +542,7 @@
       return `<span class="b3-i" title="${tip(x)}"><span class="b3-ic">${modelIcon(x)}<em class="b3-rk"><small>#</small>${i + 2}</em></span><b class="b3-nm">${esc(shortName(x.name))}</b>
         <span class="b3-sc">${x.index}<small>điểm</small></span>${t ? `<span class="b3-tag g-${t[0]}">${t[1]}</span>` : ""}</span>`; };
     const pin = `<span class="b3-pin" title="${tip(top)}"><span class="b3-ic">${modelIcon(top)}<em class="b3-rk b3-rk1" title="Hạng 1"><small>#</small>1</em></span>
-        <span class="b3-pt"><b>${esc(shortName(top.name))}</b><span>${top.index} điểm · ${fmtCost(top.cost)}/việc</span></span></span>`;
+        <span class="b3-pt"><b>${esc(shortName(top.name))}</b><span>${top.index} điểm · ${fmtCost(top.cost)}/việc</span></span><strong class="b3-ps" aria-hidden="true">${top.index}</strong></span>`;
     return `<a class="rvs rvb rvb3" href="#/model" title="${info}">${pin}${run(rest.map(b3).join(""))}</a>`;
   }
   /* ---------- 3 phương án layout trang chủ (04/12/2026): xem qua ?lo=1 | ?lo=2 | ?lo=3 ----------
