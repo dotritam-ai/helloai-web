@@ -691,6 +691,7 @@
     w.innerHTML = `<div class="lg-box" role="dialog" aria-modal="true" aria-labelledby="lg-t" tabindex="-1">
       <button class="lg-x" type="button" aria-label="Đóng">×</button>
       <div class="lg-s1">
+        <img class="lg-logo" src="/logo/hello-ai/ngang_den.svg" alt="Hello AI Vietnam" width="838" height="252">
         <h2 id="lg-t">${upgrade ? "Lưu tiến độ <b>lên Google</b>" : "Vào học <b>miễn phí</b>"}</h2>
         <p class="lg-lead">${upgrade ? "Bài đã học trên máy này sẽ chuyển sang tài khoản Google." : "Chọn một cách để Hello AI nhớ được bạn đã học tới đâu."}</p>
         <div class="lg-opts${upgrade ? " one" : ""}">
