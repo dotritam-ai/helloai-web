@@ -119,9 +119,9 @@ Trang chủ, trang Học AI (`/lop-5/`), Tin tức, Kho AI, Xếp hạng AI vẫ
 
 Mở web trong Zalo hay Facebook thì Google không cho đăng nhập. Hộp đăng nhập tự nhận ra và chỉ người xem bấm ⋯ → "Mở bằng trình duyệt", hoặc chọn con vật.
 
-### Bật nút Google (làm một lần, khoảng 10 phút, miễn phí)
+### Nút Google đã bật (05/12/2026)
 
-Chưa làm bước này thì nút Google báo "sắp có", cách chọn con vật vẫn dùng được.
+Dự án Firebase **helloai-web** (mã `helloai-web-d282e`, tài khoản Google của chủ web, gói Spark miễn phí) đã tạo xong theo các bước dưới, cấu hình đã nằm trong `app.js`. Quản lý ở https://console.firebase.google.com/project/helloai-web-d282e. Các bước dưới giữ lại để làm lại nếu cần (ví dụ chuyển sang tài khoản khác).
 
 1. Vào https://console.firebase.google.com bằng tài khoản Google của Billion Studio, bấm **Tạo dự án** (Create a project), đặt tên ví dụ `helloai-web`. Có thể tắt Google Analytics cho dự án này (web đã có GA4 riêng). Gói mặc định Spark miễn phí, không cần thẻ.
 2. Trong dự án: **Build → Authentication → Get started → Sign-in method → Google → Enable**, chọn email hỗ trợ, bấm Save.

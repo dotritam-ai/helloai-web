@@ -640,7 +640,8 @@
      1) Google (Firebase Auth, tải thư viện chỉ khi cần): tiến độ lưu lên mây (Firestore, bảng "hoc/<uid>"), học tiếp trên mọi máy.
      2) Chọn một con vật, đánh số (ví dụ "Tê giác #4821"): hồ sơ chỉ nằm trên máy này; 30 ngày không vào học thì hồ sơ và tiến độ tự xoá.
      Bật Google: dán cấu hình Firebase vào FIREBASE bên dưới (hướng dẫn: cuối HUONG-DAN.md). Để null thì nút Google báo "sắp có". */
-  const FIREBASE = null;   // ví dụ { apiKey: "...", authDomain: "....firebaseapp.com", projectId: "...", appId: "..." }
+  // Dự án Firebase "helloai-web" (tạo 05/12/2026, gói Spark miễn phí). Mã này công khai theo thiết kế của Firebase; dữ liệu được bảo vệ bằng firebase/firestore.rules.
+  const FIREBASE = { apiKey: "AIzaSyAuFEDbdoAIRMQZsjQYJIExjxxEDDLF7oU", authDomain: "helloai-web-d282e.firebaseapp.com", projectId: "helloai-web-d282e", appId: "1:453016229241:web:39b43fda5d685795288ba8" };
   const FB_V = "https://www.gstatic.com/firebasejs/11.0.2/";
   const HS_KEY = "hello-ai-hoso", HS_TTL = 30 * 864e5;
   const PETS = [["meo", "Mèo", "🐱"], ["te-giac", "Tê giác", "🦏"], ["cao", "Cáo", "🦊"], ["gau-truc", "Gấu trúc", "🐼"], ["ho", "Hổ", "🐯"], ["cu", "Cú", "🦉"],
