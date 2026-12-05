@@ -1247,7 +1247,11 @@
   Promise.all([fetch("docs/index.json", { cache: "no-cache" }).then((r) => r.json()), loadWords(),
     fetch("hoc-ai.json", { cache: "no-cache" }).then((r) => r.json()).catch(() => [{ id: "buoc-0", name: "AI từ bước 0", by: "Hello AI" }])]).then(([list, , acs]) => {
     ITEMS = list; ACADEMY = acs; route();
-    ITEMS.forEach((d) => load(d).catch(() => {}));
+    /* Tải sẵn nội dung các bài (để nút Sao chép / Gửi sang AI phản hồi ngay), nhưng CHỜ trang hiện xong và trình duyệt rảnh,
+       mỗi lúc chỉ 3 bài: trước đây hơn 100 bài tải cùng lúc ngay khi mở web, tranh đường truyền với nội dung đang xem trên điện thoại. */
+    const warm = () => { let i = 0; const next = () => { const d = ITEMS[i++]; if (d) load(d).catch(() => {}).then(next); }; for (let k = 0; k < 3; k++) next(); };
+    const later = () => setTimeout(() => ("requestIdleCallback" in window ? requestIdleCallback(warm, { timeout: 4000 }) : warm()), 2500);
+    if (document.readyState === "complete") later(); else window.addEventListener("load", later, { once: true });
   }).catch(() => {
     mainApp.innerHTML = `<p class="empty">Không đọc được mục lục. Hãy mở web qua máy chủ (python3 -m http.server) thay vì mở file trực tiếp.</p>`;
   });

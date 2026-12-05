@@ -1846,3 +1846,7 @@ html.lg-open { overflow:hidden; }
 }
 /* máy tính bảng: tên mục trong Kho AI */
 @media (min-width:761px) and (max-width:980px) { .kw.o3 .kw-nav a, .kw.o3 .kw-exit { font-size:12px; } }
+
+/* Chuẩn thân thiện cho phần đăng nhập để học (05/12/2026): chữ nhỏ nhất 12px, nút trên điện thoại cao 44px */
+.hs-t small { font-size:12px; }
+@media (max-width: 760px) { .hs-chip button, .lg-x { min-height:44px; min-width:44px; } }
