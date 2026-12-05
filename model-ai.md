@@ -57,33 +57,33 @@ nguon: https://artificialanalysis.ai/leaderboards/models
 ngay: 05/12/2026
 tong: Intelligence Index v5
 
-- Claude Fable 5.2 (Max, Default Fallback) | Anthropic | 65 | 26.54 |  | 213.20 | 
-- GPT-6.2 Astra (Xhigh) | OpenAI | 62 | 2.52 |  | 56.01 | 
-- GPT-6.2 Astra (Max) | OpenAI | 62 | 4.00 |  | 201.77 | 
-- Claude Fable 5.2 (Xhigh, Default Fallback) | Anthropic | 62 | 14.83 |  | 56.33 | 
-- Gemini 4 Neon (Xhigh) | Google | 62 | 6.44 |  | 59.66 | 
-- Claude Fable 5.2 (High, Default Fallback) | Anthropic | 62 | 9.08 |  | 26.79 | 
-- Gemini 4 Carbon (High) | Google | 60 | 7.76 |  | 84.82 | 
-- Gemini 4 Neon (High) | Google | 60 | 3.74 |  | 30.23 | 
-- GPT-6.2 Astra (High) | OpenAI | 60 | 2.07 |  | 21.50 | 
-- Claude Opus 5.5 (Max, Default Fallback) | Anthropic | 59 | 10.04 |  | 321.44 | 
-- Gemini 4 Carbon (Medium) | Google | 58 | 6.59 |  | 28.69 | 
-- Claude Opus 5.5 (Xhigh, Default Fallback) | Anthropic | 58 | 6.05 |  | 68.24 | 
-- GPT-6 Astra (Max) | OpenAI | 57 | 6.24 |  | 191.11 | 
-- GPT-6.2 Astra (Medium) | OpenAI | 57 | 1.62 |  | 4.22 | 
-- GPT-6.2 Sol (Max) | OpenAI | 57 | 1.01 |  | 131.29 | 
-- Claude Fable 5.2 (Medium, Default Fallback) | Anthropic | 56 | 3.80 |  | 10.66 | 
-- GPT-6.2 Sol (Xhigh) | OpenAI | 56 | 0.65 |  | 63.36 | 
-- GPT-6 Astra (Xhigh) | OpenAI | 55 | 3.66 |  | 87.39 | 
-- Gemini 4 Neon (Medium) | Google | 55 | 1.90 |  | 25.28 | 
-- Claude Sonnet 5.5 (Max, Default Fallback) | Anthropic | 55 | 10.02 |  | 236.16 | 
-- GPT-6.1 Sol (Max) | OpenAI | 55 | 1.27 |  | 178.19 | 
-- GPT-6.2 Sol (High) | OpenAI | 55 | 0.56 |  | 17.64 | 
-- GPT-6 Astra (High) | OpenAI | 55 | 3.24 |  | 47.98 | 
-- Gemini 4 Carbon (Low) | Google | 54 | 7.19 |  | 9.87 | 
-- Claude Fable 5.2 (Low, Default Fallback) | Anthropic | 54 | 3.10 |  | 7.86 | 
-- Gemini 4 Hydrogen (Xhigh) | Google | 54 | 3.16 |  | 43.99 | 
-- GPT-6.1 Sol (Xhigh) | OpenAI | 52 | 0.76 |  | 78.86 | 
-- GPT-6.2 Sol (Medium) | OpenAI | 52 | 0.41 |  | 4.62 | 
-- GPT-6 Astra (Medium) | OpenAI | 52 | 2.73 |  | 5.24 | 
-- Claude Opus 5.5 (High, Default Fallback) | Anthropic | 52 | 3.46 |  | 22.67 | 
+- Claude Fable 5.2 Max | Anthropic | 65 | 26.54 |  | 213.20 | 
+- GPT-6.2 Astra Max | OpenAI | 62 | 4.00 |  | 201.77 | 
+- Gemini 4 Neon Xhigh | Google | 62 | 6.44 |  | 59.66 | 
+- Gemini 4 Carbon High | Google | 60 | 7.76 |  | 84.82 | 
+- Claude Opus 5.5 Max | Anthropic | 59 | 10.04 |  | 321.44 | 
+- GPT-6 Astra Max | OpenAI | 57 | 6.24 |  | 191.11 | 
+- GPT-6.2 Sol Max | OpenAI | 57 | 1.01 |  | 131.29 | 
+- Claude Sonnet 5.5 Max | Anthropic | 55 | 10.02 |  | 236.16 | 
+- GPT-6.1 Sol Max | OpenAI | 55 | 1.27 |  | 178.19 | 
+- Gemini 4 Hydrogen Xhigh | Google | 54 | 3.16 |  | 43.99 | 
+- GPT-6.1 Terra Max | OpenAI | 51 | 0.96 |  | 242.92 | 
+- Gemini 4 Argon High | Google | 51 | 7.06 |  | 34.42 | 
+- Muse Wonder Full Max | Meta | 50 |  |  |  | 
+- Claude Fable 5.1 Xhigh | Anthropic | 50 | 10.85 |  | 54.88 | 
+- MiniMax-M4 | MiniMax | 47 | 1.74 |  | 1.19 | 
+- Kimi K3.1 Pro | Kimi | 47 | 3.68 |  | 3.93 | 
+- Claude Opus 5 Max | Anthropic | 44 | 11.82 |  | 32.30 | 
+- GPT-6 Sol Max | OpenAI | 44 | 2.47 |  | 41.77 | 
+- Muse Wonder Max | Meta | 44 | 6.95 |  | 27.46 | 
+- Qwen4 Max | Alibaba | 43 | 3.27 |  | 3.69 | 
+- GLM-5.4 Max | Z AI | 42 | 5.08 |  | 2.45 | 
+- Step 5 | StepFun | 40 | 1.48 |  | 2.21 | 
+- Amazon Ergo | Amazon | 38 | 1.67 |  | 16.59 | 
+- Claude Haiku 5.5 Max | Anthropic | 37 | 0.41 |  | 189.35 | 
+- Muse Spark 1.3 Max | Meta | 37 | 2.39 |  | 23.11 | 
+- Muse Ember Max | Meta | 36 | 0.14 |  | 6.87 | 
+- Grok 4.7 Xhigh | SpaceXAI | 35 | 7.77 |  | 53.53 | 
+- Tencent Hy4 | Tencent | 35 | 1.03 |  | 2.66 | 
+- Qwen3.8 Max 0902 | Alibaba | 34 | 10.03 |  | 3.40 | 
+- GPT-5.6 Terra Max | OpenAI | 32 | 3.73 |  | 94.08 | 
