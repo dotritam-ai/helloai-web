@@ -162,7 +162,23 @@ def fetch_aa(key, old_rows):
         seen.add(key.lower())
         m["_shown"] = shown
         uniq.append(m)
-    models = uniq
+    # API có cả model đời cũ (GPT-6 Astra bên cạnh GPT-6.2 Astra); trang web chỉ hiện bản đang dùng.
+    # Cùng hãng, cùng dòng (tên bỏ số phiên bản) thì chỉ giữ bản ra mắt sau cùng.
+    def family(m):
+        return ((m.get("model_creator") or {}).get("name", ""), re.sub(r"\d+(\.\d+)*", "#", re.sub(r"\s*\(.*$", "", m.get("name") or "")).lower())
+    newest = {}
+    for m in uniq:
+        f = family(m)
+        if f not in newest or (m.get("release_date") or "") > (newest[f].get("release_date") or ""):
+            newest[f] = m
+    models = [m for m in uniq if newest[family(m)] is m]
+    if "--thu" in sys.argv:
+        for m in models[:40]:
+            p = m.get("performance") or {}
+            v3 = m.get("performance_v3")
+            print("[xem thử]", m["_shown"], "|", m.get("release_date"), "| ttft", p.get("median_time_to_first_token_seconds"),
+                  "| ttfat", p.get("median_time_to_first_answer_token_seconds"), "| e2e", p.get("median_end_to_end_response_time_seconds"),
+                  "| v3", json.dumps(v3)[:200] if v3 else None)
     old = {r[0]: r for r in old_rows}
     out = []
     for m in models[:TOP]:
