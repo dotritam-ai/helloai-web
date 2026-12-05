@@ -1280,3 +1280,38 @@
     mainApp.innerHTML = `<p class="empty">Không đọc được mục lục. Hãy mở web qua máy chủ (python3 -m http.server) thay vì mở file trực tiếp.</p>`;
   });
 })();
+
+/* ===== XEM THỬ menu điện thoại kiểu mini bar bên trái (05/12/2026, CHƯA chốt) =====
+   Thêm ?mnav=2 (viên nổi góc dưới trái) hoặc ?mnav=3 (nút gọn, bấm thì bung ra) vào địa chỉ để xem; ?mnav=0 để về menu đáy.
+   Lựa chọn được nhớ trong phiên (sessionStorage) để bấm qua các trang vẫn giữ. Khi chủ web chốt: đặt kiểu đó làm mặc định rồi gỡ phần còn lại. */
+(function () {
+  var q = new URLSearchParams(location.search).get("mnav"), k = "hello-ai-mnav", v;
+  try { if (q !== null) sessionStorage.setItem(k, q); v = sessionStorage.getItem(k); } catch (e) { v = q; }
+  if (v !== "2" && v !== "3") return;
+  var H = document.documentElement, nav = document.querySelector(".rail-nav"); if (!nav) return;
+  H.setAttribute("data-mnav", v);
+  var links = [].slice.call(nav.querySelectorAll("a"));
+  var current = function () { return nav.querySelector("a.on"); };
+  if (v === "2") {
+    // bấm một mục: tên hiện bên cạnh khoảng 1,4 giây; cuộn xuống thì viên tự ẩn, cuộn lên hiện lại
+    var tipT = 0, show = function (a) { links.forEach(function (x) { x.classList.remove("tip"); }); if (!a) return; a.classList.add("tip"); clearTimeout(tipT); tipT = setTimeout(function () { a.classList.remove("tip"); }, 1400); };
+    links.forEach(function (a) { a.addEventListener("click", function () { show(a); }); });
+    var last = scrollY;
+    addEventListener("scroll", function () { var y = scrollY, d = y - last; if (Math.abs(d) < 8) return; H.classList.toggle("mnav-hide", d > 0 && y > 120); last = y; }, { passive: true });
+    setTimeout(function () { show(current()); }, 600);
+  } else {
+    // nút tròn hiện biểu tượng trang đang xem; bấm thì bung 5 mục kèm tên
+    var fab = document.createElement("button"); fab.type = "button"; fab.className = "mnav-fab"; fab.setAttribute("aria-expanded", "false"); fab.setAttribute("aria-controls", "mnav-list"); nav.id = "mnav-list";
+    var dim = document.createElement("div"); dim.className = "mnav-dim";
+    var GRID = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>', X = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+    var paint = function () { var open = H.classList.contains("mnav-open"), a = current(), ic = a && a.querySelector("svg, picture");
+      fab.innerHTML = open ? X : (ic ? ic.outerHTML : GRID); fab.setAttribute("aria-label", open ? "Đóng menu" : "Mở menu" + (a ? " (đang ở " + a.textContent.trim() + ")" : "")); };
+    var set = function (open) { H.classList.toggle("mnav-open", open); fab.setAttribute("aria-expanded", String(open)); paint(); };
+    fab.addEventListener("click", function () { set(!H.classList.contains("mnav-open")); });
+    dim.addEventListener("click", function () { set(false); });
+    links.forEach(function (a) { a.addEventListener("click", function () { setTimeout(function () { set(false); }, 0); }); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape" && H.classList.contains("mnav-open")) { set(false); fab.focus(); } });
+    new MutationObserver(paint).observe(nav, { attributes: true, subtree: true, attributeFilter: ["class"] });
+    nav.parentNode.insertBefore(dim, nav); nav.parentNode.insertBefore(fab, nav); paint();   // lớp mờ nằm cùng tầng với menu (trong .rail) để không đè lên các mục
+  }
+})();
