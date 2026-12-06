@@ -7,8 +7,8 @@
 <base href="/">
 <script>document.documentElement.classList.add("js")</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tin tức · Hello AI Vietnam</title>
-<meta name="description" content="Tin tức AI viết dễ hiểu cho chủ doanh nghiệp: sự kiện công nghệ, nhân vật, và điều đó liên quan gì tới bạn.">
+<title>Chuyên gia nói gì · Hello AI Vietnam</title>
+<meta name="description" content="Chuyên gia nói gì về cách dùng AI: Hello AI Vietnam thuật lại ngắn gọn, kèm tên người nói, ngày và link bài gốc.">
 <link rel="icon" href="logo/hello-ai/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="logo/hello-ai/favicon-32.png" sizes="32x32">
 <link rel="apple-touch-icon" href="logo/hello-ai/favicon-180.png">
@@ -20,15 +20,15 @@
 <meta property="og:site_name" content="Hello AI Vietnam">
 <meta property="og:locale" content="vi_VN">
 <meta property="og:url" content="https://helloaivn.com/tin/">
-<meta property="og:title" content="Tin tức · Hello AI Vietnam">
-<meta property="og:description" content="Tin tức AI viết dễ hiểu cho chủ doanh nghiệp: sự kiện công nghệ, nhân vật, và điều đó liên quan gì tới bạn.">
+<meta property="og:title" content="Chuyên gia nói gì · Hello AI Vietnam">
+<meta property="og:description" content="Chuyên gia nói gì về cách dùng AI: Hello AI Vietnam thuật lại ngắn gọn, kèm tên người nói, ngày và link bài gốc.">
 <meta property="og:image" content="https://helloaivn.com/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Hello AI Vietnam: Hãy học AI như một chủ doanh nghiệp">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Tin tức · Hello AI Vietnam">
-<meta name="twitter:description" content="Tin tức AI viết dễ hiểu cho chủ doanh nghiệp: sự kiện công nghệ, nhân vật, và điều đó liên quan gì tới bạn.">
+<meta name="twitter:title" content="Chuyên gia nói gì · Hello AI Vietnam">
+<meta name="twitter:description" content="Chuyên gia nói gì về cách dùng AI: Hello AI Vietnam thuật lại ngắn gọn, kèm tên người nói, ngày và link bài gốc.">
 <meta name="twitter:image" content="https://helloaivn.com/og-image.png">
 <link rel="manifest" href="site.webmanifest">
 <!--
@@ -124,7 +124,7 @@
 <!-- Roboto 500: chỉ dùng cho nút "Tiếp tục với Google" trong hộp đăng nhập (chuẩn nhận diện Google); tải không chặn hiển thị -->
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@500&display=swap" media="print" onload="this.media='all'">
-<link rel="stylesheet" href="style.css?v=than-thien-20">
+<link rel="stylesheet" href="style.css?v=chot-35">
 <!-- Ba tệp dữ liệu app.js luôn lấy đầu tiên trên mọi trang: tải song song với app.js, không chờ app.js chạy xong mới xin.
      (crossorigin là bắt buộc để fetch() trong app.js dùng lại đúng bản đã tải, không tải hai lần.) -->
 <link rel="preload" href="docs/index.json" as="fetch" crossorigin>
@@ -138,14 +138,16 @@
   <aside class="rail">
     <a class="rail-logo" href="/" aria-label="Hello AI Vietnam"><img class="mark" src="logo/hello-ai/bieu-tuong_den.svg" alt="Hello AI Vietnam" width="240" height="240"><img class="word" src="logo/hello-ai/ngang_den.svg" alt="Hello AI Vietnam" width="838" height="252"></a>
     <nav class="rail-nav">
-      <a href="/tin/" class="r-red has-dot" data-route="tin" title="Tin tức AI">
-        <svg viewBox="0 0 24 24"><path d="M4 5h13v14a2 2 0 0 0 2 2H6a2 2 0 0 1-2-2z"/><path d="M17 9h3v10a2 2 0 0 1-4 0M7.5 9h6M7.5 13h6M7.5 17h3.5"/></svg><span class="rl">Tin tức</span></a>
-      <a href="/kho/" class="r-blue" data-route="kho" title="Kho AI · prompt, skill, repo">
-        <svg viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg><span class="rl">Kho AI</span></a>
-      <a href="/lop-5/" class="r-orange" data-route="lop-5" title="Học AI · AI từ bước 0">
-        <svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v15H6a2 2 0 0 0-2 2z"/><path d="M4 20a2 2 0 0 0 2 2h13v-4"/></svg><span class="rl">Học AI</span></a>
       <a href="/model/" class="r-lime" data-route="model" title="Top AI · bảng xếp hạng model AI">
         <svg viewBox="0 0 24 24"><path d="M7 3h10v6a5 5 0 0 1-10 0z"/><path d="M7 5H4.5v1.5A3.5 3.5 0 0 0 8 10M17 5h2.5v1.5A3.5 3.5 0 0 1 16 10"/><path d="M12 14v4M8 21h8M9.5 18h5"/></svg><span class="rl">Top AI</span></a>
+      <a href="/lop-5/" class="r-orange" data-route="lop-5" title="Học AI · AI từ bước 0">
+        <svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v15H6a2 2 0 0 0-2 2z"/><path d="M4 20a2 2 0 0 0 2 2h13v-4"/></svg><span class="rl">Học AI</span></a>
+      <a href="/toi-uu/" class="r-teal" data-route="toi-uu" title="Tối ưu AI · nhanh hơn, tốn ít lượt hơn">
+        <svg viewBox="0 0 24 24"><path d="M4 16a8 8 0 1 1 16 0"/><path d="m12 16 4-5"/><path d="M4 20h16"/></svg><span class="rl">Tối ưu</span></a>
+      <a href="/tin/" class="r-red" data-route="tin" title="Chuyên gia chia sẻ cách dùng AI">
+        <svg viewBox="0 0 24 24"><path d="M4 5h13v14a2 2 0 0 0 2 2H6a2 2 0 0 1-2-2z"/><path d="M17 9h3v10a2 2 0 0 1-4 0M7.5 9h6M7.5 13h6M7.5 17h3.5"/></svg><span class="rl">Chuyên gia</span></a>
+      <a href="/kho/" class="r-blue" data-route="kho" title="Kho AI · prompt, skill, repo">
+        <svg viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg><span class="rl">Kho AI</span></a>
       <a class="rail-help coin-link" href="/ho-tro/" data-route="ho-tro" title="Dịch vụ tích hợp AI">
         <picture><source srcset="logo/icon-nguoi.png" media="(prefers-reduced-motion: reduce)"><img src="logo/icon-nguoi-lac.webp" alt="" width="22" height="22" decoding="async" fetchpriority="low"></picture><span class="rl">Dịch vụ</span></a>
     </nav>
@@ -154,7 +156,7 @@
   <!-- Cột giữa -->
   <main class="main">
     <a class="brand-bar" href="/" aria-label="Hello AI Vietnam · Trang chủ"><img src="logo/hello-ai/ngang_den.svg" alt="Hello AI Vietnam" width="838" height="252"></a>
-    <div id="app"><div class="ssr"><h1>Tin tức AI</h1><ul><li><b>Computex: hội chợ máy tính lớn nhất châu Á ở Đài Bắc</b> (Tháng 6). Mỗi năm, các hãng chip và máy tính đổ về Đài Loan. Jensen Huang, CEO của NVIDIA, thường lên sân khấu giới thiệu chip AI mới. Hiểu nhanh: Chip AI mạnh hơn và rẻ hơn thì các app AI bạn dùng hằng ngày cũng chạy nhanh hơn, rẻ hơn.</li><li><b>CES ở Las Vegas: nơi khoe đồ công nghệ mới đầu năm</b> (Tháng 1). Hàng nghìn hãng mang TV, xe điện, robot và thiết bị có AI tới trưng bày. Đây là nơi xem trước công nghệ của cả năm. Hiểu nhanh: Nhiều đồ trong nhà như TV, tủ lạnh, xe hơi sẽ có sẵn AI. Bạn sẽ ra lệnh bằng giọng nói thay vì bấm nút.</li><li><b>Sundar Pichai: CEO dẫn dắt Google bước vào thời AI</b> (Nhân vật). Ông lãnh đạo Google từ năm 2015. Dưới thời ông, Google ra mắt trợ lý AI Gemini và đưa AI vào Tìm kiếm, Gmail, YouTube. Hiểu nhanh: Nếu bạn dùng Gmail, Google Drive hay YouTube thì bạn đã có thể thử AI miễn phí ngay hôm nay.</li><li><b>Sam Altman: người đứng sau ChatGPT</b> (Nhân vật). Ông là CEO của OpenAI, công ty ra mắt ChatGPT cuối năm 2022 và làm cả thế giới bắt đầu nói chuyện với AI. Hiểu nhanh: ChatGPT là cách dễ nhất để bắt đầu với AI: mở web, gõ câu hỏi như nhắn tin, không cần cài gì.</li><li><b>WWDC: hội nghị lập trình viên hằng năm của Apple</b> (Tháng 6). Apple công bố phiên bản mới của iPhone, iPad và Mac. Những tính năng AI mới thường được giới thiệu ở đây. Hiểu nhanh: Người dùng iPhone sẽ có thêm tính năng AI qua các bản cập nhật, chỉ cần cập nhật máy là dùng được.</li><li><b>Web Summit ở Lisbon: hội nghị công nghệ lớn của châu Âu</b> (Tháng 11). Hàng chục nghìn người khởi nghiệp, nhà đầu tư và nhà báo gặp nhau để bàn về AI và công nghệ mới. Hiểu nhanh: Các startup AI mọc lên rất nhanh. Rất nhiều công cụ miễn phí đáng thử ra đời từ những hội nghị như thế này.</li></ul></div></div>
+    <div id="app"><div class="ssr"><h1>Chuyên gia nói gì về cách dùng AI</h1><ul><li><b>Andrew Ng</b> (Đưa đủ bối cảnh). Theo ông, phần lớn người dùng đưa cho AI quá ít bối cảnh, ít khi đưa quá nhiều. Nguồn: The Benefits of Lazy Prompting · The Batch</li><li><b>Jensen Huang</b> (Hỏi AI cách dùng AI). Ông nói chưa biết cách dùng thì cứ hỏi thẳng AI &quot;dùng bạn thế nào&quot;, nó sẽ chỉ lại cho bạn. Nguồn: A New Innovation Economy · Milken Institute</li><li><b>Cassie Kozyrkov</b> (Hỏi điều mình bỏ sót). Bà dùng AI như bạn cùng nghĩ, hỏi &quot;mình chưa nghĩ tới điều gì?&quot;. Bà cũng nói nhiều ý AI đưa ra là rác, người dùng vẫn phải tự chọn. Nguồn: Cassie Kozyrkov on how AI can be a leadership partner · Microsoft WorkLab</li><li><b>Reid Hoffman</b> (Thử trên việc thật). Ông khuyên thử nhiều AI khác nhau, hỏi theo nhiều cách, và thử trên chính những việc mình làm hằng ngày, hằng tuần. Nguồn: Gen AI: A cognitive industrial revolution · McKinsey</li><li><b>Andrej Karpathy</b> (Luôn kiểm tra). Ông nói AI giỏi không đều, việc này rất hay, việc kia sai ngớ ngẩn, nên người dùng phải luôn theo sát và coi nó là công cụ. Nguồn: Sequoia Ascent 2026 summary · blog Karpathy</li><li><b>Demis Hassabis</b> (Làm quen với công cụ). Ông cho rằng ai chịu dùng và thành thạo các công cụ AI, dù làm sáng tạo hay kỹ thuật, sẽ làm việc năng suất hơn rất nhiều. Nguồn: Lex Fridman Podcast #475</li></ul></div></div>
     <footer class="mg-foot">
       <!-- Liên hệ phòng kinh doanh (05/12/2026). Đổi địa chỉ thư thì sửa cả JSON-LD "contactPoint" phía trên. -->
       <div class="foot-biz">
@@ -162,7 +164,7 @@
         <a class="foot-biz-mail" href="mailto:business@helloaivn.com"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg>business@helloaivn.com</a>
       </div>
       <img src="logo/hello-ai/ngang_den.svg" alt="Hello AI Vietnam" width="838" height="252" loading="lazy">
-      <nav><a href="/tin/">Tin tức</a><a href="/kho/">Kho AI</a><a href="/bo-nang-cap/">Bộ nâng cấp</a><a href="/lop-5/">AI từ bước 0</a><a href="/model/">Xếp hạng AI</a><a href="/ho-tro/">Dịch vụ tích hợp AI</a><a href="/chinh-sach-bao-mat/">Chính sách bảo mật</a></nav>
+      <nav><a href="/model/">Xếp hạng AI</a><a href="/lop-5/">Học AI</a><a href="/toi-uu/">Tối ưu AI</a><a href="/tin/">Chuyên gia</a><a href="/kho/">Kho AI</a><a href="/bo-nang-cap/">Bộ nâng cấp</a><a href="/ho-tro/">Dịch vụ tích hợp AI</a><a href="/chinh-sach-bao-mat/">Chính sách bảo mật</a></nav>
       <p>© 2026 Billion Studio · <a href="llms.txt" target="_blank" rel="noopener">llms.txt</a></p>
     </footer>
   </main>
@@ -184,6 +186,6 @@
   </div>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="app.js?v=than-thien-20"></script>
+<script src="app.js?v=chot-35"></script>
 </body>
 </html>

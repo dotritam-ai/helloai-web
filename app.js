@@ -327,6 +327,8 @@
   // top === true: đây là tiêu đề lớn đầu trang (Tin tức, Xếp hạng AI, Kho AI): vẫn là thẻ h2 cho đúng kiểu chữ, nhưng báo cho máy đọc màn hình là tiêu đề cấp 1
   const secHead = (light, bold, right, top) => `<div class="mg-sec-head"><h2${top === true ? ' role="heading" aria-level="1"' : ""}>${esc(light)}<br><b>${esc(bold)}</b></h2>${right || ""}</div>`;
   const more = (href, n) => `<a class="mg-more" href="${href}">Xem tất cả${n ? ` ${n}` : ""} →</a>`;
+  /* Trang chủ (06/12/2026): mọi nút "Xem tất cả" cùng một kiểu, nằm dưới cùng bên phải của mục */
+  const secFoot = (link) => `<div class="sec-foot">${link}</div>`;
 
   /* ---------- Review model: số liệu thật từ Arena và Artificial Analysis (model-ai.md) ---------- */
   const ORG_COLOR = { Google: "#4285f4", Anthropic: "#d97757", OpenAI: "#10a37f", Meta: "#8b5cf6", Kimi: "#c9cfc0", Alibaba: "#615ced", StepFun: "#0e9f9f", xAI: "#3a3a3a", DeepSeek: "#4d6bfe" };
@@ -545,89 +547,394 @@
         <span class="b3-pt"><b>${esc(shortName(top.name))}</b><span>${top.index} điểm · ${fmtCost(top.cost)}/việc</span></span><strong class="b3-ps" aria-hidden="true">${top.index}</strong><i class="b3-mn" aria-hidden="true">${esc(shortName(top.name).split(" ")[0])}</i></span>`;
     return `<a class="rvs rvb rvb3" href="#/model" title="${info}">${pin}${run(rest.map(b3).join(""))}</a>`;
   }
-  /* ---------- 3 phương án layout trang chủ (04/12/2026): xem qua ?lo=1 | ?lo=2 | ?lo=3 ----------
-     Không có ?lo thì trang chủ vẫn là bản đã chốt. Mọi phương án giữ nguyên cụm đầu trang (tiêu đề + bảng điện),
-     thanh trái và các thành phần gốc (cổng kho, thẻ tin, thẻ tool, thẻ bài học); chỉ đổi cách xếp phần thân. */
-  const LO = [["1", "Hành trang", "kho tool đi trước"], ["2", "Bản tin", "tin AI đi trước"], ["3", "Tổng quan", "mọi thứ trong một màn"]];
+  /* ---------- LÀM LẠI TRANG CHỦ CHO DÂN VĂN PHÒNG (06/12/2026, CHƯA chốt): xem qua ?lo=1 | ?lo=2 | ?lo=3 ----------
+     Không có ?lo thì trang chủ vẫn là bản đang dùng. Ba phương án dùng chung các khối:
+     motion() = đoạn chuyển động nhỏ chỉ chỗ bấm · ba() = thanh so sánh trước/sau · saver() = sơ đồ kéo thử về cơ chế tốn lượt
+     egCard() = thẻ chia sẻ của chuyên gia (chuyen-gia.md, thay cho mục Tin tức) · aiPick() = chọn AI đang dùng. */
+  const LO = [["2", "Ba việc", "chọn việc, xem cách làm"], ["3", "Bản đồ", "bạn đang ở chặng nào"], ["4", "Đề xuất", "một trang, một việc"], ["5", "Trang đích", "mỗi video một trang"], ["6", "Story", "lướt từng thẻ"]];
   const loBar = (lo) => `<nav class="lo-bar" aria-label="Phương án layout trang chủ">${LO.map(([k, n, s]) =>
-    `<a href="?lo=${k}"${k === lo ? ' class="on"' : ""}><b>Option ${k}.</b> ${n}, ${s}</a>`).join("")}<a href="./">Bản đang dùng</a></nav>`;
-  const newsRow = (n) => {
-    const inner = `<img src="${esc(n.img || photo("tin-" + n.title.slice(0, 24), 240, 240))}"${wmSet(n.img, "84px")} alt="" width="84" height="84"${lazy}${xo(n.img || "")}>
-      <div>${tags([n.tag, n.date])}<b>${esc(n.title)}</b>${n.hn ? `<small><b>Hiểu nhanh:</b> ${esc(n.hn)}</small>` : ""}</div>`;
-    return n.url ? `<a class="lo-nr" href="${esc(n.url)}" target="_blank" rel="noopener">${inner}</a>` : `<a class="lo-nr" href="#/tin">${inner}</a>`;
+    `<a href="?lo=${k}"${k === lo ? ' class="on"' : ""}><b>Option ${k}.</b><span> ${n}, ${s}</span></a>`).join("")}<a href="./">Trang chủ đã chốt</a></nav>`;
+  // Ba việc văn phòng đầu tiên. Số phút là ƯỚC TÍNH, đo thật thì sửa ở đây.
+  const JOBS = [
+    { id: "email", name: "Viết email", ask: "Viết email xin dời họp sang thứ Sáu, giọng lịch sự.", old: 15, neu: 3, doc: "gemini-cong-viec-01-email-khach-va-nha-cung-cap", mo: "send",
+      tip: "Gõ việc cần làm như nhắn tin, rồi bấm mũi tên gửi.", ic: '<rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="m4 7.5 8 6 8-6"/>' },
+    { id: "tomtat", name: "Tóm tắt tài liệu", ask: "Tóm tắt tệp này thành 5 ý chính.", old: 30, neu: 5, doc: "gemini-cong-viec-03-tom-tat-va-bien-ban-hop", mo: "attach", file: "bao-cao.pdf",
+      tip: "Bấm dấu + để đưa tệp vào. AI đọc thay bạn.", ic: '<path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h4"/>' },
+    { id: "bang", name: "Đọc bảng tính", ask: "Tháng nào bán chạy nhất?", old: 40, neu: 8, doc: "gemini-cong-viec-04-bang-tinh-ban-hang", mo: "attach", file: "doanh-thu.xlsx",
+      tip: "Bấm dấu + để đưa bảng tính vào, rồi hỏi bằng lời thường.", ic: '<rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M3 10h18M3 15h18M9 4v16"/>' }
+  ];
+  const jobPct = (j) => Math.round((j.old - j.neu) / j.old * 100);
+  const jobIc = (j) => `<i class="jt-ic"><svg viewBox="0 0 24 24" aria-hidden="true">${j.ic}</svg></i>`;
+  const jobTiles = () => `<div class="jt">${JOBS.map((j) => `<a href="#/doc/${j.doc}">${jobIc(j)}<b>${j.name}</b><span><s>${j.old} phút</s> → ${j.neu} phút</span><em>−${jobPct(j)}%</em></a>`).join("")}</div>`;
+  // Đoạn chuyển động nhỏ: con trỏ đi tới đúng chỗ cần bấm trong một khung chat mẫu. kind: "send" (gõ rồi gửi) | "attach" (bấm + đưa tệp, rồi gửi)
+  const motion = (kind, ask, file, tip) => `<figure class="mo mo-${kind}" role="img" aria-label="${esc(tip)}">
+      <div class="mo-win"><div class="mo-bar"><i></i><i></i><i></i></div>
+        <div class="mo-ans"><span></span><span></span><span></span></div>
+        <div class="mo-box">${kind === "attach" ? `<span class="mo-chip">${esc(file)}</span>` : ""}<span class="mo-plus">+</span><span class="mo-txt"><span>${esc(ask)}</span></span><span class="mo-go">↑</span></div>
+        ${kind === "attach" ? '<i class="mo-ring a"></i>' : ""}<i class="mo-ring b"></i><i class="mo-cur"></i></div>
+      <figcaption>${esc(tip)}</figcaption></figure>`;
+  const ba = (j) => `<div class="ba"><div class="ba-rows"><div class="ba-r old"><span>Tự làm</span><i style="--w:100%"></i><b>${j.old} phút</b></div>
+      <div class="ba-r new"><span>Có AI</span><i style="--w:${Math.round(j.neu / j.old * 100)}%"></i><b>${j.neu} phút</b></div></div>
+      <div class="ba-pct"><b>−${jobPct(j)}%</b><span class="rl-tag">Ước tính</span></div></div>`;
+  const stage = (j) => `<div class="st-in">${motion(j.mo, j.ask, j.file, j.tip)}${ba(j)}<a class="rl-cta" href="#/doc/${j.doc}">Làm theo từng bước <i>→</i></a></div>`;
+  // Sơ đồ kéo thử: mỗi câu hỏi, AI đọc lại cả cuộc trò chuyện. Cột thứ i cao i (cách cũ) hoặc quay về 1 sau mỗi 5 câu (cách mới).
+  const svH = (i, step) => (step ? (i % step) + 1 : i + 1);
+  const svCols = (n, step) => Array.from({ length: n }, (_, i) => `<i style="--h:${svH(i, step)}"></i>`).join("");
+  const svSum = (n, step) => { let s = 0; for (let i = 0; i < n; i++) s += svH(i, step); return s; };
+  const saver = (n = 20, h1) => { const a = svSum(n), b = svSum(n, 5), H = h1 ? "h1" : "h2";   // h1: dùng làm tiêu đề trang bài viết
+    return `<div class="sv" data-sv>
+      <div class="sv-l"><${H}>Trò chuyện càng dài, <b>AI càng tốn lượt</b></${H}>
+        <p class="sv-why">Mỗi lần bạn hỏi, AI đọc lại cả cuộc trò chuyện từ đầu.</p>
+        <label class="sv-in"><span>Kéo thử: bạn hỏi <b data-sv-n>${n}</b> câu</span><input type="range" min="5" max="30" value="${n}"></label>
+        <div class="sv-big"><b data-sv-pct>${Math.round((1 - b / a) * 100)}%</b><span>ít phải đọc lại hơn, nếu cứ 5 câu bạn mở một cuộc trò chuyện mới</span></div></div>
+      <div class="sv-r">
+        <div class="sv-g old"><div class="sv-h"><span>Cách cũ · hỏi mãi một cuộc</span><b data-sv-a>${a} tin nhắn phải đọc</b></div><div class="sv-cols" data-sv-old>${svCols(n)}</div></div>
+        <div class="sv-g new"><div class="sv-h"><span>Cách mới · 5 câu thì mở cuộc mới</span><b data-sv-b>${b} tin nhắn phải đọc</b></div><div class="sv-cols" data-sv-new>${svCols(n, 5)}</div></div>
+      </div></div>`; };
+  const bindSv = (root) => root.querySelectorAll("[data-sv]").forEach((el) => { const r = el.querySelector("input"), q = (s) => el.querySelector(s);
+    r.addEventListener("input", () => { const n = +r.value, a = svSum(n), b = svSum(n, 5);
+      q("[data-sv-n]").textContent = n; q("[data-sv-pct]").textContent = Math.round((1 - b / a) * 100) + "%";
+      q("[data-sv-a]").textContent = a + " tin nhắn phải đọc"; q("[data-sv-b]").textContent = b + " tin nhắn phải đọc";
+      q("[data-sv-old]").innerHTML = svCols(n); q("[data-sv-new]").innerHTML = svCols(n, 5); }); });
+  // Chuyên gia (chuyen-gia.md): Tên | Vai trò | Chủ đề | Ý chính | Tên bài gốc | Link bài gốc | Ngày
+  // Người dùng chốt 06/12/2026: mục này KHÁCH QUAN. Chỉ thuật lại điều chuyên gia nói, kèm nguồn và ngày; Hello AI không thêm ý kiến hay lời khuyên.
+  let EXPERTS = null;
+  async function loadExperts() {
+    if (EXPERTS) return EXPERTS;
+    try {
+      const src = (await text("chuyen-gia.md")).replace(/<!--[\s\S]*?-->/g, "");
+      EXPERTS = [...src.matchAll(/^\s*-\s+(.+)$/gm)].map((m) => { const [name, role, tag, idea, srcName, url, date, img, credit] = m[1].split("|").map((x) => (x || "").trim()); return { name, role, tag, idea, srcName, url, date, img, credit }; }).filter((e) => e.idea);
+    } catch (e) { EXPERTS = []; }
+    return EXPERTS;
+  }
+  // Ảnh chuyên gia (06/12/2026): ảnh có giấy phép tự do từ Wikimedia Commons, lưu trong anh-chuyen-gia/; ghi công ở cột 9 (hiện khi rê chuột + cuối trang /tin/)
+  const egAv = (e, cls = "eg-av") => { const ch = ((e.name || "?").replace(/\(.*?\)/g, "").trim().split(/\s+/).pop() || "?")[0];
+    return e.img ? `<img class="${cls}" src="${esc(e.img)}" alt="${esc(e.name)}" title="${esc(e.credit ? "Ảnh: " + e.credit : e.name)}" loading="lazy" decoding="async">` : `<i class="${cls}">${esc(ch)}</i>`; };
+  const egWrap = (e, cls, inner) => e.url ? `<a class="${cls}" href="${esc(e.url)}" target="_blank" rel="noopener">${inner}</a>` : `<article class="${cls}">${inner}</article>`;
+  const egSrc = (e) => `<p class="eg-src"><b>Nguồn</b>${esc(e.srcName || "chưa có")}${e.date ? ` · ${esc(e.date)}` : ""}${e.url ? " →" : ""}</p>`;
+  /* Trang chủ · mục Chuyên gia (chốt 06/12/2026: phương án 3 "Nổi bật"): 1 thẻ lớn có ảnh bên trái + 5 dòng gọn bên phải */
+  const egHome = (ex) => { const [f, ...rest] = ex; if (!f) return "";
+      return `<div class="eg-l3">${egWrap(f, "eg eg-ft", `<span class="eg-ph">${egAv(f, "eg-big")}</span><span class="eg-ft-t">
+          <span class="eg-who"><b>${esc(f.name)}</b><small>${esc(f.role)}</small></span>${f.tag ? `<span class="rl-tag">${esc(f.tag)}</span>` : ""}
+          <p class="eg-q">${esc(f.idea)}</p>${egSrc(f)}</span>`)}
+        <ul class="eg-rows">${rest.map((e) => `<li>${egWrap(e, "eg-row", `${egAv(e)}<span><b>${esc(e.name)}</b><small>${esc(e.role)}</small><em>${esc(e.idea)}</em></span><i>→</i>`)}</li>`).join("")}</ul></div>`; }
+  const egCard = (e) => {
+    const inner = `<header>${egAv(e)}<span><b>${esc(e.name)}</b><small>${esc(e.role)}</small></span></header>
+      ${e.tag ? `<span class="rl-tag">${esc(e.tag)}</span>` : ""}<p class="eg-q">${esc(e.idea)}</p>
+      ${egSrc(e)}`;
+    return egWrap(e, "eg", inner); };
+  const egHead = (right) => secHead("Chuyên gia nói gì,", "về cách dùng AI", right);
+  // Chọn AI đang dùng: Gemini đứng đầu (phổ biến nhất với dân văn phòng)
+  const aiPick = () => { const L = ["gemini", "chatgpt", "claude"].map((id) => ACADEMY.find((a) => a.id === id)).filter((a) => a && !a.soon && acOrdered(a).length);
+    return `<div class="ap">${L.map((a, i) => `<a href="#/hoc/${esc(a.id)}"><span class="xp-logo">${acLogo(a)}</span><b>${esc(a.name.replace(/\s*Academy$/, ""))}</b><small>${acOrdered(a).length} bài</small>${i ? "" : "<em>Nên bắt đầu</em>"}</a>`).join("")}</div>`; };
+  const zaloEnd = () => `<aside class="rl-zalo"><div><b>Học xong bài đầu tiên rồi?</b><span>Vào nhóm Zalo để hỏi và xem người khác dùng AI thế nào.</span></div><em>Sắp mở</em></aside>`;
+  const startCard = () => { const d = hocList()[0];
+    return `<a class="rl-start" href="${d ? `#/doc/${esc(d.id)}` : "#/lop-5"}"><span class="rl-tag">Chưa dùng AI bao giờ?</span><h2><b>Bắt đầu ở Bài 01.</b> ${d ? esc(d.title) : "AI từ bước 0"}</h2><span class="rl-cta">Bắt đầu học <i>→</i></span></a>`; };
+  // Option 3 · bốn chặng trên bản đồ
+  const STOPS = [
+    { name: "Chưa dùng bao giờ", h: "Bắt đầu ở đây.", p: "3 phút để biết AI là gì và mở nó ở đâu.", doc: "01-ai-la-gi", cta: "Đọc bài đầu tiên",
+      vis: () => motion("send", "AI là gì? Giải thích thật dễ hiểu.", "", "Gõ câu hỏi như nhắn tin, rồi bấm mũi tên gửi.") },
+    { name: "Đã hỏi vài câu", h: "Hỏi sao cho đúng ý.", p: "Nói rõ bạn là ai, cần việc gì, kết quả dài bao nhiêu.", doc: "gemini-lam-quen-03-bon-phan-cua-loi-yeu-cau", cta: "Xem cách hỏi",
+      vis: () => motion("send", "Bạn là trợ lý hành chính. Viết thông báo nghỉ lễ, 5 dòng.", "", "Một câu đủ ba ý: vai trò, việc cần làm, độ dài.") },
+    { name: "Muốn giao việc", h: "Ba việc nên giao trước.", p: "", jobs: true,
+      vis: () => motion("attach", "Tóm tắt tệp này thành 5 ý chính.", "bao-cao.pdf", "Bấm dấu + để đưa tệp vào. AI đọc thay bạn.") },
+    { name: "Hay bị hết lượt", full: () => saver() }
+  ];
+  const stopPanel = (i) => { const s = STOPS[i];
+    return s.full ? s.full() : `<div class="mp-two"><div><h2>${s.h}</h2>${s.p ? `<p>${s.p}</p>` : ""}${s.jobs ? jobTiles() : `<a class="rl-cta" href="#/doc/${s.doc}">${s.cta} <i>→</i></a>`}</div><div>${s.vis()}</div></div>`; };
+  const stopMap = (at) => `<div class="mp" role="tablist" aria-label="Bạn đang ở chặng nào">${STOPS.map((s, i) => `<button class="${i === at ? "on" : i < at ? "past" : ""}" data-stop="${i}" role="tab" aria-selected="${i === at}"><i>${i}</i><b>${s.name}</b></button>`).join("")}</div>`;
+  // Option 4 · sơ đồ bấm thử: hỏi mơ hồ thì phải gõ nhiều lần, hỏi rõ thì một lần là xong (số minh hoạ)
+  const CL = [
+    { n: 3, say: "bạn phải gõ mới ra đúng ý", chat: [["me", "Viết email cho khách."], ["ai", "Khách nào? Về việc gì?"], ["me", "Khách bị giao hàng trễ."], ["ai", "Giọng thế nào? Dài bao nhiêu?"], ["me", "Lịch sự, ngắn thôi."], ["ai ok", "Xong. Đây là email của bạn."]] },
+    { n: 1, say: "gõ là xong", chat: [["me", "Viết email xin lỗi khách vì giao hàng trễ 2 ngày. Giọng lịch sự, 5 dòng."], ["ai ok", "Xong. Đây là email của bạn."]] }
+  ];
+  const clBody = (k) => { const c = CL[k];
+    return `<div class="cl-chat">${c.chat.map(([w, t], i) => `<p class="${w}" style="--i:${i}">${esc(t)}</p>`).join("")}</div>
+      <div class="cl-res"><b>${c.n} lần</b><span>${c.say}</span>${k ? `<span class="rl-tag">−${Math.round((1 - CL[1].n / CL[0].n) * 100)}%</span>` : ""}</div>`; };
+  const clarity = () => `<div class="cl" data-cl><div class="cl-sw" role="tablist"><button class="on" data-cl-b="0" role="tab" aria-selected="true">Hỏi mơ hồ</button><button data-cl-b="1" role="tab" aria-selected="false">Hỏi rõ</button></div><div class="cl-in" data-cl-body>${clBody(0)}</div></div>`;
+  const stageWide = (j) => `<div class="st-wide">${motion(j.mo, j.ask, j.file, j.tip)}<div class="st-side"><p class="st-say"><small>Bạn chỉ cần gõ</small>“${esc(j.ask)}”</p>${ba(j)}<a class="rl-cta" href="#/doc/${j.doc}">Làm theo từng bước <i>→</i></a></div></div>`;
+  /* ----- Option 5 và 6 (06/12/2026, chưa chốt): tối ưu cho người đến từ video mạng xã hội -----
+     Mỗi video trỏ vào đúng trang của việc nó nói tới: ?lo=5&viec=email | tomtat | bang (lo=6 cũng vậy).
+     Vẽ ngay, không chờ dữ liệu khác · bằng chứng (chuyển động) nằm ở màn đầu trên điện thoại · làm thử được thật (sao chép câu, mở AI)
+     · lưu lại để mai mở ở công ty (nút chia sẻ của máy) · bài đầu mở thẳng, không hỏi đăng nhập (FREE_DOCS) · mọi nút đều đo (sự kiện GA4 "rl_bam"). */
+  const FREE_DOCS = new Set(["01-ai-la-gi", ...JOBS.map((j) => j.doc)]);
+  const JOBX = {
+    email: { hook: "Viết email trong 3 phút.", steps: ["Mở một AI miễn phí", "Dán câu này vào ô chat", "Bấm mũi tên gửi"] },
+    tomtat: { hook: "Tài liệu dài, nắm ý trong 5 phút.", steps: ["Mở một AI miễn phí", "Bấm dấu + rồi chọn tệp", "Dán câu này rồi bấm gửi"] },
+    bang: { hook: "Hỏi bảng tính bằng lời thường.", steps: ["Mở một AI miễn phí", "Bấm dấu + rồi chọn bảng tính", "Dán câu này rồi bấm gửi"] }
   };
-  const loPicks = () => { const all = TOOLS(), by = (t) => all.filter((d) => d.type === t).sort((a, b) => (a.top || 99) - (b.top || 99));
-    return [...by("Repo").slice(0, 2), ...by("Prompt").slice(0, 1), ...by("Skill & .md").slice(0, 1)]; };
-  const hocMini = (L) => `<ol class="lo-les">${L.map((d, i) => `<li><a class="lo-le ${HOC_TONE[i % HOC_TONE.length]}" href="#/doc/${esc(d.id)}">${hocBadge(d, i)}
-      <span><small>Bài ${hocNo(d, i)} · ${d.minutes || 1} phút đọc</small><b>${esc(d.title)}</b></span></a></li>`).join("")}</ol>`;
+  const curJob = () => JOBS.find((j) => j.id === new URLSearchParams(location.search).get("viec")) || JOBS[0];
+  const AIS = [["gemini", "Gemini", "gemini.google.com", () => "https://gemini.google.com/app"], ["chatgpt", "ChatGPT", "chatgpt.com", (t) => aiLink("chatgpt", t)], ["claude", "Claude", "claude.ai", (t) => aiLink("claude", t)]];
+  const aiBtns = () => `<div class="ai-row">${AIS.map(([id, n, dom]) => `<button data-try="${id}" data-tk="mo_${id}"><img src="https://www.google.com/s2/favicons?domain=${dom}&sz=128" alt="" width="28" height="28">${n}</button>`).join("")}</div>`;
+  const promptBox = (j) => `<div class="pb"><p>${esc(j.ask)}</p><button data-copy-ask data-tk="sao_chep_cau">Sao chép</button></div>`;
+  const saveBtn = (cls, label) => `<button class="${cls}" data-save data-tk="luu_lai">${label || "Lưu để mở ở công ty"}</button>`;
+  const tryBtn = (cls) => `<button class="${cls}" data-try="gemini" data-tk="lam_thu">Làm thử với Gemini <i>→</i></button>`;
+  const baRows = (j) => `<div class="ba-rows"><div class="ba-r old"><span>Tự làm</span><i style="--w:100%"></i><b>${j.old} phút</b></div>
+      <div class="ba-r new"><span>Có AI</span><i style="--w:${Math.round(j.neu / j.old * 100)}%"></i><b>${j.neu} phút</b></div></div>`;
+  const otherJobs = (lo, j) => `<div class="jt">${JOBS.filter((x) => x !== j).map((x) => `<a href="?lo=${lo}&amp;viec=${x.id}" data-tk="viec_khac">${jobIc(x)}<b>${x.name}</b><span><s>${x.old} phút</s> → ${x.neu} phút</span><em>−${jobPct(x)}%</em></a>`).join("")}</div>`;
+  const whoStrip = () => `<aside class="l5-who"><i class="eg-av">?</i><div><b>Người hướng dẫn trong video (mẫu)</b><span>Ảnh và tên thật của bạn đặt ở đây, để người xem nhận ra đúng người họ vừa thấy.</span></div></aside>`;
+  function bindLand(app, lo, j) {
+    const root = app.querySelector("#land"); if (!root) return;
+    root.addEventListener("click", async (e) => {
+      const tk = e.target.closest("[data-tk]"); if (tk) track("rl_bam", { nut: tk.dataset.tk, lo, viec: j.id });
+      const t = e.target.closest("[data-try]"), s = e.target.closest("[data-save]");
+      if (e.target.closest("[data-copy-ask]")) return copy(j.ask, "Đã sao chép câu lệnh");
+      if (t) { const a = AIS.find((x) => x[0] === t.dataset.try);
+        await copy(j.ask, `Đã sao chép câu lệnh. Dán vào ô chat của ${a[1]}.`); window.open(a[3](j.ask), "_blank", "noopener"); return; }
+      if (s) { const url = location.href;
+        if (navigator.share) { try { await navigator.share({ title: document.title, url }); } catch (err) {} }
+        else copy(url, "Đã sao chép link. Dán vào Zalo của bạn để mai mở lại."); }
+    });
+    const deck = root.querySelector("[data-deck]"), dots = root.querySelectorAll("[data-dots] i");
+    if (deck) { let last = 0;
+      deck.addEventListener("scroll", () => { const k = Math.round(deck.scrollTop / deck.clientHeight);
+        if (k !== last) { last = k; dots.forEach((d, i) => d.classList.toggle("on", i === k)); track("rl_the", { the: k + 1, lo, viec: j.id }); } }, { passive: true }); }
+  }
+  /* ----- Chuyên mục TỐI ƯU AI (người dùng chốt 06/12/2026): một chuyên mục có nhiều bài viết, mỗi bài một trang /toi-uu/<id>/ -----
+     Thêm bài: thêm một dòng vào TU (id, tiêu đề, con số trên thẻ, hình trên thẻ, màu thẻ, nội dung) và một dòng add() trong tools/tao-trang.py. */
+  const arDo = (rows) => `<ol class="ar-do">${rows.map((t, i) => `<li><b>${i + 1}</b><span>${t}</span></li>`).join("")}</ol>`;
+  const arNote = `<p class="ar-note">Số trong sơ đồ là ví dụ để dễ hình dung, không phải số đo.</p>`;
+  const l5Steps = (j) => { const x = JOBX[j.id];
+    return `<ol class="l5-steps">
+          <li><b>1</b><div><h3>${x.steps[0]}</h3>${aiBtns()}</div></li>
+          <li><b>2</b><div><h3>${x.steps[1]}</h3>${j.mo === "attach" ? `<p class="l5-file">${esc(j.file)}</p>` : promptBox(j)}</div></li>
+          <li><b>3</b><div><h3>${x.steps[2]}</h3>${j.mo === "attach" ? promptBox(j) : `<p class="l5-done">Xong. Đọc lại một lượt rồi gửi đi.</p>`}</div></li></ol>`; };
+  const jobArticle = (j) => `<div class="land l5" id="land">
+        <section class="l5-hero"><h1 class="mg-h1"><b>${JOBX[j.id].hook}</b></h1>
+          <div class="l5-m">${motion(j.mo, j.ask, j.file, j.tip)}</div>
+          <div class="l5-a"><div class="l5-act">${tryBtn("rl-cta big")}${saveBtn("rl-ghost")}</div>${ba(j)}</div></section>
+        <section class="lb-sec">${secHead("Làm theo,", "đúng 3 bước")}${l5Steps(j)}<a class="rl-more" href="#/doc/${j.doc}" data-tk="bai_day_du">Xem bài hướng dẫn đầy đủ →</a></section>
+        <div class="l5-bar">${tryBtn("rl-cta")}${saveBtn("rl-ghost", "Lưu lại")}</div></div>`;
+  const TU_JOB = { email: ["email", "Viết email trong 3 phút"], tomtat: ["tom-tat", "Tài liệu dài, nắm ý trong 5 phút"], bang: ["bang-tinh", "Hỏi bảng tính bằng lời thường"] };
+  // Thẻ bài: không dùng số % cỡ lớn (người dùng chốt 06/12/2026: % làm chủ đạo thì thô). Kết quả chỉ là một dòng chữ nhỏ "trước → sau".
+  // Hình nhỏ trong thẻ: phác một mẩu giao diện (thư, tài liệu, bảng tính) thay cho biểu tượng
+  const TU_V = { email: '<div class="tu-v mail"><i></i><i></i><i></i><i></i><u>↑</u></div>', tomtat: '<div class="tu-v doc"><i></i><i></i><i></i><i></i><i></i><i></i></div>',
+    bang: `<div class="tu-v sheet">${Array.from({ length: 16 }, (_, i) => `<i${i === 9 ? ' class="on"' : ""}></i>`).join("")}</div>` };
+  const TU = [
+    { id: "giu-luot", title: "Trò chuyện càng dài, AI càng tốn lượt", gain: "Cứ 5 câu, mở một cuộc trò chuyện mới", thumb: () => `<div class="tu-bars">${svCols(15, 5)}</div>`,
+      body: () => `${saver(20, true)}${arDo(["Xong một việc thì mở cuộc trò chuyện mới.", "Đổi sang chủ đề khác cũng mở cuộc mới.", "Cần nhắc lại ý cũ thì dán 2 dòng tóm tắt, đừng kéo cả cuộc cũ theo."])}${arNote}` },
+    { id: "hoi-ro", title: "Hỏi rõ ngay câu đầu, đỡ phải gõ lại", gain: `${CL[0].n} lần hỏi → ${CL[1].n} lần`, thumb: () => `<div class="tu-chat"><p class="me">Viết email xin lỗi khách, 5 dòng.</p><p class="ok">Xong.</p></div>`,
+      body: () => `<h1 class="ar-h1">Hỏi rõ ngay câu đầu, <b>đỡ phải gõ lại</b></h1><div class="tu-cl">${clarity()}</div>${arDo(["Nói bạn là ai, viết cho ai.", "Nói rõ việc cần làm.", "Nói kết quả mong muốn: dài bao nhiêu, giọng thế nào."])}${arNote}` },
+    ...JOBS.map((j) => ({ id: TU_JOB[j.id][0], title: TU_JOB[j.id][1], gain: `${j.old} phút → ${j.neu} phút`, job: j, thumb: () => TU_V[j.id], body: () => jobArticle(j) }))
+  ];
+  const tuNo = (i) => String(i + 1).padStart(2, "0");
+  // Phong cách "Trưng bày" (người dùng chọn 06/12/2026, sau đó đổi sang BẢN SÁNG vì nền đen quá tối): thẻ đứng trắng trên khối xanh sương. Trang chủ vuốt ngang, trang chuyên mục xếp lưới.
+  // Cách hiển thị "ô lớn + ô nhỏ" (người dùng chọn 06/12/2026): bài đầu là ô chủ đạo, chữ trái hình phải; các bài sau là ô nhỏ.
+  const tuCard = (a, i) => { const tx = `<small>Bài ${tuNo(i)}</small><h3>${a.title}</h3><p>${a.gain}</p>`;
+    return `<a class="tu-card" href="#/toi-uu/${a.id}">${i ? tx : `<div class="tu-tx">${tx}<span class="tu-go">Đọc bài →</span></div>`}<div class="tu-th">${a.thumb()}</div></a>`; };
+  const tuHead = (right, top) => `<div class="mg-sec-head tu-head"><h2${top ? ' role="heading" aria-level="1"' : ""}>Tối ưu<br><b>cùng <img src="logo/hello-ai/bieu-tuong_den.svg" alt="" width="240" height="240">Hello AI</b></h2>${right || ""}</div>`;
+  const tuGrid = () => `<div class="tu-grid">${TU.map(tuCard).join("")}</div>`;
+  /* Trang chủ · mục Tối ưu (chốt 06/12/2026): "Lọc theo việc, xếp chính phụ". Chịu được 10 đến 50 bài mà mục không dài ra.
+     Hàng nhãn nhóm kèm số bài (Tất cả · Tiết kiệm lượt · Cách hỏi · …); bấm nhãn đổi bài tại chỗ.
+     Mỗi nhóm: bài đầu là bài CHÍNH (ô lớn bên trái), các bài sau là bài PHỤ (ô nhỏ bên phải): từ 5 bài trở lên hiện 1 chính + 4 phụ (2×2),
+     2 đến 4 bài hiện 1 chính + tối đa 2 phụ xếp dọc, 1 bài thì ô chính trải ngang. Phần còn lại nằm sau "Xem tất cả N bài".
+     Xem thử lúc nhiều bài: /?n=10 hoặc /?n=50 (bài mẫu chỉ có trong chế độ xem thử). Nhóm của từng bài khai ở TU_TAG. */
+  const TU_TAG = { "giu-luot": "Tiết kiệm lượt", "hoi-ro": "Cách hỏi", email: "Viết", "tom-tat": "Tài liệu", "bang-tinh": "Bảng tính" };
+  const tuN = () => { const n = +new URLSearchParams(location.search).get("n"); return [10, 50].includes(n) ? n : 0; };
+  const tuList = (n) => { const base = TU.map((a) => ({ ...a, tag: TU_TAG[a.id] || "Khác" }));
+    return n ? Array.from({ length: n }, (_, i) => i < base.length ? base[i] : { ...base[i % base.length], title: `${base[i % base.length].title} (mẫu ${i + 1})` }) : base; };
+  const tuTx = (a, i) => `<small>Bài ${tuNo(i)} · ${esc(a.tag)}</small><h3>${a.title}</h3><p>${a.gain}</p>`;
+  const tuS = (a, i) => `<a class="tu-card tu-s" href="#/toi-uu/${a.id}"><div class="tu-tx">${tuTx(a, i)}</div><div class="tu-th">${a.thumb()}</div></a>`;
+  const tuF = (a, i) => `<a class="tu-card tu-f" href="#/toi-uu/${a.id}"><div class="tu-tx">${tuTx(a, i)}<span class="tu-go">Đọc bài →</span></div><div class="tu-th">${a.thumb()}</div></a>`;
+  const tuPane = (X, L) => { const show = X.length >= 5 ? 5 : Math.min(X.length, 3);
+    return `${tuF(X[0], L.indexOf(X[0]))}${X.slice(1, show).map((a) => tuS(a, L.indexOf(a))).join("")}`; };
+  const tuHome = () => { const n = tuN(), L = tuList(n), tags = [...new Set(L.map((a) => a.tag))], G = [["", "Tất cả", L], ...tags.map((t) => [t, t, L.filter((a) => a.tag === t)])];
+    return `${new URLSearchParams(location.search).has("n") ? `<div class="tu-pre"><nav class="eg-bar" aria-label="Số bài xem thử">${[[0, `${TU.length} bài thật`], [10, "Giả định 10 bài"], [50, "Giả định 50 bài"]].map(([x, t]) =>
+        `<a href="/?n=${x}#lb-toiuu"${x === n ? ' aria-current="true"' : ""}>${t}</a>`).join("")}</nav></div>` : ""}${tuHead()}
+      <div class="tu-b3w"><div class="tu-chips" role="tablist" aria-label="Lọc bài theo việc">${G.map(([id, name, X], k) => `<button type="button" role="tab" data-tu-go="${esc(id)}" aria-selected="${!k}">${esc(name)}<i>${X.length}</i></button>`).join("")}</div>
+        ${G.map(([id, , X], k) => `<div class="tu-b3 tu-n${X.length >= 5 ? 5 : Math.min(X.length, 3)}" data-tu-pane="${esc(id)}"${k ? " hidden" : ""}>${tuPane(X, L)}</div>`).join("")}</div>
+      ${secFoot(more("#/toi-uu", `${L.length} bài`))}`; };
+  // bấm nhãn: đổi nhóm bài tại chỗ
+  document.addEventListener("click", (e) => { const g = e.target.closest && e.target.closest("[data-tu-go]"); if (!g) return; const box = g.closest(".tu-b3w");
+    box.querySelectorAll("[data-tu-go]").forEach((x) => x.setAttribute("aria-selected", String(x === g)));
+    box.querySelectorAll("[data-tu-pane]").forEach((x) => { x.hidden = x.dataset.tuPane !== g.dataset.tuGo; }); });
+  function toiUuDoc(id) {
+    const app = cur, i = TU.findIndex((a) => a.id === id), a = TU[i];
+    if (!a) return toiUuPage();
+    document.title = `${a.title} · Tối ưu AI · Hello AI Vietnam`;
+    const nx = TU[(i + 1) % TU.length];
+    app.innerHTML = `<article class="ar"><a class="ar-back" href="#/toi-uu">← Tối ưu AI</a><span class="ar-no">Bài ${tuNo(i)}</span>${a.body()}
+      <a class="ar-next" href="#/toi-uu/${nx.id}"><small>Bài tiếp theo</small><b>${nx.title}</b><i>→</i></a></article>`;
+    bindRL(app); if (a.job) bindLand(app, "tu", a.job); toTop(app);
+  }
+  function bindRL(app) {
+    bindSv(app);
+    app.querySelectorAll("[data-cl]").forEach((el) => el.querySelectorAll("[data-cl-b]").forEach((b) => b.addEventListener("click", () => {
+      el.querySelectorAll("[data-cl-b]").forEach((x) => { x.classList.toggle("on", x === b); x.setAttribute("aria-selected", x === b); });
+      el.classList.add("play"); el.querySelector("[data-cl-body]").innerHTML = clBody(+b.dataset.clB); })));
+    const st = app.querySelector("#st-stage");
+    app.querySelectorAll("[data-job]").forEach((b) => b.addEventListener("click", () => {
+      app.querySelectorAll("[data-job]").forEach((x) => { x.classList.toggle("on", x === b); x.setAttribute("aria-selected", x === b); });
+      st.innerHTML = (st.dataset.wide ? stageWide : stage)(JOBS.find((j) => j.id === b.dataset.job)); }));
+    const panel = app.querySelector("#mp-panel");
+    app.querySelectorAll("[data-stop]").forEach((b) => b.addEventListener("click", () => { const at = +b.dataset.stop; store.set("stop", at);
+      app.querySelectorAll("[data-stop]").forEach((x, i) => { x.className = i === at ? "on" : i < at ? "past" : ""; x.setAttribute("aria-selected", i === at); });
+      panel.innerHTML = stopPanel(at); bindSv(panel); }));
+  }
   const HOME_LO = {
-    // Option 1 · Hành trang: cổng kho + 4 món nên lấy trước ở cột rộng, tin AI thành cột hẹp bên phải, khoá học ở dưới
-    1: (news) => `
-      <section class="lb-sec" id="lb-kho">${khoHub()}
-        <div class="lo-split">
-          <div>${secHead("Món nên lấy trước,", "dùng được ngay", more("#/kho", TOOLS().length))}<div class="mg-grid lo-g2">${loPicks().map(card).join("")}</div></div>
-          <aside class="lo-side" id="lb-news"><h2 class="lo-h">Tin AI mới nhất</h2>${news.map(newsRow).join("")}<a class="mg-more" href="#/tin">Xem tất cả tin →</a></aside>
-        </div></section>
-      <section class="lb-sec" id="lb-hoc">${secHead("AI", "từ bước 0")}${hocFan(hocList())}</section>`,
-    // Option 2 · Bản tin: một tin chính lớn + 2 tin bên cạnh + 3 tin hàng dưới, rồi tới cổng kho và khoá học
-    2: (news) => `
-      <section class="lb-sec" id="lb-news">${secHead("Tin tức,", "AI mới nhất", more("#/tin"))}
-        <div class="lo-lead"><div class="lo-big">${news.slice(0, 1).map(newsCard).join("")}</div><div class="lo-stack">${news.slice(1, 3).map(newsCard).join("")}</div></div>
-        <div class="mg-grid">${news.slice(3, 6).map(newsCard).join("")}</div></section>
-      <section class="lb-sec" id="lb-kho">${khoHub()}</section>
-      <section class="lb-sec" id="lb-hoc">${secHead("AI", "từ bước 0")}${hocFan(hocList())}</section>`,
-    // Option 3 · Tổng quan: lưới ô, cả kho, lối bắt đầu, tin và bài học nằm trong một màn
-    3: (news) => { const L = hocList(), first = L[0];
+    // Option 2 · Ba việc: chọn một việc văn phòng, bên phải hiện ngay cách làm (chuyển động + so sánh trước/sau)
+    2: ({ ex }) => `
+      <section class="rl-hero2">
+        <div class="h2-l"><span class="rl-tag">Cho người đi làm văn phòng</span><h1 class="mg-h1">Hôm nay bạn muốn <b>AI giúp việc gì?</b></h1>
+          <div class="jb-list" role="tablist" aria-label="Chọn việc">${JOBS.map((j, i) => `<button class="jb${i ? "" : " on"}" data-job="${j.id}" role="tab" aria-selected="${!i}">${jobIc(j)}<b>${j.name}</b><em>−${jobPct(j)}%</em></button>`).join("")}</div></div>
+        <div class="h2-r" id="st-stage">${stage(JOBS[0])}</div>
+      </section>
+      <section class="lb-sec">${secHead("Bạn đang dùng", "AI nào?")}${aiPick()}</section>
+      <section class="lb-sec">${saver()}</section>
+      <section class="lb-sec" id="lb-eg">${egHead(more("#/tin"))}<div class="eg-grid eg-track">${ex.map(egCard).join("")}</div></section>
+      <section class="lb-sec rl-two" id="lb-kho">${startCard()}${khoHub()}</section>
+      ${zaloEnd()}`,
+    // Option 3 · Bản đồ: người xem tự chọn mình đang ở chặng nào, trang chỉ hiện đúng một việc tiếp theo
+    3: ({ ex }) => { const at = Math.min(STOPS.length - 1, Math.max(0, +store.get("stop", 0) || 0));
       return `
-      <section class="lb-sec lo-bento">
-        <div class="lo-t lo-kho" id="lb-kho">${khoHub()}</div>
-        <a class="lo-t lo-start" href="${first ? `#/doc/${esc(first.id)}` : "#/lop-5"}"><span class="hub-k">Mới gặp AI lần đầu?</span>
-          <h2><b>Bắt đầu ở Bài 01.</b> ${first ? esc(first.title) : "AI từ bước 0"}</h2>
-          <p>Khoá học miễn phí, ${L.length} bài, khoảng ${hocMins(L)} phút. Ai đọc cũng hiểu.</p><span class="hc-go">Bắt đầu học <i>→</i></span></a>
-        <div class="lo-t lo-news1" id="lb-news">${news.slice(0, 1).map(newsCard).join("")}</div>
-        <div class="lo-t lo-box"><h2 class="lo-h">Tin AI mới nhất</h2>${news.slice(1, 5).map(newsRow).join("")}<a class="mg-more" href="#/tin">Xem tất cả tin →</a></div>
-        <div class="lo-t lo-box" id="lb-hoc"><h2 class="lo-h">AI từ bước 0</h2>${hocMini(L)}<a class="mg-more" href="#/lop-5">Xem cả khoá →</a></div>
-      </section>`; }
+      <section class="rl-hero3"><h1 class="mg-h1">Bạn đang ở <b>chặng nào</b> với AI?</h1>
+        ${stopMap(at)}<div class="mp-panel" id="mp-panel">${stopPanel(at)}</div></section>
+      <section class="lb-sec">${secHead("Bạn đang dùng", "AI nào?")}${aiPick()}</section>
+      <section class="lb-sec" id="lb-eg">${egHead(more("#/tin"))}<div class="eg-grid">${ex.slice(0, 3).map(egCard).join("")}</div></section>
+      <section class="lb-sec rl-two" id="lb-kho">${khoHub()}<a class="rl-start alt" href="#/model"><span class="rl-tag">Top AI</span><h2><b>AI nào đang giỏi nhất?</b> Bảng xếp hạng cập nhật mỗi ngày</h2><span class="rl-cta">Xem bảng <i>→</i></span></a></section>
+      ${zaloEnd()}`; },
+    // Option 4 · Đề xuất: một trang, một việc. Màn đầu cho người xem thử ngay; bên dưới là đúng ba bước, mỗi bước một hình bấm được.
+    4: ({ ex }) => `
+      <section class="rl-hero4"><span class="rl-tag">Miễn phí · cho người chưa dùng AI bao giờ</span>
+        <h1 class="mg-h1">AI làm giúp việc văn phòng. <b>Bạn chỉ cần biết bấm vào đâu.</b></h1>
+        <div class="jc" role="tablist" aria-label="Chọn việc">${JOBS.map((j, i) => `<button class="jb${i ? "" : " on"}" data-job="${j.id}" role="tab" aria-selected="${!i}">${jobIc(j)}<b>${j.name}</b></button>`).join("")}</div>
+        <div class="h2-r wide" id="st-stage" data-wide="1">${stageWide(JOBS[0])}</div></section>
+      <section class="lb-sec">${secHead("Ba bước,", "từ số 0 tới dùng quen")}<div class="s4">
+        <article class="s4-c"><b class="s4-n">1</b><div class="s4-b"><h3>Mở một AI miễn phí</h3>${aiPick()}</div></article>
+        <article class="s4-c"><b class="s4-n">2</b><div class="s4-b"><h3>Hỏi cho rõ ngay câu đầu</h3>${clarity()}</div></article>
+        <article class="s4-c"><b class="s4-n">3</b><div class="s4-b">${saver()}</div></article></div></section>
+      <section class="lb-sec" id="lb-eg">${egHead(more("#/tin"))}<div class="eg-grid eg-track">${ex.map(egCard).join("")}</div></section>
+      <section class="lb-sec rl-two" id="lb-kho">${startCard()}${khoHub()}</section>
+      ${zaloEnd()}`,
+    // Option 5 · Trang đích: một video, một việc, một trang. Màn đầu là lời hứa của video + bằng chứng; hai nút luôn ở dưới ngón tay.
+    5: () => { const j = curJob(), x = JOBX[j.id];
+      return `<div class="land l5" id="land">
+        <section class="l5-hero"><h1 class="mg-h1"><b>${x.hook}</b></h1>
+          <div class="l5-m">${motion(j.mo, j.ask, j.file, j.tip)}</div>
+          <div class="l5-a"><div class="l5-act">${tryBtn("rl-cta big")}${saveBtn("rl-ghost")}</div>${ba(j)}</div></section>
+        <section class="lb-sec">${secHead("Làm theo,", "đúng 3 bước")}<ol class="l5-steps">
+          <li><b>1</b><div><h3>${x.steps[0]}</h3>${aiBtns()}</div></li>
+          <li><b>2</b><div><h3>${x.steps[1]}</h3>${j.mo === "attach" ? `<p class="l5-file">${esc(j.file)}</p>` : promptBox(j)}</div></li>
+          <li><b>3</b><div><h3>${x.steps[2]}</h3>${j.mo === "attach" ? promptBox(j) : `<p class="l5-done">Xong. Đọc lại một lượt rồi gửi đi.</p>`}</div></li></ol>
+          <a class="rl-more" href="#/doc/${j.doc}" data-tk="bai_day_du">Xem bài hướng dẫn đầy đủ →</a></section>
+        <section class="lb-sec">${saver()}</section>
+        <section class="lb-sec">${secHead("Việc khác,", "cũng làm được như vậy")}${otherJobs(5, j)}</section>
+        ${whoStrip()}${zaloEnd()}
+        <div class="l5-bar">${tryBtn("rl-cta")}${saveBtn("rl-ghost", "Lưu lại")}</div></div>`; },
+    // Option 6 · Story: giữ thói quen lướt của mạng xã hội. Năm thẻ cao bằng màn hình, mỗi thẻ một ý, lướt là sang thẻ sau.
+    6: () => { const j = curJob(), x = JOBX[j.id], n = 20, pct = Math.round((1 - svSum(n, 5) / svSum(n)) * 100);
+      return `<div class="land s6" id="land">
+        <div class="s6-side"><span class="rl-tag">Lướt xuống như xem story</span><h1 class="mg-h1"><b>${x.hook}</b></h1>
+          <div class="jc">${JOBS.map((y) => `<a class="jb${y === j ? " on" : ""}" href="?lo=6&amp;viec=${y.id}" data-tk="doi_viec">${jobIc(y)}<b>${y.name}</b></a>`).join("")}</div></div>
+        <div class="s6-phone"><div class="s6-deck" data-deck>
+          <article class="s6-c k1"><small>1 / 5</small><h2>${x.hook}</h2>${motion(j.mo, j.ask, j.file, j.tip)}<em class="s6-hint">Lướt lên để xem tiếp ↑</em></article>
+          <article class="s6-c k2"><small>2 / 5 · Bạn chỉ cần gõ</small><p class="s6-ask">“${esc(j.ask)}”</p><button class="rl-cta" data-copy-ask data-tk="sao_chep_cau">Sao chép câu này</button>${aiBtns()}</article>
+          <article class="s6-c k3"><small>3 / 5 · Nhanh hơn bao nhiêu</small><b class="s6-pct">−${jobPct(j)}%</b>${baRows(j)}<span class="rl-tag">Ước tính</span></article>
+          <article class="s6-c k4"><small>4 / 5 · Mẹo giữ lượt</small><h2>Xong một việc, <b>mở cuộc trò chuyện mới.</b></h2>
+            <p class="s6-lab">Hỏi mãi một cuộc</p><div class="sv-cols">${svCols(n)}</div><p class="s6-lab">5 câu thì mở cuộc mới</p><div class="sv-cols new">${svCols(n, 5)}</div>
+            <p class="s6-res">AI đọc lại ít hơn ${pct}% · số minh hoạ</p></article>
+          <article class="s6-c k5"><small>5 / 5</small><h2>Mai tới công ty, <b>mở lại trang này.</b></h2>${saveBtn("rl-cta")}${tryBtn("rl-ghost")}<a class="rl-more" href="#/doc/${j.doc}" data-tk="bai_day_du">Xem bài hướng dẫn đầy đủ →</a></article>
+        </div><div class="s6-dots" data-dots>${[0, 1, 2, 3, 4].map((i) => `<i${i ? "" : ' class="on"'}></i>`).join("")}</div></div></div>`; }
   };
   async function home() {
     const app = cur;
-    document.title = "Hello AI Vietnam · Hãy học AI như một chủ doanh nghiệp";
-    const [news, models] = await Promise.all([loadNews(), loadModels()]);
+    document.title = "Hello AI Vietnam · Dùng AI đúng cách ngay từ đầu";
     const lo = new URLSearchParams(location.search).get("lo");
-    const hero = `
-      <section class="mg-hero">
-        <h1 class="mg-h1" id="rot">${fmtLine(WORDS[rotIndex()])}</h1>
-        ${reviewStrip(models)}
-      </section>`;
-    app.innerHTML = HOME_LO[lo] ? `${loBar(lo)}${hero}${HOME_LO[lo](news)}` : `${hero}
-      <section class="lb-sec" id="lb-kho">${khoHub()}</section>
-      <section class="lb-sec" id="lb-news">${secHead("Tin tức,", "AI mới nhất")}<div class="mg-grid">${news.map(newsCard).join("")}</div></section>
-      <section class="lb-sec" id="lb-hoc">${hocHome()}</section>`;
-    startRotate();
+    document.documentElement.dataset.lo = HOME_LO[lo] ? lo : "";
+    if (HOME_LO[lo]) {   // các phương án làm lại cho dân văn phòng (chưa chốt). Option 5 và 6 vẽ ngay, không chờ tệp dữ liệu nào.
+      const fast = lo === "5" || lo === "6";
+      document.title = fast ? `${JOBX[curJob().id].hook} Hello AI Vietnam` : "Hello AI Vietnam · Dùng AI đúng cách ngay từ đầu";
+      const models = null, ex = fast ? [] : await loadExperts();
+      app.innerHTML = loBar(lo) + HOME_LO[lo]({ models, ex }); bindRL(app); if (fast) bindLand(app, lo, curJob()); return;
+    }
+    // TRANG CHỦ ĐÃ CHỐT (06/12/2026): Option 1 "Kế thừa", người dùng chỉnh: bảng điện về lại đầu trang · Bài học · Tối ưu AI · Kho AI · Chuyên gia (Kho AI đưa lên trên Chuyên gia 06/12/2026)
+    // Thứ tự Kho AI (06/12/2026, đang so, chưa chốt): mặc định Kho nằm dưới Tối ưu; /?thu-tu=2 đưa Kho lên trên Tối ưu (ngay sau Học AI).
+    const [models, ex] = await Promise.all([loadModels(), loadExperts()]);
+    const tt = new URLSearchParams(location.search).get("thu-tu"), khoUp = tt === "2";
+    const sToiUu = `<section class="lb-sec tu-dark" id="lb-toiuu">${tuHome()}</section>`, sKho = `<section class="lb-sec" id="lb-kho">${khoHome()}</section>`;
+    const ttBar = tt ? `<nav class="eg-bar tt-bar" aria-label="Thứ tự mục Kho AI">${[["1", "Kho dưới Tối ưu"], ["2", "Kho trên Tối ưu"]].map(([n, t]) =>
+      `<a href="/?thu-tu=${n}#lb-kho"${(n === "2") === khoUp ? ' aria-current="true"' : ""}>Thứ tự ${n} · ${t}</a>`).join("")}</nav>` : "";
+    app.innerHTML = `
+      <section class="mg-hero"><h1 class="mg-h1"><b>Dùng AI đúng cách ngay từ đầu.</b> Không hết lượt, không phí tiền.</h1>${reviewStrip(models)}${ttBar}</section>
+      <section class="lb-sec" id="lb-hoc">${hocHome().replace(", viết cho chủ doanh nghiệp", "")}</section>
+      ${khoUp ? sKho + sToiUu : sToiUu + sKho}
+      <section class="lb-sec" id="lb-eg">${egHead()}${egHome(ex.slice(0, 6))}${secFoot(more("#/tin"))}</section>
+      ${zaloEnd()}`;
+    bindRL(app);
   }
   /* ---------- các trang riêng của từng mục ---------- */
-  async function newsPage() {
+  // #/toi-uu · chuyên mục Tối ưu AI (06/12/2026): gom ba việc văn phòng (trước/sau) và các sơ đồ cơ chế tiết kiệm lượt
+  function toiUuPage() {
     const app = cur;
-    document.title = "Tin tức · Hello AI Vietnam";
-    const news = await loadNews();
-    app.innerHTML = `${secHead("Tin tức,", "AI mới nhất", "", true)}<div class="mg-grid">${news.map((n, i) => newsCard(n, i, true)).join("")}</div>`;
+    document.title = "Tối ưu AI · Hello AI Vietnam";
+    app.innerHTML = `<div class="tu-dark">${tuHead("", true)}${tuGrid()}</div>`;
+    toTop(app);
+  }
+  async function newsPage() {   // từ 06/12/2026: mục Tin tức thành "Chuyên gia" (chuyen-gia.md); đường dẫn vẫn là /tin/
+    const app = cur;
+    document.title = "Chuyên gia nói gì · Hello AI Vietnam";
+    const ex = await loadExperts();
+    app.innerHTML = `${secHead("Chuyên gia nói gì,", "về cách dùng AI", "", true)}
+      <p class="eg-note">${ex.some((e) => /\(mẫu\)/.test(e.name)) ? "Đang là nội dung mẫu để xem giao diện. " : ""}Hello AI chỉ thuật lại, không thêm ý kiến. Mỗi mục có tên người nói, ngày và link bài gốc để bạn tự kiểm.</p>
+      <div class="eg-grid">${ex.map(egCard).join("")}</div>
+      ${ex.some((e) => e.credit) ? `<p class="eg-credit"><b>Ảnh</b>${ex.filter((e) => e.credit).map((e) => `${esc(e.name)}: ${esc(e.credit)}`).join(" · ")}</p>` : ""}`;
     toTop(app);
   }
   const acStat = (a) => { const L = acOrdered(a), k = (a.courses || []).filter((c) => acLessons(a.id, c.id).length).length;
     return [k > 1 ? `${k} khoá` : "", `${L.length} bài`, `khoảng ${hocMins(L)} phút`].filter(Boolean); };
   /* Trang chủ · mục Học AI (chốt 05/12/2026: "Con đường ngang", tone xanh + glow lấy từ ảnh mẫu): không khung, tiêu đề kiểu secHead,
      5 bài trải ngang trên một vệt sáng, dưới là thẻ các academy với logo đúng hãng. Bài phía trước giảm màu, vẫn bấm được. */
+  /* Trang chủ · mục Học AI (chốt 06/12/2026: phương án 1 "Tab lộ trình", người dùng chỉnh lại):
+     - Tiêu đề "Học AI, đi tới đâu sáng tới đó" (cũ là "AI từ bước 0", dễ lẫn với tên một lộ trình).
+     - Tab trên cùng: logo + tên lộ trình. Thứ tự: AI từ bước 0, rồi Gemini trước ChatGPT và Claude.
+     - Ô to (rộng hơn bản cũ 20%) chỉ có: tên lộ trình, số bài, tổng số phút, nút học. Bên phải là các bài kế tiếp trên con đường.
+     - Bấm "bản đồ" thì hiện đủ mọi bài của lộ trình ngay bên dưới. 3 kiểu gợi ý bấm (chưa chốt): /?map=1 nút cuối đường, /?map=2 dải bản đồ thu nhỏ, /?map=3 mép mờ + nút mở. */
+  const HH_RANK = { "buoc-0": 0, gemini: 1, chatgpt: 2, claude: 3 };
+  // gợi ý mở bản đồ: chốt kiểu 1 "nút cuối đường" (06/12/2026); ?map=2|3 vẫn xem lại được
+  const hhMapKind = () => { const k = new URLSearchParams(location.search).get("map"); return ["1", "2", "3"].includes(k) ? k : "1"; };
+  const hhOpenLbl = (open, shut) => `<span class="hh-op">${open}</span><span class="hh-cl">${shut}</span>`;
+  /* (06/12/2026, người dùng chỉnh tiếp) Ô xanh là thẻ đứng giới thiệu lộ trình, thiết kế như một lá bài.
+     Con đường bên phải luôn bắt đầu từ bài 1. Phần còn lại của đường nằm ẩn; bấm gợi ý thì đường ẩn hiện ra, nối tiếp thành đường đầy đủ. */
+  /* Thẻ lộ trình (chốt 06/12/2026): kiểu "lá bài gọn". Giữ tone xanh neon có ánh sáng bên trong, khung viền trong, ô sáng quanh logo;
+     nội dung chỉ có logo, tên, số bài · số phút, nút học (và nhãn "Đã học n/t" khi đã học). Gợi ý mở bản đồ: kiểu 1 "nút cuối đường". */
+  const hhCard = (A) => { const S = xpState(A), L = S.L, d = L[Math.min(S.at, L.length - 1)];
+    return `<a class="lc-card" ${xpLink(d)}>${S.n ? `<span class="lc-pill">Đã học ${S.n}/${L.length}</span>` : ""}<span class="lc-art"><span class="lc-logo">${acLogo(A)}</span></span>
+      <span class="lc-body"><b class="lc-name">${esc(A.name)}</b><span class="lc-meta">${L.length} bài · ${hocMins(L)} phút</span>
+      <u class="lc-cta">${S.n ? "Học tiếp" : "Bắt đầu học"} →</u></span></a>`; };
+  const hhRoad = (A, mk) => { const S = xpState(A), L = S.L, vis = mk === "1" ? 7 : 8, left = L.length - vis, more = L.length > vis + (mk === "1" ? 1 : 0);   // hiện sẵn 2 hàng (người dùng chốt 06/12/2026: bên phải thẻ không để trống); lộ trình dài thì trạm "+N" ở ô thứ 8 mở hết
+    return `<ol class="lc-line${mk === "3" && more ? " hh-fade" : ""}">${L.map((d, i) => { const c = xpCls(d, i, S);
+        return `<li class="lc-st ${c}${more && i >= vis ? " x" : ""}${i === L.length - 1 ? " last" : ""}"><a ${xpLink(d)}><i class="xp-dot">${c === "done" ? "✓" : i + 1}</i>
+        <small>Bài ${String(i + 1).padStart(2, "0")}<em class="xp-min">${d.minutes || 1} phút</em></small><b>${esc(d.title)}</b></a></li>`; }).join("")}
+      ${mk === "1" && more ? `<li class="lc-st hh-mapnode"><button type="button" data-hh-map aria-expanded="false" aria-label="Mở thêm ${left} bài">${moBtn("down")}
+        <small>+${left} bài</small></button></li><li class="lc-less"><button type="button" class="mo-up" data-hh-map aria-expanded="false" aria-label="Thu gọn">${moBtn("up")}</button></li>` : ""}</ol>`; };
+  /* Nút mở thêm bài (chốt 06/12/2026, kiểu "mũi tên nảy"): chỉ là ký hiệu mũi tên xuống nhún nhẹ trong vòng tròn xanh chanh, kèm "+N bài";
+     không chữ "Xem cả bản đồ". Mở ra thì cuối đường có mũi tên lên để thu gọn. */
+  const MO_SVG = (d) => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d === "up" ? "M6 15l6-6 6 6" : "M6 9l6 6 6-6"}" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+  const moBtn = (d) => `<i class="mo-b"><span class="mo-a">${MO_SVG(d)}</span></i>`;
+  const hhHint = (A, mk) => { const S = xpState(A), L = S.L;
+    if (mk === "2") return `<button type="button" class="hh-mini" data-hh-map aria-expanded="false"><span class="hh-mini-d">${L.map((d, i) => `<i class="${xpCls(d, i, S)}"></i>`).join("")}</span>
+      <span class="hh-mini-t"><b>Bản đồ ${L.length} bài</b>${hhOpenLbl("Bấm để mở ⌄", "Thu gọn ⌃")}</span></button>`;
+    if (mk === "3") return `<div class="hh-peek-w"><button type="button" class="hh-peek" data-hh-map aria-expanded="false">${hhOpenLbl(`Mở cả bản đồ ${L.length} bài <i>⌄</i>`, "Thu gọn <i>⌃</i>")}</button></div>`;
+    return ""; };
+  const hhMap = (A) => { const S = xpState(A);
+    return `<ol class="hh-map">${S.L.map((d, i) => { const c = xpCls(d, i, S);
+      return `<li class="${c}" style="--i:${i}"><a ${xpLink(d)}><i>${c === "done" ? "✓" : i + 1}</i><b>${esc(d.title)}</b><em>${d.minutes || 1} phút</em></a></li>`; }).join("")}</ol>`; };
+  const hhBar = (k) => `<nav class="eg-bar" aria-label="Kiểu gợi ý mở bản đồ">${[["1", "Nút cuối đường"], ["2", "Dải bản đồ thu nhỏ"], ["3", "Mép mờ + nút mở"]].map(([n, t]) =>
+    `<a href="/?map=${n}#lb-hoc"${n === k ? ' aria-current="true"' : ""}>Gợi ý ${n} · ${t}</a>`).join("")}</nav>`;
+  // bấm tab: đổi lộ trình tại chỗ · bấm gợi ý bản đồ: mở/đóng bản đồ đủ bài của lộ trình đó
+  document.addEventListener("click", (e) => { const t = e.target.closest ? e.target : null; if (!t) return;
+    const b = t.closest("[data-hh-go]");
+    if (b) { const box = b.closest(".hh"); box.querySelectorAll("[data-hh-go]").forEach((x) => x.setAttribute("aria-selected", String(x === b)));
+      box.querySelectorAll("[data-hh-pane]").forEach((x) => { x.hidden = x.dataset.hhPane !== b.dataset.hhGo; }); return; }
+    const m = t.closest("[data-hh-map]"); if (!m) return; const pane = m.closest(".hh-pane"), open = !pane.classList.contains("map-open");
+    pane.classList.toggle("map-open", open); pane.querySelectorAll("[data-hh-map]").forEach((x) => x.setAttribute("aria-expanded", String(open))); });
   function hocHome() {
-    const live = ACADEMY.filter((a) => !a.soon && acOrdered(a).length); if (!live.length) return "";
-    const all = live.flatMap((a) => acOrdered(a));
-    const A = live.find((a) => { const S = xpState(a); return S.n && S.at < S.L.length; }) || live[0], S = xpState(A), seg = S.L.slice(S.at, S.at + 5);
-    return `<div class="hh hh2">
-      ${secHead("AI từ bước 0,", "đi tới đâu sáng tới đó", `<a class="mg-more" href="#/lop-5">Xem tất cả lộ trình →</a>`)}
-      <p class="hh-sub"><b>${live.length} lộ trình · ${all.length} bài · miễn phí.</b> Mỗi bài vài phút, viết cho chủ doanh nghiệp. Bài phía trước cứ mở ra xem trước nếu tò mò.</p>
-      <ol class="hh-road">${seg.map((d, k) => `<li class="${k ? "ahead" : "now"}" style="--d:${k}"><a ${xpLink(d)}><i class="xp-dot">${k ? S.at + k + 1 : acLogo(A)}</i>
-        <small>${k ? "" : esc(A.name) + " · "}Bài ${hocNo(d, S.at + k)}<em class="xp-min">${d.minutes || 1} phút</em></small><b>${esc(d.title)}</b>${k ? "" : `<u>${S.n ? "Học tiếp" : "Bắt đầu học"} →</u>`}</a></li>`).join("")}</ol>
-      <div class="hh-ac">${live.map((a) => { const T = xpState(a);
-        return `<a href="#/hoc/${esc(a.id)}" class="${a === A ? "cur" : ""}"><span class="xp-logo">${acLogo(a)}</span><span><b>${esc(a.name)}</b><small>${T.n ? `đã học ${T.n}/${T.L.length} bài` : `${T.L.length} bài`}</small></span><i>→</i></a>`; }).join("")}</div></div>`;
+    const live = ACADEMY.filter((a) => !a.soon && acOrdered(a).length).sort((x, y) => (HH_RANK[x.id] ?? 9) - (HH_RANK[y.id] ?? 9)); if (!live.length) return "";
+    const A = live.find((a) => { const S = xpState(a); return S.n && S.at < S.L.length; }) || live[0], mk = hhMapKind();
+    return `<div class="hh hh2 hh-lo1 hh-mk${mk} lc-v1 mo1">${secHead("Học AI,", "đi tới đâu sáng tới đó")}
+      <div class="hhA-tabs" role="tablist" aria-label="Chọn lộ trình">${live.map((a) => `<button type="button" role="tab" data-hh-go="${esc(a.id)}" aria-selected="${a === A}"><span class="xp-logo">${acLogo(a)}</span><b>${esc(a.name)}</b></button>`).join("")}</div>
+      ${live.map((a) => `<div class="hh-pane" data-hh-pane="${esc(a.id)}"${a === A ? "" : " hidden"}>${hhCard(a)}<div class="lc-right">${hhRoad(a, mk)}${xpState(a).L.length > 4 ? hhHint(a, mk) : ""}</div></div>`).join("")}
+      ${secFoot(`<a class="mg-more" href="#/lop-5">Xem tất cả lộ trình →</a>`)}</div>`;
   }
   /* #/lop-5 · cổng Học AI: mỗi academy một thẻ (thêm academy mới trong hoc-ai.json) */
   function hocHub() {
@@ -702,7 +1009,7 @@
     clearTimeout(pushT); pushT = setTimeout(async () => { try { const { S, db, auth } = await fbLoad(); const u = auth.currentUser; if (u) await S.setDoc(S.doc(db, "hoc", u.uid), { done: [...xpDone()], updated: Date.now() }); } catch (e) {} }, replace ? 0 : 800); };
   let synced = false;
   const syncOnce = () => { if (synced) return; synced = true; cloudSync().then((chg) => { if (chg) { shownMain = null; route(); } }).catch(() => {}); };
-  const needLogin = (h) => { if (/^#\/hoc\//.test(h)) return true; const m = h.match(/^#\/doc\/(.+)$/), d = m && ITEMS.find((x) => x.id === decodeURIComponent(m[1])); return !!d && d.type === "Hướng dẫn"; };
+  const needLogin = (h) => { if (/^#\/hoc\//.test(h)) return true; const m = h.match(/^#\/doc\/(.+)$/), d = m && ITEMS.find((x) => x.id === decodeURIComponent(m[1])); return !!d && d.type === "Hướng dẫn" && !FREE_DOCS.has(d.id); };   // FREE_DOCS: bài đầu và 3 bài việc văn phòng mở thẳng
   // Logo "G" nguyên bản của Google (lấy đúng từ bộ nhận diện nút "Sign in with Google"), không đổi màu, không đổi tỉ lệ
   const G_IC = `<svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>`;
   /* hộp đăng nhập; then = việc làm tiếp khi đã có hồ sơ, cancel = khi bấm đóng */
@@ -1097,6 +1404,20 @@
         <span class="hub-txt"><span class="hub-k">Kho AI · ${all.length} món</span><h2><b>Bấm để mở kho.</b> Prompt, skill, repo trong một thế giới riêng.</h2><span class="hub-chips">${chips}</span></span>
         <span class="hub-go"><i>→</i></span></a></section>`;
   }
+  /* Trang chủ · cổng Kho AI (chốt 06/12/2026: "Kệ chạy"): khối xanh neon có ánh sáng bên trong, tiêu đề số món + số theo loại,
+     3 hàng thẻ (logo + tên) trôi ngang ngược chiều, rê chuột thì dừng. Càng nhiều tool/repo thì hàng càng dài, khối không cao lên.
+     Đặt ngay sau mục Tối ưu, trên mục Chuyên gia. */
+  const khIc = (d) => { const o = LOGO[d.ten], t = typeOf(d.type); return o ? `<i class="kh-ic">${ghLogo(o, 96)}</i>` : `<i class="kh-ic kh-t ${t.cls}">${svg(t.ic)}</i>`; };
+  const khFill = (L, n) => { const out = []; for (let i = 0; L.length && out.length < n; i++) out.push(L[i % L.length]); return out; };
+  function khoHome() {
+    const all = TOOLS(); if (!all.length) return khoHub();
+    const nums = Object.values(KHO_KEYS).map((t) => `<span><b>${all.filter((d) => d.type === t).length}</b>${esc(typeOf(t).label)}</span>`).join("");
+    const rows = [0, 1, 2].map((r) => khFill(all.filter((_, i) => i % 3 === r), 10));
+    return `<section class="mg-sec hub-wrap" id="kho"><a class="kh kh1" href="#/kho">
+      <span class="kh-head"><span class="kh-k">Kho AI</span><h2><b>${all.length} món</b> AI dùng ngay, miễn phí</h2><span class="kh-nums">${nums}</span></span>
+      <span class="kh-rows" aria-hidden="true">${rows.map((R, r) => `<span class="kh-row${r % 2 ? " rev" : ""}"><span class="kh-track">${[...R, ...R].map((d) => `<span class="kh-pill">${khIc(d)}<span>${esc(d.ten || d.title)}</span></span>`).join("")}</span></span>`).join("")}</span>
+      <span class="kh-go">Mở kho <i>→</i></span></a></section>`;
+  }
   function paintKho(h) {
     const m = h.match(/^#\/doc\/(.+)$/);
     const item = m && ITEMS.find((x) => x.id === decodeURIComponent(m[1]));
@@ -1255,6 +1576,9 @@
     if (h === "#/ho-tro") { setNav("ho-tro"); return support(); }
     if (h === "#/chinh-sach-bao-mat") { setNav(""); return policy(); }
     if (h === "#/tin") { setNav("tin"); return newsPage(); }
+    if (h === "#/toi-uu") { setNav("toi-uu"); return toiUuPage(); }
+    const mt = h.match(/^#\/toi-uu\/([\w-]+)$/);
+    if (mt) { setNav("toi-uu"); return toiUuDoc(mt[1]); }
     const mk = h.match(/^#\/model(?:\/(\d))?$/);
     if (mk) { setNav("model"); return modelPage(mk[1] || "3"); }
     if (h === "#/lop-5") { setNav("lop-5"); return hocHub(); }

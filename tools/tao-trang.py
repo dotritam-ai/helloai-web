@@ -117,15 +117,23 @@ def add(path, title, desc, body, kind="website"):
     PAGES.append((path, title, re.sub(r"\s+", " ", desc).strip(), body, kind))
 
 
-# Tin tức
-news = []
-for line in strip_meta((ROOT / "tin-hot.md").read_text(encoding="utf-8")).split("\n"):
+# Chuyên gia (thay mục Tin tức từ 06/12/2026; đường dẫn vẫn là /tin/)
+experts = []
+for line in re.sub(r"<!--.*?-->", "", strip_meta((ROOT / "chuyen-gia.md").read_text(encoding="utf-8")), flags=re.S).split("\n"):
     if line.startswith("- ") and "|" in line:
         c = [x.strip() for x in line[2:].split("|")]
-        if len(c) >= 5:
-            news.append(c)
-add("/tin/", f"Tin tức · {BRAND}", "Tin tức AI viết dễ hiểu cho chủ doanh nghiệp: sự kiện công nghệ, nhân vật, và điều đó liên quan gì tới bạn.",
-    "<h1>Tin tức AI</h1><ul>" + "".join(f"<li><b>{E(c[1])}</b> ({E(c[2])}). {E(c[4])}{(' Hiểu nhanh: ' + E(c[8])) if len(c) > 8 and c[8] else ''}</li>" for c in news) + "</ul>")
+        if len(c) >= 4:
+            experts.append(c + [""] * 7)
+add("/tin/", f"Chuyên gia nói gì · {BRAND}", "Chuyên gia nói gì về cách dùng AI: Hello AI Vietnam thuật lại ngắn gọn, kèm tên người nói, ngày và link bài gốc.",
+    "<h1>Chuyên gia nói gì về cách dùng AI</h1><ul>" + "".join(f"<li><b>{E(c[0])}</b> ({E(c[2])}). {E(c[3])}{(' Nguồn: ' + E(c[4])) if c[4] else ''}</li>" for c in experts) + "</ul>")
+
+# Tối ưu AI
+add("/toi-uu/", f"Tối ưu AI · {BRAND}", "Tối ưu AI cho người đi làm văn phòng: làm việc nhanh hơn và tốn ít lượt hơn, giải thích bằng sơ đồ bấm được.",
+    "<h1>Tối ưu AI, nhanh hơn, tốn ít lượt hơn</h1><ul><li>Viết email, tóm tắt tài liệu, đọc bảng tính cùng AI.</li><li>Trò chuyện càng dài, AI càng tốn lượt: xong một việc thì mở cuộc trò chuyện mới.</li><li>Hỏi rõ ngay câu đầu để đỡ phải gõ lại.</li></ul>")
+
+for _id, _t in [("giu-luot", "Trò chuyện càng dài, AI càng tốn lượt"), ("hoi-ro", "Hỏi rõ ngay câu đầu, đỡ phải gõ lại"), ("email", "Viết email trong 3 phút"),
+                ("tom-tat", "Tài liệu dài, nắm ý trong 5 phút"), ("bang-tinh", "Hỏi bảng tính bằng lời thường")]:
+    add(f"/toi-uu/{_id}/", f"{_t} · Tối ưu AI · {BRAND}", f"{_t}. Bài trong chuyên mục Tối ưu AI của Hello AI Vietnam, giải thích bằng sơ đồ bấm được.", f"<h1>{E(_t)}</h1>", "article")
 
 # Kho AI
 add("/kho/", f"Kho AI · {BRAND}", f"Kho AI của Hello AI Vietnam: {len(TOOLS)} món prompt, skill, file .md và repo AI miễn phí, giải thích dễ hiểu, sao chép là dùng.",

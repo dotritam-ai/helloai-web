@@ -9,6 +9,7 @@
   <url><loc>https://helloaivn.com/lop-5/</loc><priority>0.8</priority></url>
   <url><loc>https://helloaivn.com/model/</loc><priority>0.8</priority></url>
   <url><loc>https://helloaivn.com/tin/</loc><priority>0.8</priority></url>
+  <url><loc>https://helloaivn.com/toi-uu/</loc><priority>0.8</priority></url>
   <url><loc>https://helloaivn.com/hoc/buoc-0/</loc><priority>0.6</priority></url>
   <url><loc>https://helloaivn.com/hoc/chatgpt/</loc><priority>0.6</priority></url>
   <url><loc>https://helloaivn.com/hoc/claude/</loc><priority>0.6</priority></url>
@@ -16,6 +17,11 @@
   <url><loc>https://helloaivn.com/kho/prompt/</loc><priority>0.6</priority></url>
   <url><loc>https://helloaivn.com/kho/repo/</loc><priority>0.6</priority></url>
   <url><loc>https://helloaivn.com/kho/skill/</loc><priority>0.6</priority></url>
+  <url><loc>https://helloaivn.com/toi-uu/bang-tinh/</loc><priority>0.6</priority></url>
+  <url><loc>https://helloaivn.com/toi-uu/email/</loc><priority>0.6</priority></url>
+  <url><loc>https://helloaivn.com/toi-uu/giu-luot/</loc><priority>0.6</priority></url>
+  <url><loc>https://helloaivn.com/toi-uu/hoi-ro/</loc><priority>0.6</priority></url>
+  <url><loc>https://helloaivn.com/toi-uu/tom-tat/</loc><priority>0.6</priority></url>
   <url><loc>https://helloaivn.com/doc/01-ai-la-gi/</loc><priority>0.6</priority></url>
   <url><loc>https://helloaivn.com/doc/02-noi-chuyen-voi-ai/</loc><priority>0.6</priority></url>
   <url><loc>https://helloaivn.com/doc/03-chon-chu-de-kenh/</loc><priority>0.6</priority></url>
