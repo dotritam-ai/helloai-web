@@ -124,8 +124,8 @@ for line in re.sub(r"<!--.*?-->", "", strip_meta((ROOT / "chuyen-gia.md").read_t
         c = [x.strip() for x in line[2:].split("|")]
         if len(c) >= 4:
             experts.append(c + [""] * 7)
-add("/tin/", f"Chuyên gia nói gì · {BRAND}", "Chuyên gia nói gì về cách dùng AI: Hello AI Vietnam thuật lại ngắn gọn, kèm tên người nói, ngày và link bài gốc.",
-    "<h1>Chuyên gia nói gì về cách dùng AI</h1><ul>" + "".join(f"<li><b>{E(c[0])}</b> ({E(c[2])}). {E(c[3])}{(' Nguồn: ' + E(c[4])) if c[4] else ''}</li>" for c in experts) + "</ul>")
+add("/tin/", f"Góc nhìn chuyên gia · {BRAND}", "Góc nhìn chuyên gia về cách dùng AI: Hello AI Vietnam thuật lại ngắn gọn, kèm tên người nói, ngày và link bài gốc.",
+    "<h1>Góc nhìn chuyên gia về cách dùng AI</h1><ul>" + "".join(f"<li><b>{E(c[0])}</b> ({E(c[2])}). {E(c[3])}{(' Nguồn: ' + E(c[4])) if c[4] else ''}</li>" for c in experts) + "</ul>")
 
 # Tối ưu AI
 add("/toi-uu/", f"Tối ưu AI · {BRAND}", "Tối ưu AI cho người đi làm văn phòng: làm việc nhanh hơn và tốn ít lượt hơn, giải thích bằng sơ đồ bấm được.",

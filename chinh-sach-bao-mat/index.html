@@ -124,7 +124,7 @@
 <!-- Roboto 500: chỉ dùng cho nút "Tiếp tục với Google" trong hộp đăng nhập (chuẩn nhận diện Google); tải không chặn hiển thị -->
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@500&display=swap" media="print" onload="this.media='all'">
-<link rel="stylesheet" href="style.css?v=chot-35">
+<link rel="stylesheet" href="style.css?v=chot-77">
 <!-- Ba tệp dữ liệu app.js luôn lấy đầu tiên trên mọi trang: tải song song với app.js, không chờ app.js chạy xong mới xin.
      (crossorigin là bắt buộc để fetch() trong app.js dùng lại đúng bản đã tải, không tải hai lần.) -->
 <link rel="preload" href="docs/index.json" as="fetch" crossorigin>
@@ -170,15 +170,21 @@
 <h2>Liên hệ</h2>
 <p>Billion Studio, chủ quản Hello AI Vietnam.</p>
 <p><a href="https://zalo.me/0905481381">Nhắn Zalo 0905 481 381</a></p></div></div>
-    <footer class="mg-foot">
+    <footer class="mg-foot rd-foot">
       <!-- Liên hệ phòng kinh doanh (05/12/2026). Đổi địa chỉ thư thì sửa cả JSON-LD "contactPoint" phía trên. -->
       <div class="foot-biz">
         <p class="foot-biz-t">Hợp tác kinh doanh liên hệ:</p>
         <a class="foot-biz-mail" href="mailto:business@helloaivn.com"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg>business@helloaivn.com</a>
       </div>
-      <img src="logo/hello-ai/ngang_den.svg" alt="Hello AI Vietnam" width="838" height="252" loading="lazy">
-      <nav><a href="/model/">Xếp hạng AI</a><a href="/lop-5/">Học AI</a><a href="/toi-uu/">Tối ưu AI</a><a href="/tin/">Chuyên gia</a><a href="/kho/">Kho AI</a><a href="/bo-nang-cap/">Bộ nâng cấp</a><a href="/ho-tro/">Dịch vụ tích hợp AI</a><a href="/chinh-sach-bao-mat/">Chính sách bảo mật</a></nav>
-      <p>© 2026 Billion Studio · <a href="llms.txt" target="_blank" rel="noopener">llms.txt</a></p>
+      <!-- Chân trang 3 cột (07/12/2026, học theo chân trang The Rundown) -->
+      <div class="rf-top">
+        <div class="rf-brand"><img src="logo/hello-ai/ngang_den.svg" alt="Hello AI Vietnam" width="838" height="252" loading="lazy">
+          <p>Mỗi ngày 5 phút học AI. Không hết lượt, không phí tiền.</p><span class="rf-zalo">Nhóm Zalo · Sắp mở</span></div>
+        <nav class="rf-col" aria-label="Cập nhật"><b>Cập nhật</b><a href="/model/">Top AI</a><a href="/tin/">Góc nhìn chuyên gia</a><a href="/kho/">Kho AI</a><span>Podcast · sắp có</span></nav>
+        <nav class="rf-col" aria-label="Học AI"><b>Học AI</b><a href="/lop-5/">Lộ trình học</a><a href="/toi-uu/">Tối ưu AI</a><a href="/bo-nang-cap/">Bộ nâng cấp</a></nav>
+        <nav class="rf-col" aria-label="Hello AI"><b>Hello AI</b><a href="/ho-tro/">Dịch vụ tích hợp AI</a><a href="mailto:business@helloaivn.com">Hợp tác kinh doanh</a><a href="/chinh-sach-bao-mat/">Chính sách bảo mật</a></nav>
+      </div>
+      <p class="rf-bot">© 2026 Billion Studio · <a href="llms.txt" target="_blank" rel="noopener">llms.txt</a></p>
     </footer>
   </main>
 
@@ -199,6 +205,6 @@
   </div>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="app.js?v=chot-35"></script>
+<script src="app.js?v=chot-77"></script>
 </body>
 </html>

@@ -328,6 +328,7 @@
   const secHead = (light, bold, right, top) => `<div class="mg-sec-head"><h2${top === true ? ' role="heading" aria-level="1"' : ""}>${esc(light)}<br><b>${esc(bold)}</b></h2>${right || ""}</div>`;
   const more = (href, n) => `<a class="mg-more" href="${href}">Xem tất cả${n ? ` ${n}` : ""} →</a>`;
   /* Trang chủ (06/12/2026): mọi nút "Xem tất cả" cùng một kiểu, nằm dưới cùng bên phải của mục */
+  const secSub = (t, cls = "") => `<p class="sec-sub ${cls}">${t}</p>`;   // khuôn khối kiểu Rundown (07/12/2026): tiêu đề 2 dòng + 1 câu phụ đề + nội dung + "Xem tất cả →"
   const secFoot = (link) => `<div class="sec-foot">${link}</div>`;
 
   /* ---------- Review model: số liệu thật từ Arena và Artificial Analysis (model-ai.md) ---------- */
@@ -518,6 +519,37 @@
   const medal = (r) => r > 3 ? `<em class="rk">#${r}</em>` : `<span class="md md-${MEDAL[r - 1]}" title="Hạng ${r}"><svg viewBox="0 0 24 30" aria-hidden="true">
       <path class="rb" d="M6 1h5l3 9H9zM18 1h-5l-3 9h5z"/><circle class="ci" cx="12" cy="19" r="9.5"/><circle class="ri" cx="12" cy="19" r="7"/>
       ${r === 1 ? '<path class="st" d="m12 14.2 1.5 3 3.3.5-2.4 2.3.6 3.3-3-1.6-3 1.6.6-3.3-2.4-2.3 3.3-.5z"/>' : `<text x="12" y="22.6" text-anchor="middle">${r}</text>`}</svg></span>`;
+  /* Hero · bảng Top AI ĐỨNG YÊN (07/12/2026, người dùng: không chuyển động, màu tệp với nền, không dùng tông nổi).
+     7 ô xếp ngang trải hết bề ngang: hạng, logo, tên, điểm, giá mỗi việc, nhãn dễ hiểu. Điện thoại: vuốt ngang, không tự chạy. */
+  /* Dải con số ở hero: người dùng chốt 07/12/2026 kiểu "Viên xanh nhạt" (phương án 1, bản đã giảm độ nổi, không phát sáng).
+     Ô cuối ghi "Miễn phí · lộ trình bước 0" vì Gemini, ChatGPT, Claude đã có giá 145k (không còn "miễn phí toàn bộ"). */
+  const PR_IC = { book: '<path d="M4 5a2 2 0 0 1 2-2h13v15H6a2 2 0 0 0-2 2z"/><path d="M4 20a2 2 0 0 0 2 2h13v-4"/>',
+    grid: '<rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/>',
+    user: '<circle cx="12" cy="8" r="4"/><path d="M4.5 21a7.5 7.5 0 0 1 15 0"/>',
+    gift: '<rect x="3.5" y="9" width="17" height="11.5" rx="2"/><path d="M3.5 13h17M12 9v11.5M12 9C9 9 7 7.8 7 6.2S8.6 3.6 12 9c3.4-5.4 5-4.4 5-2.8S15 9 12 9"/>' };
+  const proofRow = (L) => `<div class="pr pr1">${L.map(([ic, n, t]) => `<span class="pr-i"><i class="pr-ic"><svg viewBox="0 0 24 24" aria-hidden="true">${PR_IC[ic]}</svg></i><span class="pr-t"><b>${n}</b><small>${t}</small></span></span>`).join("")}</div>`;
+  const tbName = (x) => { const w = shortName(x.name).split(" ")[0]; return w.length > 8 && w.includes("-") ? w.split("-")[0] : w; };   // tên ngắn: "MiniMax-M4" → "MiniMax", "GPT-6.2" giữ nguyên
+  function rdBoard(M) {
+    const rows = topByOrg(M.aa.rows).slice(0, 8);   // 8 model (người dùng chốt 07/12/2026)
+    if (!rows.length) return "";
+    const top = rows[0], priced = rows.slice(1).filter((x) => x.cost != null);
+    const cheap = priced.reduce((a, b) => (b.cost < a.cost ? b : a), priced[0]), others = priced.filter((x) => x !== cheap);
+    const value = others.reduce((a, b) => (b.index / b.cost > a.index / a.cost ? b : a), others[0]);
+    const timed = rows.filter((x) => x.time != null), fast = timed.reduce((a, b) => (b.time < a.time ? b : a), timed[0]);
+    const tag = (x) => x === top ? "Giỏi nhất" : x === cheap ? "Rẻ nhất" : x === value ? "Đáng tiền" : x === fast ? "Nhanh nhất" : x.index >= top.index - 3 ? "Bám sát số 1" : "";
+    const cost = (x) => x.cost != null ? `${fmtCost(x.cost)}/việc` : "chưa có giá";
+    const mins = (x) => x.time != null ? `${Math.round(x.time)} phút` : "—";
+    /* Bảng hàng ngang "Không khung, kẻ chân" (người dùng chốt 07/12/2026, 8 model): không khung, không nền, số hạng xám mờ, cả hàng trên một đường kẻ.
+       Thêm thông tin: người dùng chốt 07/12/2026 kiểu 1 "thêm hãng và giá" (mỗi ô: tên · hãng · điểm · giá mỗi việc). Mã kiểu 2, 3 giữ lại để dùng sau. */
+    const bv = "1", pick = "";
+    const body = (x) => bv === "1" ? `<b>${esc(tbName(x))}</b><small class="ti-org">${esc(x.org)}</small><strong>${x.index} điểm</strong><small class="ti-c">${cost(x)}</small>`
+      : bv === "2" ? `<b>${esc(tbName(x))}</b><strong>${x.index} điểm</strong>${tag(x) ? `<small class="ti-tag">${tag(x)}</small>` : `<small class="ti-tag off">${cost(x)}</small>`}`
+      : bv === "3" ? `<b>${esc(tbName(x))}</b><small class="ti-org">${esc(x.org)}</small><span class="ti-spec"><strong>${x.index} điểm</strong><span>${cost(x)}</span><span>${x.time != null ? mins(x) + "/việc" : "chưa đo tốc độ"}</span><span>Ngữ cảnh ${esc(x.ctx || "—")}</span></span>`
+      : `<b>${esc(tbName(x))}</b><strong>${x.index} điểm</strong>`;
+    const foot = bv === "2" ? `<p class="ti-foot">Điểm trí tuệ 0–100 do Artificial Analysis chấm${M.aa.date ? `, cập nhật ${esc(M.aa.date)}` : ""}. Giá là chi phí trung bình cho một việc. <a href="#/model">Xem bảng đầy đủ →</a></p>` : "";
+    return `<a class="tb tb-g tb-v1 th th3${bv === "0" ? "" : ` ti ti${bv}`}" href="#/model" title="Bảng điểm model AI: điểm trí tuệ 0–100. Bấm để xem đầy đủ.">${rows.map((x, i) => `<span class="tb-i" title="${esc(x.name)} · ${esc(x.org)} · ${x.index} điểm · ${cost(x)}${tag(x) ? " · " + tag(x) : ""}">
+        <em>${i + 1}</em>${modelIcon(x)}<span class="tb-t">${body(x)}</span></span>`).join("")}</a>${foot}${pick}`;
+  }
   function reviewStrip(M) {
     const rows = topByOrg(M.aa.rows).slice(0, 7);
     if (!rows.length) return "";
@@ -624,6 +656,36 @@
       ${egSrc(e)}`;
     return egWrap(e, "eg", inner); };
   const egHead = (right) => secHead("Chuyên gia nói gì,", "về cách dùng AI", right);
+  /* Trang chủ · "Góc nhìn chuyên gia" (07/12/2026, thay 2 mục bản tin và tin của Rundown, thay kiểu "Nổi bật"): xếp như mục bản tin của The Rundown.
+     2 thẻ lớn + 3 thẻ nhỏ, mỗi thẻ: ảnh, chủ đề, ý chính, người nói, nguồn và ngày. Vẫn khách quan: chỉ thuật lại, có link bài gốc. */
+  const nlCard = (e, i) => egWrap(e, `nl nl-${i < 2 ? "big" : "sm"}`, `<span class="nl-ph">${egAv(e, "eg-big")}</span>
+      <span class="nl-t">${e.tag ? `<span class="rl-tag">${esc(e.tag)}</span>` : ""}<p class="nl-q">${esc(e.idea)}</p>
+        <span class="nl-by"><b>${esc(e.name)}</b><small>${esc(e.role)}</small></span>
+        <span class="nl-src">${esc(e.srcName || "")}${e.date ? ` · ${esc(e.date)}` : ""}${e.url ? " →" : ""}</span></span>`);
+  const nlHome = (ex) => ex.length ? `${secHead("Góc nhìn", "chuyên gia")}
+      ${secSub("Những người đi đầu ngành AI nói gì về cách dùng AI. Hello AI chỉ thuật lại ngắn gọn, kèm bài gốc để bạn tự đọc.")}
+      <div class="nl-grid">${ex.slice(0, 5).map(nlCard).join("")}</div>${secFoot(more("#/tin"))}` : "";
+  /* Trang chủ · Cộng đồng (07/12/2026, học theo khối "AI University" của Rundown nhưng không bán gì): tiêu đề, 2 nút, 4 ô */
+  const CM_IC = {
+    road: '<path d="M5 20c0-6 4-7 7-8s7-2 7-8"/><circle cx="5" cy="20" r="1.6"/><circle cx="19" cy="4" r="1.6"/>',
+    bolt: '<path d="M13 3 5 13.5h6L10 21l8-10.5h-6z"/>',
+    chat: '<path d="M4 6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H9l-5 4z"/><path d="M8 9h8M8 12.5h5"/>',
+    pen: '<path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16z"/><path d="m13.5 6.5 4 4"/>' };
+  const cmHome = () => { const nL = ACADEMY.filter((a) => !a.soon && acOrdered(a).length).length;
+    const I = [["road", "Lộ trình học", `${nL} lộ trình, từ bước 0 tới Gemini, ChatGPT, Claude.`, "#/lop-5"],
+      ["bolt", "Tối ưu công việc", "Viết email, tóm tắt, đọc bảng tính nhanh hơn, có so sánh trước sau.", "#/toi-uu"],
+      ["chat", "Nhóm Zalo", "Hỏi khi bí, xem người khác dùng AI thế nào.", ""],
+      ["pen", "Cộng đồng chia sẻ", "Cách dùng AI kể lại từ chính người đi làm.", ""]];
+    return `<div class="cm">${secHead("Học AI", "cùng cộng đồng")}${secSub("Miễn phí. Học theo lộ trình, làm theo hướng dẫn, bí thì hỏi.")}
+      <div class="rd-cta cm-cta"><a class="rd-go" href="#/lop-5">Bắt đầu học <i>→</i></a><span class="rd-ghost is-off">Nhóm Zalo · Sắp mở</span></div>
+      <div class="cm-grid">${I.map(([ic, t, d, h]) => { const inner = `<i class="cm-ic"><svg viewBox="0 0 24 24" aria-hidden="true">${CM_IC[ic]}</svg></i><b>${t}</b><span>${d}</span>${h ? "<em>Xem →</em>" : '<em class="off">Sắp mở</em>'}`;
+        return h ? `<a class="cm-i" href="${h}">${inner}</a>` : `<div class="cm-i is-off">${inner}</div>`; }).join("")}</div></div>`; };
+  /* Trang chủ · Podcast (07/12/2026): chưa có tập nào, chỉ báo "Sắp ra mắt". Khối xanh neon cùng tông với Kho AI. Không có link thật. */
+  const podHome = () => `<div class="pc" role="group" aria-label="Podcast Hello AI, sắp ra mắt">
+      <span class="pc-mic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/></svg></span>
+      <span class="pc-t"><span class="kh-k">Podcast Hello AI</span><h2><b>Sắp ra mắt.</b> Nghe về AI trên đường đi làm.</h2>
+        <span class="pc-on">${["YouTube", "Spotify", "Apple Podcasts"].map((n) => `<span>${n}<small>Sắp có</small></span>`).join("")}</span></span>
+      <span class="pc-wave" aria-hidden="true">${Array.from({ length: 28 }, (_, i) => `<i style="--d:${(i * 0.137 % 1).toFixed(2)}s;--h:${30 + (i * 37) % 70}%"></i>`).join("")}</span></div>`;
   // Chọn AI đang dùng: Gemini đứng đầu (phổ biến nhất với dân văn phòng)
   const aiPick = () => { const L = ["gemini", "chatgpt", "claude"].map((id) => ACADEMY.find((a) => a.id === id)).filter((a) => a && !a.soon && acOrdered(a).length);
     return `<div class="ap">${L.map((a, i) => `<a href="#/hoc/${esc(a.id)}"><span class="xp-logo">${acLogo(a)}</span><b>${esc(a.name.replace(/\s*Academy$/, ""))}</b><small>${acOrdered(a).length} bài</small>${i ? "" : "<em>Nên bắt đầu</em>"}</a>`).join("")}</div>`; };
@@ -738,10 +800,14 @@
   const tuF = (a, i) => `<a class="tu-card tu-f" href="#/toi-uu/${a.id}"><div class="tu-tx">${tuTx(a, i)}<span class="tu-go">Đọc bài →</span></div><div class="tu-th">${a.thumb()}</div></a>`;
   const tuPane = (X, L) => { const show = X.length >= 5 ? 5 : Math.min(X.length, 3);
     return `${tuF(X[0], L.indexOf(X[0]))}${X.slice(1, show).map((a) => tuS(a, L.indexOf(a))).join("")}`; };
-  const tuHome = () => { const n = tuN(), L = tuList(n), tags = [...new Set(L.map((a) => a.tag))], G = [["", "Tất cả", L], ...tags.map((t) => [t, t, L.filter((a) => a.tag === t)])];
+  // Lọc theo NGHỀ (07/12/2026, học mục Guides của Rundown): mỗi bài khai nghề hợp ở TU_NGHE; không khai = hợp mọi nghề. Trong một nghề, bài riêng cho nghề đó đứng trước.
+  const NGHE = ["Hành chính", "Kế toán", "Nhân sự", "Bán hàng", "Marketing", "Sinh viên"];
+  const TU_NGHE = { email: ["Hành chính", "Nhân sự", "Bán hàng", "Marketing"], "tom-tat": ["Hành chính", "Nhân sự", "Marketing", "Sinh viên"], "bang-tinh": ["Kế toán", "Bán hàng", "Marketing"] };
+  const ngheOf = (a) => TU_NGHE[a.id] || NGHE;
+  const tuHome = () => { const n = tuN(), L = tuList(n), G = [["", "Tất cả", L], ...NGHE.map((t) => [t, t, L.filter((a) => ngheOf(a).includes(t)).sort((x, y) => ngheOf(x).length - ngheOf(y).length)])].filter((g) => g[2].length);
     return `${new URLSearchParams(location.search).has("n") ? `<div class="tu-pre"><nav class="eg-bar" aria-label="Số bài xem thử">${[[0, `${TU.length} bài thật`], [10, "Giả định 10 bài"], [50, "Giả định 50 bài"]].map(([x, t]) =>
-        `<a href="/?n=${x}#lb-toiuu"${x === n ? ' aria-current="true"' : ""}>${t}</a>`).join("")}</nav></div>` : ""}${tuHead()}
-      <div class="tu-b3w"><div class="tu-chips" role="tablist" aria-label="Lọc bài theo việc">${G.map(([id, name, X], k) => `<button type="button" role="tab" data-tu-go="${esc(id)}" aria-selected="${!k}">${esc(name)}<i>${X.length}</i></button>`).join("")}</div>
+        `<a href="/?n=${x}#lb-toiuu"${x === n ? ' aria-current="true"' : ""}>${t}</a>`).join("")}</nav></div>` : ""}${tuHead()}${secSub("Làm việc văn phòng nhanh hơn, tốn ít lượt hơn. Chọn nghề của bạn để xem bài hợp nhất.", "tu-sub")}
+      <div class="tu-b3w"><div class="tu-chips" role="tablist" aria-label="Lọc bài theo nghề">${G.map(([id, name, X], k) => `<button type="button" role="tab" data-tu-go="${esc(id)}" aria-selected="${!k}">${esc(name)}<i>${X.length}</i></button>`).join("")}</div>
         ${G.map(([id, , X], k) => `<div class="tu-b3 tu-n${X.length >= 5 ? 5 : Math.min(X.length, 3)}" data-tu-pane="${esc(id)}"${k ? " hidden" : ""}>${tuPane(X, L)}</div>`).join("")}</div>
       ${secFoot(more("#/toi-uu", `${L.length} bài`))}`; };
   // bấm nhãn: đổi nhóm bài tại chỗ
@@ -847,6 +913,7 @@
       const models = null, ex = fast ? [] : await loadExperts();
       app.innerHTML = loBar(lo) + HOME_LO[lo]({ models, ex }); bindRL(app); if (fast) bindLand(app, lo, curJob()); return;
     }
+    // Thứ tự từ 07/12/2026: Top AI · Học AI · Tối ưu · Kho AI · Bản tin chuyên gia · Podcast (sắp ra mắt) · Zalo
     // TRANG CHỦ ĐÃ CHỐT (06/12/2026): Option 1 "Kế thừa", người dùng chỉnh: bảng điện về lại đầu trang · Bài học · Tối ưu AI · Kho AI · Chuyên gia (Kho AI đưa lên trên Chuyên gia 06/12/2026)
     // Thứ tự Kho AI (06/12/2026, đang so, chưa chốt): mặc định Kho nằm dưới Tối ưu; /?thu-tu=2 đưa Kho lên trên Tối ưu (ngay sau Học AI).
     const [models, ex] = await Promise.all([loadModels(), loadExperts()]);
@@ -854,12 +921,22 @@
     const sToiUu = `<section class="lb-sec tu-dark" id="lb-toiuu">${tuHome()}</section>`, sKho = `<section class="lb-sec" id="lb-kho">${khoHome()}</section>`;
     const ttBar = tt ? `<nav class="eg-bar tt-bar" aria-label="Thứ tự mục Kho AI">${[["1", "Kho dưới Tối ưu"], ["2", "Kho trên Tối ưu"]].map(([n, t]) =>
       `<a href="/?thu-tu=${n}#lb-kho"${(n === "2") === khoUp ? ' aria-current="true"' : ""}>Thứ tự ${n} · ${t}</a>`).join("")}</nav>` : "";
+    /* CẤU TRÚC MỚI 07/12/2026, học theo trang chủ The Rundown (người dùng yêu cầu), giữ nhận diện xanh neon, bảng Top AI, thẻ Học AI, Kho "kệ chạy":
+       1 Hero (lời hứa, nút Bắt đầu bài 1, con số thật, Top AI làm bằng chứng) · 2 Học AI (có giá) · 3 Tối ưu (lọc theo nghề, người dùng đưa lên sau khoá học 07/12/2026)
+       · 4 Góc nhìn chuyên gia (thay Bản tin + Tin của Rundown) · 5 Kho AI · 6 Podcast sắp ra mắt · 7 Cộng đồng 4 ô · 8 Chân trang 3 cột (index.html) */
+    const live = ACADEMY.filter((a) => !a.soon && acOrdered(a).length);
+    const nBai = live.reduce((t, a) => t + acOrdered(a).length, 0), nTool = TOOLS().length;
     app.innerHTML = `
-      <section class="mg-hero"><h1 class="mg-h1"><b>Dùng AI đúng cách ngay từ đầu.</b> Không hết lượt, không phí tiền.</h1>${reviewStrip(models)}${ttBar}</section>
+      <section class="mg-hero rd-hero"><h1 class="rd-h1">Mỗi ngày <b>5 phút</b><br>học AI.</h1>
+        <p class="rd-sub">Học cách dùng Gemini, ChatGPT, Claude cho việc văn phòng. Không hết lượt, không phí tiền.</p>
+        ${proofRow([["book", nBai, "bài học"], ["grid", nTool, "món AI"], ["user", ex.length, "chuyên gia"], ["gift", "Miễn phí", '<span class="pr-lt">lộ trình </span>bước 0']])}
+        <div class="rd-top">${rdBoard(models)}</div>${ttBar}</section>
       <section class="lb-sec" id="lb-hoc">${hocHome().replace(", viết cho chủ doanh nghiệp", "")}</section>
-      ${khoUp ? sKho + sToiUu : sToiUu + sKho}
-      <section class="lb-sec" id="lb-eg">${egHead()}${egHome(ex.slice(0, 6))}${secFoot(more("#/tin"))}</section>
-      ${zaloEnd()}`;
+      ${sToiUu}
+      <section class="lb-sec" id="lb-eg">${nlHome(ex)}</section>
+      ${sKho}
+      <section class="lb-sec" id="lb-podcast">${podHome()}</section>
+      <section class="lb-sec" id="lb-cm">${cmHome()}</section>`;
     bindRL(app);
   }
   /* ---------- các trang riêng của từng mục ---------- */
@@ -872,9 +949,9 @@
   }
   async function newsPage() {   // từ 06/12/2026: mục Tin tức thành "Chuyên gia" (chuyen-gia.md); đường dẫn vẫn là /tin/
     const app = cur;
-    document.title = "Chuyên gia nói gì · Hello AI Vietnam";
+    document.title = "Góc nhìn chuyên gia · Hello AI Vietnam";
     const ex = await loadExperts();
-    app.innerHTML = `${secHead("Chuyên gia nói gì,", "về cách dùng AI", "", true)}
+    app.innerHTML = `${secHead("Góc nhìn", "chuyên gia", "", true)}
       <p class="eg-note">${ex.some((e) => /\(mẫu\)/.test(e.name)) ? "Đang là nội dung mẫu để xem giao diện. " : ""}Hello AI chỉ thuật lại, không thêm ý kiến. Mỗi mục có tên người nói, ngày và link bài gốc để bạn tự kiểm.</p>
       <div class="eg-grid">${ex.map(egCard).join("")}</div>
       ${ex.some((e) => e.credit) ? `<p class="eg-credit"><b>Ảnh</b>${ex.filter((e) => e.credit).map((e) => `${esc(e.name)}: ${esc(e.credit)}`).join(" · ")}</p>` : ""}`;
@@ -897,10 +974,18 @@
      Con đường bên phải luôn bắt đầu từ bài 1. Phần còn lại của đường nằm ẩn; bấm gợi ý thì đường ẩn hiện ra, nối tiếp thành đường đầy đủ. */
   /* Thẻ lộ trình (chốt 06/12/2026): kiểu "lá bài gọn". Giữ tone xanh neon có ánh sáng bên trong, khung viền trong, ô sáng quanh logo;
      nội dung chỉ có logo, tên, số bài · số phút, nút học (và nhãn "Đã học n/t" khi đã học). Gợi ý mở bản đồ: kiểu 1 "nút cuối đường". */
-  const hhCard = (A) => { const S = xpState(A), L = S.L, d = L[Math.min(S.at, L.length - 1)];
-    return `<a class="lc-card" ${xpLink(d)}>${S.n ? `<span class="lc-pill">Đã học ${S.n}/${L.length}</span>` : ""}<span class="lc-art"><span class="lc-logo">${acLogo(A)}</span></span>
-      <span class="lc-body"><b class="lc-name">${esc(A.name)}</b><span class="lc-meta">${L.length} bài · ${hocMins(L)} phút</span>
-      <u class="lc-cta">${S.n ? "Học tiếp" : "Bắt đầu học"} →</u></span></a>`; };
+  /* Giá lộ trình (người dùng chốt 07/12/2026): AI từ bước 0 miễn phí; Gemini, ChatGPT, Claude trả 1 lần, giá gốc 499k còn 145k.
+     Hiện chỉ HIỂN THỊ giá, chưa có trang thanh toán. Đổi giá thì sửa ở đây. */
+  const GIA = { "buoc-0": null, gemini: [499, 145], chatgpt: [499, 145], claude: [499, 145] };
+  const giaTag = (A, cls = "gia") => { if (!(A.id in GIA)) return ""; const g = GIA[A.id];
+    return g ? `<span class="${cls}"><s>${g[0]}k</s><b>${g[1]}k</b><small>trả 1 lần</small></span>` : `<span class="${cls} free"><b>Miễn phí</b></span>`; };
+  /* Thẻ lá bài (07/12/2026, người dùng): bấm vào thẻ thì mở HẾT bài của lộ trình, bấm lần nữa thì thu gọn. Nút "Bắt đầu học" trong thẻ vẫn mở bài.
+     Trên máy tính thẻ dính theo khi cuộn (position:sticky) để luôn thấy thẻ cạnh danh sách bài đã mở. */
+  const hhCard = (A) => { const S = xpState(A), L = S.L, d = L[Math.min(S.at, L.length - 1)], more = L.length > 8;
+    return `<div class="lc-card${more ? " lc-tg" : ""}"${more ? ` data-hh-map role="button" tabindex="0" aria-expanded="false" aria-label="Xem hoặc thu gọn tất cả ${L.length} bài của ${esc(A.name)}"` : ""}>${S.n ? `<span class="lc-pill">Đã học ${S.n}/${L.length}</span>` : ""}<span class="lc-art"><span class="lc-logo">${acLogo(A)}</span></span>
+      <span class="lc-body"><b class="lc-name">${esc(A.name)}</b><span class="lc-meta">${L.length} bài · ${hocMins(L)} phút</span>${giaTag(A, "gia lc-gia")}
+      ${more ? `<small class="lc-tog"><span class="hh-op">Bấm thẻ để xem cả ${L.length} bài ⌄</span><span class="hh-cl">Bấm thẻ để thu gọn ⌃</span></small>` : ""}
+      <a class="lc-cta" ${xpLink(d)}>${S.n ? "Học tiếp" : "Bắt đầu học"} →</a></span></div>`; };
   const hhRoad = (A, mk) => { const S = xpState(A), L = S.L, vis = mk === "1" ? 7 : 8, left = L.length - vis, more = L.length > vis + (mk === "1" ? 1 : 0);   // hiện sẵn 2 hàng (người dùng chốt 06/12/2026: bên phải thẻ không để trống); lộ trình dài thì trạm "+N" ở ô thứ 8 mở hết
     return `<ol class="lc-line${mk === "3" && more ? " hh-fade" : ""}">${L.map((d, i) => { const c = xpCls(d, i, S);
         return `<li class="lc-st ${c}${more && i >= vis ? " x" : ""}${i === L.length - 1 ? " last" : ""}"><a ${xpLink(d)}><i class="xp-dot">${c === "done" ? "✓" : i + 1}</i>
@@ -926,12 +1011,14 @@
     const b = t.closest("[data-hh-go]");
     if (b) { const box = b.closest(".hh"); box.querySelectorAll("[data-hh-go]").forEach((x) => x.setAttribute("aria-selected", String(x === b)));
       box.querySelectorAll("[data-hh-pane]").forEach((x) => { x.hidden = x.dataset.hhPane !== b.dataset.hhGo; }); return; }
+    if (t.closest(".lc-card a")) return;   // nút "Bắt đầu học" trong thẻ: mở bài, không gập/mở danh sách
     const m = t.closest("[data-hh-map]"); if (!m) return; const pane = m.closest(".hh-pane"), open = !pane.classList.contains("map-open");
     pane.classList.toggle("map-open", open); pane.querySelectorAll("[data-hh-map]").forEach((x) => x.setAttribute("aria-expanded", String(open))); });
+  document.addEventListener("keydown", (e) => { if ((e.key === "Enter" || e.key === " ") && e.target.classList && e.target.classList.contains("lc-tg")) { e.preventDefault(); e.target.click(); } });
   function hocHome() {
     const live = ACADEMY.filter((a) => !a.soon && acOrdered(a).length).sort((x, y) => (HH_RANK[x.id] ?? 9) - (HH_RANK[y.id] ?? 9)); if (!live.length) return "";
     const A = live.find((a) => { const S = xpState(a); return S.n && S.at < S.L.length; }) || live[0], mk = hhMapKind();
-    return `<div class="hh hh2 hh-lo1 hh-mk${mk} lc-v1 mo1">${secHead("Học AI,", "đi tới đâu sáng tới đó")}
+    return `<div class="hh hh2 hh-lo1 hh-mk${mk} lc-v1 mo1">${secHead("Học AI,", "đi tới đâu sáng tới đó")}${secSub("Chọn AI bạn đang dùng, học từ bài 1. Mỗi bài chỉ vài phút.")}
       <div class="hhA-tabs" role="tablist" aria-label="Chọn lộ trình">${live.map((a) => `<button type="button" role="tab" data-hh-go="${esc(a.id)}" aria-selected="${a === A}"><span class="xp-logo">${acLogo(a)}</span><b>${esc(a.name)}</b></button>`).join("")}</div>
       ${live.map((a) => `<div class="hh-pane" data-hh-pane="${esc(a.id)}"${a === A ? "" : " hidden"}>${hhCard(a)}<div class="lc-right">${hhRoad(a, mk)}${xpState(a).L.length > 4 ? hhHint(a, mk) : ""}</div></div>`).join("")}
       ${secFoot(`<a class="mg-more" href="#/lop-5">Xem tất cả lộ trình →</a>`)}</div>`;

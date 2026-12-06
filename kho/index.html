@@ -124,7 +124,7 @@
 <!-- Roboto 500: chỉ dùng cho nút "Tiếp tục với Google" trong hộp đăng nhập (chuẩn nhận diện Google); tải không chặn hiển thị -->
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@500&display=swap" media="print" onload="this.media='all'">
-<link rel="stylesheet" href="style.css?v=chot-35">
+<link rel="stylesheet" href="style.css?v=chot-77">
 <!-- Ba tệp dữ liệu app.js luôn lấy đầu tiên trên mọi trang: tải song song với app.js, không chờ app.js chạy xong mới xin.
      (crossorigin là bắt buộc để fetch() trong app.js dùng lại đúng bản đã tải, không tải hai lần.) -->
 <link rel="preload" href="docs/index.json" as="fetch" crossorigin>
@@ -157,15 +157,21 @@
   <main class="main">
     <a class="brand-bar" href="/" aria-label="Hello AI Vietnam · Trang chủ"><img src="logo/hello-ai/ngang_den.svg" alt="Hello AI Vietnam" width="838" height="252"></a>
     <div id="app"><div class="ssr"><h1>Kho AI, cài một lần, dùng mãi</h1><h2>Prompt</h2><ul><li><a href="/doc/prompt-01-kich-ban-45-giay/">Viết kịch bản video ngắn 45 giây</a>: AI viết sẵn lời cho video 45 giây, chia rõ lời nói và hình ảnh.</li><li><a href="/doc/prompt-02-day-ai-giong-cua-ban/">Dạy AI viết đúng giọng của bạn</a>: Cho AI đọc 3 đoạn bạn từng viết, từ đó AI viết giống giọng bạn.</li><li><a href="/doc/prompt-03-tom-tat-tai-lieu/">Tóm tắt tài liệu dài thành việc cần làm</a>: Đưa tài liệu dài, AI nói lại ý chính và việc bạn cần làm.</li><li><a href="/doc/prompt-04-phan-tich-so-lieu-video/">Phân tích số liệu 10 video gần nhất</a>: Đưa số liệu video, AI chỉ ra video nào tốt và nên làm gì tiếp.</li></ul><h2>Skill &amp; .md</h2><ul><li><a href="/doc/skill-01-claude-md-nguoi-lam-noi-dung/">CLAUDE.md. Tờ ghi nhớ để Claude luôn hiểu bạn</a>: Đặt file này trong thư mục làm việc. Mỗi lần bắt đầu, Claude đọc nó và nhớ ngay kênh, giọng văn, quy tắc của bạn.</li><li><a href="/doc/skill-02-custom-instructions-chatgpt/">Custom instructions. Dặn ChatGPT một lần, nhớ mãi</a>: Đoạn chữ dán vào phần cài đặt của ChatGPT. Từ đó mọi câu trả lời đều ngắn gọn, đúng kiểu bạn thích.</li><li><a href="/doc/skill-03-skill-kich-ban-video/">SKILL.md. Dạy Claude cách viết lời video ngắn</a>: Một kỹ năng cài vào Claude. Mỗi lần bạn nhờ viết lời video, Claude tự làm đúng các bước, không cần dặn lại.</li></ul><h2>Repo</h2><ul><li><a href="/doc/repo-01-ollama/">Ollama. Chạy AI ngay trong máy tính của bạn</a>: Giống như có một ChatGPT riêng sống trong máy. Không cần mạng, dữ liệu không gửi đi đâu cả.</li><li><a href="/doc/repo-02-open-webui/">Open WebUI. Màn hình trò chuyện đẹp cho AI trong máy</a>: Ollama là bộ não, Open WebUI là khuôn mặt: nơi bạn gõ câu hỏi và đọc câu trả lời, nhìn giống ChatGPT.</li><li><a href="/doc/repo-03-comfyui/">ComfyUI. Xưởng vẽ ảnh và làm video bằng AI</a>: Bạn ghép các khối lại với nhau như chơi xếp hình. Mỗi khối là một bước, AI làm theo và vẽ ra ảnh hoặc video.</li><li><a href="/doc/repo-04-whisper/">Whisper. Nghe giọng nói rồi chép lại thành chữ</a>: Như một thư ký nghe rất giỏi: bạn đưa file ghi âm hoặc video, nó chép lại từng chữ. Hiểu cả tiếng Việt.</li><li><a href="/doc/repo-05-yt-dlp/">yt-dlp. Tải video và âm thanh về máy</a>: Lưu video hoặc âm thanh về máy để xem lại và học cách người khác làm nội dung. Nhớ tôn trọng bản quyền.</li><li><a href="/doc/repo-06-n8n/">n8n. Robot làm giúp việc lặp đi lặp lại</a>: Bạn nối các bước lại như nối đường ray tàu hỏa. Robot tự chạy theo: nhận tin nhắn, nhờ AI trả lời, rồi gửi đi.</li><li><a href="/doc/repo-07-markitdown/">MarkItDown. Biến tài liệu thành chữ để AI đọc dễ hơn</a>: Như đổi sách tranh thành sách chữ: PDF, Word, Excel được chuyển thành file .md (chỉ có chữ) để AI đọc nhanh và đúng hơn.</li><li><a href="/doc/repo-08-skills/">Claude Skills. Bộ kỹ năng có sẵn cho Claude</a>: Giống dạy Claude thêm nghề. Mỗi kỹ năng là một tờ hướng dẫn, Claude đọc xong sẽ làm đúng quy trình.</li><li><a href="/doc/repo-09-awesome-chatgpt-prompts/">Awesome ChatGPT Prompts. Kho câu lệnh mẫu cho mọi AI</a>: Hàng trăm câu nói sẵn để nhờ AI đóng vai: thầy giáo, người viết, người dịch, người phỏng vấn…</li><li><a href="/doc/repo-10-prompt-engineering-guide/">Prompt Engineering Guide. Sách học cách nói chuyện với AI</a>: Một cuốn sách miễn phí, đi từ bài dễ đến bài khó, có nhiều ví dụ, giúp bạn hỏi AI hay hơn.</li></ul></div></div>
-    <footer class="mg-foot">
+    <footer class="mg-foot rd-foot">
       <!-- Liên hệ phòng kinh doanh (05/12/2026). Đổi địa chỉ thư thì sửa cả JSON-LD "contactPoint" phía trên. -->
       <div class="foot-biz">
         <p class="foot-biz-t">Hợp tác kinh doanh liên hệ:</p>
         <a class="foot-biz-mail" href="mailto:business@helloaivn.com"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg>business@helloaivn.com</a>
       </div>
-      <img src="logo/hello-ai/ngang_den.svg" alt="Hello AI Vietnam" width="838" height="252" loading="lazy">
-      <nav><a href="/model/">Xếp hạng AI</a><a href="/lop-5/">Học AI</a><a href="/toi-uu/">Tối ưu AI</a><a href="/tin/">Chuyên gia</a><a href="/kho/">Kho AI</a><a href="/bo-nang-cap/">Bộ nâng cấp</a><a href="/ho-tro/">Dịch vụ tích hợp AI</a><a href="/chinh-sach-bao-mat/">Chính sách bảo mật</a></nav>
-      <p>© 2026 Billion Studio · <a href="llms.txt" target="_blank" rel="noopener">llms.txt</a></p>
+      <!-- Chân trang 3 cột (07/12/2026, học theo chân trang The Rundown) -->
+      <div class="rf-top">
+        <div class="rf-brand"><img src="logo/hello-ai/ngang_den.svg" alt="Hello AI Vietnam" width="838" height="252" loading="lazy">
+          <p>Mỗi ngày 5 phút học AI. Không hết lượt, không phí tiền.</p><span class="rf-zalo">Nhóm Zalo · Sắp mở</span></div>
+        <nav class="rf-col" aria-label="Cập nhật"><b>Cập nhật</b><a href="/model/">Top AI</a><a href="/tin/">Góc nhìn chuyên gia</a><a href="/kho/">Kho AI</a><span>Podcast · sắp có</span></nav>
+        <nav class="rf-col" aria-label="Học AI"><b>Học AI</b><a href="/lop-5/">Lộ trình học</a><a href="/toi-uu/">Tối ưu AI</a><a href="/bo-nang-cap/">Bộ nâng cấp</a></nav>
+        <nav class="rf-col" aria-label="Hello AI"><b>Hello AI</b><a href="/ho-tro/">Dịch vụ tích hợp AI</a><a href="mailto:business@helloaivn.com">Hợp tác kinh doanh</a><a href="/chinh-sach-bao-mat/">Chính sách bảo mật</a></nav>
+      </div>
+      <p class="rf-bot">© 2026 Billion Studio · <a href="llms.txt" target="_blank" rel="noopener">llms.txt</a></p>
     </footer>
   </main>
 
@@ -186,6 +192,6 @@
   </div>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="app.js?v=chot-35"></script>
+<script src="app.js?v=chot-77"></script>
 </body>
 </html>

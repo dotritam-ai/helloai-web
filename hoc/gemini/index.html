@@ -124,7 +124,7 @@
 <!-- Roboto 500: chỉ dùng cho nút "Tiếp tục với Google" trong hộp đăng nhập (chuẩn nhận diện Google); tải không chặn hiển thị -->
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@500&display=swap" media="print" onload="this.media='all'">
-<link rel="stylesheet" href="style.css?v=chot-35">
+<link rel="stylesheet" href="style.css?v=chot-77">
 <!-- Ba tệp dữ liệu app.js luôn lấy đầu tiên trên mọi trang: tải song song với app.js, không chờ app.js chạy xong mới xin.
      (crossorigin là bắt buộc để fetch() trong app.js dùng lại đúng bản đã tải, không tải hai lần.) -->
 <link rel="preload" href="docs/index.json" as="fetch" crossorigin>
@@ -157,15 +157,21 @@
   <main class="main">
     <a class="brand-bar" href="/" aria-label="Hello AI Vietnam · Trang chủ"><img src="logo/hello-ai/ngang_den.svg" alt="Hello AI Vietnam" width="838" height="252"></a>
     <div id="app"><div class="ssr"><h1>Gemini Academy</h1><p>Học dùng Gemini của Google từ đầu: làm quen, rồi đưa vào email, tài liệu, bảng tính và bài trình bày.</p><p>Lộ trình do Hello AI tự soạn</p><h2>Làm quen với Gemini</h2><p>Gemini là gì, hỏi sao cho trúng, đưa tệp, tra cứu có nguồn, lưu trợ lý riêng và giữ an toàn thông tin.</p><ul><li><a href="/doc/gemini-lam-quen-01-gemini-la-gi-va-gap-o-dau/">Gemini là gì và bạn gặp nó ở đâu</a>: Bạn biết Gemini là gì, mở nó ở đâu trên máy tính và điện thoại, và gửi được cuộc trò chuyện đầu tiên.</li><li><a href="/doc/gemini-lam-quen-02-ai-tao-sinh-va-vi-sao-co-the-sai/">Vì sao AI nói trôi chảy mà vẫn sai</a>: Bạn hiểu bằng lời thường cách Gemini tạo ra câu trả lời, vì sao nó có lúc bịa, và biết kiểm tra gì trước khi dùng.</li><li><a href="/doc/gemini-lam-quen-03-bon-phan-cua-loi-yeu-cau/">Bốn phần của một lời yêu cầu tốt</a>: Bạn viết được lời yêu cầu có đủ vai, việc, bối cảnh và định dạng để Gemini trả lời sát ý hơn ngay từ lần đầu.</li><li><a href="/doc/gemini-lam-quen-04-nam-thoi-quen-hoi-hay-hon/">Năm thói quen giúp câu trả lời hay hơn</a>: Bạn biết năm thói quen khi hỏi Gemini, từ nói tự nhiên, chỉnh dần, chia nhỏ việc lớn đến nhờ chính nó sửa lời yêu cầu.</li><li><a href="/doc/gemini-lam-quen-05-dua-tep-cho-gemini-doc/">Đưa tệp cho Gemini đọc</a>: Bạn đính kèm được tệp vào cuộc trò chuyện, biết nên hỏi gì về tệp đó và biết kiểm lại những con số quan trọng.</li><li><a href="/doc/gemini-lam-quen-06-tra-cuu-xem-nguon-va-deep-research/">Nhờ Gemini tra cứu và tự kiểm nguồn</a>: Bạn biết mở phần nguồn của câu trả lời để kiểm chứng và biết dùng Deep Research khi cần một bản tìm hiểu dài hơn.</li><li><a href="/doc/gemini-lam-quen-07-gems-va-skills-tro-ly-luu-san/">Khỏi dặn lại từ đầu với Gems và skills</a>: Bạn hiểu Gems và skills là gì, biết viết bản hướng dẫn cho một việc lặp lại và lưu lại để lần sau khỏi dặn từ đầu.</li><li><a href="/doc/gemini-lam-quen-08-rieng-tu-va-quyen-kiem-soat/">Dùng Gemini sao cho an toàn</a>: Bạn biết điều gì không nên đưa vào cuộc trò chuyện, xem và xóa lịch sử ở đâu, và kiểm tra gì trước khi làm theo câu trả lời.</li></ul><h2>Gemini trong công việc</h2><p>Email, tài liệu, tóm tắt, bảng tính, bài trình bày, hình ảnh: từng việc văn phòng một.</p><ul><li><a href="/doc/gemini-cong-viec-01-email-khach-va-nha-cung-cap/">Viết và trả lời email cùng Gemini</a>: Bạn biết nhờ Gemini soạn nháp email cho khách và nhà cung cấp, chỉnh giọng văn, và kiểm tra lại trước khi bấm gửi.</li><li><a href="/doc/gemini-cong-viec-02-soan-va-sua-tai-lieu/">Soạn và sửa tài liệu trong Google Docs</a>: Bạn biết nhờ Gemini viết bản nháp đầu cho báo giá, nội quy, tin tuyển dụng, rồi sửa từng đoạn cho gọn và đúng giọng.</li><li><a href="/doc/gemini-cong-viec-03-tom-tat-va-bien-ban-hop/">Tóm tắt thư dài và ghi chú cuộc họp</a>: Bạn biết nhờ Gemini rút một chuỗi thư, một tài liệu dài hay ghi chép cuộc họp thành danh sách việc cần làm, có người phụ trách và hạn.</li><li><a href="/doc/gemini-cong-viec-04-bang-tinh-ban-hang/">Đọc số bán hàng trong Google Sheets</a>: Bạn biết nhờ Gemini dựng bảng theo dõi, viết công thức, vẽ biểu đồ từ số bán hàng đơn giản và tự kiểm lại con số.</li><li><a href="/doc/gemini-cong-viec-05-bai-trinh-bay-ngan/">Làm bài trình bày ngắn trong Google Slides</a>: Bạn biết nhờ Gemini dựng từng trang chiếu, viết lại chữ cho gọn và tạo hình minh hoạ cho một bài trình bày ngắn.</li><li><a href="/doc/gemini-cong-viec-06-tao-va-sua-anh/">Tạo và sửa ảnh cho bài đăng, thực đơn</a>: Bạn biết tả một tấm ảnh để Gemini tạo ra, sửa ảnh có sẵn bằng lời, và biết lúc nào không nên dùng ảnh do AI tạo.</li><li><a href="/doc/gemini-cong-viec-07-canvas-lam-viec-song-song/">Sửa từng đoạn ngay trên trang với Canvas</a>: Bạn biết mở Canvas trong ứng dụng Gemini để soạn một tài liệu hoặc một công cụ nhỏ, sửa từng đoạn tại chỗ và xuất sang Google Docs.</li><li><a href="/doc/gemini-cong-viec-08-mot-ngay-lam-viec/">Một ngày làm việc cùng Gemini</a>: Bạn ghép các kỹ năng đã học vào một ngày làm việc, có một nếp hàng tuần đơn giản, và biết việc nào giao cho Gemini, việc nào giữ lại.</li></ul><p>Tài liệu tham khảo: <a href="https://support.google.com/gemini/">Trung tâm trợ giúp Gemini của Google</a></p></div></div>
-    <footer class="mg-foot">
+    <footer class="mg-foot rd-foot">
       <!-- Liên hệ phòng kinh doanh (05/12/2026). Đổi địa chỉ thư thì sửa cả JSON-LD "contactPoint" phía trên. -->
       <div class="foot-biz">
         <p class="foot-biz-t">Hợp tác kinh doanh liên hệ:</p>
         <a class="foot-biz-mail" href="mailto:business@helloaivn.com"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg>business@helloaivn.com</a>
       </div>
-      <img src="logo/hello-ai/ngang_den.svg" alt="Hello AI Vietnam" width="838" height="252" loading="lazy">
-      <nav><a href="/model/">Xếp hạng AI</a><a href="/lop-5/">Học AI</a><a href="/toi-uu/">Tối ưu AI</a><a href="/tin/">Chuyên gia</a><a href="/kho/">Kho AI</a><a href="/bo-nang-cap/">Bộ nâng cấp</a><a href="/ho-tro/">Dịch vụ tích hợp AI</a><a href="/chinh-sach-bao-mat/">Chính sách bảo mật</a></nav>
-      <p>© 2026 Billion Studio · <a href="llms.txt" target="_blank" rel="noopener">llms.txt</a></p>
+      <!-- Chân trang 3 cột (07/12/2026, học theo chân trang The Rundown) -->
+      <div class="rf-top">
+        <div class="rf-brand"><img src="logo/hello-ai/ngang_den.svg" alt="Hello AI Vietnam" width="838" height="252" loading="lazy">
+          <p>Mỗi ngày 5 phút học AI. Không hết lượt, không phí tiền.</p><span class="rf-zalo">Nhóm Zalo · Sắp mở</span></div>
+        <nav class="rf-col" aria-label="Cập nhật"><b>Cập nhật</b><a href="/model/">Top AI</a><a href="/tin/">Góc nhìn chuyên gia</a><a href="/kho/">Kho AI</a><span>Podcast · sắp có</span></nav>
+        <nav class="rf-col" aria-label="Học AI"><b>Học AI</b><a href="/lop-5/">Lộ trình học</a><a href="/toi-uu/">Tối ưu AI</a><a href="/bo-nang-cap/">Bộ nâng cấp</a></nav>
+        <nav class="rf-col" aria-label="Hello AI"><b>Hello AI</b><a href="/ho-tro/">Dịch vụ tích hợp AI</a><a href="mailto:business@helloaivn.com">Hợp tác kinh doanh</a><a href="/chinh-sach-bao-mat/">Chính sách bảo mật</a></nav>
+      </div>
+      <p class="rf-bot">© 2026 Billion Studio · <a href="llms.txt" target="_blank" rel="noopener">llms.txt</a></p>
     </footer>
   </main>
 
@@ -186,6 +192,6 @@
   </div>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="app.js?v=chot-35"></script>
+<script src="app.js?v=chot-77"></script>
 </body>
 </html>
