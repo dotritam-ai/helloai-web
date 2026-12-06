@@ -2073,16 +2073,16 @@ html.lg-open { overflow:hidden; }
 }
 @media (max-width:760px) and (prefers-reduced-motion: reduce) { [data-sb] .rail-nav a::before { transition:none; } }
 
-/* ===== ĐIỆN THOẠI: THANH MENU TỰ ẨN khi cuộn xuống, hiện lại khi cuộn lên (chủ web chốt 05/12/2026) =====
-   Thanh dính ở đầu màn hình (kính mờ). app.js gắn class "bar-hide" lên <html> khi đang cuộn xuống, gỡ khi cuộn lên hoặc ở gần đầu trang.
-   Chuyển động: ẩn nhanh, dứt khoát (0,22s, tăng tốc dần); hiện mềm hơn (0,3s, chậm dần), chỉ dùng transform nên không giật.
-   Người bật "giảm chuyển động" thì thanh ẩn/hiện tức thì. Máy tính: thanh vẫn dính cố định như cũ. */
+/* ===== ĐIỆN THOẠI: THANH MENU TỰ ẨN khi cuộn xuống, hiện lại khi cuộn lên (chủ web chốt 05/12/2026; làm mượt 06/12/2026) =====
+   Thanh dính ở đầu màn hình (kính mờ) và BÁM THEO NGÓN TAY: app.js ghi quãng trôi vào biến --bar-y theo từng khung hình (không transition).
+   Chỉ khi trang dừng mà thanh còn lưng chừng, app.js gắn class "bar-snap" để nó trượt nốt bằng đường cong chậm dần (0,32s).
+   Người bật "giảm chuyển động" thì bỏ đoạn trượt nốt. Máy tính: thanh vẫn dính cố định như cũ. */
 @media (max-width:760px) {
   [data-sb] .rail { position:sticky; top:8px; z-index:20; will-change:transform;
     background:rgba(255,255,255,.86) !important; -webkit-backdrop-filter:saturate(1.6) blur(18px); backdrop-filter:saturate(1.6) blur(18px);
     box-shadow:0 0 0 1px rgba(11,12,9,.06), 0 10px 26px -8px rgba(20,32,8,.2);
-    transition:transform .3s cubic-bezier(.2,.8,.2,1); }
-  [data-sb].bar-hide .rail { transform:translateY(calc(-100% - 20px)); transition:transform .22s cubic-bezier(.4,0,1,1); }
-  [data-sb].bar-hide .rail:focus-within { transform:none; }
+    transform:translate3d(0, var(--bar-y, 0px), 0); transition:none; }
+  [data-sb] .rail.bar-snap { transition:transform .32s cubic-bezier(.22,1,.36,1); }
+  [data-sb] .rail:focus-within { transform:none; }
 }
-@media (max-width:760px) and (prefers-reduced-motion: reduce) { [data-sb] .rail, [data-sb].bar-hide .rail { transition:none; } }
+@media (max-width:760px) and (prefers-reduced-motion: reduce) { [data-sb] .rail.bar-snap { transition:none; } }

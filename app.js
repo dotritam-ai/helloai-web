@@ -1281,23 +1281,44 @@
   });
 })();
 
-/* ===== Điện thoại: thanh menu tự ẩn khi cuộn xuống, hiện lại khi cuộn lên (chủ web chốt 05/12/2026) =====
-   Kiểu quen thuộc của trình duyệt và ứng dụng đọc tin: đang đọc xuống thì thanh trượt lên khuất, vừa kéo ngược lên một chút là thanh hiện lại.
-   Luôn hiện khi ở gần đầu trang. Chỉ chạy ở màn ≤ 760px; CSS ở khối "THANH MENU TỰ ẨN" cuối style.css (class bar-hide trên <html>). */
+/* ===== Điện thoại: thanh menu tự ẩn khi cuộn xuống, hiện lại khi cuộn lên (chủ web chốt 05/12/2026; làm mượt 06/12/2026) =====
+   Thanh BÁM THEO NGÓN TAY như thanh địa chỉ của trình duyệt điện thoại: cuộn xuống bao nhiêu thanh trôi lên bấy nhiêu, kéo ngược lên bao nhiêu
+   thanh tụt xuống bấy nhiêu (không còn kiểu "bật/tắt" theo ngưỡng). Khi ngón tay buông và trang dừng mà thanh đang lưng chừng thì nó tự trượt
+   nốt về phía gần hơn. Luôn hiện đủ ở đầu trang. Chỉ chạy ở màn ≤ 760px; CSS ở khối "THANH MENU TỰ ẨN" cuối style.css (biến --bar-y, class bar-snap). */
 (function () {
-  var H = document.documentElement, mq = window.matchMedia("(max-width:760px)"), last = 0, acc = 0, tick = false;
-  var TOP = 80, DOWN = 12, UP = 6;   // gần đầu trang luôn hiện; cuộn xuống 12px mới ẩn (tránh giật), kéo lên 6px là hiện
-  var set = function (hide) { if (H.classList.contains("bar-hide") !== hide) H.classList.toggle("bar-hide", hide); };
+  var rail = document.querySelector(".rail"); if (!rail) return;
+  var mq = window.matchMedia("(max-width:760px)"), last = Math.max(0, window.scrollY), off = 0, max = 0, tick = false, idle = 0, touching = false, dir = 0;
+  var measure = function () { max = rail.offsetHeight + 20; };   // quãng phải trôi để khuất hẳn (cả bóng đổ)
+  var put = function (v, snap) {
+    off = v;
+    rail.classList.toggle("bar-snap", !!snap);   // bar-snap = có chuyển động mềm; không có = bám sát ngón tay
+    rail.style.setProperty("--bar-y", (-v).toFixed(1) + "px");
+  };
+  var settle = function () {   // trang đã dừng: thanh lưng chừng thì trượt nốt
+    if (touching || !mq.matches) return;
+    var y = Math.max(0, window.scrollY);
+    if (off <= 0 || off >= max) return;
+    // theo ý ngón tay: đang kéo lên mà thanh đã ló ra hơn 1/5 thì hiện hẳn; đang cuộn xuống mà đã trôi hơn 1/5 thì ẩn hẳn
+    var hide = dir > 0 ? off > max * .2 : off > max * .8;
+    put(hide && y > max ? max : 0, true);
+  };
   var run = function () {
     tick = false;
-    if (!mq.matches) { set(false); return; }
+    if (!mq.matches) { if (off) put(0, false); last = Math.max(0, window.scrollY); return; }
+    if (!max) measure();
     var y = Math.max(0, window.scrollY), d = y - last; last = y;
-    if (y <= TOP) { acc = 0; set(false); return; }
-    if ((d > 0) !== (acc > 0)) acc = 0;   // đổi chiều cuộn: tính lại quãng
-    acc += d;
-    if (acc > DOWN) set(true); else if (acc < -UP) set(false);
+    if (!d) return;
+    dir = d;
+    if (Math.abs(d) > 240) put(d > 0 && y > max ? max : 0, true);   // nhảy xa (đổi trang, bấm mục lục): trượt mềm, không giật
+    else put(Math.min(max, Math.max(0, off + d), y), false);         // bám theo quãng cuộn; không bao giờ khuất nhiều hơn quãng đã cuộn
+    clearTimeout(idle); idle = setTimeout(settle, 130);
   };
   window.addEventListener("scroll", function () { if (!tick) { tick = true; requestAnimationFrame(run); } }, { passive: true });
+  window.addEventListener("touchstart", function () { touching = true; }, { passive: true });
+  var up = function () { touching = false; clearTimeout(idle); idle = setTimeout(settle, 130); };
+  window.addEventListener("touchend", up, { passive: true });
+  window.addEventListener("touchcancel", up, { passive: true });
+  window.addEventListener("resize", function () { measure(); if (off > max) put(max, false); }, { passive: true });
   mq.addEventListener ? mq.addEventListener("change", run) : mq.addListener(run);
-  document.querySelector(".rail")?.addEventListener("focusin", function () { set(false); });   // dùng bàn phím tới menu thì thanh phải hiện
+  rail.addEventListener("focusin", function () { put(0, true); });   // dùng bàn phím tới menu thì thanh phải hiện
 })();
