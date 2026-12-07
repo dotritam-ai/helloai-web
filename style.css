@@ -3268,3 +3268,6 @@ a.cm-i:hover, a.cm-i:focus-visible { border-color:#8BD13C; transform:translateY(
 .fi-cl2 { stroke:#12300f; stroke-width:2; }
 .fi-fold { stroke:#12300f; stroke-width:1.5; opacity:.4; }
 @keyframes fiSway { 0%, 100% { transform:skewX(-3deg); } 50% { transform:skewX(4deg) scaleX(1.04); } }
+/* 6 · áo choàng tối giản (chốt hình 07/12/2026): một khối đặc, cổ cong, gấu 3 mũi nhọn */
+.fi-cb { fill:#C6F264; stroke:#C6F264; stroke-width:2; stroke-linejoin:round; }
+.lc-st.fin-n .fin-ic { width:62%; height:62%; }
