@@ -3281,3 +3281,9 @@ a.cm-i:hover, a.cm-i:focus-visible { border-color:#8BD13C; transform:translateY(
 .xp2 .xp-s.fin .xp-dot { background:radial-gradient(120% 110% at 30% 0%, #357d22 0%, #12300f 55%, #050805 100%); box-shadow:0 0 0 2px #8BD13C, 0 0 12px rgba(139,209,60,.5); }
 .xp2 .xp-s.fin .xp-dot svg { width:58%; height:58%; } .xp2 .xp-s.fin .fi-cb { fill:#C6F264; stroke:#C6F264; stroke-width:2; }
 .xp2 .xp-s.fin small { color:var(--muted); font-weight:400; text-transform:none; letter-spacing:0; } .xp2 .xp-s.fin b { color:inherit; font-size:17px; }
+/* áo choàng có dây buộc cổ, vạt bay lệch (chốt hình 07/12/2026) */
+.fi-cb { fill:#C6F264; stroke:none; }
+.fi-tie { stroke:#C6F264; stroke-width:3; fill:none; }
+.fi-col { stroke:#12300f; stroke-width:2.2; fill:none; }
+.lc-st.fin-n .fin-ic { width:66%; height:66%; }
+.xp2 .xp-s.fin .xp-dot svg { width:64%; height:64%; } .xp2 .xp-s.fin .fi-cb { stroke:none; } .xp2 .xp-s.fin .fi-col { stroke:#12300f; }
