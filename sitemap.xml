@@ -14,7 +14,6 @@
   <url><loc>https://helloaivn.com/hoc/chatgpt/</loc><priority>0.6</priority></url>
   <url><loc>https://helloaivn.com/hoc/claude/</loc><priority>0.6</priority></url>
   <url><loc>https://helloaivn.com/hoc/gemini/</loc><priority>0.6</priority></url>
-  <url><loc>https://helloaivn.com/hoc/terminal/</loc><priority>0.6</priority></url>
   <url><loc>https://helloaivn.com/kho/prompt/</loc><priority>0.6</priority></url>
   <url><loc>https://helloaivn.com/kho/repo/</loc><priority>0.6</priority></url>
   <url><loc>https://helloaivn.com/kho/skill/</loc><priority>0.6</priority></url>
@@ -29,6 +28,7 @@
   <url><loc>https://helloaivn.com/doc/04-viet-loi-video-ngan/</loc><priority>0.6</priority></url>
   <url><loc>https://helloaivn.com/doc/05-nho-ai-ve-hinh/</loc><priority>0.6</priority></url>
   <url><loc>https://helloaivn.com/doc/06-len-lich-va-xem-ket-qua/</loc><priority>0.6</priority></url>
+  <url><loc>https://helloaivn.com/doc/07-mo-khoa-suc-manh-ai/</loc><priority>0.6</priority></url>
   <url><loc>https://helloaivn.com/doc/ai-fluency-01-thanh-thao-ai-la-gi/</loc><priority>0.6</priority></url>
   <url><loc>https://helloaivn.com/doc/ai-fluency-02-ba-cach-lam-viec-voi-ai/</loc><priority>0.6</priority></url>
   <url><loc>https://helloaivn.com/doc/ai-fluency-03-khung-4d/</loc><priority>0.6</priority></url>
@@ -121,7 +121,4 @@
   <url><loc>https://helloaivn.com/doc/skill-01-claude-md-nguoi-lam-noi-dung/</loc><priority>0.6</priority></url>
   <url><loc>https://helloaivn.com/doc/skill-02-custom-instructions-chatgpt/</loc><priority>0.6</priority></url>
   <url><loc>https://helloaivn.com/doc/skill-03-skill-kich-ban-video/</loc><priority>0.6</priority></url>
-  <url><loc>https://helloaivn.com/doc/terminal-01-terminal-la-gi/</loc><priority>0.6</priority></url>
-  <url><loc>https://helloaivn.com/doc/terminal-02-cai-claude-code-codex-antigravity/</loc><priority>0.6</priority></url>
-  <url><loc>https://helloaivn.com/doc/terminal-03-giao-viec-dau-tien/</loc><priority>0.6</priority></url>
 </urlset>

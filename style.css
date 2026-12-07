@@ -3135,25 +3135,33 @@ a.cm-i:hover, a.cm-i:focus-visible { border-color:#8BD13C; transform:translateY(
 .tu-head h2 b { background:linear-gradient(100deg, #4C9A2A 0%, #8BD13C 55%, #6fbf2e 100%); -webkit-background-clip:text; background-clip:text; color:transparent; filter:drop-shadow(0 0 16px rgba(139,209,60,.55)); }
 .tu-head h2 img { width:.86em; height:.86em; margin:0 .2em 0 .08em; background:#fff; border-radius:22%; padding:.13em; box-sizing:border-box; box-shadow:0 0 0 1.5px #8BD13C, 0 0 14px rgba(139,209,60,.8); }
 
-/* ===== Chương cuối: Mở khoá sức mạnh thật sự của AI (07/12/2026) — cùng hệ "lá bài" xanh tối neon ===== */
-.fc { position:relative; display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,1fr); gap:28px; align-items:center; margin-top:22px; padding:34px 36px; border-radius:30px; overflow:hidden; isolation:isolate; color:#fff; text-decoration:none;
-  background:radial-gradient(120% 110% at 20% 0%, #2c6a1c 0%, #12300f 46%, #050805 100%); box-shadow:0 0 0 1.5px #8BD13C, 0 0 26px rgba(139,209,60,.5), 0 0 64px rgba(76,154,42,.28); }
-.fc::before { content:""; position:absolute; inset:9px; border-radius:22px; border:1px solid rgba(198,242,100,.2); pointer-events:none; }
-.fc::after { content:""; position:absolute; width:520px; height:520px; right:-160px; top:-260px; background:radial-gradient(closest-side, rgba(110,190,45,.5), transparent); z-index:-1; }
-.fc-k { display:inline-block; font-size:12.5px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:#C6F264; }
-.fc h3 { margin:10px 0 10px; font-size:clamp(26px, 3vw, 38px); line-height:1.1; letter-spacing:-.03em; font-weight:800; color:#fff; }
-.fc p { margin:0 0 18px; color:rgba(255,255,255,.75); font-size:15px; line-height:1.6; max-width:520px; }
-.fc-go { display:inline-flex; align-items:center; gap:8px; padding:11px 20px; border-radius:99px; background:#C6F264; color:#000; font-weight:700; box-shadow:0 0 0 1.5px #C6F264, 0 0 20px rgba(198,242,100,.6); }
-.fc:hover .fc-go i { transform:translateX(3px); } .fc-go i { font-style:normal; transition:transform .2s; }
-.fc-vis { position:relative; }
-.fc-term { background:#0c0f0b; border-radius:14px; padding:30px 16px 16px; font:12.5px/1.7 "SF Mono", ui-monospace, Menlo, Consolas, monospace; color:#e8e8e8; box-shadow:0 0 0 1px rgba(198,242,100,.25), 0 18px 40px -16px rgba(0,0,0,.8); position:relative; }
-.fc-term > i { position:absolute; top:11px; width:9px; height:9px; border-radius:50%; background:#ff5f57; left:14px; } .fc-term > i + i { left:28px; background:#febc2e; } .fc-term > i + i + i { left:42px; background:#28c840; }
-.fc-term p { margin:0; opacity:0; animation:fcIn 9s infinite; } .fc-term b { color:#8BD13C; font-weight:400; } .fc-term .o { color:#d77757; } .fc-term .g { color:#7ee787; }
-.fc-term p:nth-of-type(2) { animation-delay:.8s; } .fc-term p:nth-of-type(3) { animation-delay:1.8s; } .fc-term p:nth-of-type(4) { animation-delay:2.5s; } .fc-term p:nth-of-type(5) { animation-delay:3.2s; }
-.fc-term em { display:inline-block; width:7px; height:13px; background:#C6F264; vertical-align:-2px; animation:uBlink .9s steps(1) infinite; }
-@keyframes fcIn { 0% { opacity:0; transform:translateY(4px); } 6%, 90% { opacity:1; transform:none; } 100% { opacity:0; } }
-.fc-logos { position:absolute; right:-6px; bottom:-14px; display:flex; gap:8px; }
-.fc-logos span { display:grid; place-items:center; width:44px; height:44px; border-radius:12px; background:#fff; box-shadow:0 0 0 1.5px #8BD13C, 0 0 14px rgba(139,209,60,.6); }
-.fc-s { padding:24px 28px; margin-top:26px; } .fc-s h3 { font-size:clamp(22px, 2.4vw, 30px); }
-@media (max-width:760px) { .fc { grid-template-columns:1fr; padding:26px 22px 34px; gap:20px; } .fc-logos { right:8px; } }
-@media (prefers-reduced-motion: reduce) { .fc-term p { animation:none; opacity:1; } }
+
+/* ===== Bài chương cuối "Mở khoá sức mạnh thật sự của AI" (07/12/2026): trạm nổi bật trên đường bài học, cùng hệ lá bài xanh tối neon ===== */
+.lc-st.fin { grid-column:span 2; }
+.lc-st.fin::before { display:none; }
+.lc-st.fin > a { overflow:hidden; isolation:isolate; color:#fff; padding:18px 20px 20px; background:radial-gradient(120% 120% at 20% 0%, #2c6a1c 0%, #12300f 50%, #050805 100%);
+  box-shadow:0 0 0 1.5px #8BD13C, 0 0 22px rgba(139,209,60,.55), 0 0 50px rgba(76,154,42,.3); animation:finGlow 3.2s ease-in-out infinite; }
+.lc-st.fin > a::before { content:""; position:absolute; inset:6px; border-radius:17px; border:1px solid rgba(198,242,100,.22); pointer-events:none; }
+.lc-st.fin > a::after { content:""; position:absolute; width:260px; height:260px; right:-90px; top:-130px; background:radial-gradient(closest-side, rgba(110,190,45,.55), transparent); z-index:-1; }
+.lc-st.fin > a:hover { background:radial-gradient(120% 120% at 20% 0%, #357d22 0%, #12300f 50%, #050805 100%); }
+.lc-st.fin .xp-dot { background:#050805; border-color:#C6F264; color:#C6F264; font-size:22px; box-shadow:0 0 0 3px rgba(198,242,100,.35), 0 0 20px rgba(198,242,100,.8); }
+.lc-st.fin.done .xp-dot { background:#C6F264; color:#000; }
+.lc-st.fin small { color:#C6F264; font-weight:700; letter-spacing:.06em; text-transform:uppercase; font-size:11.5px; }
+.lc-st.fin small .xp-min { text-transform:none; letter-spacing:0; }
+.lc-st.fin b { font-size:19px; color:#fff; text-shadow:0 0 18px rgba(198,242,100,.35); }
+.fin-lg { display:flex; gap:7px; margin-top:12px; }
+.fin-lg span { display:grid; place-items:center; width:32px; height:32px; border-radius:9px; background:#fff; box-shadow:0 0 0 1.5px #8BD13C, 0 0 10px rgba(139,209,60,.55); }
+@keyframes finGlow { 50% { box-shadow:0 0 0 1.5px #C6F264, 0 0 30px rgba(198,242,100,.7), 0 0 70px rgba(76,154,42,.4); } }
+/* trang lộ trình (danh sách dọc) */
+.xp-s.fin a { color:#fff; padding:22px 26px 22px 0; margin:14px 0 14px -30px; align-items:start; overflow:hidden; isolation:isolate; filter:none !important; opacity:1 !important;
+  background:radial-gradient(120% 120% at 10% 0%, #2c6a1c 0%, #12300f 50%, #050805 100%); box-shadow:0 0 0 1.5px #8BD13C, 0 0 24px rgba(139,209,60,.5), 0 0 60px rgba(76,154,42,.28); animation:finGlow 3.2s ease-in-out infinite; }
+.xp-s.fin .xp-dot { width:64px; height:64px; margin-left:-4px; background:#050805; color:#C6F264; font-size:26px; box-shadow:0 0 0 3px #C6F264, 0 0 22px rgba(198,242,100,.8); }
+.xp-s.fin.done .xp-dot { background:#C6F264; color:#000; }
+.xp-s.fin small { color:#C6F264; font-weight:700; text-transform:uppercase; letter-spacing:.06em; }
+.xp-s.fin b { font-size:clamp(20px, 2.4vw, 28px); line-height:1.15; color:#fff; letter-spacing:-.02em; }
+.xp-s.fin p { margin:8px 0 0; color:rgba(255,255,255,.75); font-size:15px; line-height:1.55; }
+.xp-s.fin.now u { background:#C6F264; color:#000; margin-top:14px; }
+@media (max-width:760px) { .lc-st.fin { grid-column:auto; } .lc-st.fin > a { display:block; } .lc-st.fin .xp-dot { margin-bottom:10px; } }
+@media (prefers-reduced-motion: reduce) { .lc-st.fin > a, .xp-s.fin a { animation:none; } }
+.xp2 .xp-s.fin .xp-dot, .xp2 .xp-s.fin.ahead .xp-dot { background:#050805; color:#C6F264; filter:none; }
+.xp2 .xp-s.fin.done .xp-dot { background:#C6F264; color:#000; }

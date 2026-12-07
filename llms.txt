@@ -36,6 +36,7 @@
 - [Viết lời cho video ngắn cùng AI](https://helloaivn.com/docs/04-viet-loi-video-ngan.md): Video ngắn chỉ có 3 giây để giữ người xem. Dùng khung 4 bước để AI viết lời cho bạn, đúng giọng của bạn.
 - [Nhờ AI vẽ hình và ảnh bìa video](https://helloaivn.com/docs/05-nho-ai-ve-hinh.md): Ảnh bìa (thumbnail) quyết định người ta có bấm xem không. Tả cho AI 5 điều, AI vẽ giúp bạn.
 - [Lên lịch đăng bài và xem kết quả](https://helloaivn.com/docs/06-len-lich-va-xem-ket-qua.md): Đăng đều quan trọng hơn đăng nhiều. Nhờ AI lập lịch 30 ngày, rồi nhờ AI đọc số liệu để biết video nào nên làm tiếp.
+- [Mở khoá sức mạnh thật sự của AI](https://helloaivn.com/docs/07-mo-khoa-suc-manh-ai.md): Chương cuối. Những màn AI tự làm web, tự sửa hàng trăm tệp bạn thấy trên mạng đều chạy trong terminal. Bạn mở terminal, cài Claude Code, Codex hoặc Antigravity bằng một dòng lệnh và giao việc đầu tiên.
 - [Cuộc trò chuyện đầu tiên với ChatGPT](https://helloaivn.com/docs/chatgpt/bat-dau-chatgpt/bat-dau-chatgpt-01-cuoc-tro-chuyen-dau-tien.md): Bạn mở được cuộc trò chuyện đầu tiên, biết sửa câu trả lời bằng tin nhắn tiếp theo và chọn được việc phù hợp để bắt đầu.
 - [Viết yêu cầu để ChatGPT làm đúng ý](https://helloaivn.com/docs/chatgpt/bat-dau-chatgpt/bat-dau-chatgpt-02-viet-yeu-cau-bon-phan.md): Bạn viết được một yêu cầu đủ bốn phần gồm đích đến, bối cảnh, hình thức và giới hạn, rồi biết chỉnh kết quả bằng tin nhắn tiếp theo.
 - [Dạy ChatGPT hiểu bạn một lần, dùng mãi](https://helloaivn.com/docs/chatgpt/bat-dau-chatgpt/bat-dau-chatgpt-03-day-chatgpt-hieu-ban.md): Bạn cài được lời dặn cố định và biết bảo ChatGPT nhớ hay quên điều gì, để khỏi giới thiệu lại bản thân ở mỗi cuộc trò chuyện.
@@ -111,9 +112,6 @@
 - [Nhờ Gemini tra cứu và tự kiểm nguồn](https://helloaivn.com/docs/gemini/gemini-lam-quen/gemini-lam-quen-06-tra-cuu-xem-nguon-va-deep-research.md): Bạn biết mở phần nguồn của câu trả lời để kiểm chứng và biết dùng Deep Research khi cần một bản tìm hiểu dài hơn.
 - [Khỏi dặn lại từ đầu với Gems và skills](https://helloaivn.com/docs/gemini/gemini-lam-quen/gemini-lam-quen-07-gems-va-skills-tro-ly-luu-san.md): Bạn hiểu Gems và skills là gì, biết viết bản hướng dẫn cho một việc lặp lại và lưu lại để lần sau khỏi dặn từ đầu.
 - [Dùng Gemini sao cho an toàn](https://helloaivn.com/docs/gemini/gemini-lam-quen/gemini-lam-quen-08-rieng-tu-va-quyen-kiem-soat.md): Bạn biết điều gì không nên đưa vào cuộc trò chuyện, xem và xóa lịch sử ở đâu, và kiểm tra gì trước khi làm theo câu trả lời.
-- [Terminal là gì và mở nó ở đâu](https://helloaivn.com/docs/terminal/cai-ai-terminal/terminal-01-terminal-la-gi.md): Bạn biết terminal là cửa sổ gõ lệnh có sẵn trong máy, mở được nó trên Mac và Windows, và gõ thử hai lệnh đầu tiên.
-- [Cài Claude Code, Codex và Antigravity bằng một dòng lệnh](https://helloaivn.com/docs/terminal/cai-ai-terminal/terminal-02-cai-claude-code-codex-antigravity.md): Bạn cài được trợ lý AI trong terminal của Anthropic, OpenAI hoặc Google trên Mac hay Windows, đăng nhập và thấy màn hình chào đầu tiên.
-- [Giao việc đầu tiên cho AI trong terminal](https://helloaivn.com/docs/terminal/cai-ai-terminal/terminal-03-giao-viec-dau-tien.md): Bạn tạo một thư mục dự án, nhờ AI trong terminal làm một trang web giới thiệu cửa hàng, duyệt từng thay đổi và mở kết quả lên xem.
 
 ## Trang trên web
 

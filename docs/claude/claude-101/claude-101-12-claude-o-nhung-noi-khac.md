@@ -80,4 +80,4 @@ Trong một ngày làm việc ở [loại hình kinh doanh], mình mở nhiều 
 Hãy chỉ ra việc nào tốn thời gian nhất mà AI có thể đỡ, và mình nên chuẩn bị gì trước khi thử.
 ```
 
-**Muốn cài Claude Code ngay?** Bài [Cài Claude Code, Codex và Antigravity bằng một dòng lệnh](#/doc/terminal-02-cai-claude-code-codex-antigravity) có mô phỏng từng bước cho Mac và Windows.
+**Muốn cài Claude Code ngay?** Bài [Cài Claude Code, Codex và Antigravity bằng một dòng lệnh](#/doc/07-mo-khoa-suc-manh-ai) có mô phỏng từng bước cho Mac và Windows.

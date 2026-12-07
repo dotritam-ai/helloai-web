@@ -305,8 +305,20 @@
     "bai": 6,
     "desc": "Đăng đều quan trọng hơn đăng nhiều. Nhờ AI lập lịch 30 ngày, rồi nhờ AI đọc số liệu để biết video nào nên làm tiếp.",
     "date": "2026-11-29",
-    "minutes": 3,
-    "chars": 2472
+    "minutes": 2,
+    "chars": 2158
+  },
+  {
+    "id": "07-mo-khoa-suc-manh-ai",
+    "file": "docs/07-mo-khoa-suc-manh-ai.md",
+    "type": "Hướng dẫn",
+    "title": "Mở khoá sức mạnh thật sự của AI",
+    "bai": 7,
+    "chuong": "cuoi",
+    "desc": "Chương cuối. Những màn AI tự làm web, tự sửa hàng trăm tệp bạn thấy trên mạng đều chạy trong terminal. Bạn mở terminal, cài Claude Code, Codex hoặc Antigravity bằng một dòng lệnh và giao việc đầu tiên.",
+    "date": "2026-12-07",
+    "minutes": 7,
+    "chars": 6846
   },
   {
     "id": "bat-dau-chatgpt-01-cuoc-tro-chuyen-dau-tien",
@@ -579,7 +591,7 @@
     "desc": "Bạn biết những việc trong phòng khám mà ChatGPT có thể hỗ trợ, cách đặt yêu cầu cho rõ, và ranh giới không được vượt khi liên quan đến người bệnh.",
     "date": "2026-12-04",
     "minutes": 4,
-    "chars": 3761
+    "chars": 3757
   },
   {
     "id": "nen-tang-ai-01-ai-la-gi-va-doan-chu-ra-sao",
@@ -800,7 +812,7 @@
     "desc": "Bạn có ba cách luyện tiếp gồm kế hoạch rèn kỹ năng cá nhân, sổ câu yêu cầu của riêng mình và một buổi chơi cùng AI.",
     "date": "2026-12-04",
     "minutes": 4,
-    "chars": 3465
+    "chars": 3461
   },
   {
     "id": "ai-fluency-doanh-nghiep-nho-01-thanh-thao-ai-cho-chu-tiem",
@@ -1060,7 +1072,7 @@
     "desc": "Bạn biết năm công cụ mang Claude tới nơi công việc đang diễn ra và nhận ra công cụ nào hợp với mình, công cụ nào chưa cần.",
     "date": "2026-12-04",
     "minutes": 4,
-    "chars": 3976
+    "chars": 3953
   },
   {
     "id": "claude-101-13-buoc-tiep-theo",
@@ -1177,7 +1189,7 @@
     "desc": "Bạn ghép các kỹ năng đã học vào một ngày làm việc, có một nếp hàng tuần đơn giản, và biết việc nào giao cho Gemini, việc nào giữ lại.",
     "date": "2026-12-05",
     "minutes": 5,
-    "chars": 4324
+    "chars": 4320
   },
   {
     "id": "gemini-lam-quen-01-gemini-la-gi-va-gap-o-dau",
@@ -1282,44 +1294,5 @@
     "date": "2026-12-05",
     "minutes": 5,
     "chars": 4307
-  },
-  {
-    "id": "terminal-01-terminal-la-gi",
-    "file": "docs/terminal/cai-ai-terminal/terminal-01-terminal-la-gi.md",
-    "type": "Hướng dẫn",
-    "title": "Terminal là gì và mở nó ở đâu",
-    "bai": 1,
-    "academy": "terminal",
-    "khoa": "cai-ai-terminal",
-    "desc": "Bạn biết terminal là cửa sổ gõ lệnh có sẵn trong máy, mở được nó trên Mac và Windows, và gõ thử hai lệnh đầu tiên.",
-    "date": "2026-12-07",
-    "minutes": 3,
-    "chars": 3286
-  },
-  {
-    "id": "terminal-02-cai-claude-code-codex-antigravity",
-    "file": "docs/terminal/cai-ai-terminal/terminal-02-cai-claude-code-codex-antigravity.md",
-    "type": "Hướng dẫn",
-    "title": "Cài Claude Code, Codex và Antigravity bằng một dòng lệnh",
-    "bai": 2,
-    "academy": "terminal",
-    "khoa": "cai-ai-terminal",
-    "desc": "Bạn cài được trợ lý AI trong terminal của Anthropic, OpenAI hoặc Google trên Mac hay Windows, đăng nhập và thấy màn hình chào đầu tiên.",
-    "date": "2026-12-07",
-    "minutes": 2,
-    "chars": 2104
-  },
-  {
-    "id": "terminal-03-giao-viec-dau-tien",
-    "file": "docs/terminal/cai-ai-terminal/terminal-03-giao-viec-dau-tien.md",
-    "type": "Hướng dẫn",
-    "title": "Giao việc đầu tiên cho AI trong terminal",
-    "bai": 3,
-    "academy": "terminal",
-    "khoa": "cai-ai-terminal",
-    "desc": "Bạn tạo một thư mục dự án, nhờ AI trong terminal làm một trang web giới thiệu cửa hàng, duyệt từng thay đổi và mở kết quả lên xem.",
-    "date": "2026-12-07",
-    "minutes": 3,
-    "chars": 2412
   }
 ]

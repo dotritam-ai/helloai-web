@@ -102,25 +102,5 @@
       }
     ],
     "logoScale": 0.8
-  },
-  {
-    "id": "terminal",
-    "name": "Mở khoá sức mạnh thật sự của AI",
-    "by": "Lộ trình do Hello AI tự soạn",
-    "desc": "Những màn AI tự làm web, tự sửa hàng trăm tệp, tự dựng ứng dụng mà bạn hay thấy trên mạng đều chạy trong terminal. Chương cuối chỉ bạn cài Claude Code, Codex hoặc Antigravity và tự làm được như vậy.",
-    "tone": "h-lime",
-    "own": true,
-    "note": "Lệnh cài lấy từ trang hướng dẫn chính thức của Anthropic, OpenAI và Google, kiểm tra ngày 07/12/2026. Hãng có thể đổi lệnh theo thời gian.",
-    "src": "https://code.claude.com/docs/en/setup",
-    "srcName": "Hướng dẫn cài Claude Code của Anthropic",
-    "courses": [
-      {
-        "id": "cai-ai-terminal",
-        "name": "Chương cuối · AI làm việc thẳng trên máy bạn",
-        "desc": "Mở terminal, cài một dòng lệnh, giao việc đầu tiên."
-      }
-    ],
-    "chapter": "Chương cuối",
-    "final": true
   }
 ]

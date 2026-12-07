@@ -77,4 +77,4 @@ Trình bày thành bảng.
 
 ## Chương cuối: mở khoá sức mạnh thật sự của AI
 
-Bạn đã dùng AI trong khung chat. Những màn AI tự làm web, tự sửa hàng trăm tệp bạn thấy trên mạng đều chạy trong terminal. Chương cuối chỉ bạn cài Claude Code, Codex hoặc Antigravity chỉ bằng một dòng lệnh: [bắt đầu chương cuối](#/doc/terminal-01-terminal-la-gi).
+Bạn đã dùng AI trong khung chat. Những màn AI tự làm web, tự sửa hàng trăm tệp bạn thấy trên mạng đều chạy trong terminal. Chương cuối chỉ bạn cài Claude Code, Codex hoặc Antigravity chỉ bằng một dòng lệnh: [bắt đầu chương cuối](#/doc/07-mo-khoa-suc-manh-ai).
