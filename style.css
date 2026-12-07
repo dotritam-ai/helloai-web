@@ -3287,3 +3287,7 @@ a.cm-i:hover, a.cm-i:focus-visible { border-color:#8BD13C; transform:translateY(
 .fi-col { stroke:#12300f; stroke-width:2.2; fill:none; }
 .lc-st.fin-n .fin-ic { width:66%; height:66%; }
 .xp2 .xp-s.fin .xp-dot svg { width:64%; height:64%; } .xp2 .xp-s.fin .fi-cb { stroke:none; } .xp2 .xp-s.fin .fi-col { stroke:#12300f; }
+/* áo choàng gấu 3 mũi, tỉ lệ dài (chốt hình 07/12/2026 theo ảnh người dùng gửi) */
+.fi-long { fill:#C6F264; stroke:#C6F264; stroke-width:1.6; stroke-linejoin:round; }
+.lc-st.fin-n .fin-ic { width:64%; height:64%; }
+.xp2 .xp-s.fin .xp-dot svg { width:62%; height:62%; }
