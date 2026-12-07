@@ -676,16 +676,21 @@
     fb: '<path class="cm-fill" d="M13.6 21v-7.5h2.5l.4-3h-2.9V8.6c0-.9.3-1.5 1.5-1.5h1.5V4.4c-.3 0-1.2-.1-2.2-.1-2.2 0-3.7 1.3-3.7 3.8v2.4H8.2v3h2.5V21z"/>',
     chat: '<path d="M4 6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H9l-5 4z"/><path d="M8 9h8M8 12.5h5"/>',
     pen: '<path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16z"/><path d="m13.5 6.5 4 4"/>' };
-  const cmHome = () => { const nL = ACADEMY.filter((a) => !a.soon && acOrdered(a).length).length;
-    const I = [["road", "Lộ trình học", `${nL} lộ trình, từ bước 0 tới Gemini, ChatGPT, Claude.`, "#/lop-5"],
-      ["bolt", "Tối ưu công việc", "Viết email, tóm tắt, đọc bảng tính nhanh hơn, có so sánh trước sau.", "#/toi-uu"],
-      ["fb", "Fanpage Facebook", "Cập nhật bài mới, mẹo dùng AI ngắn mỗi ngày.", ""],
-      ["fb", "Nhóm Facebook", "Hỏi khi bí, chia sẻ cách dùng AI với người đi làm khác.", ""]];
-    /* 07/12/2026: thay Nhóm Zalo bằng Fanpage + Nhóm Facebook (người dùng yêu cầu). Chưa có link: điền vào ô thứ 4 của từng dòng khi có. */
-    return `<div class="cm">${secHead("Học AI", "cùng cộng đồng")}${secSub("Miễn phí. Học theo lộ trình, làm theo hướng dẫn, bí thì hỏi.")}
-      <div class="rd-cta cm-cta"><a class="rd-go" href="#/lop-5">Bắt đầu học <i>→</i></a><span class="rd-ghost is-off">Nhóm Facebook · Sắp mở</span></div>
-      <div class="cm-grid">${I.map(([ic, t, d, h]) => { const inner = `<i class="cm-ic${ic === "fb" ? " cm-fb" : ""}"><svg viewBox="0 0 24 24" aria-hidden="true">${CM_IC[ic]}</svg></i><b>${t}</b><span>${d}</span>${h ? "<em>Xem →</em>" : '<em class="off">Sắp mở</em>'}`;
-        return h ? `<a class="cm-i" href="${h}">${inner}</a>` : `<div class="cm-i is-off">${inner}</div>`; }).join("")}</div></div>`; };
+  /* Cộng đồng (người dùng sửa 07/12/2026): "Cộng đồng chia sẻ kiến thức Hello AI", 4 kênh Zalo · Fanpage · Nhóm Facebook · Messenger, mỗi kênh logo riêng.
+     Chưa có link: điền link vào ô thứ 4 của từng dòng, ô đó tự đổi từ "Sắp mở" thành "Tham gia →". */
+  const CM_LOGO = {
+    zalo: '<svg viewBox="0 0 24 24" aria-hidden="true"><text x="12" y="15.2" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="8.4" font-weight="800" fill="#fff">Zalo</text></svg>',
+    fbpage: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M13.6 21v-7.5h2.5l.4-3h-2.9V8.6c0-.9.3-1.5 1.5-1.5h1.5V4.4c-.3 0-1.2-.1-2.2-.1-2.2 0-3.7 1.3-3.7 3.8v2.4H8.2v3h2.5V21z"/></svg>',
+    fbgroup: '<svg viewBox="0 0 24 24" aria-hidden="true"><g fill="#fff"><circle cx="9" cy="9" r="2.7"/><circle cx="15.6" cy="9.6" r="2.2"/><path d="M3.8 17.6c0-2.9 2.3-4.6 5.2-4.6s5.2 1.7 5.2 4.6z"/><path d="M15 17.6c0-1.6-.5-2.9-1.4-3.8.6-.3 1.3-.4 2-.4 2.4 0 4.2 1.4 4.2 4.2z"/></g></svg>',
+    messenger: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M12 4.2c-4.4 0-7.8 3.2-7.8 7.5 0 2.3 1 4.3 2.6 5.6v2.6l2.4-1.3c.9.3 1.8.4 2.8.4 4.4 0 7.8-3.2 7.8-7.4S16.4 4.2 12 4.2z"/><path fill="none" stroke="#8b3dff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M7.8 13.5l2.9-3 2.2 1.8 3.2-3"/></svg>' };
+  const cmHome = () => {
+    const I = [["zalo", "Nhóm Zalo Hello AI", "Hỏi nhanh khi bí, có người cùng học trả lời.", ""],
+      ["fbpage", "Fanpage Hello AI", "Bài học mới, mẹo dùng AI ngắn mỗi ngày.", ""],
+      ["fbgroup", "Nhóm Facebook Hello AI", "Chia sẻ cách dùng AI, xem người đi làm khác làm gì.", ""],
+      ["messenger", "Nhóm chat Messenger", "Trò chuyện, gửi câu hỏi và nhận tin bài mới.", ""]];
+    return `<div class="cm">${secHead("Cộng đồng chia sẻ", "kiến thức Hello AI")}${secSub("Miễn phí. Chọn kênh bạn quen dùng để hỏi khi bí, chia sẻ cách dùng AI và nhận bài mới.")}
+      <div class="cm-grid">${I.map(([k, t, d, h]) => { const inner = `<i class="cm-ic cm-${k}">${CM_LOGO[k]}</i><b>${t}</b><span>${d}</span>${h ? "<em>Tham gia →</em>" : '<em class="off">Sắp mở</em>'}`;
+        return h ? `<a class="cm-i" href="${esc(h)}" target="_blank" rel="noopener">${inner}</a>` : `<div class="cm-i is-off">${inner}</div>`; }).join("")}</div></div>`; };
   /* Trang chủ · Podcast (07/12/2026): chưa có tập nào, chỉ báo "Sắp ra mắt". Khối xanh neon cùng tông với Kho AI. Không có link thật. */
   const podHome = () => `<div class="pc" role="group" aria-label="Podcast Hello AI, sắp ra mắt">
       <span class="pc-mic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/></svg></span>
@@ -695,7 +700,7 @@
   // Chọn AI đang dùng: Gemini đứng đầu (phổ biến nhất với dân văn phòng)
   const aiPick = () => { const L = ["gemini", "chatgpt", "claude"].map((id) => ACADEMY.find((a) => a.id === id)).filter((a) => a && !a.soon && acOrdered(a).length);
     return `<div class="ap">${L.map((a, i) => `<a href="#/hoc/${esc(a.id)}"><span class="xp-logo">${acLogo(a)}</span><b>${esc(a.name.replace(/\s*Academy$/, ""))}</b><small>${acOrdered(a).length} bài</small>${i ? "" : "<em>Nên bắt đầu</em>"}</a>`).join("")}</div>`; };
-  const zaloEnd = () => `<aside class="rl-zalo"><div><b>Học xong bài đầu tiên rồi?</b><span>Vào nhóm Facebook để hỏi và xem người khác dùng AI thế nào.</span></div><em>Sắp mở</em></aside>`;
+  const zaloEnd = () => `<aside class="rl-zalo"><div><b>Học xong bài đầu tiên rồi?</b><span>Vào cộng đồng Hello AI trên Zalo, Facebook, Messenger để hỏi và xem người khác dùng AI thế nào.</span></div><em>Sắp mở</em></aside>`;
   const startCard = () => { const d = hocList()[0];
     return `<a class="rl-start" href="${d ? `#/doc/${esc(d.id)}` : "#/lop-5"}"><span class="rl-tag">Chưa dùng AI bao giờ?</span><h2><b>Bắt đầu ở Bài 01.</b> ${d ? esc(d.title) : "AI từ bước 0"}</h2><span class="rl-cta">Bắt đầu học <i>→</i></span></a>`; };
   // Option 3 · bốn chặng trên bản đồ
@@ -919,7 +924,7 @@
       const models = null, ex = fast ? [] : await loadExperts();
       app.innerHTML = loBar(lo) + HOME_LO[lo]({ models, ex }); bindRL(app); if (fast) bindLand(app, lo, curJob()); return;
     }
-    // Thứ tự từ 07/12/2026: Top AI · Học AI · Tối ưu · Chuyên gia · Kho AI · Cộng đồng (Fanpage + Nhóm Facebook)
+    // Thứ tự từ 07/12/2026: Top AI · Học AI · Tối ưu · Chuyên gia · Kho AI · Cộng đồng chia sẻ kiến thức (Zalo · Fanpage · Nhóm Facebook · Messenger)
     // TRANG CHỦ ĐÃ CHỐT (06/12/2026): Option 1 "Kế thừa", người dùng chỉnh: bảng điện về lại đầu trang · Bài học · Tối ưu AI · Kho AI · Chuyên gia (Kho AI đưa lên trên Chuyên gia 06/12/2026)
     // Thứ tự Kho AI (06/12/2026, đang so, chưa chốt): mặc định Kho nằm dưới Tối ưu; /?thu-tu=2 đưa Kho lên trên Tối ưu (ngay sau Học AI).
     const [models, ex] = await Promise.all([loadModels(), loadExperts()]);

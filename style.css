@@ -3121,3 +3121,12 @@ a.cm-i:hover, a.cm-i:focus-visible { border-color:#8BD13C; transform:translateY(
 .cm-ic svg .cm-fill { fill:currentColor; stroke:none; }
 .cm-ic.cm-fb, .cm-i.is-off .cm-ic.cm-fb { background:#1877F2; color:#fff; box-shadow:none; filter:none; border-radius:50%; }
 .cm-ic.cm-fb svg { width:28px; height:28px; transform:translateY(2px); }
+/* Cộng đồng: logo từng kênh */
+.cm-ic.cm-zalo, .cm-ic.cm-fbpage, .cm-ic.cm-fbgroup, .cm-ic.cm-messenger { box-shadow:none; filter:none !important; }
+.cm-ic.cm-zalo { background:#0068FF; border-radius:14px; }
+.cm-ic.cm-fbpage, .cm-ic.cm-fbgroup { background:#1877F2; border-radius:50%; }
+.cm-ic.cm-messenger { background:linear-gradient(45deg, #0099FF 0%, #A033FF 55%, #FF5280 85%, #FF7061 100%); border-radius:50%; }
+.cm-ic.cm-zalo svg, .cm-ic.cm-fbpage svg, .cm-ic.cm-fbgroup svg, .cm-ic.cm-messenger svg { width:30px; height:30px; stroke:none; }
+.cm-ic.cm-zalo svg { width:40px; height:40px; }
+.cm-ic.cm-fbpage svg { transform:translateY(2px); }
+.cm-ic.cm-messenger svg path[stroke] { stroke:#8b3dff; }
