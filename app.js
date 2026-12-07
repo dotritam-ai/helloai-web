@@ -1000,8 +1000,8 @@
       <a class="lc-cta" ${xpLink(d)}>${S.n ? "Học tiếp" : "Bắt đầu học"} →</a></span></div>`; };
   /* Bài "chương cuối" (07/12/2026, người dùng): bài có "chuong: cuoi" (Mở khoá sức mạnh thật sự của AI, cài AI vào terminal) là bài cuối của AI từ bước 0.
      Trên đường bài học nó là một trạm nổi bật kiểu lá bài xanh tối neon, có 3 logo Claude Code · Codex · Antigravity, vẫn cùng hệ thiết kế. */
-  // Nút chương cuối (chốt 07/12/2026): tấm áo choàng xanh chanh, gấu 3 mũi nhọn, trong chấm xanh tối viền neon cùng cỡ các bài khác.
-  const FIN_CAPE = '<svg viewBox="0 0 48 48"><path class="fi-cape fi-cb fi-long" d="M16 2.5Q24 7.5 32 2.5L42 43.5 33 39.5 24 44.5 15 39.5 6 43.5Z"/></svg>';
+  // Nút chương cuối (chốt 07/12/2026): tấm áo choàng xanh chanh gấu 3 mũi nhọn, giữa lưng có tia sét, trong chấm xanh tối viền neon cùng cỡ các bài khác.
+  const FIN_CAPE = '<svg viewBox="0 0 48 48"><path class="fi-cape fi-cb fi-long" d="M16 2.5Q24 7.5 32 2.5L42 43.5 33 39.5 24 44.5 15 39.5 6 43.5Z"/><path class="fi-bolt" d="M26.5 11L18 26h6.5l-3 11.5 10-16h-6.5l3-10.5z"/></svg>';
   const finShape = (c) => `<i class="xp-dot fin-btn"><span class="fin-ic">${c === "done" ? '<b class="fin-ok">✓</b>' : FIN_CAPE}</span></i>`;
   const finNode = (d, c, cls, i) => `<li class="${cls} ${c} fin fin-orb fin-n"><a ${xpLink(d)}>${finShape(c)}
         <small>Bài ${String(i + 1).padStart(2, "0")}<em class="xp-min">${d.minutes || 1} phút</em></small><b>${esc(d.title)}</b></a></li>`;

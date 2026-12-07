@@ -3291,3 +3291,5 @@ a.cm-i:hover, a.cm-i:focus-visible { border-color:#8BD13C; transform:translateY(
 .fi-long { fill:#C6F264; stroke:#C6F264; stroke-width:1.6; stroke-linejoin:round; }
 .lc-st.fin-n .fin-ic { width:64%; height:64%; }
 .xp2 .xp-s.fin .xp-dot svg { width:62%; height:62%; }
+/* áo choàng + tia sét (chốt 07/12/2026) */
+.fi-bolt { fill:#12300f; stroke:none; } .xp2 .xp-s.fin .fi-bolt { fill:#12300f; stroke:none; }
