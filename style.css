@@ -3165,3 +3165,14 @@ a.cm-i:hover, a.cm-i:focus-visible { border-color:#8BD13C; transform:translateY(
 @media (prefers-reduced-motion: reduce) { .lc-st.fin > a, .xp-s.fin a { animation:none; } }
 .xp2 .xp-s.fin .xp-dot, .xp2 .xp-s.fin.ahead .xp-dot { background:#050805; color:#C6F264; filter:none; }
 .xp2 .xp-s.fin.done .xp-dot { background:#C6F264; color:#000; }
+/* bài chương cuối: thu nhỏ (07/12/2026, người dùng "nhỏ lại nhiều") — chỉ còn 1 ô như các bài khác, giữ nền xanh tối + viền neon */
+.lc-st.fin { grid-column:auto; }
+.lc-st.fin > a { padding:12px 12px 14px; border-radius:18px; animation:none; box-shadow:0 0 0 1.5px #8BD13C, 0 0 12px rgba(139,209,60,.4); }
+.lc-st.fin > a::before { inset:4px; border-radius:14px; } .lc-st.fin > a::after { width:140px; height:140px; right:-50px; top:-70px; }
+.lc-st.fin .xp-dot { width:40px; height:40px; font-size:16px; margin-bottom:10px; box-shadow:0 0 0 2px rgba(198,242,100,.3), 0 0 10px rgba(198,242,100,.6); }
+.lc-st.fin small { font-size:10.5px; } .lc-st.fin b { font-size:14.5px; text-shadow:none; }
+.lc-st.fin .fin-lg { gap:4px; margin-top:8px; } .lc-st.fin .fin-lg span { width:20px; height:20px; border-radius:6px; box-shadow:0 0 0 1px #8BD13C; } .lc-st.fin .fin-lg img { width:13px; height:13px; }
+.xp-s.fin a { padding:12px 18px 12px 0; margin:6px 0 6px -30px; animation:none; box-shadow:0 0 0 1.5px #8BD13C, 0 0 12px rgba(139,209,60,.35); align-items:center; }
+.xp-s.fin .xp-dot { width:44px; height:44px; font-size:18px; margin-left:0; box-shadow:0 0 0 2px #C6F264, 0 0 10px rgba(198,242,100,.6); }
+.xp-s.fin b { font-size:17px; } .xp-s.fin p { display:none; }
+.xp-s.fin .fin-lg { gap:4px; margin-top:6px; } .xp-s.fin .fin-lg span { width:20px; height:20px; border-radius:6px; box-shadow:0 0 0 1px #8BD13C; } .xp-s.fin .fin-lg img { width:13px; height:13px; }
