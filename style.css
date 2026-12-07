@@ -3252,3 +3252,13 @@ a.cm-i:hover, a.cm-i:focus-visible { border-color:#8BD13C; transform:translateY(
 .xp2 .xp-s.fin .xp-dot svg { width:26px; height:26px; fill:none; stroke:#C6F264; stroke-width:3; stroke-linecap:round; stroke-linejoin:round; }
 @media (max-width:760px) { .lc-st.fin-n .xp-dot { --s:64px; margin:0; } }
 @media (prefers-reduced-motion: reduce) { .lc-st.fin-n .xp-dot, .lc-st.fin-n .xp-dot::before, .fin-ic svg * { animation:none !important; } }
+/* 6 áo choàng siêu nhân bay trong gió */
+.fi-cp { fill:rgba(198,242,100,.22); animation:fiCp 1.6s ease-in-out infinite; transform-origin:24px 9px; }
+@keyframes fiCp { 0%, 100% { transform:skewX(-6deg) scaleX(1); } 50% { transform:skewX(6deg) scaleX(1.06); } }
+.fi-cp { fill:rgba(198,242,100,.25); transform-origin:21px 9px; animation:fiCp 1.6s ease-in-out infinite; }
+.fi-cp .fi-fd { fill:none; stroke-width:1.6; opacity:.7; } .fi-cl { stroke-width:3.4; }
+@keyframes fiCp { 0%, 100% { transform:skewX(-4deg) scaleX(.96); } 50% { transform:skewX(5deg) scaleX(1.05); } }
+/* 6 · siêu nhân đứng, áo choàng xoè bay trong gió (bản vẽ lại) */
+.fi-cp { fill:rgba(198,242,100,.22) !important; stroke-width:2.6; transform-origin:24px 15px; animation:fiCape 1.8s ease-in-out infinite !important; }
+.fi-hd { fill:#C6F264; stroke:none; }
+@keyframes fiCape { 0%, 100% { transform:scaleX(1) skewX(0); } 50% { transform:scaleX(1.12) skewX(-5deg); } }

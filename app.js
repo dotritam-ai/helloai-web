@@ -1001,14 +1001,15 @@
   /* Bài "chương cuối" (07/12/2026, người dùng): bài có "chuong: cuoi" (Mở khoá sức mạnh thật sự của AI, cài AI vào terminal) là bài cuối của AI từ bước 0.
      Trên đường bài học nó là một trạm nổi bật kiểu lá bài xanh tối neon, có 3 logo Claude Code · Codex · Antigravity, vẫn cùng hệ thiết kế. */
   const FIN_LOGOS = () => ["claude-color", "codex", "google-antigravity"].map((b) => `<span><img src="/logo/thuong-hieu/${b}.svg" alt="" width="20" height="20"></span>`).join("");
-  // Nút chương cuối (07/12/2026, đang so 5 kiểu "mở khoá / lên tầm cao mới"): /?fin=1 tên lửa · 2 mũi tên lên cấp · 3 ổ khoá bật mở · 4 nút nguồn nạp năng lượng · 5 đỉnh núi cắm cờ.
-  const finK = () => { const v = new URLSearchParams(location.search).get("fin"); return ["1", "2", "3", "4", "5"].includes(v) ? v : "1"; };
+  // Nút chương cuối (07/12/2026, đang so 6 kiểu; mặc định 6 = áo choàng siêu nhân "mở khoá / lên tầm cao mới"): /?fin=1 tên lửa · 2 mũi tên lên cấp · 3 ổ khoá bật mở · 4 nút nguồn nạp năng lượng · 5 đỉnh núi cắm cờ.
+  const finK = () => { const v = new URLSearchParams(location.search).get("fin"); return ["1", "2", "3", "4", "5", "6"].includes(v) ? v : "6"; };
   const FIN_IC = {
     1: '<svg viewBox="0 0 48 48"><g class="fi-rk"><path d="M24 6c6 5 9 12 8 20l-4 6h-8l-4-6c-1-8 2-15 8-20z"/><circle cx="24" cy="18" r="3.2"/><path d="M16 26l-5 6 6 1M32 26l5 6-6 1"/></g><path class="fi-fl" d="M21 36c0 4 3 7 3 7s3-3 3-7"/></svg>',
     2: '<svg viewBox="0 0 48 48"><path class="fi-c c1" d="M14 30l10-10 10 10"/><path class="fi-c c2" d="M14 21l10-10 10 10"/><path class="fi-c c3" d="M14 39l10-10 10 10"/></svg>',
     3: '<svg viewBox="0 0 48 48"><path class="fi-sh" d="M16 22v-6a8 8 0 0 1 16 0v6"/><rect x="11" y="22" width="26" height="19" rx="5"/><path class="fi-kh" d="M24 29v5"/><circle class="fi-kh" cx="24" cy="29" r="2.4"/></svg>',
     4: '<svg viewBox="0 0 48 48"><circle class="fi-rg" cx="24" cy="24" r="17"/><path d="M24 9v15"/><path d="M15 15.5a13 13 0 1 0 18 0"/></svg>',
-    5: '<svg viewBox="0 0 48 48"><path d="M4 41l14-20 7 9 5-6 14 17z"/><path class="fi-fg" d="M30 24V9l9 4-9 4"/></svg>' };
+    5: '<svg viewBox="0 0 48 48"><path d="M4 41l14-20 7 9 5-6 14 17z"/><path class="fi-fg" d="M30 24V9l9 4-9 4"/></svg>',
+    6: '<svg viewBox="0 0 48 48"><path class="fi-cp" d="M17 15C13 24 9 33 4 41c4-1 6 1 9-1 3 2 6 0 8 1h6c2-1 5 1 8-1 3 2 5 0 9 1-5-8-9-17-13-26"/><circle class="fi-hd" cx="24" cy="9" r="4.5"/><path class="fi-hd" d="M18 17q6-3 12 0l-1 15h-10z"/><path d="M19 32v8M29 32v8"/></svg>' };
   const finShape = (c) => `<i class="xp-dot fin-btn fb-${finK()}"><span class="fin-ic">${c === "done" ? '<b class="fin-ok">✓</b>' : FIN_IC[finK()]}</span></i>`;
   const finNode = (d, c, cls, i) => `<li class="${cls} ${c} fin fin-orb fin-n"><a ${xpLink(d)}>${finShape(c)}
         <small>Chương cuối · Bài ${String(i + 1).padStart(2, "0")}<em class="xp-min">${d.minutes || 1} phút</em></small><b>${esc(d.title)}</b></a></li>`;

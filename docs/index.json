@@ -312,13 +312,13 @@
     "id": "07-mo-khoa-suc-manh-ai",
     "file": "docs/07-mo-khoa-suc-manh-ai.md",
     "type": "Hướng dẫn",
-    "title": "Mở khoá sức mạnh thật sự của AI",
+    "title": "Siêu năng lực AI",
     "bai": 7,
     "chuong": "cuoi",
     "desc": "Chương cuối. Những màn AI tự làm web, tự sửa hàng trăm tệp bạn thấy trên mạng đều chạy trong terminal. Bạn mở terminal, cài Claude Code, Codex hoặc Antigravity bằng một dòng lệnh và giao việc đầu tiên.",
     "date": "2026-12-07",
     "minutes": 7,
-    "chars": 6846
+    "chars": 6831
   },
   {
     "id": "bat-dau-chatgpt-01-cuoc-tro-chuyen-dau-tien",
