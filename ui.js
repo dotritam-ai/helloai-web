@@ -88,46 +88,35 @@
       ? `<span class="t-tab"><i class="t-ps-ic">&gt;_</i>${esc(title)}<em>×</em></span><span class="t-winbtn"><i>—</i><i>▢</i><i>✕</i></span>`
       : `<span class="u-dots"><i></i><i></i><i></i></span><span class="t-title">${esc(title)}</span>`}</div><div class="t-body">${inner}</div></div>`;
   const terminal = (o) => { const os = /win/i.test(o.os || "") ? "win" : "mac";
-    return `<figure class="ui ui-term-fig" data-ui="term" role="img" aria-label="${esc(o.caption || "Mô phỏng cửa sổ terminal")}">${termWin(os, o.title || (os === "win" ? "Windows PowerShell" : "Terminal — zsh"), termLines(o.lines))}${o.caption ? `<figcaption>${esc(o.caption)}</figcaption>` : ""}</figure>`; };
+    return `<figure class="ui ui-term-fig" data-ui="term"${o.os ? ` data-osv="${os}"` : ""} role="img" aria-label="${esc(o.caption || "Mô phỏng cửa sổ terminal")}">${termWin(os, o.title || (os === "win" ? "Windows PowerShell" : "Terminal — zsh"), termLines(o.lines))}${o.caption ? `<figcaption>${esc(o.caption)}</figcaption>` : ""}</figure>`; };
 
   /* ---------- Cài AI vào terminal: 3 tab ---------- */
   // Lệnh đã tra theo tài liệu chính thức (xem ghi-chu-hoc-ai/TRA-CUU-CLI-LOGO.md). Sửa ở đây khi hãng đổi lệnh.
-  const cp = (c) => `<span class="ct-cmd"><code>${esc(c)}</code><button type="button" data-copy-txt="${esc(c)}">Sao chép</button></span>`;
-  const OPEN = { mac: "Mở <b>Terminal</b>: bấm <kbd>⌘</kbd> + <kbd>Space</kbd>, gõ <b>Terminal</b>, bấm Enter.",
-    win: "Mở <b>PowerShell</b>: bấm phím <kbd>⊞ Windows</kbd>, gõ <b>PowerShell</b>, bấm Enter." };
+  // Khung cài (07/12/2026, tối ưu): mỗi công cụ chỉ 2 lệnh: LỆNH CÀI và LỆNH KIỂM TRA (in ra số phiên bản là cài xong).
+  // Không có bước con, không đăng nhập, không giao việc. Lệnh theo tài liệu chính thức (ghi-chu-hoc-ai/TRA-CUU-CLI-LOGO.md).
   const TOOLS = [
     { id: "claude", name: "Claude Code", by: "Anthropic", logo: "claude-color",
-      mac: "$ curl -fsSL https://claude.ai/install.sh | bash\n> Setting up Claude Code…\n! ✔ Claude Code successfully installed!\n# Location: ~/.local/bin/claude\n$ cd du-an-cua-toi\n$ claude",
-      win: "$ irm https://claude.ai/install.ps1 | iex\n> Setting up Claude Code…\n! ✔ Claude Code successfully installed!\n$ cd du-an-cua-toi\n$ claude",
-      welcome: `<div class="t-wel w-cc"><pre class="w-clawd"> ▐▛███▜▌\n▝▜█████▛▘\n  ▘▘ ▝▝</pre><span><b>Claude Code</b> <i>v2.1.335</i><br>Opus 5.5 · Claude Pro<br><i>~/du-an-cua-toi</i></span></div><div class="t-wel w-box">› Giải thích giúp tôi thư mục này làm gì</div>`,
-      steps: { mac: [OPEN.mac, `Dán lệnh cài rồi bấm Enter:${cp("curl -fsSL https://claude.ai/install.sh | bash")}`, "Vào thư mục làm việc bằng lệnh <code>cd</code>, gõ <code>claude</code> rồi Enter.", "Lần đầu: chọn màu giao diện, chọn <b>Claude account with subscription</b>, đăng nhập trên trình duyệt rồi quay lại terminal."],
-               win: [OPEN.win, `Dán lệnh cài rồi bấm Enter:${cp("irm https://claude.ai/install.ps1 | iex")}`, "Nên cài thêm <b>Git for Windows</b> (git-scm.com) để Claude Code chạy đầy đủ.", "Gõ <code>claude</code> rồi Enter, chọn <b>Claude account with subscription</b> và đăng nhập trên trình duyệt."] },
-      note: "Cần gói Claude trả phí (Pro trở lên). Gói miễn phí chưa dùng được Claude Code." },
+      inst: { mac: "curl -fsSL https://claude.ai/install.sh | bash", win: "irm https://claude.ai/install.ps1 | iex" },
+      done: "✔ Claude Code successfully installed!", check: "claude --version", out: "2.1.335 (Claude Code)",
+      note: "Cần gói Claude trả phí (Pro trở lên) để dùng." },
     { id: "codex", name: "Codex CLI", by: "OpenAI · ChatGPT", logo: "codex",
-      mac: "$ curl -fsSL https://chatgpt.com/codex/install.sh | sh\n> Downloading Codex…\n! ✔ Codex installed\n$ cd du-an-cua-toi\n$ codex",
-      win: "$ powershell -ExecutionPolicy ByPass -c \"irm https://chatgpt.com/codex/install.ps1 | iex\"\n> Downloading Codex…\n! ✔ Codex installed\n$ cd du-an-cua-toi\n$ codex",
-      welcome: `<div class="t-wel w-cx"><b><em>&gt;_</em> OpenAI Codex</b> <i>(v0.174.0)</i><br><i>model:</i> gpt-5-codex <i>/model to change</i><br><i>directory:</i> ~/du-an-cua-toi</div><div class="t-wel t-dim">To get started, describe a task or try one of these commands:</div><div class="t-wel t-out">/init <i class="t-dim">- create an AGENTS.md file with instructions for Codex</i></div><div class="t-wel t-out">/model <i class="t-dim">- choose what model and reasoning effort to use</i></div><div class="t-wel w-box">› Viết giúp tôi trang giới thiệu cửa hàng</div>`,
-      steps: { mac: [OPEN.mac, `Dán lệnh cài rồi bấm Enter:${cp("curl -fsSL https://chatgpt.com/codex/install.sh | sh")}`, "Vào thư mục làm việc, gõ <code>codex</code> rồi Enter.", "Chọn <b>Sign in with ChatGPT</b>, đăng nhập trên trình duyệt bằng tài khoản ChatGPT của bạn."],
-               win: [OPEN.win, `Dán lệnh cài rồi bấm Enter:${cp('powershell -ExecutionPolicy ByPass -c "irm https://chatgpt.com/codex/install.ps1 | iex"')}`, "Gõ <code>codex</code> rồi Enter.", "Chọn <b>Sign in with ChatGPT</b>, đăng nhập trên trình duyệt."] },
-      note: "Đăng nhập bằng tài khoản ChatGPT gói Plus trở lên, hoặc dùng API key của OpenAI." },
+      inst: { mac: "curl -fsSL https://chatgpt.com/codex/install.sh | sh", win: 'powershell -ExecutionPolicy ByPass -c "irm https://chatgpt.com/codex/install.ps1 | iex"' },
+      done: "✔ Codex installed", check: "codex --version", out: "codex-cli 0.174.0",
+      note: "Dùng tài khoản ChatGPT gói Plus trở lên, hoặc API key của OpenAI." },
     { id: "agy", name: "Antigravity CLI", by: "Google · lệnh agy", logo: "google-antigravity",
-      mac: "$ curl -fsSL https://antigravity.google/cli/install.sh | bash\n> Installing Antigravity CLI…\n! ✔ Installed agy to ~/.local/bin\n$ cd du-an-cua-toi\n$ agy",
-      win: "$ irm https://antigravity.google/cli/install.ps1 | iex\n> Installing Antigravity CLI…\n! ✔ Installed agy\n$ cd du-an-cua-toi\n$ agy",
-      welcome: `<div class="t-wel w-ag"><b>▲ Antigravity</b><br>Welcome to the Antigravity CLI. <i>You are currently not signed in.</i></div><div class="t-wel t-out"><span class="w-sel">› 1. Google OAuth</span><br>  2. Use a Google Cloud project</div><div class="t-wel t-dim">[Use arrow keys to navigate, Enter to select]</div>`,
-      steps: { mac: [OPEN.mac, `Dán lệnh cài rồi bấm Enter:${cp("curl -fsSL https://antigravity.google/cli/install.sh | bash")}`, "Vào thư mục làm việc, gõ <code>agy</code> rồi Enter.", "Chọn <b>Google OAuth</b>, đăng nhập Google trên trình duyệt, chép mã hiện ra và dán lại vào terminal."],
-               win: [OPEN.win, `Dán lệnh cài rồi bấm Enter:${cp("irm https://antigravity.google/cli/install.ps1 | iex")}`, "Gõ <code>agy</code> rồi Enter.", "Chọn <b>Google OAuth</b>, đăng nhập Google, chép mã và dán lại vào terminal."] },
-      note: "Chỉ cần tài khoản Google cá nhân. Antigravity CLI (lệnh agy) thay cho Gemini CLI với tài khoản cá nhân từ 06/2026." }
+      inst: { mac: "curl -fsSL https://antigravity.google/cli/install.sh | bash", win: "irm https://antigravity.google/cli/install.ps1 | iex" },
+      done: "✔ Installed agy", check: "agy --version", out: "agy 1.2.0",
+      note: "Chỉ cần tài khoản Google cá nhân." }
   ];
-  const welcome = (t, os) => (t.welcome || "").replace(/~\/du-an-cua-toi/g, os === "win" ? "C:\\Users\\ban\\du-an-cua-toi" : "~/du-an-cua-toi");
+  const cmdRow = (n, label, c) => `<div class="ct-row"><span class="ct-n">${n}</span><span class="ct-l">${label}</span><span class="ct-cmd"><code>${esc(c)}</code><button type="button" data-copy-txt="${esc(c)}">Sao chép</button></span></div>`;
   const installer = () => {
-    if (!TOOLS.length) return "";
     const tabs = TOOLS.map((t, k) => `<button type="button" role="tab" aria-selected="${!k}" data-ct="${k}"><img src="${L(t.logo)}" alt="" width="22" height="22"><span><b>${esc(t.name)}</b><small>${esc(t.by)}</small></span></button>`).join("");
     const panes = TOOLS.map((t, k) => `<div class="ct-pane" data-cp="${k}"${k ? " hidden" : ""}>
         <div class="ct-os" role="tablist" aria-label="Hệ điều hành">${["mac", "win"].map((os, j) => `<button type="button" data-os="${os}" aria-selected="${!j}">${os === "mac" ? " macOS" : "⊞ Windows"}</button>`).join("")}</div>
         ${["mac", "win"].map((os, j) => `<div class="ct-run" data-run="${os}"${j ? " hidden" : ""}>
-          ${termWin(os, os === "win" ? "Windows PowerShell" : "Terminal — zsh", termLines(t[os]) + welcome(t, os), "t-" + t.id)}
-          <ol class="ct-steps">${(t.steps && t.steps[os] || []).map((s) => `<li>${s}</li>`).join("")}</ol></div>`).join("")}
-        ${t.note ? `<p class="ct-note">${t.note}</p>` : ""}</div>`).join("");
+          ${termWin(os, os === "win" ? "Windows PowerShell" : "Terminal — zsh", termLines(`$ ${t.inst[os]}\n! ${t.done}\n$ ${t.check}\n> ${t.out}`), "t-" + t.id)}
+          <div class="ct-rows">${cmdRow("A", "Lệnh cài", t.inst[os])}${cmdRow("B", "Lệnh kiểm tra", t.check)}<p class="ct-ok">Máy in ra <code>${esc(t.out)}</code> là đã cài xong.</p></div></div>`).join("")}
+        <p class="ct-note">${t.note}</p></div>`).join("");
     return `<figure class="ui ui-ct" data-ui="ct"><div class="ct-tabs" role="tablist" aria-label="Chọn công cụ">${tabs}</div>${panes}</figure>`;
   };
 
@@ -223,6 +212,8 @@
   const OSK = "hello-os";
   const myOS = () => { try { const v = localStorage.getItem(OSK); if (v) return v; } catch (e) {} return /Win/i.test(navigator.platform || navigator.userAgent) ? "win" : "mac"; };
   const setOS = (os) => { try { localStorage.setItem(OSK, os); } catch (e) {}
+    document.querySelectorAll(".kb-has-os [data-osv]").forEach((f) => { f.hidden = f.dataset.osv !== os; });   // chỉ trong phần có nút chuyển máy
+    document.querySelectorAll(".kb-osmain [data-kos]").forEach((x) => x.setAttribute("aria-selected", String(x.dataset.kos === os)));
     document.querySelectorAll(".kb-os").forEach((b) => { b.querySelectorAll("[data-kos]").forEach((x) => x.setAttribute("aria-selected", String(x.dataset.kos === os))); b.querySelectorAll("[data-kpane]").forEach((p) => { p.hidden = p.dataset.kpane !== os; }); });
     document.querySelectorAll(".ui-ct .ct-pane").forEach((p) => { const btn = p.querySelector(`[data-os="${os}"]`); if (btn) { p.querySelectorAll("[data-os]").forEach((x) => x.setAttribute("aria-selected", String(x === btn))); p.querySelectorAll("[data-run]").forEach((r) => { r.hidden = r.dataset.run !== os; }); } }); };
   function osTabs(root) {
@@ -238,6 +229,14 @@
       box.innerHTML = `<div class="kb-osbar" role="tablist" aria-label="Chọn hệ điều hành"><button type="button" role="tab" data-kos="mac"> macOS</button><button type="button" role="tab" data-kos="win">⊞ Windows</button></div><div data-kpane="mac"></div><div data-kpane="win"></div>`;
       h.before(box); mac.forEach((x) => box.children[1].append(x)); win.forEach((x) => box.children[2].append(x)); h.remove(); wh.remove();
     });
+  }
+
+  // Trong một câu: [[mac:⌘ Command + V|win:Ctrl + V]] → chỉ hiện phần của máy đang chọn
+  function osInline(root) {
+    const tw = document.createTreeWalker(root, NodeFilter.SHOW_TEXT); const L = []; while (tw.nextNode()) if (/\[\[mac:/.test(tw.currentNode.nodeValue)) L.push(tw.currentNode);
+    L.forEach((n) => { const sp = document.createElement("span");
+      sp.innerHTML = esc(n.nodeValue).replace(/\[\[mac:(.*?)\|win:(.*?)\]\]/g, (m, a, b) => `<span data-osv="mac">${a}</span><span data-osv="win">${b}</span>`);
+      n.replaceWith(...sp.childNodes); });
   }
   function khung(art) {
     if (!art || art.dataset.kb) return; const hs = [...art.querySelectorAll(":scope > h2")];
@@ -261,10 +260,34 @@
             if (ex.length > 1) { tx.innerHTML = ex[0]; const e = document.createElement("div"); e.className = "kb-ex"; e.innerHTML = `<small>Ví dụ</small>${ex.slice(1).join("")}`; if (tbl && !ex.slice(1).join("").trim()) e.append(tbl); card.append(tx, e); if (tbl && tbl.parentNode === e) card.classList.add("kb-wide"); } else card.append(tx);
             grid.append(card); p.remove(); }); } }
     });
-    osTabs(art); setOS(myOS());
+    osTabs(art); osInline(art);
+    art.querySelectorAll(".kb").forEach((sec) => { if (!sec.querySelector(".kb-os, .ui-ct, span[data-osv]")) return;
+      sec.classList.add("kb-has-os"); const bar = document.createElement("div"); bar.className = "kb-osbar kb-osmain"; bar.setAttribute("role", "tablist");
+      bar.innerHTML = `<span>Máy của bạn:</span><button type="button" role="tab" data-kos="mac"> macOS</button><button type="button" role="tab" data-kos="win">⊞ Windows</button>`;
+      sec.querySelector(".kb-h").append(bar); });
+    keys(art); setOS(myOS());
   }
   document.addEventListener("click", (e) => { const b = e.target.closest && e.target.closest("[data-kos]"); if (b) setOS(b.dataset.kos); });
   new MutationObserver(() => { const a = document.querySelector("article.md:not([data-kb])"); if (a) khung(a); }).observe(document.documentElement, { childList: true, subtree: true });
 
-  window.HelloUI = { html, boot, khung };
+
+  /* Phím bấm thành nút bàn phím (07/12/2026, áp dụng toàn trang học / hướng dẫn): "⌘ Command + Space", "Ctrl + C", "phím Windows", "Enter"…
+     tự bọc thành <kbd>. Bỏ qua chữ trong code, khối mô phỏng, link và nút. */
+  const KEY = "⌘\\s?Command|⌘|Command|Cmd|Ctrl|Control|Shift|Alt|Option|Fn|Enter|Return|Space|Spacebar|Esc|Escape|Tab|Backspace|Delete|Windows|⊞\\s?Windows|F\\d{1,2}|[A-Z0-9]";
+  const COMBO = new RegExp(`(?<![\\wÀ-ỹ])((?:${KEY})(?:\\s*\\+\\s*(?:${KEY}))+)(?![\\wÀ-ỹ])`, "g");
+  const SINGLE = /(phím\s+)(⌘\s?Command|Command|Ctrl|Shift|Alt|Option|Enter|Space|Esc|Tab|Windows|Backspace|Delete)(?![\wÀ-ỹ])|(?<![\wÀ-ỹ"“])(Enter|Esc|Backspace)(?![\wÀ-ỹ"”])/g;
+  const kbd = (k) => `<kbd>${esc(k.trim())}</kbd>`;
+  function keys(root) {
+    if (!root) return;
+    const tw = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, { acceptNode: (n) => n.parentElement.closest("code, pre, kbd, a, button, .ui:not(.ui-ct), .ct-cmd, .u-term, script, style") ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT });
+    const list = []; while (tw.nextNode()) list.push(tw.currentNode);
+    list.forEach((n) => { const t = n.nodeValue; COMBO.lastIndex = 0; SINGLE.lastIndex = 0;
+      if (!COMBO.test(t) && !SINGLE.test(t)) return;
+      let h = esc(t).replace(COMBO, (m) => m.split(/\s*\+\s*/).map(kbd).join('<i class="kbd-plus">+</i>'));
+      h = h.replace(SINGLE, (m, pre, k1, k2) => pre ? `${pre}${kbd(k1)}` : kbd(k2));
+      const span = document.createElement("span"); span.innerHTML = h; n.replaceWith(...span.childNodes); });
+  }
+  new MutationObserver(() => { document.querySelectorAll("article.md:not([data-kk]), .ct-steps:not([data-kk])").forEach((a) => { a.dataset.kk = "1"; keys(a); }); }).observe(document.documentElement, { childList: true, subtree: true });
+
+  window.HelloUI = { html, boot, khung, keys };
 })();

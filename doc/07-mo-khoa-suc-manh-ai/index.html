@@ -124,8 +124,8 @@
 <!-- Roboto 500: chỉ dùng cho nút "Tiếp tục với Google" trong hộp đăng nhập (chuẩn nhận diện Google); tải không chặn hiển thị -->
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@500&display=swap" media="print" onload="this.media='all'">
-<link rel="stylesheet" href="style.css?v=bh-29">
-<link rel="stylesheet" href="ui.css?v=bh-29">
+<link rel="stylesheet" href="style.css?v=bh-33">
+<link rel="stylesheet" href="ui.css?v=bh-33">
 <!-- Ba tệp dữ liệu app.js luôn lấy đầu tiên trên mọi trang: tải song song với app.js, không chờ app.js chạy xong mới xin.
      (crossorigin là bắt buộc để fetch() trong app.js dùng lại đúng bản đã tải, không tải hai lần.) -->
 <link rel="preload" href="docs/index.json" as="fetch" crossorigin>
@@ -160,22 +160,19 @@
     <div id="app"><div class="ssr"><h1>Unlock siêu sức mạnh AI</h1><p>Những màn AI tự làm web, tự sửa hàng trăm tệp bạn thấy trên mạng đều chạy trong terminal. Bạn cài Claude Code, Codex hoặc Antigravity bằng một dòng lệnh và giao việc đầu tiên.</p><h2>Là gì?</h2>
 <p>Bạn hẳn đã thấy trên mạng: một người gõ một câu, AI tự dựng nguyên trang web, tự sửa hàng trăm tệp. Những màn đó không làm trong khung chat mà chạy trong <b>terminal</b>, bằng Claude Code, Codex hoặc Antigravity. Khung chat chỉ trả lời bằng chữ, còn AI trong terminal làm thẳng trên máy bạn: tạo tệp, sửa tệp, rồi báo lại.</p>
 <h2>Khái niệm chính</h2>
-<p><b>Terminal.</b> Cửa sổ để gõ chữ ra lệnh cho máy tính, giống một ô chat nhưng nói chuyện thẳng với máy. <i>Ví dụ:</i> trên Mac nó tên là Terminal, trên Windows là PowerShell.</p>
-<p><b>Trợ lý AI trong terminal.</b> Bản AI chạy trong cửa sổ terminal, được phép tạo và sửa tệp trên máy bạn sau khi hỏi ý bạn. <i>Ví dụ:</i> Claude Code của Anthropic, Codex của OpenAI, Antigravity của Google.</p>
-<p><b>Thư mục làm việc.</b> Thư mục bạn đang đứng khi gọi AI. AI chỉ đọc và sửa tệp trong thư mục đó. <i>Ví dụ:</i> đứng trong thư mục tiem-banh thì AI chỉ làm việc với các tệp của tiệm bánh.</p>
-<p><b>Lệnh.</b> Một dòng chữ bạn gõ rồi bấm Enter. <i>Ví dụ:</i> <code>pwd</code> cho biết bạn đang ở đâu, <code>cd tên-thư-mục</code> để đi vào một thư mục.</p>
+<p><b>Terminal.</b> Cửa sổ để gõ chữ ra lệnh cho máy tính, giống một ô chat nhưng nói chuyện thẳng với máy. <i>Ví dụ:</i> trên Mac nó tên là <b>Terminal</b>, trên Windows là <b>PowerShell</b>.</p>
+<p><b>Trợ lý AI trong terminal.</b> Bản AI chạy trong cửa sổ terminal, được phép tạo và sửa tệp trên máy bạn sau khi hỏi ý bạn. <i>Ví dụ:</i> <b>Claude Code</b> của Anthropic, <b>Codex</b> của OpenAI, <b>Antigravity</b> của Google.</p>
+<p><b>Lệnh kiểm tra.</b> Một dòng lệnh hỏi máy &quot;đã cài chưa, bản nào&quot;. <i>Ví dụ:</i> gõ <code>claude --version</code>, máy in ra số phiên bản là đã cài xong.</p>
 <h2>Làm thế nào?</h2>
 <h3>macOS</h3>
-<ol><li>Mở terminal: bấm ⌘ Command + Space, gõ Terminal, bấm Enter. Dòng kết thúc bằng dấu % là chỗ bạn gõ lệnh.</li></ol>
+<ol><li><b>Mở terminal</b>: bấm ⌘ Command + Space, gõ Terminal, bấm Enter. Dòng kết thúc bằng dấu % là chỗ bạn gõ lệnh.</li></ol>
 <h3>Windows</h3>
-<ol><li>Mở terminal: bấm phím Windows, gõ PowerShell, bấm Enter. Dòng bắt đầu bằng PS là chỗ bạn gõ lệnh.</li></ol>
+<ol><li><b>Mở terminal</b>: bấm phím Windows, gõ PowerShell, bấm Enter. Dòng bắt đầu bằng PS là chỗ bạn gõ lệnh.</li></ol>
 <p>---</p>
-<ol><li>Cài một trợ lý AI bằng một dòng lệnh. Bấm logo công cụ bạn muốn, bấm Sao chép, dán vào terminal rồi Enter. Claude Code cần gói Claude trả phí, Codex cần ChatGPT Plus trở lên, Antigravity chỉ cần tài khoản Google.</li></ol>
-<ol><li>Tạo một thư mục riêng cho việc này, đi vào đó, rồi gọi AI bằng <code>claude</code>, <code>codex</code> hoặc <code>agy</code>.</li></ol>
-<ol><li>Gõ việc bằng tiếng Việt, đủ ba ý: bạn là ai, cần làm gì, có yêu cầu gì. AI sẽ đưa kế hoạch và hỏi trước khi tạo tệp. Đọc kỹ rồi mới chọn Yes.</li></ol>
-<ol><li>Mở thư mục vừa tạo, bấm đúp vào tệp index.html để xem trang web trên trình duyệt. Muốn sửa thì gõ tiếp vào terminal như nhắn tin. Gõ <code>/exit</code> để thoát.</li><li>Thử ngay: làm một trang giới thiệu cho chính tiệm hoặc công việc của bạn.</li></ol>
+<ol><li><b>Chọn công cụ và cài</b>: bấm logo công cụ bạn muốn, bấm <b>Sao chép</b> ở dòng A (lệnh cài), dán vào terminal bằng [[mac:⌘ Command + V|win:Ctrl + V]], rồi bấm Enter. Chờ vài chục giây.</li></ol>
+<ol><li><b>Kiểm tra đã cài xong</b>: đóng cửa sổ terminal, mở một cửa sổ mới, dán dòng B (lệnh kiểm tra) rồi bấm Enter. Máy in ra số phiên bản là xong.</li></ol>
 <h2>Mẹo nhỏ</h2>
-<ul><li>Nếu cài không được, tắt máy mở lại và làm lại từ đầu. Đừng cố mở nhiều cửa sổ terminal chồng lên nhau.</li><li>Gõ tên lệnh mà máy báo không tìm thấy, hãy đóng cửa sổ terminal và mở một cửa sổ mới rồi gõ lại.</li><li>Mỗi việc một thư mục riêng, để AI không đụng vào tài liệu khác của bạn.</li></ul><p><a href="/hoc/buoc-0/">← AI từ bước 0</a></p></div></div>
+<ul><li>Nếu cài không được, tắt máy mở lại và làm lại từ đầu. Đừng cố mở nhiều cửa sổ terminal chồng lên nhau.</li><li>Lệnh kiểm tra báo không tìm thấy (command not found): đóng cửa sổ terminal, mở cửa sổ mới rồi gõ lại.</li><li>Chỉ cần cài một công cụ. Đang trả tiền cho hãng nào thì cài công cụ của hãng đó.</li></ul><p><a href="/hoc/buoc-0/">← AI từ bước 0</a></p></div></div>
     <footer class="mg-foot rd-foot">
       <!-- Liên hệ phòng kinh doanh (05/12/2026). Đổi địa chỉ thư thì sửa cả JSON-LD "contactPoint" phía trên. -->
       <div class="foot-biz">
@@ -211,7 +208,7 @@
   </div>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="ui.js?v=bh-29"></script>
-<script src="app.js?v=bh-29"></script>
+<script src="ui.js?v=bh-33"></script>
+<script src="app.js?v=bh-33"></script>
 </body>
 </html>
