@@ -3056,3 +3056,26 @@ a.cm-i:hover, a.cm-i:focus-visible { border-color:#8BD13C; transform:translateY(
 /* Thẻ dính theo khi cuộn (máy tính) */
 .hh-lo1 .hh-pane:not([hidden]) > .lc-card { position:sticky; top:96px; align-self:start; }
 @media (max-width:760px) { .hh-lo1 .hh-pane:not([hidden]) > .lc-card { position:relative; top:0; } }
+/* Bảng Top AI thu gọn: mỗi ô 2 dòng (hạng · logo · tên · điểm / hãng · giá) */
+.ti1 .tb-i { display:flex; flex-direction:column; align-items:stretch; gap:3px; padding:8px 10px 9px; min-width:0; }
+.ti1 .ti-r1, .ti1 .ti-r2 { display:flex; align-items:center; gap:6px; min-width:0; }
+.ti1 .ti-r1 em { font-style:normal; font-size:13px; font-weight:400; color:#b8bdad; flex:none; min-width:9px; }
+.ti1 .ti-r1 .org-dot { width:20px; height:20px; border-radius:5px; flex:none; }
+.ti1 .ti-r1 b { flex:1; min-width:0; font-size:13px; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.ti1 .ti-r1 strong { flex:none; font-size:13px; font-weight:800; color:var(--ink); }
+.ti1 .ti-r2 { justify-content:space-between; font-size:11px; color:var(--muted); }
+.ti1 .ti-r2 small { font-size:11px; white-space:nowrap; }
+.ti1 .ti-org { overflow:hidden; text-overflow:ellipsis; min-width:0; }
+.ti1 .ti-c { flex:none; }
+@media (max-width:1200px) { .ti1 .tb-i { min-width:128px; } }
+.tb.ti1 .tb-i { gap:2px; padding:7px 8px 8px; }
+.tb.ti1 .tb-i:first-child { padding-left:4px; }
+.ti1 .ti-r1, .ti1 .ti-r2 { line-height:1.25; gap:5px; }
+.ti1 .ti-r2 { padding-left:14px; }
+.tb.ti1 .tb-i { padding:7px 6px 8px; }
+.ti1 .ti-r1, .ti1 .ti-r2 { gap:4px; }
+.ti1 .ti-r1 em { font-size:11px; min-width:7px; }
+.ti1 .ti-r1 .org-dot { width:18px; height:18px; }
+.ti1 .ti-r2 { padding-left:11px; }
+.ti1 .ti-r1 b { font-size:12.5px; letter-spacing:-.01em; }
+.ti1 .ti-r1 strong { font-size:12.5px; }
