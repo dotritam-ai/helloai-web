@@ -1009,7 +1009,7 @@
     3: '<svg viewBox="0 0 48 48"><path class="fi-sh" d="M16 22v-6a8 8 0 0 1 16 0v6"/><rect x="11" y="22" width="26" height="19" rx="5"/><path class="fi-kh" d="M24 29v5"/><circle class="fi-kh" cx="24" cy="29" r="2.4"/></svg>',
     4: '<svg viewBox="0 0 48 48"><circle class="fi-rg" cx="24" cy="24" r="17"/><path d="M24 9v15"/><path d="M15 15.5a13 13 0 1 0 18 0"/></svg>',
     5: '<svg viewBox="0 0 48 48"><path d="M4 41l14-20 7 9 5-6 14 17z"/><path class="fi-fg" d="M30 24V9l9 4-9 4"/></svg>',
-    6: '<svg viewBox="0 0 48 48"><path class="fi-cp" d="M17 15C13 24 9 33 4 41c4-1 6 1 9-1 3 2 6 0 8 1h6c2-1 5 1 8-1 3 2 5 0 9 1-5-8-9-17-13-26"/><circle class="fi-hd" cx="24" cy="9" r="4.5"/><path class="fi-hd" d="M18 17q6-3 12 0l-1 15h-10z"/><path d="M19 32v8M29 32v8"/></svg>' };
+    6: '<svg viewBox="0 0 48 48"><g class="fi-cape"><path class="fi-cb" d="M20 8q4 2.5 8 0c5 0 8 3 8 7 2 9 5 18 10 25-3 1-5-1-8 1-3-2-5 1-8-1-3 2-5-1-8 1-3-2-5 1-8-1-3 1-5-1-7 0 4-8 6-16 6-25 0-4 3-7 7-7z"/><path class="fi-cl2" d="M20 8q4 2.5 8 0"/><path class="fi-fold" d="M19 15q-2 12-5 25M24 14v26M29 15q2 12 6 25"/></g></svg>' };
   const finShape = (c) => `<i class="xp-dot fin-btn fb-${finK()}"><span class="fin-ic">${c === "done" ? '<b class="fin-ok">✓</b>' : FIN_IC[finK()]}</span></i>`;
   const finNode = (d, c, cls, i) => `<li class="${cls} ${c} fin fin-orb fin-n"><a ${xpLink(d)}>${finShape(c)}
         <small>Chương cuối · Bài ${String(i + 1).padStart(2, "0")}<em class="xp-min">${d.minutes || 1} phút</em></small><b>${esc(d.title)}</b></a></li>`;

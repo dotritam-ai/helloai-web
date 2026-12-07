@@ -3262,3 +3262,9 @@ a.cm-i:hover, a.cm-i:focus-visible { border-color:#8BD13C; transform:translateY(
 .fi-cp { fill:rgba(198,242,100,.22) !important; stroke-width:2.6; transform-origin:24px 15px; animation:fiCape 1.8s ease-in-out infinite !important; }
 .fi-hd { fill:#C6F264; stroke:none; }
 @keyframes fiCape { 0%, 100% { transform:scaleX(1) skewX(0); } 50% { transform:scaleX(1.12) skewX(-5deg); } }
+/* 6 · tấm áo choàng nhìn từ sau lưng (chốt hình 07/12/2026): tô đặc xanh chanh, vạt áo lay nhẹ */
+.fi-cape { transform-origin:24px 9px; animation:fiSway 2.2s ease-in-out infinite; }
+.fi-cb { fill:#C6F264; stroke:none; }
+.fi-cl2 { stroke:#12300f; stroke-width:2; }
+.fi-fold { stroke:#12300f; stroke-width:1.5; opacity:.4; }
+@keyframes fiSway { 0%, 100% { transform:skewX(-3deg); } 50% { transform:skewX(4deg) scaleX(1.04); } }
