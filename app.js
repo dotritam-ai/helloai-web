@@ -1009,7 +1009,7 @@
     3: '<svg viewBox="0 0 48 48"><path class="fi-sh" d="M16 22v-6a8 8 0 0 1 16 0v6"/><rect x="11" y="22" width="26" height="19" rx="5"/><path class="fi-kh" d="M24 29v5"/><circle class="fi-kh" cx="24" cy="29" r="2.4"/></svg>',
     4: '<svg viewBox="0 0 48 48"><circle class="fi-rg" cx="24" cy="24" r="17"/><path d="M24 9v15"/><path d="M15 15.5a13 13 0 1 0 18 0"/></svg>',
     5: '<svg viewBox="0 0 48 48"><path d="M4 41l14-20 7 9 5-6 14 17z"/><path class="fi-fg" d="M30 24V9l9 4-9 4"/></svg>',
-    6: '<svg viewBox="0 0 48 48"><path class="fi-cape fi-cb fi-long" d="M18.5 2Q24 6.5 29.5 2L39 45 31.5 41.5 24 46.5 16.5 41.5 9 45Z"/></svg>' };
+    6: '<svg viewBox="0 0 48 48"><path class="fi-cape fi-cb fi-long" d="M16 2.5Q24 7.5 32 2.5L42 43.5 33 39.5 24 44.5 15 39.5 6 43.5Z"/></svg>' };
   const finShape = (c) => `<i class="xp-dot fin-btn fb-${finK()}"><span class="fin-ic">${c === "done" ? '<b class="fin-ok">✓</b>' : FIN_IC[finK()]}</span></i>`;
   const finNode = (d, c, cls, i) => `<li class="${cls} ${c} fin fin-orb fin-n"><a ${xpLink(d)}>${finShape(c)}
         <small>Bài ${String(i + 1).padStart(2, "0")}<em class="xp-min">${d.minutes || 1} phút</em></small><b>${esc(d.title)}</b></a></li>`;
