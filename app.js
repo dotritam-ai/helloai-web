@@ -1001,13 +1001,16 @@
   /* Bài "chương cuối" (07/12/2026, người dùng): bài có "chuong: cuoi" (Mở khoá sức mạnh thật sự của AI, cài AI vào terminal) là bài cuối của AI từ bước 0.
      Trên đường bài học nó là một trạm nổi bật kiểu lá bài xanh tối neon, có 3 logo Claude Code · Codex · Antigravity, vẫn cùng hệ thiết kế. */
   const FIN_LOGOS = () => ["claude-color", "codex", "google-antigravity"].map((b) => `<span><img src="/logo/thuong-hieu/${b}.svg" alt="" width="20" height="20"></span>`).join("");
-  // Hình trạm chương cuối (07/12/2026, đang so): /?fin=a cửa sổ terminal thu nhỏ (mặc định) · /?fin=b huy hiệu lục giác "mở khoá".
-  const finK = () => (new URLSearchParams(location.search).get("fin") === "b" ? "b" : "a");
-  const FIN_LOCK = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 7.6-1.7"/><circle cx="12" cy="16" r="1.4"/></svg>';
-  const finShape = (c) => finK() === "b"
-    ? `<i class="xp-dot fin-hex"><span class="fin-in">${c === "done" ? "<b class='fin-ok'>✓</b>" : FIN_LOCK}<span class="fin-lg">${FIN_LOGOS()}</span></span></i>`
-    : `<i class="xp-dot fin-tw"><span class="fin-bar"><u></u><u></u><u></u></span><span class="fin-in"><span class="fin-pr">${c === "done" ? "✓ xong" : "&gt;<em>_</em>"}</span><span class="fin-lg">${FIN_LOGOS()}</span></span></i>`;
-  const finNode = (d, c, cls, i) => `<li class="${cls} ${c} fin fin-orb fin-${finK()}"><a ${xpLink(d)}>${finShape(c)}
+  // Nút chương cuối (07/12/2026, đang so 5 kiểu "mở khoá / lên tầm cao mới"): /?fin=1 tên lửa · 2 mũi tên lên cấp · 3 ổ khoá bật mở · 4 nút nguồn nạp năng lượng · 5 đỉnh núi cắm cờ.
+  const finK = () => { const v = new URLSearchParams(location.search).get("fin"); return ["1", "2", "3", "4", "5"].includes(v) ? v : "1"; };
+  const FIN_IC = {
+    1: '<svg viewBox="0 0 48 48"><g class="fi-rk"><path d="M24 6c6 5 9 12 8 20l-4 6h-8l-4-6c-1-8 2-15 8-20z"/><circle cx="24" cy="18" r="3.2"/><path d="M16 26l-5 6 6 1M32 26l5 6-6 1"/></g><path class="fi-fl" d="M21 36c0 4 3 7 3 7s3-3 3-7"/></svg>',
+    2: '<svg viewBox="0 0 48 48"><path class="fi-c c1" d="M14 30l10-10 10 10"/><path class="fi-c c2" d="M14 21l10-10 10 10"/><path class="fi-c c3" d="M14 39l10-10 10 10"/></svg>',
+    3: '<svg viewBox="0 0 48 48"><path class="fi-sh" d="M16 22v-6a8 8 0 0 1 16 0v6"/><rect x="11" y="22" width="26" height="19" rx="5"/><path class="fi-kh" d="M24 29v5"/><circle class="fi-kh" cx="24" cy="29" r="2.4"/></svg>',
+    4: '<svg viewBox="0 0 48 48"><circle class="fi-rg" cx="24" cy="24" r="17"/><path d="M24 9v15"/><path d="M15 15.5a13 13 0 1 0 18 0"/></svg>',
+    5: '<svg viewBox="0 0 48 48"><path d="M4 41l14-20 7 9 5-6 14 17z"/><path class="fi-fg" d="M30 24V9l9 4-9 4"/></svg>' };
+  const finShape = (c) => `<i class="xp-dot fin-btn fb-${finK()}"><span class="fin-ic">${c === "done" ? '<b class="fin-ok">✓</b>' : FIN_IC[finK()]}</span></i>`;
+  const finNode = (d, c, cls, i) => `<li class="${cls} ${c} fin fin-orb fin-n"><a ${xpLink(d)}>${finShape(c)}
         <small>Chương cuối · Bài ${String(i + 1).padStart(2, "0")}<em class="xp-min">${d.minutes || 1} phút</em></small><b>${esc(d.title)}</b></a></li>`;
   const hhRoad = (A, mk) => { const S = xpState(A), L = S.L, vis = mk === "1" ? 7 : 8, left = L.length - vis, more = L.length > vis + (mk === "1" ? 1 : 0);   // hiện sẵn 2 hàng (người dùng chốt 06/12/2026: bên phải thẻ không để trống); lộ trình dài thì trạm "+N" ở ô thứ 8 mở hết
     return `<ol class="lc-line${mk === "3" && more ? " hh-fade" : ""}">${L.map((d, i) => { const c = xpCls(d, i, S);
@@ -1216,7 +1219,7 @@
       const st = xpCls(d, i, S), dist = Math.max(0, i - S.at);
       const fin = d.chuong === "cuoi";
       return `${head}<li class="xp-s ${st}${i > show ? " far" : ""}${fin ? " fin" : ""}" style="--d:${Math.min(dist, 6)}"><a ${xpLink(d)}><i class="xp-dot">${st === "done" ? "✓" : st === "now" ? acLogo(A) : fin ? "⚡" : i + 1}</i>
-        <span><small>${fin ? "Chương cuối · " : ""}Bài ${hocNo(d, i)}${st === "now" ? " · bạn đang ở đây" : ""}<em class="xp-min">${d.minutes || 1} phút</em></small><b>${esc(d.title)}</b>${st === "now" || fin ? `<p>${esc(d.desc || "")}</p>` : ""}${fin ? `<span class="fin-lg">${FIN_LOGOS()}</span>` : ""}${st === "now" ? `<u>${S.n ? "Học tiếp" : "Bắt đầu học"} →</u>` : ""}</span></a></li>`; }).join("");
+        <span><small>${fin ? "Chương cuối · " : ""}Bài ${hocNo(d, i)}${st === "now" ? " · bạn đang ở đây" : ""}<em class="xp-min">${d.minutes || 1} phút</em></small><b>${esc(d.title)}</b>${st === "now" || fin ? `<p>${esc(d.desc || "")}</p>` : ""}${st === "now" ? `<u>${S.n ? "Học tiếp" : "Bắt đầu học"} →</u>` : ""}</span></a></li>`; }).join("");
     const hid = Math.max(0, S.L.length - show - 1);
     return `<ol class="xp2${hid ? " fold" : ""}">${items}</ol>${hid ? `<button class="xp-more" type="button" data-xp-more>Còn ${hid} bài phía trước · Hé xem đoạn tiếp</button>` : ""}`; };
   /* #/hoc/<id> · trang một academy */
