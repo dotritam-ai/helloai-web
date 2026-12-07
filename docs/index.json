@@ -251,7 +251,7 @@
     "desc": "AI giống một người bạn đã đọc rất nhiều sách. Bạn hỏi, bạn ấy trả lời. Bài này giải thích AI làm được gì và không làm được gì.",
     "date": "2026-11-29",
     "minutes": 2,
-    "chars": 1665
+    "chars": 1778
   },
   {
     "id": "02-noi-chuyen-voi-ai",
@@ -262,7 +262,7 @@
     "desc": "Câu bạn gửi cho AI gọi là prompt. Nói rõ 3 điều: bạn là ai, bạn cần gì, bạn muốn kết quả trông thế nào.",
     "date": "2026-11-29",
     "minutes": 2,
-    "chars": 2038
+    "chars": 2300
   },
   {
     "id": "03-chon-chu-de-kenh",
@@ -272,8 +272,8 @@
     "bai": 3,
     "desc": "Trước khi quay video đầu tiên, hãy trả lời 3 câu hỏi: kênh nói về gì, dành cho ai, xem xong người ta được gì.",
     "date": "2026-11-29",
-    "minutes": 2,
-    "chars": 2091
+    "minutes": 3,
+    "chars": 2376
   },
   {
     "id": "04-viet-loi-video-ngan",
@@ -284,7 +284,7 @@
     "desc": "Video ngắn chỉ có 3 giây để giữ người xem. Dùng khung 4 bước để AI viết lời cho bạn, đúng giọng của bạn.",
     "date": "2026-11-29",
     "minutes": 2,
-    "chars": 1875
+    "chars": 2359
   },
   {
     "id": "05-nho-ai-ve-hinh",
@@ -295,7 +295,7 @@
     "desc": "Ảnh bìa (thumbnail) quyết định người ta có bấm xem không. Tả cho AI 5 điều, AI vẽ giúp bạn.",
     "date": "2026-11-29",
     "minutes": 2,
-    "chars": 1704
+    "chars": 1883
   },
   {
     "id": "06-len-lich-va-xem-ket-qua",
@@ -305,8 +305,8 @@
     "bai": 6,
     "desc": "Đăng đều quan trọng hơn đăng nhiều. Nhờ AI lập lịch 30 ngày, rồi nhờ AI đọc số liệu để biết video nào nên làm tiếp.",
     "date": "2026-11-29",
-    "minutes": 2,
-    "chars": 2158
+    "minutes": 3,
+    "chars": 2634
   },
   {
     "id": "07-mo-khoa-suc-manh-ai",
@@ -315,10 +315,10 @@
     "title": "Unlock siêu sức mạnh AI",
     "bai": 7,
     "chuong": "cuoi",
-    "desc": "Chương cuối. Những màn AI tự làm web, tự sửa hàng trăm tệp bạn thấy trên mạng đều chạy trong terminal. Bạn mở terminal, cài Claude Code, Codex hoặc Antigravity bằng một dòng lệnh và giao việc đầu tiên.",
+    "desc": "Những màn AI tự làm web, tự sửa hàng trăm tệp bạn thấy trên mạng đều chạy trong terminal. Bạn cài Claude Code, Codex hoặc Antigravity bằng một dòng lệnh và giao việc đầu tiên.",
     "date": "2026-12-07",
-    "minutes": 7,
-    "chars": 6838
+    "minutes": 4,
+    "chars": 4033
   },
   {
     "id": "bat-dau-chatgpt-01-cuoc-tro-chuyen-dau-tien",

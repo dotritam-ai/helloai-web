@@ -8,7 +8,7 @@
 <script>document.documentElement.classList.add("js")</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Unlock siêu sức mạnh AI · Hello AI Vietnam</title>
-<meta name="description" content="Chương cuối. Những màn AI tự làm web, tự sửa hàng trăm tệp bạn thấy trên mạng đều chạy trong terminal. Bạn mở terminal, cài Claude Code, Codex hoặc Antigravity bằng một dòng lệnh và giao việc đầu tiên.">
+<meta name="description" content="Những màn AI tự làm web, tự sửa hàng trăm tệp bạn thấy trên mạng đều chạy trong terminal. Bạn cài Claude Code, Codex hoặc Antigravity bằng một dòng lệnh và giao việc đầu tiên.">
 <link rel="icon" href="logo/hello-ai/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="logo/hello-ai/favicon-32.png" sizes="32x32">
 <link rel="apple-touch-icon" href="logo/hello-ai/favicon-180.png">
@@ -21,14 +21,14 @@
 <meta property="og:locale" content="vi_VN">
 <meta property="og:url" content="https://helloaivn.com/doc/07-mo-khoa-suc-manh-ai/">
 <meta property="og:title" content="Unlock siêu sức mạnh AI · Hello AI Vietnam">
-<meta property="og:description" content="Chương cuối. Những màn AI tự làm web, tự sửa hàng trăm tệp bạn thấy trên mạng đều chạy trong terminal. Bạn mở terminal, cài Claude Code, Codex hoặc Antigravity bằng một dòng lệnh và giao việc đầu tiên.">
+<meta property="og:description" content="Những màn AI tự làm web, tự sửa hàng trăm tệp bạn thấy trên mạng đều chạy trong terminal. Bạn cài Claude Code, Codex hoặc Antigravity bằng một dòng lệnh và giao việc đầu tiên.">
 <meta property="og:image" content="https://helloaivn.com/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Hello AI Vietnam: Hãy học AI như một chủ doanh nghiệp">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Unlock siêu sức mạnh AI · Hello AI Vietnam">
-<meta name="twitter:description" content="Chương cuối. Những màn AI tự làm web, tự sửa hàng trăm tệp bạn thấy trên mạng đều chạy trong terminal. Bạn mở terminal, cài Claude Code, Codex hoặc Antigravity bằng một dòng lệnh và giao việc đầu tiên.">
+<meta name="twitter:description" content="Những màn AI tự làm web, tự sửa hàng trăm tệp bạn thấy trên mạng đều chạy trong terminal. Bạn cài Claude Code, Codex hoặc Antigravity bằng một dòng lệnh và giao việc đầu tiên.">
 <meta name="twitter:image" content="https://helloaivn.com/og-image.png">
 <link rel="manifest" href="site.webmanifest">
 <!--
@@ -124,8 +124,8 @@
 <!-- Roboto 500: chỉ dùng cho nút "Tiếp tục với Google" trong hộp đăng nhập (chuẩn nhận diện Google); tải không chặn hiển thị -->
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@500&display=swap" media="print" onload="this.media='all'">
-<link rel="stylesheet" href="style.css?v=bh-25">
-<link rel="stylesheet" href="ui.css?v=bh-25">
+<link rel="stylesheet" href="style.css?v=bh-29">
+<link rel="stylesheet" href="ui.css?v=bh-29">
 <!-- Ba tệp dữ liệu app.js luôn lấy đầu tiên trên mọi trang: tải song song với app.js, không chờ app.js chạy xong mới xin.
      (crossorigin là bắt buộc để fetch() trong app.js dùng lại đúng bản đã tải, không tải hai lần.) -->
 <link rel="preload" href="docs/index.json" as="fetch" crossorigin>
@@ -157,46 +157,25 @@
   <!-- Cột giữa -->
   <main class="main">
     <a class="brand-bar" href="/" aria-label="Hello AI Vietnam · Trang chủ"><img src="logo/hello-ai/ngang_den.svg" alt="Hello AI Vietnam" width="838" height="252"></a>
-    <div id="app"><div class="ssr"><h1>Unlock siêu sức mạnh AI</h1><p>Chương cuối. Những màn AI tự làm web, tự sửa hàng trăm tệp bạn thấy trên mạng đều chạy trong terminal. Bạn mở terminal, cài Claude Code, Codex hoặc Antigravity bằng một dòng lệnh và giao việc đầu tiên.</p><p>Bạn hẳn đã thấy trên mạng: một người gõ một câu, AI tự dựng nguyên trang web, tự sửa hàng trăm tệp, tự làm bảng báo cáo từ cả thư mục dữ liệu. Những màn đó không làm trong khung chat. Chúng chạy trong <b>terminal</b>, bằng Claude Code của Anthropic, Codex của OpenAI hoặc Antigravity của Google.</p>
-<p>Khung chat chỉ trả lời bằng chữ, bạn phải tự chép đi dán lại. AI trong terminal thì làm thẳng trên máy bạn: tạo tệp, sửa tệp, chạy thử, rồi báo lại. Đây là chương cuối, phần mở khoá sức mạnh thật sự của AI.</p>
-<p><b>Cần có trước:</b> đã học 6 bài trước, có máy tính Mac hoặc Windows. Không cần biết lập trình.</p>
-<p><b>Học xong làm được:</b> mở terminal, cài một trợ lý AI chạy trong terminal, và nhờ nó tự làm một trang web trên máy bạn.</p>
-<p>Bài này đi qua 3 bước: mở terminal, cài một trợ lý AI, rồi giao việc đầu tiên. Cái cửa sổ đen này không khó như vẻ ngoài.</p>
-<h2>Bước 1. Terminal là một ô chat với máy tính</h2>
-<p><b>Terminal.</b> Cửa sổ để bạn gõ chữ ra lệnh cho máy tính, thay vì bấm chuột. Trên Mac nó tên là Terminal, trên Windows là PowerShell.</p>
-<p>Hình dung thế này: ô chat với Claude thì bạn nói chuyện với AI, còn terminal thì bạn nói chuyện thẳng với máy tính. Gõ một dòng, bấm Enter, máy làm ngay và in kết quả ra bên dưới.</p>
-<h3>Mở terminal trên Mac</h3>
-<p>Bấm tổ hợp phím ⌘ Command + Space để mở ô tìm kiếm Spotlight, gõ chữ Terminal, rồi bấm Enter. Một cửa sổ hiện ra với dòng chữ kết thúc bằng dấu %. Đó là chỗ máy chờ bạn gõ.</p>
-<h3>Mở terminal trên Windows</h3>
-<p>Bấm phím Windows, gõ chữ PowerShell, rồi bấm Enter. Cửa sổ hiện ra với dòng bắt đầu bằng PS C:\Users\tên-bạn&gt;. Trên Windows 11 bạn cũng có thể mở ứng dụng Terminal, bên trong mặc định cũng là PowerShell.</p>
-<h3>Ba lệnh cần biết</h3>
-<p>Bạn chỉ cần ba lệnh để đủ dùng với AI trong terminal:</p>
-<ul><li><code>pwd</code>: in ra bạn đang đứng ở thư mục nào.</li><li><code>ls</code>: liệt kê các tệp và thư mục ở chỗ bạn đứng.</li><li><code>cd tên-thư-mục</code>: đi vào một thư mục. Gõ <code>cd ..</code> để lùi ra một cấp.</li></ul>
-<p>Vì sao cần? Các trợ lý AI trong terminal làm việc với đúng thư mục bạn đang đứng. Bạn đứng ở thư mục dự án nào thì AI đọc và sửa tệp trong thư mục đó.</p>
-<h2>Bước 2. Cài một trợ lý AI bằng một dòng lệnh</h2>
-<p>Ba hãng AI lớn đều có trợ lý chạy trong terminal, cách cài giống nhau: dán một dòng lệnh, bấm Enter, chờ vài chục giây, gõ tên lệnh để mở.</p>
-<p>Bấm vào logo của công cụ bạn muốn, rồi chọn macOS hoặc Windows. Cửa sổ bên trái chạy lại đúng những gì bạn sẽ thấy, các bước bên phải có nút sao chép lệnh cài.</p>
-<h3>Ba công cụ khác nhau thế nào</h3>
-<table><tr><td>Công cụ</td><td>Lệnh mở</td><td>Tài khoản cần có</td><td>Hợp với</td></tr><tr><td>Claude Code (Anthropic)</td><td><code>claude</code></td><td>Claude Pro trở lên</td><td>Làm web, sửa tệp, viết tài liệu dài</td></tr><tr><td>Codex (OpenAI)</td><td><code>codex</code></td><td>ChatGPT Plus trở lên</td><td>Người đang dùng ChatGPT hằng ngày</td></tr><tr><td>Antigravity (Google)</td><td><code>agy</code></td><td>Tài khoản Google cá nhân</td><td>Muốn thử miễn phí trước</td></tr></table>
-<p>Bạn không cần cài cả ba. Đang trả tiền cho hãng nào thì cài công cụ của hãng đó.</p>
-<h3>Nếu gặp lỗi</h3>
-<ul><li><b>Mac báo &quot;command not found&quot; khi gõ tên lệnh:</b> đóng cửa sổ terminal, mở lại cửa sổ mới rồi gõ lại.</li><li><b>Windows báo không chạy được tập lệnh:</b> mở PowerShell bằng cách bấm chuột phải, chọn Run as administrator, rồi dán lại lệnh cài.</li><li><b>Trình duyệt không tự mở để đăng nhập:</b> terminal in ra một đường link. Giữ phím ⌘ (Mac) hoặc Ctrl (Windows) rồi bấm vào link đó.</li></ul>
-<p>Lệnh cài lấy từ trang hướng dẫn chính thức của từng hãng, kiểm tra ngày 07/12/2026. Hãng có thể đổi lệnh, nên nếu lệnh không chạy, mở trang chính thức: code.claude.com, github.com/openai/codex, antigravity.google.</p>
-<h2>Bước 3. Giao việc đầu tiên</h2>
-<p>Khác với khung chat, AI trong terminal tự tạo và sửa tệp trên máy bạn, nên nó luôn hỏi trước khi làm. Việc của bạn là nói rõ muốn gì và duyệt từng bước.</p>
-<h3>Tạo thư mục riêng cho mỗi việc</h3>
-<p>Luôn làm trong một thư mục mới, để AI không đụng vào tài liệu khác của bạn. Gõ lần lượt hai lệnh: tạo thư mục, rồi đi vào nó. Sau đó gọi công cụ bạn đã cài.</p>
-<h3>Nói việc như nhờ một người làm web</h3>
-<p>Gõ yêu cầu bằng tiếng Việt, đủ ba phần: bạn là ai, cần làm gì, có quy tắc gì. Ví dụ: &quot;Mình bán bánh mì ở Hội An. Làm một trang web một tệp index.html giới thiệu tiệm, có bảng giá 5 món, nút gọi điện, màu kem và nâu.&quot;</p>
-<p>AI sẽ trình bày kế hoạch, rồi hỏi bạn có cho phép tạo tệp không. Đọc qua, thấy đúng thì chọn Yes.</p>
-<h3>Mở kết quả và sửa tiếp</h3>
-<p>Mở thư mục tiem-banh-nha-lan bằng Finder (Mac) hoặc File Explorer (Windows), bấm đúp vào tệp index.html để xem trên trình duyệt. Muốn sửa thì quay lại terminal, gõ tiếp như nhắn tin: &quot;Đổi giá bánh mì thịt thành 25.000đ, thêm địa chỉ 12 Trần Phú&quot;.</p>
-<p>Gõ <code>/exit</code> hoặc bấm Ctrl + C hai lần để thoát.</p>
-<h2>Thử ngay</h2>
-<p>Làm đúng ví dụ trên với tiệm của bạn. Sau khi có trang đầu tiên, nhờ AI thêm một mục đánh giá của khách và xem nó hỏi bạn những gì trước khi sửa.</p>
-<h2>Tự kiểm tra</h2>
-<ol><li>Những màn AI tự làm web bạn thấy trên mạng chạy ở đâu, khung chat hay terminal?</li><li>Lệnh để mở Claude Code, Codex và Antigravity sau khi cài là gì?</li><li>Vì sao nên tạo thư mục mới trước khi gọi AI?</li><li>Khi AI hỏi &quot;Create file index.html?&quot;, bạn làm gì trước khi chọn Yes?</li></ol>
-<p>Bạn đã đi hết lộ trình AI từ bước 0. Muốn học sâu từng AI, chọn Gemini, ChatGPT hoặc Claude Academy ở trang Học AI.</p><p><a href="/hoc/buoc-0/">← AI từ bước 0</a></p></div></div>
+    <div id="app"><div class="ssr"><h1>Unlock siêu sức mạnh AI</h1><p>Những màn AI tự làm web, tự sửa hàng trăm tệp bạn thấy trên mạng đều chạy trong terminal. Bạn cài Claude Code, Codex hoặc Antigravity bằng một dòng lệnh và giao việc đầu tiên.</p><h2>Là gì?</h2>
+<p>Bạn hẳn đã thấy trên mạng: một người gõ một câu, AI tự dựng nguyên trang web, tự sửa hàng trăm tệp. Những màn đó không làm trong khung chat mà chạy trong <b>terminal</b>, bằng Claude Code, Codex hoặc Antigravity. Khung chat chỉ trả lời bằng chữ, còn AI trong terminal làm thẳng trên máy bạn: tạo tệp, sửa tệp, rồi báo lại.</p>
+<h2>Khái niệm chính</h2>
+<p><b>Terminal.</b> Cửa sổ để gõ chữ ra lệnh cho máy tính, giống một ô chat nhưng nói chuyện thẳng với máy. <i>Ví dụ:</i> trên Mac nó tên là Terminal, trên Windows là PowerShell.</p>
+<p><b>Trợ lý AI trong terminal.</b> Bản AI chạy trong cửa sổ terminal, được phép tạo và sửa tệp trên máy bạn sau khi hỏi ý bạn. <i>Ví dụ:</i> Claude Code của Anthropic, Codex của OpenAI, Antigravity của Google.</p>
+<p><b>Thư mục làm việc.</b> Thư mục bạn đang đứng khi gọi AI. AI chỉ đọc và sửa tệp trong thư mục đó. <i>Ví dụ:</i> đứng trong thư mục tiem-banh thì AI chỉ làm việc với các tệp của tiệm bánh.</p>
+<p><b>Lệnh.</b> Một dòng chữ bạn gõ rồi bấm Enter. <i>Ví dụ:</i> <code>pwd</code> cho biết bạn đang ở đâu, <code>cd tên-thư-mục</code> để đi vào một thư mục.</p>
+<h2>Làm thế nào?</h2>
+<h3>macOS</h3>
+<ol><li>Mở terminal: bấm ⌘ Command + Space, gõ Terminal, bấm Enter. Dòng kết thúc bằng dấu % là chỗ bạn gõ lệnh.</li></ol>
+<h3>Windows</h3>
+<ol><li>Mở terminal: bấm phím Windows, gõ PowerShell, bấm Enter. Dòng bắt đầu bằng PS là chỗ bạn gõ lệnh.</li></ol>
+<p>---</p>
+<ol><li>Cài một trợ lý AI bằng một dòng lệnh. Bấm logo công cụ bạn muốn, bấm Sao chép, dán vào terminal rồi Enter. Claude Code cần gói Claude trả phí, Codex cần ChatGPT Plus trở lên, Antigravity chỉ cần tài khoản Google.</li></ol>
+<ol><li>Tạo một thư mục riêng cho việc này, đi vào đó, rồi gọi AI bằng <code>claude</code>, <code>codex</code> hoặc <code>agy</code>.</li></ol>
+<ol><li>Gõ việc bằng tiếng Việt, đủ ba ý: bạn là ai, cần làm gì, có yêu cầu gì. AI sẽ đưa kế hoạch và hỏi trước khi tạo tệp. Đọc kỹ rồi mới chọn Yes.</li></ol>
+<ol><li>Mở thư mục vừa tạo, bấm đúp vào tệp index.html để xem trang web trên trình duyệt. Muốn sửa thì gõ tiếp vào terminal như nhắn tin. Gõ <code>/exit</code> để thoát.</li><li>Thử ngay: làm một trang giới thiệu cho chính tiệm hoặc công việc của bạn.</li></ol>
+<h2>Mẹo nhỏ</h2>
+<ul><li>Nếu cài không được, tắt máy mở lại và làm lại từ đầu. Đừng cố mở nhiều cửa sổ terminal chồng lên nhau.</li><li>Gõ tên lệnh mà máy báo không tìm thấy, hãy đóng cửa sổ terminal và mở một cửa sổ mới rồi gõ lại.</li><li>Mỗi việc một thư mục riêng, để AI không đụng vào tài liệu khác của bạn.</li></ul><p><a href="/hoc/buoc-0/">← AI từ bước 0</a></p></div></div>
     <footer class="mg-foot rd-foot">
       <!-- Liên hệ phòng kinh doanh (05/12/2026). Đổi địa chỉ thư thì sửa cả JSON-LD "contactPoint" phía trên. -->
       <div class="foot-biz">
@@ -232,7 +211,7 @@
   </div>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="ui.js?v=bh-25"></script>
-<script src="app.js?v=bh-25"></script>
+<script src="ui.js?v=bh-29"></script>
+<script src="app.js?v=bh-29"></script>
 </body>
 </html>

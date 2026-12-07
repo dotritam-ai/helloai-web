@@ -204,11 +204,67 @@
     const t = e.target.closest && e.target.closest("[data-ct]"), os = e.target.closest && e.target.closest("[data-os]");
     if (t) { const f = t.closest(".ui-ct"); f.querySelectorAll("[data-ct]").forEach((x) => x.setAttribute("aria-selected", String(x === t)));
       f.querySelectorAll("[data-cp]").forEach((p) => { p.hidden = p.dataset.cp !== t.dataset.ct; }); }
-    if (os) { const p = os.closest(".ct-pane"); p.querySelectorAll("[data-os]").forEach((x) => x.setAttribute("aria-selected", String(x === os)));
+    if (os) { try { localStorage.setItem("hello-os", os.dataset.os); } catch (e) {} const p = os.closest(".ct-pane"); p.querySelectorAll("[data-os]").forEach((x) => x.setAttribute("aria-selected", String(x === os)));
       p.querySelectorAll("[data-run]").forEach((r) => { r.hidden = r.dataset.run !== os.dataset.os; }); }
   });
   new MutationObserver(() => boot()).observe(document.documentElement, { childList: true, subtree: true });
   document.addEventListener("DOMContentLoaded", () => boot());
 
-  window.HelloUI = { html, boot };
+
+  /* ---------- Khung bài chuẩn (07/12/2026): Là gì? · Khái niệm chính · Làm thế nào? · Mẹo nhỏ ----------
+     Bài viết H2 đúng 4 tên đó thì mỗi phần thành một thẻ riêng. Trong bài, hai H3 liền nhau "### macOS" rồi "### Windows"
+     thành MỘT khối có nút chuyển hệ điều hành (không bao giờ hiện Mac rồi kéo xuống mới thấy Windows).
+     Khối Windows kéo tới dòng "---" (hoặc H2/H3 kế tiếp); phần sau "---" là chung cho cả hai máy. */
+  const KB = [
+    [/^là gì/i, "what", "Là gì?", '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6M12 17.2v.3"/></svg>'],
+    [/^khái niệm/i, "con", "Khái niệm chính", '<svg viewBox="0 0 24 24"><path d="M4 6.5C4 5 5 4 6.5 4H20v14H6.5C5 18 4 19 4 20.5z"/><path d="M4 20.5C4 19 5 18 6.5 18H20v2.5"/></svg>'],
+    [/^làm thế nào/i, "how", "Làm thế nào?", '<svg viewBox="0 0 24 24"><path d="M5 12l4 4 10-10"/></svg>'],
+    [/^mẹo/i, "tip", "Mẹo nhỏ", '<svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg>']];
+  const OSK = "hello-os";
+  const myOS = () => { try { const v = localStorage.getItem(OSK); if (v) return v; } catch (e) {} return /Win/i.test(navigator.platform || navigator.userAgent) ? "win" : "mac"; };
+  const setOS = (os) => { try { localStorage.setItem(OSK, os); } catch (e) {}
+    document.querySelectorAll(".kb-os").forEach((b) => { b.querySelectorAll("[data-kos]").forEach((x) => x.setAttribute("aria-selected", String(x.dataset.kos === os))); b.querySelectorAll("[data-kpane]").forEach((p) => { p.hidden = p.dataset.kpane !== os; }); });
+    document.querySelectorAll(".ui-ct .ct-pane").forEach((p) => { const btn = p.querySelector(`[data-os="${os}"]`); if (btn) { p.querySelectorAll("[data-os]").forEach((x) => x.setAttribute("aria-selected", String(x === btn))); p.querySelectorAll("[data-run]").forEach((r) => { r.hidden = r.dataset.run !== os; }); } }); };
+  function osTabs(root) {
+    [...root.querySelectorAll("h3")].forEach((h) => {
+      if (!/^mac/i.test(h.textContent.trim()) || !h.isConnected) return;
+      const mac = [], win = []; let n = h.nextElementSibling, wh = null;
+      while (n && !/^H[23]$/.test(n.tagName)) { mac.push(n); n = n.nextElementSibling; }
+      if (!n || n.tagName !== "H3" || !/^windows/i.test(n.textContent.trim())) return;
+      wh = n; n = n.nextElementSibling;
+      while (n && !/^H[23]$/.test(n.tagName) && n.tagName !== "HR") { win.push(n); n = n.nextElementSibling; }
+      if (n && n.tagName === "HR") n.remove();             // dòng "---" trong bài = hết phần riêng cho Windows
+      const box = document.createElement("div"); box.className = "kb-os";
+      box.innerHTML = `<div class="kb-osbar" role="tablist" aria-label="Chọn hệ điều hành"><button type="button" role="tab" data-kos="mac"> macOS</button><button type="button" role="tab" data-kos="win">⊞ Windows</button></div><div data-kpane="mac"></div><div data-kpane="win"></div>`;
+      h.before(box); mac.forEach((x) => box.children[1].append(x)); win.forEach((x) => box.children[2].append(x)); h.remove(); wh.remove();
+    });
+  }
+  function khung(art) {
+    if (!art || art.dataset.kb) return; const hs = [...art.querySelectorAll(":scope > h2")];
+    const hit = hs.map((h) => KB.find(([re]) => re.test(h.textContent.trim())));
+    if (hit.filter(Boolean).length < 3) return;            // chỉ bài viết theo khung mới đổi
+    art.dataset.kb = "1"; art.classList.add("kb-on");
+    hs.forEach((h, k) => { const K = hit[k]; if (!K) return;
+      const sec = document.createElement("section"); sec.className = `kb kb-${K[1]}`; sec.id = h.id;
+      sec.innerHTML = `<header class="kb-h"><i class="kb-ic">${K[3]}</i><span><small>Phần ${KB.indexOf(K) + 1}</small><b>${K[2]}</b></span></header><div class="kb-b"></div>`;
+      const body = sec.lastElementChild; let n = h.nextElementSibling;
+      while (n && n.tagName !== "H2") { const nx = n.nextElementSibling; body.append(n); n = nx; }
+      h.replaceWith(sec);
+      if (K[1] === "con") { // **Tên.** giải thích *Ví dụ:* ... → thẻ khái niệm
+        const ps = [...body.querySelectorAll(":scope > p")].filter((p) => p.firstElementChild && p.firstElementChild.tagName === "STRONG" && p.firstChild === p.firstElementChild);
+        if (ps.length) { const grid = document.createElement("div"); grid.className = "kb-cards"; ps[0].before(grid);
+          ps.forEach((p) => { const b = p.firstElementChild, card = document.createElement("div"); card.className = "kb-card";
+            const name = b.textContent.replace(/[.:]\s*$/, ""); b.remove();
+            card.innerHTML = `<b>${esc(name)}</b>`; const tx = document.createElement("p"); tx.innerHTML = p.innerHTML.trim();
+            const ex = tx.innerHTML.split(/<em>\s*Ví dụ\s*:?\s*<\/em>\s*:?/i);
+            const nxt = p.nextElementSibling, tbl = nxt && (nxt.tagName === "TABLE" || (nxt.querySelector && nxt.matches(".tbl, .table-wrap") )) ? nxt : null;
+            if (ex.length > 1) { tx.innerHTML = ex[0]; const e = document.createElement("div"); e.className = "kb-ex"; e.innerHTML = `<small>Ví dụ</small>${ex.slice(1).join("")}`; if (tbl && !ex.slice(1).join("").trim()) e.append(tbl); card.append(tx, e); if (tbl && tbl.parentNode === e) card.classList.add("kb-wide"); } else card.append(tx);
+            grid.append(card); p.remove(); }); } }
+    });
+    osTabs(art); setOS(myOS());
+  }
+  document.addEventListener("click", (e) => { const b = e.target.closest && e.target.closest("[data-kos]"); if (b) setOS(b.dataset.kos); });
+  new MutationObserver(() => { const a = document.querySelector("article.md:not([data-kb])"); if (a) khung(a); }).observe(document.documentElement, { childList: true, subtree: true });
+
+  window.HelloUI = { html, boot, khung };
 })();

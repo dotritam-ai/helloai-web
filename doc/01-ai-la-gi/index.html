@@ -124,8 +124,8 @@
 <!-- Roboto 500: chỉ dùng cho nút "Tiếp tục với Google" trong hộp đăng nhập (chuẩn nhận diện Google); tải không chặn hiển thị -->
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@500&display=swap" media="print" onload="this.media='all'">
-<link rel="stylesheet" href="style.css?v=bh-25">
-<link rel="stylesheet" href="ui.css?v=bh-25">
+<link rel="stylesheet" href="style.css?v=bh-29">
+<link rel="stylesheet" href="ui.css?v=bh-29">
 <!-- Ba tệp dữ liệu app.js luôn lấy đầu tiên trên mọi trang: tải song song với app.js, không chờ app.js chạy xong mới xin.
      (crossorigin là bắt buộc để fetch() trong app.js dùng lại đúng bản đã tải, không tải hai lần.) -->
 <link rel="preload" href="docs/index.json" as="fetch" crossorigin>
@@ -157,21 +157,18 @@
   <!-- Cột giữa -->
   <main class="main">
     <a class="brand-bar" href="/" aria-label="Hello AI Vietnam · Trang chủ"><img src="logo/hello-ai/ngang_den.svg" alt="Hello AI Vietnam" width="838" height="252"></a>
-    <div id="app"><div class="ssr"><h1>AI là gì? Hiểu trong 3 phút</h1><p>AI giống một người bạn đã đọc rất nhiều sách. Bạn hỏi, bạn ấy trả lời. Bài này giải thích AI làm được gì và không làm được gì.</p><p>Ai cũng nhắc đến AI, còn bạn chưa rõ nó là gì? Bài này giải thích bằng lời thường, đọc xong bạn thử được ngay.</p>
-<h2>Hiểu trong 1 câu</h2>
-<p><b>AI (trí tuệ nhân tạo)</b> giống một người bạn đã đọc hàng triệu cuốn sách. Bạn hỏi bằng lời bình thường, bạn ấy trả lời bằng lời bình thường.</p>
-<h2>Ví dụ cho dễ hình dung</h2>
-<p>Bạn hỏi: <i>&quot;Viết giúp mình lời chúc sinh nhật cho mẹ, ngắn, ấm áp.&quot;</i></p>
-<p>AI trả lời ngay một đoạn lời chúc. Không cần biết code, không cần cài gì cả.</p>
-<h2>AI giỏi việc gì?</h2>
-<ul><li><b>Viết:</b> lời chúc, bài đăng, kịch bản video, email</li><li><b>Giải thích:</b> một điều khó, nói lại cho dễ hiểu</li><li><b>Lên ý tưởng:</b> 10 tên kênh, 20 chủ đề video</li><li><b>Tóm tắt:</b> đọc tài liệu dài rồi nói lại ý chính</li></ul>
-<h2>AI chưa giỏi việc gì?</h2>
-<ul><li><b>Đôi khi nói sai mà vẫn rất tự tin.</b> Với số liệu, ngày tháng, tin tức, hãy kiểm tra lại.</li><li><b>Không biết chuyện của bạn</b> nếu bạn không kể. Kể càng rõ, AI giúp càng đúng.</li></ul>
-<blockquote>Nhớ một câu: AI là trợ lý giỏi, nhưng bạn vẫn là người quyết định.</blockquote>
-<h2>Những AI phổ biến</h2>
+    <div id="app"><div class="ssr"><h1>AI là gì? Hiểu trong 3 phút</h1><p>AI giống một người bạn đã đọc rất nhiều sách. Bạn hỏi, bạn ấy trả lời. Bài này giải thích AI làm được gì và không làm được gì.</p><h2>Là gì?</h2>
+<p><b>AI (trí tuệ nhân tạo)</b> giống một người bạn đã đọc hàng triệu cuốn sách. Bạn hỏi bằng lời bình thường, bạn ấy trả lời bằng lời bình thường. Không cần biết code, không cần cài gì cả.</p>
+<h2>Khái niệm chính</h2>
+<p><b>AI giỏi việc gì.</b> AI giỏi viết, giải thích điều khó, lên ý tưởng và tóm tắt tài liệu dài. <i>Ví dụ:</i> nghĩ giúp bạn 10 tên kênh hay 20 chủ đề video trong vài giây.</p>
+<p><b>AI chưa giỏi việc gì.</b> AI đôi khi nói sai mà vẫn rất tự tin, và không biết chuyện của bạn nếu bạn không kể. <i>Ví dụ:</i> với số liệu, ngày tháng, tin tức, bạn nên kiểm tra lại.</p>
+<p><b>Những AI phổ biến.</b> Có nhiều AI để chọn, cách dùng gần giống nhau. <i>Ví dụ:</i></p>
 <table><tr><td>Tên</td><td>Hiểu đơn giản</td></tr><tr><td><b>ChatGPT</b></td><td>AI trò chuyện phổ biến nhất, của công ty OpenAI</td></tr><tr><td><b>Claude</b></td><td>AI viết và đọc tài liệu dài rất tốt, của công ty Anthropic</td></tr><tr><td><b>Gemini</b></td><td>AI của Google, gắn với Gmail, Google Docs</td></tr></table>
-<h2>Thử ngay</h2>
-<p>Bấm nút <b>Học cùng ChatGPT</b> hoặc <b>Học cùng Claude</b> ở đầu trang. AI sẽ đọc bài này và hỏi bạn muốn học gì tiếp.</p><p><a href="/hoc/buoc-0/">← AI từ bước 0</a></p></div></div>
+<h2>Làm thế nào?</h2>
+<ol><li>Mở một AI bất kỳ, ví dụ ChatGPT, Claude hoặc Gemini.</li><li>Gõ câu hỏi bằng lời thường vào ô chat, ví dụ: <i>&quot;Viết giúp mình lời chúc sinh nhật cho mẹ, ngắn, ấm áp.&quot;</i></li></ol>
+<ol><li>Đọc câu trả lời, kiểm tra lại số liệu hoặc ngày tháng nếu có.</li><li>Thử ngay: bấm nút <b>Học cùng ChatGPT</b> hoặc <b>Học cùng Claude</b> ở đầu trang. AI sẽ đọc bài này và hỏi bạn muốn học gì tiếp.</li></ol>
+<h2>Mẹo nhỏ</h2>
+<ul><li>AI là trợ lý giỏi, nhưng bạn vẫn là người quyết định.</li><li>Kể càng rõ chuyện của bạn, AI giúp càng đúng.</li><li>Chưa ưng câu trả lời thì cứ hỏi lại hoặc nhờ AI viết bản khác, không tốn gì cả.</li></ul><p><a href="/hoc/buoc-0/">← AI từ bước 0</a></p></div></div>
     <footer class="mg-foot rd-foot">
       <!-- Liên hệ phòng kinh doanh (05/12/2026). Đổi địa chỉ thư thì sửa cả JSON-LD "contactPoint" phía trên. -->
       <div class="foot-biz">
@@ -207,7 +204,7 @@
   </div>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="ui.js?v=bh-25"></script>
-<script src="app.js?v=bh-25"></script>
+<script src="ui.js?v=bh-29"></script>
+<script src="app.js?v=bh-29"></script>
 </body>
 </html>

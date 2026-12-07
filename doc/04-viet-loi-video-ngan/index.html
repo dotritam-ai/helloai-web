@@ -124,8 +124,8 @@
 <!-- Roboto 500: chỉ dùng cho nút "Tiếp tục với Google" trong hộp đăng nhập (chuẩn nhận diện Google); tải không chặn hiển thị -->
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@500&display=swap" media="print" onload="this.media='all'">
-<link rel="stylesheet" href="style.css?v=bh-25">
-<link rel="stylesheet" href="ui.css?v=bh-25">
+<link rel="stylesheet" href="style.css?v=bh-29">
+<link rel="stylesheet" href="ui.css?v=bh-29">
 <!-- Ba tệp dữ liệu app.js luôn lấy đầu tiên trên mọi trang: tải song song với app.js, không chờ app.js chạy xong mới xin.
      (crossorigin là bắt buộc để fetch() trong app.js dùng lại đúng bản đã tải, không tải hai lần.) -->
 <link rel="preload" href="docs/index.json" as="fetch" crossorigin>
@@ -157,29 +157,31 @@
   <!-- Cột giữa -->
   <main class="main">
     <a class="brand-bar" href="/" aria-label="Hello AI Vietnam · Trang chủ"><img src="logo/hello-ai/ngang_den.svg" alt="Hello AI Vietnam" width="838" height="252"></a>
-    <div id="app"><div class="ssr"><h1>Viết lời cho video ngắn cùng AI</h1><p>Video ngắn chỉ có 3 giây để giữ người xem. Dùng khung 4 bước để AI viết lời cho bạn, đúng giọng của bạn.</p><p>Bật máy quay lên rồi không biết nói gì? Bài này cho bạn một khung 4 phần để AI viết lời giúp.</p>
-<h2>Hiểu trong 1 câu</h2>
-<p>Lời video ngắn giống một câu chuyện tí hon có <b>4 phần</b>. Bạn đưa khung, AI viết chữ.</p>
-<h2>Ví dụ cho dễ hình dung</h2>
-<p>Giống kể chuyện cười: mở đầu phải gây tò mò, giữa phải có chuyện, cuối phải có điểm nhấn.</p>
-<h2>Khung 4 phần</h2>
+    <div id="app"><div class="ssr"><h1>Viết lời cho video ngắn cùng AI</h1><p>Video ngắn chỉ có 3 giây để giữ người xem. Dùng khung 4 bước để AI viết lời cho bạn, đúng giọng của bạn.</p><h2>Là gì?</h2>
+<p>Lời video ngắn giống một câu chuyện tí hon có <b>4 phần</b>. Bạn đưa khung, AI viết chữ. Giống kể chuyện cười: mở đầu phải gây tò mò, giữa phải có chuyện, cuối phải có điểm nhấn.</p>
+<h2>Khái niệm chính</h2>
+<p><b>Khung 4 phần.</b> Mỗi phần có thời gian và việc riêng. <i>Ví dụ:</i></p>
 <table><tr><td>Phần</td><td>Thời gian</td><td>Làm gì</td></tr><tr><td><b>Câu mở đầu</b></td><td>3 giây đầu</td><td>Nói ngay điều gây tò mò</td></tr><tr><td><b>Vấn đề</b></td><td>đến giây 10</td><td>Người xem thấy &quot;đúng là mình bị vậy&quot;</td></tr><tr><td><b>Cách giải</b></td><td>đến giây 45</td><td>1 đến 3 bước, có ví dụ</td></tr><tr><td><b>Lời mời</b></td><td>cuối video</td><td>Một việc duy nhất: theo dõi, lưu, bình luận</td></tr></table>
-<h2>Mẫu để bạn dùng ngay</h2>
+<p><b>Câu mở đầu.</b> Câu đầu tiên quyết định người xem có ở lại hay lướt qua. <i>Ví dụ:</i> &quot;Đừng làm X nếu bạn chưa biết điều này&quot;.</p>
+<p><b>Giọng của bạn.</b> AI viết đúng nhưng chưa giống bạn, nên cần cho AI xem cách bạn nói. <i>Ví dụ:</i> gửi 3 đoạn bạn từng nói trong video để AI bắt chước.</p>
+<h2>Làm thế nào?</h2>
+<ol><li>Chép mẫu dưới đây, điền chủ đề và người xem rồi gửi cho AI.</li></ol>
 <pre><code>Viết lời cho video 45 giây về chủ đề: [chủ đề].
 Người xem là: [ai].
 Theo 4 phần: Câu mở đầu (3 giây) → Vấn đề → Cách giải 3 bước → Lời mời theo dõi.
 Câu ngắn, nói như đang trò chuyện.
 Chia 2 cột: LỜI NÓI và HÌNH ẢNH TRÊN MÀN HÌNH.</code></pre>
-<h2>Dạy AI nói giống bạn</h2>
-<p>AI viết đúng nhưng chưa giống bạn. Cho AI xem vài đoạn bạn từng nói:</p>
+<ol><li>Dạy AI nói giống bạn bằng cách gửi vài đoạn bạn từng nói.</li></ol>
 <pre><code>Đây là 3 đoạn mình từng nói trong video:
 [đoạn 1]
 [đoạn 2]
 [đoạn 3]
 Hãy nhận xét cách mình nói: câu dài hay ngắn, hay dùng từ gì, mở đầu ra sao.
 Từ giờ viết theo đúng giọng này.</code></pre>
-<h2>5 câu mở đầu dùng được ngay</h2>
-<ol><li>&quot;Đừng làm X nếu bạn chưa biết điều này&quot;</li><li>&quot;Mình đã thử X trong 7 ngày, và đây là kết quả&quot;</li><li>&quot;90% người làm X đều sai chỗ này&quot;</li><li>&quot;Làm X chỉ trong 30 giây&quot;</li><li>&quot;Nếu được làm lại từ đầu, mình sẽ làm X&quot;</li></ol><p><a href="/hoc/buoc-0/">← AI từ bước 0</a></p></div></div>
+<ol><li>Thử ngay: chọn một trong 5 câu mở đầu dưới đây, thay X bằng chủ đề của bạn và nhờ AI viết tiếp.</li></ol>
+<ul><li>&quot;Đừng làm X nếu bạn chưa biết điều này&quot;</li><li>&quot;Mình đã thử X trong 7 ngày, và đây là kết quả&quot;</li><li>&quot;90% người làm X đều sai chỗ này&quot;</li><li>&quot;Làm X chỉ trong 30 giây&quot;</li><li>&quot;Nếu được làm lại từ đầu, mình sẽ làm X&quot;</li></ul>
+<h2>Mẹo nhỏ</h2>
+<ul><li>Đọc to lời AI viết trước khi quay, chỗ nào nói vấp thì sửa lại cho tự nhiên.</li><li>Cuối video chỉ mời một việc thôi, mời nhiều quá người xem không làm việc nào cả.</li></ul><p><a href="/hoc/buoc-0/">← AI từ bước 0</a></p></div></div>
     <footer class="mg-foot rd-foot">
       <!-- Liên hệ phòng kinh doanh (05/12/2026). Đổi địa chỉ thư thì sửa cả JSON-LD "contactPoint" phía trên. -->
       <div class="foot-biz">
@@ -215,7 +217,7 @@ Từ giờ viết theo đúng giọng này.</code></pre>
   </div>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="ui.js?v=bh-25"></script>
-<script src="app.js?v=bh-25"></script>
+<script src="ui.js?v=bh-29"></script>
+<script src="app.js?v=bh-29"></script>
 </body>
 </html>

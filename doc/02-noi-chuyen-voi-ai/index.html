@@ -124,8 +124,8 @@
 <!-- Roboto 500: chỉ dùng cho nút "Tiếp tục với Google" trong hộp đăng nhập (chuẩn nhận diện Google); tải không chặn hiển thị -->
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@500&display=swap" media="print" onload="this.media='all'">
-<link rel="stylesheet" href="style.css?v=bh-25">
-<link rel="stylesheet" href="ui.css?v=bh-25">
+<link rel="stylesheet" href="style.css?v=bh-29">
+<link rel="stylesheet" href="ui.css?v=bh-29">
 <!-- Ba tệp dữ liệu app.js luôn lấy đầu tiên trên mọi trang: tải song song với app.js, không chờ app.js chạy xong mới xin.
      (crossorigin là bắt buộc để fetch() trong app.js dùng lại đúng bản đã tải, không tải hai lần.) -->
 <link rel="preload" href="docs/index.json" as="fetch" crossorigin>
@@ -157,24 +157,23 @@
   <!-- Cột giữa -->
   <main class="main">
     <a class="brand-bar" href="/" aria-label="Hello AI Vietnam · Trang chủ"><img src="logo/hello-ai/ngang_den.svg" alt="Hello AI Vietnam" width="838" height="252"></a>
-    <div id="app"><div class="ssr"><h1>Nói chuyện với AI sao cho đúng ý</h1><p>Câu bạn gửi cho AI gọi là prompt. Nói rõ 3 điều: bạn là ai, bạn cần gì, bạn muốn kết quả trông thế nào.</p><p>Bạn hỏi AI mà câu trả lời cứ chung chung? Thường là do cách hỏi, và bài này chỉ bạn cách nói cho rõ.</p>
-<h2>Hiểu trong 1 câu</h2>
-<p>Câu bạn gõ gửi cho AI gọi là <b>prompt</b> (đọc là &quot;prôm&quot;). Prompt càng rõ, AI trả lời càng đúng ý.</p>
-<h2>Ví dụ cho dễ hình dung</h2>
-<p>Hãy tưởng tượng bạn nhờ một người giúp việc mới đến nhà.</p>
-<ul><li>Nói <i>&quot;Nấu cơm đi&quot;</i>: họ sẽ nấu theo cách của họ.</li><li>Nói <i>&quot;Nấu cơm cho 4 người, cơm hơi mềm, xong trước 6 giờ&quot;</i>: họ làm đúng ý bạn.</li></ul>
-<p>AI cũng vậy.</p>
-<h2>Công thức 3 điều</h2>
-<ol><li><b>Bạn là ai:</b> <i>&quot;Mình đang làm kênh TikTok về nấu ăn.&quot;</i></li><li><b>Bạn cần gì:</b> <i>&quot;Viết lời cho video 30 giây về món trứng chiên.&quot;</i></li><li><b>Kết quả trông thế nào:</b> <i>&quot;Câu ngắn, vui vẻ, có 3 bước.&quot;</i></li></ol>
-<h2>So sánh trước và sau</h2>
+    <div id="app"><div class="ssr"><h1>Nói chuyện với AI sao cho đúng ý</h1><p>Câu bạn gửi cho AI gọi là prompt. Nói rõ 3 điều: bạn là ai, bạn cần gì, bạn muốn kết quả trông thế nào.</p><h2>Là gì?</h2>
+<p>Câu bạn gõ gửi cho AI gọi là <b>prompt</b> (đọc là &quot;prôm&quot;). Prompt càng rõ, AI trả lời càng đúng ý. Giống nhờ người giúp việc mới: nói <i>&quot;Nấu cơm đi&quot;</i> thì họ nấu theo cách của họ, còn nói <i>&quot;Nấu cơm cho 4 người, cơm hơi mềm, xong trước 6 giờ&quot;</i> thì họ làm đúng ý bạn.</p>
+<h2>Khái niệm chính</h2>
+<p><b>Bạn là ai.</b> Cho AI biết bạn đang làm gì để AI hiểu hoàn cảnh. <i>Ví dụ:</i> &quot;Mình đang làm kênh TikTok về nấu ăn.&quot;</p>
+<p><b>Bạn cần gì.</b> Nói rõ một việc cụ thể cần làm. <i>Ví dụ:</i> &quot;Viết lời cho video 30 giây về món trứng chiên.&quot;</p>
+<p><b>Kết quả trông thế nào.</b> Nói độ dài, giọng văn, hình thức bạn muốn. <i>Ví dụ:</i> &quot;Câu ngắn, vui vẻ, có 3 bước.&quot;</p>
+<h2>Làm thế nào?</h2>
+<ol><li>Viết câu có đủ 3 điều: bạn là ai, bạn cần gì, kết quả trông thế nào.</li></ol>
+<ol><li>Soát lại câu của bạn, đổi chỗ chung chung thành chỗ cụ thể.</li></ol>
 <table><tr><td>Chưa rõ</td><td>Rõ ràng</td></tr><tr><td>Viết bài về AI</td><td>Viết bài Facebook 100 chữ giải thích AI cho người lớn tuổi, giọng thân thiện</td></tr><tr><td>Cho tôi ý tưởng video</td><td>Cho tôi 10 ý tưởng video 30 giây về mẹo học tiếng Anh cho học sinh</td></tr></table>
-<h2>Mẫu để bạn dùng ngay</h2>
-<p>Thay chữ trong [ngoặc vuông] rồi bấm gửi:</p>
+<ol><li>Thử ngay: chép mẫu dưới đây, thay chữ trong [ngoặc vuông] rồi bấm gửi.</li></ol>
 <pre><code>Mình là [bạn là ai].
 Hãy giúp mình [việc cần làm].
 Kết quả cần: [độ dài, giọng văn, hình thức].
 Nếu thiếu thông tin, hãy hỏi lại mình trước.</code></pre>
-<blockquote>Mẹo: câu cuối &quot;hãy hỏi lại mình trước&quot; giúp AI không đoán bừa.</blockquote><p><a href="/hoc/buoc-0/">← AI từ bước 0</a></p></div></div>
+<h2>Mẹo nhỏ</h2>
+<ul><li>Luôn thêm câu cuối &quot;hãy hỏi lại mình trước&quot; để AI không đoán bừa.</li><li>Câu trả lời còn chung chung thì đừng xóa đi làm lại, cứ nói thêm điều bạn muốn sửa.</li><li>Lưu lại những prompt dùng tốt để lần sau chỉ cần thay vài chữ.</li></ul><p><a href="/hoc/buoc-0/">← AI từ bước 0</a></p></div></div>
     <footer class="mg-foot rd-foot">
       <!-- Liên hệ phòng kinh doanh (05/12/2026). Đổi địa chỉ thư thì sửa cả JSON-LD "contactPoint" phía trên. -->
       <div class="foot-biz">
@@ -210,7 +209,7 @@ Nếu thiếu thông tin, hãy hỏi lại mình trước.</code></pre>
   </div>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="ui.js?v=bh-25"></script>
-<script src="app.js?v=bh-25"></script>
+<script src="ui.js?v=bh-29"></script>
+<script src="app.js?v=bh-29"></script>
 </body>
 </html>

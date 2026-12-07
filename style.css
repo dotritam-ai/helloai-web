@@ -3293,3 +3293,7 @@ a.cm-i:hover, a.cm-i:focus-visible { border-color:#8BD13C; transform:translateY(
 .xp2 .xp-s.fin .xp-dot svg { width:62%; height:62%; }
 /* áo choàng + tia sét (chốt 07/12/2026) */
 .fi-bolt { fill:#12300f; stroke:none; } .xp2 .xp-s.fin .fi-bolt { fill:#12300f; stroke:none; }
+/* Tiêu đề mục trang chủ một dòng (07/12/2026): "Cách sử dụng AI", chữ AI đậm xanh phát sáng, cùng cỡ ở mọi mục */
+.mg-sec-head.sh-ai h2 { font-size:clamp(28px, 3vw, 40px); font-weight:400; letter-spacing:-.03em; line-height:1.15; }
+.mg-sec-head.sh-ai h2 b { font-weight:800; background:linear-gradient(100deg, #4C9A2A 0%, #8BD13C 55%, #6fbf2e 100%); -webkit-background-clip:text; background-clip:text; color:transparent; filter:drop-shadow(0 0 14px rgba(139,209,60,.5)); padding:0; margin:0; }
+#kho > .mg-sec-head.sh-ai { margin-bottom:22px; }

@@ -7,26 +7,21 @@ date: 2026-11-29
 
 # Nói chuyện với AI sao cho đúng ý
 
-Bạn hỏi AI mà câu trả lời cứ chung chung? Thường là do cách hỏi, và bài này chỉ bạn cách nói cho rõ.
+## Là gì?
 
-## Hiểu trong 1 câu
+Câu bạn gõ gửi cho AI gọi là **prompt** (đọc là "prôm"). Prompt càng rõ, AI trả lời càng đúng ý. Giống nhờ người giúp việc mới: nói *"Nấu cơm đi"* thì họ nấu theo cách của họ, còn nói *"Nấu cơm cho 4 người, cơm hơi mềm, xong trước 6 giờ"* thì họ làm đúng ý bạn.
 
-Câu bạn gõ gửi cho AI gọi là **prompt** (đọc là "prôm"). Prompt càng rõ, AI trả lời càng đúng ý.
+## Khái niệm chính
 
-## Ví dụ cho dễ hình dung
+**Bạn là ai.** Cho AI biết bạn đang làm gì để AI hiểu hoàn cảnh. *Ví dụ:* "Mình đang làm kênh TikTok về nấu ăn."
 
-Hãy tưởng tượng bạn nhờ một người giúp việc mới đến nhà.
+**Bạn cần gì.** Nói rõ một việc cụ thể cần làm. *Ví dụ:* "Viết lời cho video 30 giây về món trứng chiên."
 
-- Nói *"Nấu cơm đi"*: họ sẽ nấu theo cách của họ.
-- Nói *"Nấu cơm cho 4 người, cơm hơi mềm, xong trước 6 giờ"*: họ làm đúng ý bạn.
+**Kết quả trông thế nào.** Nói độ dài, giọng văn, hình thức bạn muốn. *Ví dụ:* "Câu ngắn, vui vẻ, có 3 bước."
 
-AI cũng vậy.
+## Làm thế nào?
 
-## Công thức 3 điều
-
-1. **Bạn là ai:** *"Mình đang làm kênh TikTok về nấu ăn."*
-2. **Bạn cần gì:** *"Viết lời cho video 30 giây về món trứng chiên."*
-3. **Kết quả trông thế nào:** *"Câu ngắn, vui vẻ, có 3 bước."*
+1. Viết câu có đủ 3 điều: bạn là ai, bạn cần gì, kết quả trông thế nào.
 
 ```ui chatgpt-chat
 ask: Mình đang làm kênh TikTok về nấu ăn. Viết lời cho video 30 giây về món trứng chiên. Câu ngắn, vui vẻ, có 3 bước.
@@ -34,16 +29,14 @@ answer: Trứng chiên cũng có bí quyết nè! Bước 1: đánh trứng vớ
 caption: Đủ 3 điều: bạn là ai, bạn cần gì, kết quả trông thế nào
 ```
 
-## So sánh trước và sau
+2. Soát lại câu của bạn, đổi chỗ chung chung thành chỗ cụ thể.
 
 | Chưa rõ | Rõ ràng |
 |---|---|
 | Viết bài về AI | Viết bài Facebook 100 chữ giải thích AI cho người lớn tuổi, giọng thân thiện |
 | Cho tôi ý tưởng video | Cho tôi 10 ý tưởng video 30 giây về mẹo học tiếng Anh cho học sinh |
 
-## Mẫu để bạn dùng ngay
-
-Thay chữ trong [ngoặc vuông] rồi bấm gửi:
+3. Thử ngay: chép mẫu dưới đây, thay chữ trong [ngoặc vuông] rồi bấm gửi.
 
 ```
 Mình là [bạn là ai].
@@ -58,4 +51,8 @@ answer: Trước khi viết, mình cần thêm hai thông tin: tên người qu�
 caption: Nhờ câu cuối, AI hỏi lại thông tin còn thiếu thay vì đoán bừa
 ```
 
-> Mẹo: câu cuối "hãy hỏi lại mình trước" giúp AI không đoán bừa.
+## Mẹo nhỏ
+
+- Luôn thêm câu cuối "hãy hỏi lại mình trước" để AI không đoán bừa.
+- Câu trả lời còn chung chung thì đừng xóa đi làm lại, cứ nói thêm điều bạn muốn sửa.
+- Lưu lại những prompt dùng tốt để lần sau chỉ cần thay vài chữ.

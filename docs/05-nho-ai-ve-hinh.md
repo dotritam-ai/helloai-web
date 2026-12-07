@@ -7,26 +7,21 @@ date: 2026-11-29
 
 # Nhờ AI vẽ hình và ảnh bìa video
 
-Video làm xong mà chưa có ảnh bìa ưng ý? Bài này chỉ bạn cách tả để AI vẽ đúng hình bạn nghĩ.
+## Là gì?
 
-## Hiểu trong 1 câu
+AI vẽ hình theo lời bạn tả. **Tả càng giống đang kể cho họa sĩ nghe, hình càng đúng.** Nói *"vẽ con mèo"* thì ra con mèo bất kỳ. Nói *"con mèo vàng đang ngủ trên sofa xanh, nắng sáng chiếu qua cửa sổ"* thì ra đúng bức bạn nghĩ.
 
-AI vẽ hình theo lời bạn tả. **Tả càng giống đang kể cho họa sĩ nghe, hình càng đúng.**
+## Khái niệm chính
 
-## Ví dụ cho dễ hình dung
+**Tả theo 5 điều.** Một lời tả tốt có: ai hoặc cái gì, đang làm gì, ở đâu, kiểu hình (ảnh thật, tranh vẽ, hoạt hình 3D), khung hình. *Ví dụ:* một cô gái, đang bất ngờ, trong quán cà phê, ảnh chụp thật, ngang 16:9.
 
-Nói với họa sĩ *"vẽ con mèo"* thì ra con mèo bất kỳ.
-Nói *"con mèo vàng đang ngủ trên sofa xanh, nắng sáng chiếu qua cửa sổ"* thì ra đúng bức bạn nghĩ.
+**Khung hình.** Tỉ lệ ngang dọc của hình, phải hợp với nơi bạn đăng. *Ví dụ:* ngang 16:9 cho YouTube, dọc 9:16 cho TikTok.
 
-## Tả theo 5 điều
+**Thumbnail.** Là tấm ảnh nhỏ hiện trước khi người ta bấm xem video. *Ví dụ:* một khuôn mặt bất ngờ kèm dòng chữ "Nấu 15 phút thôi!".
 
-1. **Ai hoặc cái gì:** một cô gái, một ly cà phê
-2. **Đang làm gì:** đang cười, đang bất ngờ
-3. **Ở đâu:** trong bếp, ngoài phố
-4. **Kiểu hình:** ảnh chụp thật, tranh vẽ, hoạt hình 3D
-5. **Khung hình:** ngang 16:9 cho YouTube, dọc 9:16 cho TikTok
+## Làm thế nào?
 
-## Mẫu để bạn dùng ngay
+1. Tả hình theo đủ 5 điều, chừa chỗ trống để đặt chữ.
 
 ```
 Một cô gái Việt Nam 25 tuổi bất ngờ nhìn màn hình điện thoại,
@@ -35,14 +30,7 @@ Một cô gái Việt Nam 25 tuổi bất ngờ nhìn màn hình điện thoại
 chừa khoảng trống bên phải để đặt chữ.
 ```
 
-## Ảnh bìa (thumbnail) dễ được bấm
-
-**Thumbnail** là tấm ảnh nhỏ hiện trước khi người ta bấm xem video.
-
-- Chữ trên ảnh **tối đa 4 chữ**, to, đọc được trên điện thoại
-- Có **một khuôn mặt** với cảm xúc rõ
-- Màu chữ và màu nền **khác hẳn nhau**
-- Làm 2 bản, sau 2 ngày xem bản nào được bấm nhiều hơn
+2. Nhờ AI gợi ý chữ ngắn cho ảnh bìa, tối đa 4 chữ.
 
 ```ui gemini-chat
 ask: Gợi ý 5 dòng chữ cho ảnh bìa video mẹo nấu ăn 15 phút, mỗi dòng tối đa 4 chữ, đọc được trên điện thoại.
@@ -50,4 +38,11 @@ answer: 1. Nấu 15 phút thôi! 2. Đừng gọi đồ ăn! 3. Bữa tối siê
 caption: Nhờ AI nghĩ chữ ngắn, còn chữ trên ảnh thì tự thêm bằng Canva hoặc CapCut
 ```
 
-> AI vẽ đẹp nhưng chưa chắc đúng chữ tiếng Việt. Thường nên nhờ AI vẽ hình, còn chữ thì tự thêm bằng Canva hoặc CapCut.
+3. Tự thêm chữ lên hình bằng Canva hoặc CapCut, chữ to, màu chữ khác hẳn màu nền.
+4. Thử ngay: làm 2 bản ảnh bìa, sau 2 ngày xem bản nào được bấm nhiều hơn.
+
+## Mẹo nhỏ
+
+- AI vẽ đẹp nhưng chưa chắc đúng chữ tiếng Việt, nên nhờ AI vẽ hình còn chữ thì tự thêm.
+- Ảnh bìa nên có một khuôn mặt với cảm xúc rõ, nhìn trên điện thoại vẫn thấy ngay.
+- Hình chưa ưng thì sửa từng điều một trong lời tả, đừng viết lại từ đầu.

@@ -124,8 +124,8 @@
 <!-- Roboto 500: chỉ dùng cho nút "Tiếp tục với Google" trong hộp đăng nhập (chuẩn nhận diện Google); tải không chặn hiển thị -->
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@500&display=swap" media="print" onload="this.media='all'">
-<link rel="stylesheet" href="style.css?v=bh-25">
-<link rel="stylesheet" href="ui.css?v=bh-25">
+<link rel="stylesheet" href="style.css?v=bh-29">
+<link rel="stylesheet" href="ui.css?v=bh-29">
 <!-- Ba tệp dữ liệu app.js luôn lấy đầu tiên trên mọi trang: tải song song với app.js, không chờ app.js chạy xong mới xin.
      (crossorigin là bắt buộc để fetch() trong app.js dùng lại đúng bản đã tải, không tải hai lần.) -->
 <link rel="preload" href="docs/index.json" as="fetch" crossorigin>
@@ -157,29 +157,27 @@
   <!-- Cột giữa -->
   <main class="main">
     <a class="brand-bar" href="/" aria-label="Hello AI Vietnam · Trang chủ"><img src="logo/hello-ai/ngang_den.svg" alt="Hello AI Vietnam" width="838" height="252"></a>
-    <div id="app"><div class="ssr"><h1>Chọn chủ đề cho kênh cùng AI</h1><p>Trước khi quay video đầu tiên, hãy trả lời 3 câu hỏi: kênh nói về gì, dành cho ai, xem xong người ta được gì.</p><p>Bạn muốn làm kênh video nhưng chưa biết nói về gì? Bài này giúp bạn chọn xong chủ đề, người xem và một câu hứa.</p>
-<h2>Hiểu trong 1 câu</h2>
-<p>Kênh dễ lớn khi <b>nói về một chủ đề, cho một nhóm người, và giúp họ một điều rõ ràng.</b></p>
-<h2>Ví dụ cho dễ hình dung</h2>
-<p>Một quán ăn bán đủ món thường khó nhớ. Một quán <b>chuyên phở</b> thì ai cũng nhớ.</p>
-<p>Kênh cũng vậy: <i>&quot;Mẹo nấu ăn 15 phút cho người đi làm&quot;</i> dễ nhớ hơn <i>&quot;Kênh chia sẻ đủ thứ&quot;</i>.</p>
-<h2>Bước 1: Chọn chủ đề</h2>
-<p>Viết ra 3 điều bạn biết rõ hơn người khác, rồi nhờ AI chấm điểm:</p>
+    <div id="app"><div class="ssr"><h1>Chọn chủ đề cho kênh cùng AI</h1><p>Trước khi quay video đầu tiên, hãy trả lời 3 câu hỏi: kênh nói về gì, dành cho ai, xem xong người ta được gì.</p><h2>Là gì?</h2>
+<p>Kênh dễ lớn khi <b>nói về một chủ đề, cho một nhóm người, và giúp họ một điều rõ ràng.</b> Giống quán ăn: quán bán đủ món thường khó nhớ, còn quán <b>chuyên phở</b> thì ai cũng nhớ. <i>&quot;Mẹo nấu ăn 15 phút cho người đi làm&quot;</i> dễ nhớ hơn <i>&quot;Kênh chia sẻ đủ thứ&quot;</i>.</p>
+<h2>Khái niệm chính</h2>
+<p><b>Chủ đề.</b> Một điều bạn biết rõ hơn người khác và làm đều được. <i>Ví dụ:</i> nấu ăn nhanh, Excel, chăm cây.</p>
+<p><b>Người xem.</b> Kênh tốt nói chuyện với một người cụ thể, giống như viết thư cho một người bạn. <i>Ví dụ:</i> người đi làm, tan làm về mệt mà vẫn muốn bữa tối tử tế.</p>
+<p><b>Câu hứa.</b> Một câu nói rõ xem kênh này, bạn được gì. <i>Ví dụ:</i> &quot;Mỗi ngày 1 cách dùng AI giúp bạn bớt 1 giờ làm việc&quot; thay cho &quot;Kênh chia sẻ về AI&quot;.</p>
+<h2>Làm thế nào?</h2>
+<ol><li>Viết ra 3 điều bạn biết rõ, rồi nhờ AI chấm điểm và chọn giúp 1 chủ đề.</li></ol>
 <pre><code>Mình muốn làm kênh video ngắn. Đây là 3 điều mình biết rõ:
 1. [điều 1]
 2. [điều 2]
 3. [điều 3]
 Chấm điểm mỗi điều từ 1 đến 10: nhiều người muốn xem không, mình làm đều được không.
 Trình bày thành bảng và chọn giúp mình 1 chủ đề.</code></pre>
-<h2>Bước 2: Chọn người xem</h2>
-<p>Kênh tốt nói chuyện với <b>một người cụ thể</b>, giống như viết thư cho một người bạn.</p>
+<ol><li>Nhờ AI mô tả một người hay xem kênh và 10 câu hỏi họ hay tìm.</li></ol>
 <pre><code>Chủ đề kênh của mình là [chủ đề].
 Mô tả 1 người hay xem kênh này: tuổi, công việc, họ đang gặp khó khăn gì.
 Sau đó viết 10 câu hỏi người này hay tìm trên mạng.</code></pre>
-<blockquote>10 câu hỏi này chính là 10 video đầu tiên của bạn.</blockquote>
-<h2>Bước 3: Viết một câu hứa</h2>
-<p>Một câu nói rõ: <b>xem kênh này, bạn được gì.</b> Đặt câu này vào phần giới thiệu kênh.</p>
-<table><tr><td>Chưa rõ</td><td>Rõ ràng</td></tr><tr><td>Kênh chia sẻ về AI</td><td>Mỗi ngày 1 cách dùng AI giúp bạn bớt 1 giờ làm việc</td></tr></table><p><a href="/hoc/buoc-0/">← AI từ bước 0</a></p></div></div>
+<ol><li>Thử ngay: nhờ AI viết 3 câu hứa, chọn câu bạn thích nhất và đặt vào phần giới thiệu kênh.</li></ol>
+<h2>Mẹo nhỏ</h2>
+<ul><li>10 câu hỏi người xem hay tìm chính là 10 video đầu tiên của bạn.</li><li>Chọn chủ đề bạn làm đều được trong vài tháng, đừng chỉ chọn chủ đề đang hot.</li><li>Chưa chắc thì cứ chọn một chủ đề và làm thử, sau 10 video sẽ thấy rõ hơn.</li></ul><p><a href="/hoc/buoc-0/">← AI từ bước 0</a></p></div></div>
     <footer class="mg-foot rd-foot">
       <!-- Liên hệ phòng kinh doanh (05/12/2026). Đổi địa chỉ thư thì sửa cả JSON-LD "contactPoint" phía trên. -->
       <div class="foot-biz">
@@ -215,7 +213,7 @@ Sau đó viết 10 câu hỏi người này hay tìm trên mạng.</code></pre>
   </div>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="ui.js?v=bh-25"></script>
-<script src="app.js?v=bh-25"></script>
+<script src="ui.js?v=bh-29"></script>
+<script src="app.js?v=bh-29"></script>
 </body>
 </html>

@@ -124,8 +124,8 @@
 <!-- Roboto 500: chỉ dùng cho nút "Tiếp tục với Google" trong hộp đăng nhập (chuẩn nhận diện Google); tải không chặn hiển thị -->
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@500&display=swap" media="print" onload="this.media='all'">
-<link rel="stylesheet" href="style.css?v=bh-25">
-<link rel="stylesheet" href="ui.css?v=bh-25">
+<link rel="stylesheet" href="style.css?v=bh-29">
+<link rel="stylesheet" href="ui.css?v=bh-29">
 <!-- Ba tệp dữ liệu app.js luôn lấy đầu tiên trên mọi trang: tải song song với app.js, không chờ app.js chạy xong mới xin.
      (crossorigin là bắt buộc để fetch() trong app.js dùng lại đúng bản đã tải, không tải hai lần.) -->
 <link rel="preload" href="docs/index.json" as="fetch" crossorigin>
@@ -157,27 +157,28 @@
   <!-- Cột giữa -->
   <main class="main">
     <a class="brand-bar" href="/" aria-label="Hello AI Vietnam · Trang chủ"><img src="logo/hello-ai/ngang_den.svg" alt="Hello AI Vietnam" width="838" height="252"></a>
-    <div id="app"><div class="ssr"><h1>Lên lịch đăng bài và xem kết quả</h1><p>Đăng đều quan trọng hơn đăng nhiều. Nhờ AI lập lịch 30 ngày, rồi nhờ AI đọc số liệu để biết video nào nên làm tiếp.</p><p>Đăng vài video rồi bỏ đó, không biết cái nào hiệu quả? Bài này giúp bạn có lịch đăng đều và biết đọc 3 con số.</p>
-<h2>Hiểu trong 1 câu</h2>
-<p>Kênh lớn lên nhờ <b>đăng đều</b> và <b>học từ những video làm tốt.</b></p>
-<h2>Ví dụ cho dễ hình dung</h2>
-<p>Giống tập thể dục: mỗi ngày 15 phút tốt hơn một ngày 3 tiếng rồi nghỉ cả tháng.</p>
-<h2>Bước 1: Lập lịch 30 ngày</h2>
-<p>Chọn nhịp bạn <b>giữ được trong 3 tháng</b>, ví dụ 3 video mỗi tuần.</p>
+    <div id="app"><div class="ssr"><h1>Lên lịch đăng bài và xem kết quả</h1><p>Đăng đều quan trọng hơn đăng nhiều. Nhờ AI lập lịch 30 ngày, rồi nhờ AI đọc số liệu để biết video nào nên làm tiếp.</p><h2>Là gì?</h2>
+<p>Kênh lớn lên nhờ <b>đăng đều</b> và <b>học từ những video làm tốt.</b> Giống tập thể dục: mỗi ngày 15 phút tốt hơn một ngày 3 tiếng rồi nghỉ cả tháng. AI giúp bạn lập lịch và đọc số liệu.</p>
+<h2>Khái niệm chính</h2>
+<p><b>Nhịp đăng.</b> Số video mỗi tuần mà bạn giữ được trong 3 tháng. <i>Ví dụ:</i> 3 video mỗi tuần.</p>
+<p><b>Lịch 30 ngày.</b> Bảng ghi trước ngày nào đăng gì, đổi kiểu video xen kẽ. <i>Ví dụ:</i> hướng dẫn, kể chuyện, so sánh, hỏi đáp.</p>
+<p><b>3 con số cần xem.</b> Mỗi con số cho biết một phần của video đang tốt hay chưa. <i>Ví dụ:</i></p>
+<table><tr><td>Con số</td><td>Nói lên điều gì</td><td>Nếu thấp thì sửa gì</td></tr><tr><td><b>Người xem qua 3 giây đầu</b></td><td>Câu mở đầu có hấp dẫn không</td><td>Viết lại câu mở đầu</td></tr><tr><td><b>Thời gian xem trung bình</b></td><td>Người ta có xem đến cuối không</td><td>Cắt bớt đoạn giữa</td></tr><tr><td><b>Lượt lưu và chia sẻ</b></td><td>Video có đáng giữ lại không</td><td>Thêm mẹo dùng được ngay</td></tr></table>
+<h2>Làm thế nào?</h2>
+<ol><li>Chọn nhịp đăng bạn giữ được, rồi nhờ AI lập lịch 30 ngày.</li></ol>
 <pre><code>Kênh của mình nói về [chủ đề], dành cho [người xem].
 Mình đăng được [số] video mỗi tuần.
 Lập lịch 30 ngày dạng bảng: Ngày | Chủ đề | Câu mở đầu | Kiểu video.
 Đổi kiểu video xen kẽ: hướng dẫn, kể chuyện, so sánh, hỏi đáp.</code></pre>
-<h2>Bước 2: Xem 3 con số</h2>
-<table><tr><td>Con số</td><td>Nói lên điều gì</td><td>Nếu thấp thì sửa gì</td></tr><tr><td><b>Người xem qua 3 giây đầu</b></td><td>Câu mở đầu có hấp dẫn không</td><td>Viết lại câu mở đầu</td></tr><tr><td><b>Thời gian xem trung bình</b></td><td>Người ta có xem đến cuối không</td><td>Cắt bớt đoạn giữa</td></tr><tr><td><b>Lượt lưu và chia sẻ</b></td><td>Video có đáng giữ lại không</td><td>Thêm mẹo dùng được ngay</td></tr></table>
-<h2>Bước 3: Nhờ AI đọc số liệu</h2>
-<p>Mỗi 2 tuần, chép số liệu 10 video gần nhất và gửi:</p>
+<ol><li>Đăng theo lịch và ghi lại 3 con số của mỗi video.</li><li>Mỗi 2 tuần, chép số liệu 10 video gần nhất và gửi cho AI đọc giúp.</li></ol>
 <pre><code>Đây là số liệu 10 video gần nhất của mình:
 [dán số liệu]
 1. Video nào tốt nhất, video nào kém nhất? Vì sao?
 2. 3 video tốt nhất giống nhau ở điểm nào?
 3. Gợi ý 5 video tiếp theo dựa trên điểm giống nhau đó.</code></pre>
-<blockquote>Làm đều như vậy, kênh sẽ tự &quot;học&quot; được người xem thích gì.</blockquote><p><a href="/hoc/buoc-0/">← AI từ bước 0</a></p></div></div>
+<ol><li>Thử ngay: điền chủ đề và số video mỗi tuần của bạn vào mẫu ở bước 1 và lấy lịch 30 ngày đầu tiên.</li></ol>
+<h2>Mẹo nhỏ</h2>
+<ul><li>Đăng đều quan trọng hơn đăng nhiều, chọn nhịp vừa sức thay vì nhịp thật dày.</li><li>Làm đều như vậy, kênh sẽ tự &quot;học&quot; được người xem thích gì.</li><li>Lỡ trễ lịch vài hôm thì cứ đăng tiếp video kế, đừng bỏ luôn cả lịch.</li></ul><p><a href="/hoc/buoc-0/">← AI từ bước 0</a></p></div></div>
     <footer class="mg-foot rd-foot">
       <!-- Liên hệ phòng kinh doanh (05/12/2026). Đổi địa chỉ thư thì sửa cả JSON-LD "contactPoint" phía trên. -->
       <div class="foot-biz">
@@ -213,7 +214,7 @@ Lập lịch 30 ngày dạng bảng: Ngày | Chủ đề | Câu mở đầu | Ki
   </div>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="ui.js?v=bh-25"></script>
-<script src="app.js?v=bh-25"></script>
+<script src="ui.js?v=bh-29"></script>
+<script src="app.js?v=bh-29"></script>
 </body>
 </html>

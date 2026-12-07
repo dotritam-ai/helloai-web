@@ -327,6 +327,8 @@
 
   // tiêu đề mục kiểu "See what we've / written lately": dòng nhạt + dòng đậm
   // top === true: đây là tiêu đề lớn đầu trang (Tin tức, Xếp hạng AI, Kho AI): vẫn là thẻ h2 cho đúng kiểu chữ, nhưng báo cho máy đọc màn hình là tiêu đề cấp 1
+  // Tiêu đề mục trang chủ (07/12/2026, người dùng chốt): một dòng "Cách sử dụng AI", chữ AI đậm xanh phát sáng
+  const secHeadAI = (light, right) => `<div class="mg-sec-head sh-ai"><h2>${esc(light)} <b>AI</b></h2>${right || ""}</div>`;
   const secHead = (light, bold, right, top) => `<div class="mg-sec-head"><h2${top === true ? ' role="heading" aria-level="1"' : ""}>${esc(light)}<br><b>${esc(bold)}</b></h2>${right || ""}</div>`;
   const more = (href, n) => `<a class="mg-more" href="${href}">Xem tất cả${n ? ` ${n}` : ""} →</a>`;
   /* Trang chủ (06/12/2026): mọi nút "Xem tất cả" cùng một kiểu, nằm dưới cùng bên phải của mục */
@@ -668,7 +670,7 @@
       <span class="nl-t">${e.tag ? `<span class="rl-tag">${esc(e.tag)}</span>` : ""}<p class="nl-q">${esc(e.idea)}</p>
         <span class="nl-by"><b>${esc(e.name)}</b><small>${esc(e.role)}</small></span>
         <span class="nl-src">${esc(e.srcName || "")}${e.date ? ` · ${esc(e.date)}` : ""}${e.url ? " →" : ""}</span></span>`);
-  const nlHome = (ex) => ex.length ? `${secHead("Góc nhìn", "chuyên gia")}
+  const nlHome = (ex) => ex.length ? `${secHeadAI("Chuyên gia về")}
       ${secSub("Những người đi đầu ngành AI nói gì về cách dùng AI. Hello AI chỉ thuật lại ngắn gọn, kèm bài gốc để bạn tự đọc.")}
       <div class="nl-grid">${ex.slice(0, 5).map(nlCard).join("")}</div>${secFoot(more("#/tin"))}` : "";
   /* Trang chủ · Cộng đồng (07/12/2026, học theo khối "AI University" của Rundown nhưng không bán gì): tiêu đề, 2 nút, 4 ô */
@@ -690,7 +692,7 @@
       ["fbpage", "Fanpage Hello AI", "Bài học mới, mẹo dùng AI ngắn mỗi ngày.", ""],
       ["fbgroup", "Nhóm Facebook Hello AI", "Chia sẻ cách dùng AI, xem người đi làm khác làm gì.", ""],
       ["messenger", "Nhóm chat Messenger", "Trò chuyện, gửi câu hỏi và nhận tin bài mới.", ""]];
-    return `<div class="cm">${secHead("Cộng đồng chia sẻ", "kiến thức Hello AI")}${secSub("Miễn phí. Chọn kênh bạn quen dùng để hỏi khi bí, chia sẻ cách dùng AI và nhận bài mới.")}
+    return `<div class="cm">${secHeadAI("Cộng đồng")}${secSub("Miễn phí. Chọn kênh bạn quen dùng để hỏi khi bí, chia sẻ cách dùng AI và nhận bài mới.")}
       <div class="cm-grid">${I.map(([k, t, d, h]) => { const inner = `<i class="cm-ic cm-${k}">${CM_LOGO[k]}</i><b>${t}</b><span>${d}</span>${h ? "<em>Tham gia →</em>" : '<em class="off">Sắp mở</em>'}`;
         return h ? `<a class="cm-i" href="${esc(h)}" target="_blank" rel="noopener">${inner}</a>` : `<div class="cm-i is-off">${inner}</div>`; }).join("")}</div></div>`; };
   /* Trang chủ · Podcast (07/12/2026): chưa có tập nào, chỉ báo "Sắp ra mắt". Khối xanh neon cùng tông với Kho AI. Không có link thật. */
@@ -797,7 +799,7 @@
   // Cách hiển thị "ô lớn + ô nhỏ" (người dùng chọn 06/12/2026): bài đầu là ô chủ đạo, chữ trái hình phải; các bài sau là ô nhỏ.
   const tuCard = (a, i) => { const tx = `<small>Bài ${tuNo(i)}</small><h3>${a.title}</h3><p>${a.gain}</p>`;
     return `<a class="tu-card" href="#/toi-uu/${a.id}">${i ? tx : `<div class="tu-tx">${tx}<span class="tu-go">Đọc bài →</span></div>`}<div class="tu-th">${a.thumb()}</div></a>`; };
-    const tuHead = (right, top) => `<div class="mg-sec-head tu-head"><h2${top ? ' role="heading" aria-level="1"' : ""}>Tối ưu<br><b>cùng <img src="logo/hello-ai/bieu-tuong_den.svg" alt="" width="240" height="240">Hello AI</b></h2>${right || ""}</div>`;
+    const tuHead = (right, top) => !top ? `${secHeadAI("Cách tối ưu", right).replace('class="mg-sec-head sh-ai"', 'class="mg-sec-head sh-ai tu-head"')}` : `<div class="mg-sec-head tu-head"><h2${top ? ' role="heading" aria-level="1"' : ""}>Tối ưu<br><b>cùng <img src="logo/hello-ai/bieu-tuong_den.svg" alt="" width="240" height="240">Hello AI</b></h2>${right || ""}</div>`;
   const tuGrid = () => `<div class="tu-grid">${TU.map(tuCard).join("")}</div>`;
   /* Trang chủ · mục Tối ưu (chốt 06/12/2026): "Lọc theo việc, xếp chính phụ". Chịu được 10 đến 50 bài mà mục không dài ra.
      Hàng nhãn nhóm kèm số bài (Tất cả · Tiết kiệm lượt · Cách hỏi · …); bấm nhãn đổi bài tại chỗ.
@@ -1038,7 +1040,7 @@
   function hocHome() {
     const live = ACADEMY.filter((a) => !a.soon && acOrdered(a).length).sort((x, y) => (HH_RANK[x.id] ?? 9) - (HH_RANK[y.id] ?? 9)); if (!live.length) return "";
     const A = live.find((a) => { const S = xpState(a); return S.n && S.at < S.L.length; }) || live[0], mk = hhMapKind();
-    return `<div class="hh hh2 hh-lo1 hh-mk${mk} lc-v1 mo1">${secHead("Học AI,", "đi tới đâu sáng tới đó")}${secSub("Chọn AI bạn đang dùng, học từ bài 1. Mỗi bài chỉ vài phút.")}
+    return `<div class="hh hh2 hh-lo1 hh-mk${mk} lc-v1 mo1">${secHeadAI("Cách sử dụng")}${secSub("Chọn AI bạn đang dùng, học từ bài 1. Mỗi bài chỉ vài phút.")}
       <div class="hhA-tabs" role="tablist" aria-label="Chọn lộ trình">${live.map((a) => `<button type="button" role="tab" data-hh-go="${esc(a.id)}" aria-selected="${a === A}"><span class="xp-logo">${acLogo(a)}</span><b>${esc(a.name)}</b></button>`).join("")}</div>
       ${live.map((a) => `<div class="hh-pane" data-hh-pane="${esc(a.id)}"${a === A ? "" : " hidden"}>${hhCard(a)}<div class="lc-right">${hhRoad(a, mk)}${xpState(a).L.length > 4 ? hhHint(a, mk) : ""}</div></div>`).join("")}
       ${secFoot(`<a class="mg-more" href="#/lop-5">Xem tất cả lộ trình →</a>`)}</div>`;
@@ -1521,7 +1523,7 @@
     const all = TOOLS(); if (!all.length) return khoHub();
     const nums = Object.values(KHO_KEYS).map((t) => `<span><b>${all.filter((d) => d.type === t).length}</b>${esc(typeOf(t).label)}</span>`).join("");
     const rows = [0, 1, 2].map((r) => khFill(all.filter((_, i) => i % 3 === r), 10));
-    return `<section class="mg-sec hub-wrap" id="kho"><a class="kh kh1" href="#/kho">
+    return `<section class="mg-sec hub-wrap" id="kho">${secHeadAI("Công cụ hỗ trợ")}<a class="kh kh1" href="#/kho">
       <span class="kh-head"><span class="kh-k">Kho AI</span><h2><b>${all.length} món</b> AI dùng ngay, miễn phí</h2><span class="kh-nums">${nums}</span></span>
       <span class="kh-rows" aria-hidden="true">${rows.map((R, r) => `<span class="kh-row${r % 2 ? " rev" : ""}"><span class="kh-track">${[...R, ...R].map((d) => `<span class="kh-pill">${khIc(d)}<span>${esc(d.ten || d.title)}</span></span>`).join("")}</span></span>`).join("")}</span>
       <span class="kh-go">Mở kho <i>→</i></span></a></section>`;

@@ -124,8 +124,8 @@
 <!-- Roboto 500: chỉ dùng cho nút "Tiếp tục với Google" trong hộp đăng nhập (chuẩn nhận diện Google); tải không chặn hiển thị -->
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@500&display=swap" media="print" onload="this.media='all'">
-<link rel="stylesheet" href="style.css?v=bh-25">
-<link rel="stylesheet" href="ui.css?v=bh-25">
+<link rel="stylesheet" href="style.css?v=bh-29">
+<link rel="stylesheet" href="ui.css?v=bh-29">
 <!-- Ba tệp dữ liệu app.js luôn lấy đầu tiên trên mọi trang: tải song song với app.js, không chờ app.js chạy xong mới xin.
      (crossorigin là bắt buộc để fetch() trong app.js dùng lại đúng bản đã tải, không tải hai lần.) -->
 <link rel="preload" href="docs/index.json" as="fetch" crossorigin>
@@ -157,22 +157,22 @@
   <!-- Cột giữa -->
   <main class="main">
     <a class="brand-bar" href="/" aria-label="Hello AI Vietnam · Trang chủ"><img src="logo/hello-ai/ngang_den.svg" alt="Hello AI Vietnam" width="838" height="252"></a>
-    <div id="app"><div class="ssr"><h1>Nhờ AI vẽ hình và ảnh bìa video</h1><p>Ảnh bìa (thumbnail) quyết định người ta có bấm xem không. Tả cho AI 5 điều, AI vẽ giúp bạn.</p><p>Video làm xong mà chưa có ảnh bìa ưng ý? Bài này chỉ bạn cách tả để AI vẽ đúng hình bạn nghĩ.</p>
-<h2>Hiểu trong 1 câu</h2>
-<p>AI vẽ hình theo lời bạn tả. <b>Tả càng giống đang kể cho họa sĩ nghe, hình càng đúng.</b></p>
-<h2>Ví dụ cho dễ hình dung</h2>
-<p>Nói với họa sĩ <i>&quot;vẽ con mèo&quot;</i> thì ra con mèo bất kỳ. Nói <i>&quot;con mèo vàng đang ngủ trên sofa xanh, nắng sáng chiếu qua cửa sổ&quot;</i> thì ra đúng bức bạn nghĩ.</p>
-<h2>Tả theo 5 điều</h2>
-<ol><li><b>Ai hoặc cái gì:</b> một cô gái, một ly cà phê</li><li><b>Đang làm gì:</b> đang cười, đang bất ngờ</li><li><b>Ở đâu:</b> trong bếp, ngoài phố</li><li><b>Kiểu hình:</b> ảnh chụp thật, tranh vẽ, hoạt hình 3D</li><li><b>Khung hình:</b> ngang 16:9 cho YouTube, dọc 9:16 cho TikTok</li></ol>
-<h2>Mẫu để bạn dùng ngay</h2>
+    <div id="app"><div class="ssr"><h1>Nhờ AI vẽ hình và ảnh bìa video</h1><p>Ảnh bìa (thumbnail) quyết định người ta có bấm xem không. Tả cho AI 5 điều, AI vẽ giúp bạn.</p><h2>Là gì?</h2>
+<p>AI vẽ hình theo lời bạn tả. <b>Tả càng giống đang kể cho họa sĩ nghe, hình càng đúng.</b> Nói <i>&quot;vẽ con mèo&quot;</i> thì ra con mèo bất kỳ. Nói <i>&quot;con mèo vàng đang ngủ trên sofa xanh, nắng sáng chiếu qua cửa sổ&quot;</i> thì ra đúng bức bạn nghĩ.</p>
+<h2>Khái niệm chính</h2>
+<p><b>Tả theo 5 điều.</b> Một lời tả tốt có: ai hoặc cái gì, đang làm gì, ở đâu, kiểu hình (ảnh thật, tranh vẽ, hoạt hình 3D), khung hình. <i>Ví dụ:</i> một cô gái, đang bất ngờ, trong quán cà phê, ảnh chụp thật, ngang 16:9.</p>
+<p><b>Khung hình.</b> Tỉ lệ ngang dọc của hình, phải hợp với nơi bạn đăng. <i>Ví dụ:</i> ngang 16:9 cho YouTube, dọc 9:16 cho TikTok.</p>
+<p><b>Thumbnail.</b> Là tấm ảnh nhỏ hiện trước khi người ta bấm xem video. <i>Ví dụ:</i> một khuôn mặt bất ngờ kèm dòng chữ &quot;Nấu 15 phút thôi!&quot;.</p>
+<h2>Làm thế nào?</h2>
+<ol><li>Tả hình theo đủ 5 điều, chừa chỗ trống để đặt chữ.</li></ol>
 <pre><code>Một cô gái Việt Nam 25 tuổi bất ngờ nhìn màn hình điện thoại,
 đang ngồi trong quán cà phê buổi sáng, ảnh chụp thật,
 ánh sáng mềm, khung hình ngang 16:9,
 chừa khoảng trống bên phải để đặt chữ.</code></pre>
-<h2>Ảnh bìa (thumbnail) dễ được bấm</h2>
-<p><b>Thumbnail</b> là tấm ảnh nhỏ hiện trước khi người ta bấm xem video.</p>
-<ul><li>Chữ trên ảnh <b>tối đa 4 chữ</b>, to, đọc được trên điện thoại</li><li>Có <b>một khuôn mặt</b> với cảm xúc rõ</li><li>Màu chữ và màu nền <b>khác hẳn nhau</b></li><li>Làm 2 bản, sau 2 ngày xem bản nào được bấm nhiều hơn</li></ul>
-<blockquote>AI vẽ đẹp nhưng chưa chắc đúng chữ tiếng Việt. Thường nên nhờ AI vẽ hình, còn chữ thì tự thêm bằng Canva hoặc CapCut.</blockquote><p><a href="/hoc/buoc-0/">← AI từ bước 0</a></p></div></div>
+<ol><li>Nhờ AI gợi ý chữ ngắn cho ảnh bìa, tối đa 4 chữ.</li></ol>
+<ol><li>Tự thêm chữ lên hình bằng Canva hoặc CapCut, chữ to, màu chữ khác hẳn màu nền.</li><li>Thử ngay: làm 2 bản ảnh bìa, sau 2 ngày xem bản nào được bấm nhiều hơn.</li></ol>
+<h2>Mẹo nhỏ</h2>
+<ul><li>AI vẽ đẹp nhưng chưa chắc đúng chữ tiếng Việt, nên nhờ AI vẽ hình còn chữ thì tự thêm.</li><li>Ảnh bìa nên có một khuôn mặt với cảm xúc rõ, nhìn trên điện thoại vẫn thấy ngay.</li><li>Hình chưa ưng thì sửa từng điều một trong lời tả, đừng viết lại từ đầu.</li></ul><p><a href="/hoc/buoc-0/">← AI từ bước 0</a></p></div></div>
     <footer class="mg-foot rd-foot">
       <!-- Liên hệ phòng kinh doanh (05/12/2026). Đổi địa chỉ thư thì sửa cả JSON-LD "contactPoint" phía trên. -->
       <div class="foot-biz">
@@ -208,7 +208,7 @@ chừa khoảng trống bên phải để đặt chữ.</code></pre>
   </div>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="ui.js?v=bh-25"></script>
-<script src="app.js?v=bh-25"></script>
+<script src="ui.js?v=bh-29"></script>
+<script src="app.js?v=bh-29"></script>
 </body>
 </html>

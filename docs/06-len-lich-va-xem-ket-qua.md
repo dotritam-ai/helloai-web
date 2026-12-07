@@ -7,19 +7,27 @@ date: 2026-11-29
 
 # Lên lịch đăng bài và xem kết quả
 
-Đăng vài video rồi bỏ đó, không biết cái nào hiệu quả? Bài này giúp bạn có lịch đăng đều và biết đọc 3 con số.
+## Là gì?
 
-## Hiểu trong 1 câu
+Kênh lớn lên nhờ **đăng đều** và **học từ những video làm tốt.** Giống tập thể dục: mỗi ngày 15 phút tốt hơn một ngày 3 tiếng rồi nghỉ cả tháng. AI giúp bạn lập lịch và đọc số liệu.
 
-Kênh lớn lên nhờ **đăng đều** và **học từ những video làm tốt.**
+## Khái niệm chính
 
-## Ví dụ cho dễ hình dung
+**Nhịp đăng.** Số video mỗi tuần mà bạn giữ được trong 3 tháng. *Ví dụ:* 3 video mỗi tuần.
 
-Giống tập thể dục: mỗi ngày 15 phút tốt hơn một ngày 3 tiếng rồi nghỉ cả tháng.
+**Lịch 30 ngày.** Bảng ghi trước ngày nào đăng gì, đổi kiểu video xen kẽ. *Ví dụ:* hướng dẫn, kể chuyện, so sánh, hỏi đáp.
 
-## Bước 1: Lập lịch 30 ngày
+**3 con số cần xem.** Mỗi con số cho biết một phần của video đang tốt hay chưa. *Ví dụ:*
 
-Chọn nhịp bạn **giữ được trong 3 tháng**, ví dụ 3 video mỗi tuần.
+| Con số | Nói lên điều gì | Nếu thấp thì sửa gì |
+|---|---|---|
+| **Người xem qua 3 giây đầu** | Câu mở đầu có hấp dẫn không | Viết lại câu mở đầu |
+| **Thời gian xem trung bình** | Người ta có xem đến cuối không | Cắt bớt đoạn giữa |
+| **Lượt lưu và chia sẻ** | Video có đáng giữ lại không | Thêm mẹo dùng được ngay |
+
+## Làm thế nào?
+
+1. Chọn nhịp đăng bạn giữ được, rồi nhờ AI lập lịch 30 ngày.
 
 ```
 Kênh của mình nói về [chủ đề], dành cho [người xem].
@@ -34,17 +42,8 @@ answer: Ngày 1 | Trứng chiên 3 bước | Đừng chiên trứng kiểu này 
 caption: Điền chủ đề và số video mỗi tuần, AI trả về lịch dạng bảng
 ```
 
-## Bước 2: Xem 3 con số
-
-| Con số | Nói lên điều gì | Nếu thấp thì sửa gì |
-|---|---|---|
-| **Người xem qua 3 giây đầu** | Câu mở đầu có hấp dẫn không | Viết lại câu mở đầu |
-| **Thời gian xem trung bình** | Người ta có xem đến cuối không | Cắt bớt đoạn giữa |
-| **Lượt lưu và chia sẻ** | Video có đáng giữ lại không | Thêm mẹo dùng được ngay |
-
-## Bước 3: Nhờ AI đọc số liệu
-
-Mỗi 2 tuần, chép số liệu 10 video gần nhất và gửi:
+2. Đăng theo lịch và ghi lại 3 con số của mỗi video.
+3. Mỗi 2 tuần, chép số liệu 10 video gần nhất và gửi cho AI đọc giúp.
 
 ```
 Đây là số liệu 10 video gần nhất của mình:
@@ -60,4 +59,10 @@ answer: Tốt nhất là video Trứng chiên 3 bước: 68% người xem qua 3 
 caption: Dán số liệu vào ô chat, AI chỉ ra video tốt nhất và lý do
 ```
 
-> Làm đều như vậy, kênh sẽ tự "học" được người xem thích gì.
+4. Thử ngay: điền chủ đề và số video mỗi tuần của bạn vào mẫu ở bước 1 và lấy lịch 30 ngày đầu tiên.
+
+## Mẹo nhỏ
+
+- Đăng đều quan trọng hơn đăng nhiều, chọn nhịp vừa sức thay vì nhịp thật dày.
+- Làm đều như vậy, kênh sẽ tự "học" được người xem thích gì.
+- Lỡ trễ lịch vài hôm thì cứ đăng tiếp video kế, đừng bỏ luôn cả lịch.

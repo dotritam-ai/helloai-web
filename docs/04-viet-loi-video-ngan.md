@@ -7,17 +7,13 @@ date: 2026-11-29
 
 # Viết lời cho video ngắn cùng AI
 
-Bật máy quay lên rồi không biết nói gì? Bài này cho bạn một khung 4 phần để AI viết lời giúp.
+## Là gì?
 
-## Hiểu trong 1 câu
+Lời video ngắn giống một câu chuyện tí hon có **4 phần**. Bạn đưa khung, AI viết chữ. Giống kể chuyện cười: mở đầu phải gây tò mò, giữa phải có chuyện, cuối phải có điểm nhấn.
 
-Lời video ngắn giống một câu chuyện tí hon có **4 phần**. Bạn đưa khung, AI viết chữ.
+## Khái niệm chính
 
-## Ví dụ cho dễ hình dung
-
-Giống kể chuyện cười: mở đầu phải gây tò mò, giữa phải có chuyện, cuối phải có điểm nhấn.
-
-## Khung 4 phần
+**Khung 4 phần.** Mỗi phần có thời gian và việc riêng. *Ví dụ:*
 
 | Phần | Thời gian | Làm gì |
 |---|---|---|
@@ -26,7 +22,13 @@ Giống kể chuyện cười: mở đầu phải gây tò mò, giữa phải c�
 | **Cách giải** | đến giây 45 | 1 đến 3 bước, có ví dụ |
 | **Lời mời** | cuối video | Một việc duy nhất: theo dõi, lưu, bình luận |
 
-## Mẫu để bạn dùng ngay
+**Câu mở đầu.** Câu đầu tiên quyết định người xem có ở lại hay lướt qua. *Ví dụ:* "Đừng làm X nếu bạn chưa biết điều này".
+
+**Giọng của bạn.** AI viết đúng nhưng chưa giống bạn, nên cần cho AI xem cách bạn nói. *Ví dụ:* gửi 3 đoạn bạn từng nói trong video để AI bắt chước.
+
+## Làm thế nào?
+
+1. Chép mẫu dưới đây, điền chủ đề và người xem rồi gửi cho AI.
 
 ```
 Viết lời cho video 45 giây về chủ đề: [chủ đề].
@@ -42,9 +44,7 @@ answer: Câu mở đầu | LỜI NÓI: Đừng gọi đồ ăn nếu bạn chưa
 caption: AI viết theo đúng 4 phần, mỗi phần có lời nói và hình ảnh đi kèm
 ```
 
-## Dạy AI nói giống bạn
-
-AI viết đúng nhưng chưa giống bạn. Cho AI xem vài đoạn bạn từng nói:
+2. Dạy AI nói giống bạn bằng cách gửi vài đoạn bạn từng nói.
 
 ```
 Đây là 3 đoạn mình từng nói trong video:
@@ -55,10 +55,14 @@ Hãy nhận xét cách mình nói: câu dài hay ngắn, hay dùng từ gì, m�
 Từ giờ viết theo đúng giọng này.
 ```
 
-## 5 câu mở đầu dùng được ngay
+3. Thử ngay: chọn một trong 5 câu mở đầu dưới đây, thay X bằng chủ đề của bạn và nhờ AI viết tiếp.
+   - "Đừng làm X nếu bạn chưa biết điều này"
+   - "Mình đã thử X trong 7 ngày, và đây là kết quả"
+   - "90% người làm X đều sai chỗ này"
+   - "Làm X chỉ trong 30 giây"
+   - "Nếu được làm lại từ đầu, mình sẽ làm X"
 
-1. "Đừng làm X nếu bạn chưa biết điều này"
-2. "Mình đã thử X trong 7 ngày, và đây là kết quả"
-3. "90% người làm X đều sai chỗ này"
-4. "Làm X chỉ trong 30 giây"
-5. "Nếu được làm lại từ đầu, mình sẽ làm X"
+## Mẹo nhỏ
+
+- Đọc to lời AI viết trước khi quay, chỗ nào nói vấp thì sửa lại cho tự nhiên.
+- Cuối video chỉ mời một việc thôi, mời nhiều quá người xem không làm việc nào cả.
