@@ -541,7 +541,7 @@
     const mins = (x) => x.time != null ? `${Math.round(x.time)} phút` : "—";
     /* Bảng hàng ngang "Không khung, kẻ chân" (người dùng chốt 07/12/2026, 8 model): không khung, không nền, số hạng xám mờ, cả hàng trên một đường kẻ.
        Thêm thông tin: người dùng chốt 07/12/2026 kiểu 1 "thêm hãng và giá" (mỗi ô: tên · hãng · điểm · giá mỗi việc). Mã kiểu 2, 3 giữ lại để dùng sau.
-       Thu gọn (người dùng yêu cầu 07/12/2026): ô kiểu 1 còn 2 dòng — hạng · logo · tên · điểm / hãng · giá mỗi việc. */
+       Thu gọn (người dùng yêu cầu 07/12/2026): ô kiểu 1 còn 1 dòng — hạng · logo · tên · điểm (bỏ dòng hãng · giá; vẫn xem được khi rê chuột). */
     const bv = "1", pick = "";
     const body = (x) => bv === "1" ? `<b>${esc(tbName(x))}</b><small class="ti-org">${esc(x.org)}</small><strong>${x.index} điểm</strong><small class="ti-c">${cost(x)}</small>`
       : bv === "2" ? `<b>${esc(tbName(x))}</b><strong>${x.index} điểm</strong>${tag(x) ? `<small class="ti-tag">${tag(x)}</small>` : `<small class="ti-tag off">${cost(x)}</small>`}`
@@ -549,7 +549,7 @@
       : `<b>${esc(tbName(x))}</b><strong>${x.index} điểm</strong>`;
     const foot = bv === "2" ? `<p class="ti-foot">Điểm trí tuệ 0–100 do Artificial Analysis chấm${M.aa.date ? `, cập nhật ${esc(M.aa.date)}` : ""}. Giá là chi phí trung bình cho một việc. <a href="#/model">Xem bảng đầy đủ →</a></p>` : "";
     return `<a class="tb tb-g tb-v1 th th3${bv === "0" ? "" : ` ti ti${bv}`}" href="#/model" title="Bảng điểm model AI: điểm trí tuệ 0–100. Bấm để xem đầy đủ.">${rows.map((x, i) => `<span class="tb-i" title="${esc(x.name)} · ${esc(x.org)} · ${x.index} điểm · ${cost(x)}${tag(x) ? " · " + tag(x) : ""}">
-        ${bv === "1" ? `<span class="ti-r1"><em>${i + 1}</em>${modelIcon(x)}<b>${esc(tbName(x))}</b><strong>${x.index}</strong></span><span class="ti-r2"><small class="ti-org">${esc(x.org)}</small><small class="ti-c">${x.cost != null ? fmtCost(x.cost) : "—"}</small></span>`
+        ${bv === "1" ? `<span class="ti-r1"><em>${i + 1}</em>${modelIcon(x)}<b>${esc(tbName(x))}</b><strong>${x.index}</strong></span>`
           : `<em>${i + 1}</em>${modelIcon(x)}<span class="tb-t">${body(x)}</span>`}</span>`).join("")}</a>${foot}${pick}`;
   }
   function reviewStrip(M) {

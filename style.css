@@ -3079,3 +3079,6 @@ a.cm-i:hover, a.cm-i:focus-visible { border-color:#8BD13C; transform:translateY(
 .ti1 .ti-r2 { padding-left:11px; }
 .ti1 .ti-r1 b { font-size:12.5px; letter-spacing:-.01em; }
 .ti1 .ti-r1 strong { font-size:12.5px; }
+/* Bảng Top AI 1 dòng (bỏ dòng hãng · giá) */
+.tb.ti1 .tb-i { padding:9px 6px; }
+@media (max-width:1200px) { .tb.ti1 .tb-i { flex:0 0 auto; min-width:0; padding-right:16px; } .ti1 .ti-r1 b { flex:none; overflow:visible; } }
