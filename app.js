@@ -1001,8 +1001,10 @@
   /* Bài "chương cuối" (07/12/2026, người dùng): bài có "chuong: cuoi" (Mở khoá sức mạnh thật sự của AI, cài AI vào terminal) là bài cuối của AI từ bước 0.
      Trên đường bài học nó là một trạm nổi bật kiểu lá bài xanh tối neon, có 3 logo Claude Code · Codex · Antigravity, vẫn cùng hệ thiết kế. */
   const FIN_LOGOS = () => ["claude-color", "codex", "google-antigravity"].map((b) => `<span><img src="/logo/thuong-hieu/${b}.svg" alt="" width="20" height="20"></span>`).join("");
-  const finNode = (d, c, cls, i) => `<li class="${cls} ${c} fin"><a ${xpLink(d)}><i class="xp-dot">${c === "done" ? "✓" : "⚡"}</i>
-        <small>Chương cuối · Bài ${String(i + 1).padStart(2, "0")}<em class="xp-min">${d.minutes || 1} phút</em></small><b>${esc(d.title)}</b><span class="fin-lg">${FIN_LOGOS()}</span></a></li>`;
+  // Cỡ trạm (07/12/2026, đang so): /?fin=2 hình tròn gấp 2 chấm thường (mặc định), /?fin=3 gấp 3.
+  const finX = () => (new URLSearchParams(location.search).get("fin") === "3" ? 3 : 2);
+  const finNode = (d, c, cls, i) => `<li class="${cls} ${c} fin fin-orb fin-x${finX()}"><a ${xpLink(d)}><i class="xp-dot"><span class="fin-bolt">${c === "done" ? "✓" : "⚡"}</span><span class="fin-lg">${FIN_LOGOS()}</span></i>
+        <small>Chương cuối · Bài ${String(i + 1).padStart(2, "0")}<em class="xp-min">${d.minutes || 1} phút</em></small><b>${esc(d.title)}</b></a></li>`;
   const hhRoad = (A, mk) => { const S = xpState(A), L = S.L, vis = mk === "1" ? 7 : 8, left = L.length - vis, more = L.length > vis + (mk === "1" ? 1 : 0);   // hiện sẵn 2 hàng (người dùng chốt 06/12/2026: bên phải thẻ không để trống); lộ trình dài thì trạm "+N" ở ô thứ 8 mở hết
     return `<ol class="lc-line${mk === "3" && more ? " hh-fade" : ""}">${L.map((d, i) => { const c = xpCls(d, i, S);
         if (d.chuong === "cuoi") return finNode(d, c, `lc-st${more && i >= vis ? " x" : ""}${i === L.length - 1 ? " last" : ""}`, i);
