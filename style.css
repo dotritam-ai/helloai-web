@@ -3192,3 +3192,36 @@ a.cm-i:hover, a.cm-i:focus-visible { border-color:#8BD13C; transform:translateY(
 .lc-st.fin-orb small .xp-min { text-transform:none; letter-spacing:0; }
 .lc-st.fin-orb b { font-size:16px; color:#000; text-shadow:none; }
 @media (max-width:760px) { .lc-st.fin-orb .xp-dot { --s:72px; grid-row:1 / 3; margin:0; } .lc-st.fin-x3 .xp-dot { --s:96px; } .fin-bolt { font-size:18px; } .lc-st.fin-orb .fin-lg span { width:16px; height:16px; } .lc-st.fin-orb .fin-lg img { width:11px; height:11px; } }
+/* ===== Trạm chương cuối: hình mới (07/12/2026). Cỡ ~2,2 lần chấm thường, tâm hình nằm đúng đường nét đứt ===== */
+.lc-st.fin-orb .xp-dot { animation:none; box-shadow:none; background:none; border:0; border-radius:0; overflow:visible; }
+.lc-st.fin-orb .xp-dot::before { display:none; }
+.lc-st.fin-orb.fin-a .xp-dot, .lc-st.fin-orb.fin-b .xp-dot { --s:118px; width:132px; height:var(--s); margin:calc(27px - var(--s) / 2) 0 12px; }
+.fin-in { position:relative; z-index:1; display:flex; flex-direction:column; align-items:center; gap:7px; }
+/* A · cửa sổ terminal thu nhỏ (đúng chủ đề bài: AI trong terminal) */
+.fin-tw { flex-direction:column !important; justify-content:flex-start !important; gap:0 !important; border-radius:18px !important; overflow:hidden !important;
+  background:radial-gradient(120% 110% at 30% 0%, #2c6a1c 0%, #12300f 55%, #050805 100%) !important;
+  box-shadow:0 0 0 1.5px #8BD13C, 0 0 0 5px rgba(198,242,100,.14), 0 0 24px rgba(139,209,60,.6) !important; animation:finGlow 3.2s ease-in-out infinite !important; }
+.fin-bar { align-self:stretch; display:flex; gap:4px; padding:8px 10px; background:rgba(0,0,0,.35); border-bottom:1px solid rgba(198,242,100,.18); }
+.fin-bar u { width:7px; height:7px; border-radius:50%; background:#ff5f57; } .fin-bar u:nth-child(2) { background:#febc2e; } .fin-bar u:nth-child(3) { background:#28c840; }
+.fin-tw .fin-in { flex:1; justify-content:center; }
+.fin-pr { font:700 22px/1 "SF Mono", ui-monospace, Menlo, monospace; color:#C6F264; text-shadow:0 0 12px rgba(198,242,100,.8); }
+.fin-tw .fin-pr::after { content:""; display:inline-block; width:2px; height:0; }
+.lc-st.fin-a.ahead .fin-pr, .lc-st.fin-a.now .fin-pr { animation:uBlink 1.1s steps(1) infinite; }
+.lc-st.fin-orb .fin-lg span { width:22px; height:22px; border-radius:7px; } .lc-st.fin-orb .fin-lg img { width:14px; height:14px; }
+.lc-st.fin-a.done .fin-tw { background:radial-gradient(120% 110% at 30% 0%, #e2ff9a 0%, #C6F264 60%, #8BD13C 100%) !important; } .lc-st.fin-a.done .fin-pr { color:#12300f; text-shadow:none; font-size:16px; }
+/* B · huy hiệu lục giác có ổ khoá mở */
+.fin-hex { position:relative; filter:drop-shadow(0 0 1.5px #8BD13C) drop-shadow(0 0 14px rgba(139,209,60,.65)); animation:finHex 3.2s ease-in-out infinite; }
+.fin-hex::after { content:""; position:absolute; inset:0; z-index:0; clip-path:polygon(50% 0, 93% 25%, 93% 75%, 50% 100%, 7% 75%, 7% 25%);
+  background:radial-gradient(120% 110% at 30% 0%, #357d22 0%, #12300f 55%, #050805 100%); }
+.fin-hex::before { content:"" !important; display:block !important; position:absolute; inset:-2px; z-index:0; clip-path:polygon(50% 0, 93% 25%, 93% 75%, 50% 100%, 7% 75%, 7% 25%); background:#8BD13C; }
+.fin-hex .fin-in svg { width:30px; height:30px; fill:none; stroke:#C6F264; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; filter:drop-shadow(0 0 6px rgba(198,242,100,.8)); }
+.fin-ok { color:#C6F264; font-size:26px; }
+@keyframes finHex { 50% { filter:drop-shadow(0 0 1.5px #C6F264) drop-shadow(0 0 22px rgba(198,242,100,.75)); } }
+@media (max-width:760px) { .lc-st.fin-orb.fin-a .xp-dot, .lc-st.fin-orb.fin-b .xp-dot { --s:80px; width:90px; margin:0; } .fin-pr { font-size:16px; } .fin-bar { padding:5px 7px; } .fin-hex .fin-in svg { width:22px; height:22px; } .lc-st.fin-orb .fin-lg span { width:16px; height:16px; } .lc-st.fin-orb .fin-lg img { width:11px; height:11px; } }
+@media (prefers-reduced-motion: reduce) { .fin-tw, .fin-hex, .lc-st.fin-a .fin-pr { animation:none !important; } }
+/* chỉnh: nhỏ hơn, không lấn hàng trên; chỉ dấu _ nhấp nháy */
+.lc-st.fin-orb.fin-a .xp-dot, .lc-st.fin-orb.fin-b .xp-dot { --s:100px; width:112px; margin:-4px 0 12px; }
+.lc-st.fin-a.ahead .fin-pr, .lc-st.fin-a.now .fin-pr { animation:none; }
+.fin-pr em { font-style:normal; animation:uBlink 1.1s steps(1) infinite; }
+.fin-pr { font-size:20px; }
+.fin-hex .fin-in svg { width:26px; height:26px; }

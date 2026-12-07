@@ -1001,9 +1001,13 @@
   /* Bài "chương cuối" (07/12/2026, người dùng): bài có "chuong: cuoi" (Mở khoá sức mạnh thật sự của AI, cài AI vào terminal) là bài cuối của AI từ bước 0.
      Trên đường bài học nó là một trạm nổi bật kiểu lá bài xanh tối neon, có 3 logo Claude Code · Codex · Antigravity, vẫn cùng hệ thiết kế. */
   const FIN_LOGOS = () => ["claude-color", "codex", "google-antigravity"].map((b) => `<span><img src="/logo/thuong-hieu/${b}.svg" alt="" width="20" height="20"></span>`).join("");
-  // Cỡ trạm (07/12/2026, đang so): /?fin=2 hình tròn gấp 2 chấm thường (mặc định), /?fin=3 gấp 3.
-  const finX = () => (new URLSearchParams(location.search).get("fin") === "3" ? 3 : 2);
-  const finNode = (d, c, cls, i) => `<li class="${cls} ${c} fin fin-orb fin-x${finX()}"><a ${xpLink(d)}><i class="xp-dot"><span class="fin-bolt">${c === "done" ? "✓" : "⚡"}</span><span class="fin-lg">${FIN_LOGOS()}</span></i>
+  // Hình trạm chương cuối (07/12/2026, đang so): /?fin=a cửa sổ terminal thu nhỏ (mặc định) · /?fin=b huy hiệu lục giác "mở khoá".
+  const finK = () => (new URLSearchParams(location.search).get("fin") === "b" ? "b" : "a");
+  const FIN_LOCK = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 7.6-1.7"/><circle cx="12" cy="16" r="1.4"/></svg>';
+  const finShape = (c) => finK() === "b"
+    ? `<i class="xp-dot fin-hex"><span class="fin-in">${c === "done" ? "<b class='fin-ok'>✓</b>" : FIN_LOCK}<span class="fin-lg">${FIN_LOGOS()}</span></span></i>`
+    : `<i class="xp-dot fin-tw"><span class="fin-bar"><u></u><u></u><u></u></span><span class="fin-in"><span class="fin-pr">${c === "done" ? "✓ xong" : "&gt;<em>_</em>"}</span><span class="fin-lg">${FIN_LOGOS()}</span></span></i>`;
+  const finNode = (d, c, cls, i) => `<li class="${cls} ${c} fin fin-orb fin-${finK()}"><a ${xpLink(d)}>${finShape(c)}
         <small>Chương cuối · Bài ${String(i + 1).padStart(2, "0")}<em class="xp-min">${d.minutes || 1} phút</em></small><b>${esc(d.title)}</b></a></li>`;
   const hhRoad = (A, mk) => { const S = xpState(A), L = S.L, vis = mk === "1" ? 7 : 8, left = L.length - vis, more = L.length > vis + (mk === "1" ? 1 : 0);   // hiện sẵn 2 hàng (người dùng chốt 06/12/2026: bên phải thẻ không để trống); lộ trình dài thì trạm "+N" ở ô thứ 8 mở hết
     return `<ol class="lc-line${mk === "3" && more ? " hh-fade" : ""}">${L.map((d, i) => { const c = xpCls(d, i, S);
