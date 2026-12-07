@@ -673,16 +673,18 @@
   const CM_IC = {
     road: '<path d="M5 20c0-6 4-7 7-8s7-2 7-8"/><circle cx="5" cy="20" r="1.6"/><circle cx="19" cy="4" r="1.6"/>',
     bolt: '<path d="M13 3 5 13.5h6L10 21l8-10.5h-6z"/>',
+    fb: '<path class="cm-fill" d="M13.6 21v-7.5h2.5l.4-3h-2.9V8.6c0-.9.3-1.5 1.5-1.5h1.5V4.4c-.3 0-1.2-.1-2.2-.1-2.2 0-3.7 1.3-3.7 3.8v2.4H8.2v3h2.5V21z"/>',
     chat: '<path d="M4 6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H9l-5 4z"/><path d="M8 9h8M8 12.5h5"/>',
     pen: '<path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16z"/><path d="m13.5 6.5 4 4"/>' };
   const cmHome = () => { const nL = ACADEMY.filter((a) => !a.soon && acOrdered(a).length).length;
     const I = [["road", "Lộ trình học", `${nL} lộ trình, từ bước 0 tới Gemini, ChatGPT, Claude.`, "#/lop-5"],
       ["bolt", "Tối ưu công việc", "Viết email, tóm tắt, đọc bảng tính nhanh hơn, có so sánh trước sau.", "#/toi-uu"],
-      ["chat", "Nhóm Zalo", "Hỏi khi bí, xem người khác dùng AI thế nào.", ""],
-      ["pen", "Cộng đồng chia sẻ", "Cách dùng AI kể lại từ chính người đi làm.", ""]];
+      ["fb", "Fanpage Facebook", "Cập nhật bài mới, mẹo dùng AI ngắn mỗi ngày.", ""],
+      ["fb", "Nhóm Facebook", "Hỏi khi bí, chia sẻ cách dùng AI với người đi làm khác.", ""]];
+    /* 07/12/2026: thay Nhóm Zalo bằng Fanpage + Nhóm Facebook (người dùng yêu cầu). Chưa có link: điền vào ô thứ 4 của từng dòng khi có. */
     return `<div class="cm">${secHead("Học AI", "cùng cộng đồng")}${secSub("Miễn phí. Học theo lộ trình, làm theo hướng dẫn, bí thì hỏi.")}
-      <div class="rd-cta cm-cta"><a class="rd-go" href="#/lop-5">Bắt đầu học <i>→</i></a><span class="rd-ghost is-off">Nhóm Zalo · Sắp mở</span></div>
-      <div class="cm-grid">${I.map(([ic, t, d, h]) => { const inner = `<i class="cm-ic"><svg viewBox="0 0 24 24" aria-hidden="true">${CM_IC[ic]}</svg></i><b>${t}</b><span>${d}</span>${h ? "<em>Xem →</em>" : '<em class="off">Sắp mở</em>'}`;
+      <div class="rd-cta cm-cta"><a class="rd-go" href="#/lop-5">Bắt đầu học <i>→</i></a><span class="rd-ghost is-off">Nhóm Facebook · Sắp mở</span></div>
+      <div class="cm-grid">${I.map(([ic, t, d, h]) => { const inner = `<i class="cm-ic${ic === "fb" ? " cm-fb" : ""}"><svg viewBox="0 0 24 24" aria-hidden="true">${CM_IC[ic]}</svg></i><b>${t}</b><span>${d}</span>${h ? "<em>Xem →</em>" : '<em class="off">Sắp mở</em>'}`;
         return h ? `<a class="cm-i" href="${h}">${inner}</a>` : `<div class="cm-i is-off">${inner}</div>`; }).join("")}</div></div>`; };
   /* Trang chủ · Podcast (07/12/2026): chưa có tập nào, chỉ báo "Sắp ra mắt". Khối xanh neon cùng tông với Kho AI. Không có link thật. */
   const podHome = () => `<div class="pc" role="group" aria-label="Podcast Hello AI, sắp ra mắt">
@@ -693,7 +695,7 @@
   // Chọn AI đang dùng: Gemini đứng đầu (phổ biến nhất với dân văn phòng)
   const aiPick = () => { const L = ["gemini", "chatgpt", "claude"].map((id) => ACADEMY.find((a) => a.id === id)).filter((a) => a && !a.soon && acOrdered(a).length);
     return `<div class="ap">${L.map((a, i) => `<a href="#/hoc/${esc(a.id)}"><span class="xp-logo">${acLogo(a)}</span><b>${esc(a.name.replace(/\s*Academy$/, ""))}</b><small>${acOrdered(a).length} bài</small>${i ? "" : "<em>Nên bắt đầu</em>"}</a>`).join("")}</div>`; };
-  const zaloEnd = () => `<aside class="rl-zalo"><div><b>Học xong bài đầu tiên rồi?</b><span>Vào nhóm Zalo để hỏi và xem người khác dùng AI thế nào.</span></div><em>Sắp mở</em></aside>`;
+  const zaloEnd = () => `<aside class="rl-zalo"><div><b>Học xong bài đầu tiên rồi?</b><span>Vào nhóm Facebook để hỏi và xem người khác dùng AI thế nào.</span></div><em>Sắp mở</em></aside>`;
   const startCard = () => { const d = hocList()[0];
     return `<a class="rl-start" href="${d ? `#/doc/${esc(d.id)}` : "#/lop-5"}"><span class="rl-tag">Chưa dùng AI bao giờ?</span><h2><b>Bắt đầu ở Bài 01.</b> ${d ? esc(d.title) : "AI từ bước 0"}</h2><span class="rl-cta">Bắt đầu học <i>→</i></span></a>`; };
   // Option 3 · bốn chặng trên bản đồ
@@ -917,7 +919,7 @@
       const models = null, ex = fast ? [] : await loadExperts();
       app.innerHTML = loBar(lo) + HOME_LO[lo]({ models, ex }); bindRL(app); if (fast) bindLand(app, lo, curJob()); return;
     }
-    // Thứ tự từ 07/12/2026: Top AI · Học AI · Tối ưu · Kho AI · Bản tin chuyên gia · Podcast (sắp ra mắt) · Zalo
+    // Thứ tự từ 07/12/2026: Top AI · Học AI · Tối ưu · Chuyên gia · Kho AI · Cộng đồng (Fanpage + Nhóm Facebook)
     // TRANG CHỦ ĐÃ CHỐT (06/12/2026): Option 1 "Kế thừa", người dùng chỉnh: bảng điện về lại đầu trang · Bài học · Tối ưu AI · Kho AI · Chuyên gia (Kho AI đưa lên trên Chuyên gia 06/12/2026)
     // Thứ tự Kho AI (06/12/2026, đang so, chưa chốt): mặc định Kho nằm dưới Tối ưu; /?thu-tu=2 đưa Kho lên trên Tối ưu (ngay sau Học AI).
     const [models, ex] = await Promise.all([loadModels(), loadExperts()]);
@@ -927,7 +929,7 @@
       `<a href="/?thu-tu=${n}#lb-kho"${(n === "2") === khoUp ? ' aria-current="true"' : ""}>Thứ tự ${n} · ${t}</a>`).join("")}</nav>` : "";
     /* CẤU TRÚC MỚI 07/12/2026, học theo trang chủ The Rundown (người dùng yêu cầu), giữ nhận diện xanh neon, bảng Top AI, thẻ Học AI, Kho "kệ chạy":
        1 Hero (lời hứa, nút Bắt đầu bài 1, con số thật, Top AI làm bằng chứng) · 2 Học AI (có giá) · 3 Tối ưu (lọc theo nghề, người dùng đưa lên sau khoá học 07/12/2026)
-       · 4 Góc nhìn chuyên gia (thay Bản tin + Tin của Rundown) · 5 Kho AI · 6 Podcast sắp ra mắt · 7 Cộng đồng 4 ô · 8 Chân trang 3 cột (index.html) */
+       · 4 Góc nhìn chuyên gia (thay Bản tin + Tin của Rundown) · 5 Kho AI · 6 Cộng đồng 4 ô · 7 Chân trang 3 cột (index.html). Bỏ khối Podcast (người dùng yêu cầu 07/12/2026; hàm podHome giữ lại). */
     const live = ACADEMY.filter((a) => !a.soon && acOrdered(a).length);
     const nBai = live.reduce((t, a) => t + acOrdered(a).length, 0), nTool = TOOLS().length;
     app.innerHTML = `
@@ -939,7 +941,6 @@
       ${sToiUu}
       <section class="lb-sec" id="lb-eg">${nlHome(ex)}</section>
       ${sKho}
-      <section class="lb-sec" id="lb-podcast">${podHome()}</section>
       <section class="lb-sec" id="lb-cm">${cmHome()}</section>`;
     bindRL(app);
   }

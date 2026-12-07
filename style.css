@@ -3117,3 +3117,7 @@ a.cm-i:hover, a.cm-i:focus-visible { border-color:#8BD13C; transform:translateY(
 .tq .ti-r1 .org-dot { width:17px; height:17px; }
 @media (max-width:1200px) { .tb.tq .tb-i { flex:0 0 auto; } }
 @media (max-width:760px) { .tq-h span { display:inline; flex:1; } .tq-h span::before { content:"điểm 0–100"; } .tq-h span { font-size:0; } .tq-h span::before { font-size:12px; } }
+/* Cộng đồng: logo Facebook (vẽ đặc, không viền) */
+.cm-ic svg .cm-fill { fill:currentColor; stroke:none; }
+.cm-ic.cm-fb, .cm-i.is-off .cm-ic.cm-fb { background:#1877F2; color:#fff; box-shadow:none; filter:none; border-radius:50%; }
+.cm-ic.cm-fb svg { width:28px; height:28px; transform:translateY(2px); }
