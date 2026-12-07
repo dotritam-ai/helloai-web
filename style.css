@@ -3291,7 +3291,3 @@ a.cm-i:hover, a.cm-i:focus-visible { border-color:#8BD13C; transform:translateY(
 .fi-long { fill:#C6F264; stroke:#C6F264; stroke-width:1.6; stroke-linejoin:round; }
 .lc-st.fin-n .fin-ic { width:64%; height:64%; }
 .xp2 .xp-s.fin .xp-dot svg { width:62%; height:62%; }
-/* khiên siêu nhân chữ AI (07/12/2026) */
-.fi-sd { fill:#C6F264; stroke:none; } .fi-ai path { fill:#12300f; stroke:none; }
-.lc-st.fin-n .fin-ic { width:76%; height:76%; } .xp2 .xp-s.fin .xp-dot svg { width:74%; height:74%; }
-.xp2 .xp-s.fin .fi-sd { fill:#C6F264; stroke:none; } .xp2 .xp-s.fin .fi-ai path { fill:#12300f; stroke:none; }

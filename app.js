@@ -1000,8 +1000,8 @@
       <a class="lc-cta" ${xpLink(d)}>${S.n ? "Học tiếp" : "Bắt đầu học"} →</a></span></div>`; };
   /* Bài "chương cuối" (07/12/2026, người dùng): bài có "chuong: cuoi" (Mở khoá sức mạnh thật sự của AI, cài AI vào terminal) là bài cuối của AI từ bước 0.
      Trên đường bài học nó là một trạm nổi bật kiểu lá bài xanh tối neon, có 3 logo Claude Code · Codex · Antigravity, vẫn cùng hệ thiết kế. */
-  // Nút chương cuối (07/12/2026, đổi từ áo choàng): khiên kim cương kiểu siêu nhân, chữ AI cách điệu nét lượn (tự vẽ, không dùng logo Superman của DC), trong chấm xanh tối viền neon cùng cỡ các bài khác.
-  const FIN_CAPE = '<svg viewBox="0 0 48 48"><path class="fi-sd" d="M12 8H36L45 18 24 43 3 18Z"/><g class="fi-ai" transform="translate(3 2.2) scale(.88)"><path d="M10.5 30C13.5 24 17.5 16.5 22.5 12.5H26.5C22.5 17 19.5 23 17.5 30Z"/><path d="M22.5 12.5H26.5C27.5 18 28.5 24 30.5 30H25.5C24.5 24 23.5 18 22.5 12.5Z"/><path d="M14.5 25.5C18 22 22.5 25.5 28.5 22.5L28.8 25.2C22.5 28.5 18.5 25 15 28.2Z"/><path d="M33 12.5H38.5C37.5 13.5 36.8 15 36.5 16.5L34.5 30H30.5L32.5 16.5C32.7 15 32.9 13.6 33 12.5Z"/></g></svg>';
+  // Nút chương cuối (chốt 07/12/2026): tấm áo choàng xanh chanh, gấu 3 mũi nhọn, trong chấm xanh tối viền neon cùng cỡ các bài khác.
+  const FIN_CAPE = '<svg viewBox="0 0 48 48"><path class="fi-cape fi-cb fi-long" d="M16 2.5Q24 7.5 32 2.5L42 43.5 33 39.5 24 44.5 15 39.5 6 43.5Z"/></svg>';
   const finShape = (c) => `<i class="xp-dot fin-btn"><span class="fin-ic">${c === "done" ? '<b class="fin-ok">✓</b>' : FIN_CAPE}</span></i>`;
   const finNode = (d, c, cls, i) => `<li class="${cls} ${c} fin fin-orb fin-n"><a ${xpLink(d)}>${finShape(c)}
         <small>Bài ${String(i + 1).padStart(2, "0")}<em class="xp-min">${d.minutes || 1} phút</em></small><b>${esc(d.title)}</b></a></li>`;
