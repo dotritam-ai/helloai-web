@@ -3134,3 +3134,26 @@ a.cm-i:hover, a.cm-i:focus-visible { border-color:#8BD13C; transform:translateY(
 /* ===== Tiêu đề "Tối ưu cùng Hello AI" (chốt 07/12/2026): chỉ chữ, cùng hệ với tiêu đề Học AI: dòng nhẹ + dòng đậm gradient xanh phát sáng, logo ô trắng viền neon ===== */
 .tu-head h2 b { background:linear-gradient(100deg, #4C9A2A 0%, #8BD13C 55%, #6fbf2e 100%); -webkit-background-clip:text; background-clip:text; color:transparent; filter:drop-shadow(0 0 16px rgba(139,209,60,.55)); }
 .tu-head h2 img { width:.86em; height:.86em; margin:0 .2em 0 .08em; background:#fff; border-radius:22%; padding:.13em; box-sizing:border-box; box-shadow:0 0 0 1.5px #8BD13C, 0 0 14px rgba(139,209,60,.8); }
+
+/* ===== Chương cuối: Mở khoá sức mạnh thật sự của AI (07/12/2026) — cùng hệ "lá bài" xanh tối neon ===== */
+.fc { position:relative; display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,1fr); gap:28px; align-items:center; margin-top:22px; padding:34px 36px; border-radius:30px; overflow:hidden; isolation:isolate; color:#fff; text-decoration:none;
+  background:radial-gradient(120% 110% at 20% 0%, #2c6a1c 0%, #12300f 46%, #050805 100%); box-shadow:0 0 0 1.5px #8BD13C, 0 0 26px rgba(139,209,60,.5), 0 0 64px rgba(76,154,42,.28); }
+.fc::before { content:""; position:absolute; inset:9px; border-radius:22px; border:1px solid rgba(198,242,100,.2); pointer-events:none; }
+.fc::after { content:""; position:absolute; width:520px; height:520px; right:-160px; top:-260px; background:radial-gradient(closest-side, rgba(110,190,45,.5), transparent); z-index:-1; }
+.fc-k { display:inline-block; font-size:12.5px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:#C6F264; }
+.fc h3 { margin:10px 0 10px; font-size:clamp(26px, 3vw, 38px); line-height:1.1; letter-spacing:-.03em; font-weight:800; color:#fff; }
+.fc p { margin:0 0 18px; color:rgba(255,255,255,.75); font-size:15px; line-height:1.6; max-width:520px; }
+.fc-go { display:inline-flex; align-items:center; gap:8px; padding:11px 20px; border-radius:99px; background:#C6F264; color:#000; font-weight:700; box-shadow:0 0 0 1.5px #C6F264, 0 0 20px rgba(198,242,100,.6); }
+.fc:hover .fc-go i { transform:translateX(3px); } .fc-go i { font-style:normal; transition:transform .2s; }
+.fc-vis { position:relative; }
+.fc-term { background:#0c0f0b; border-radius:14px; padding:30px 16px 16px; font:12.5px/1.7 "SF Mono", ui-monospace, Menlo, Consolas, monospace; color:#e8e8e8; box-shadow:0 0 0 1px rgba(198,242,100,.25), 0 18px 40px -16px rgba(0,0,0,.8); position:relative; }
+.fc-term > i { position:absolute; top:11px; width:9px; height:9px; border-radius:50%; background:#ff5f57; left:14px; } .fc-term > i + i { left:28px; background:#febc2e; } .fc-term > i + i + i { left:42px; background:#28c840; }
+.fc-term p { margin:0; opacity:0; animation:fcIn 9s infinite; } .fc-term b { color:#8BD13C; font-weight:400; } .fc-term .o { color:#d77757; } .fc-term .g { color:#7ee787; }
+.fc-term p:nth-of-type(2) { animation-delay:.8s; } .fc-term p:nth-of-type(3) { animation-delay:1.8s; } .fc-term p:nth-of-type(4) { animation-delay:2.5s; } .fc-term p:nth-of-type(5) { animation-delay:3.2s; }
+.fc-term em { display:inline-block; width:7px; height:13px; background:#C6F264; vertical-align:-2px; animation:uBlink .9s steps(1) infinite; }
+@keyframes fcIn { 0% { opacity:0; transform:translateY(4px); } 6%, 90% { opacity:1; transform:none; } 100% { opacity:0; } }
+.fc-logos { position:absolute; right:-6px; bottom:-14px; display:flex; gap:8px; }
+.fc-logos span { display:grid; place-items:center; width:44px; height:44px; border-radius:12px; background:#fff; box-shadow:0 0 0 1.5px #8BD13C, 0 0 14px rgba(139,209,60,.6); }
+.fc-s { padding:24px 28px; margin-top:26px; } .fc-s h3 { font-size:clamp(22px, 2.4vw, 30px); }
+@media (max-width:760px) { .fc { grid-template-columns:1fr; padding:26px 22px 34px; gap:20px; } .fc-logos { right:8px; } }
+@media (prefers-reduced-motion: reduce) { .fc-term p { animation:none; opacity:1; } }

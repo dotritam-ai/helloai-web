@@ -64,3 +64,7 @@ caption: Bắt lỗi khi AI phạm luật chơi cũng là đang tập Thẩm đ�
 ```
 
 Chơi xong, tự hỏi: AI có giữ đúng luật không, và mình nên viết luật thế nào để lần sau nó giữ tốt hơn? Nếu câu luật mới hiệu quả, đó là dòng đầu tiên cho cuốn sổ của bạn.
+
+## Chương cuối: mở khoá sức mạnh thật sự của AI
+
+Bạn đã dùng AI trong khung chat. Những màn AI tự làm web, tự sửa hàng trăm tệp bạn thấy trên mạng đều chạy trong terminal. Chương cuối chỉ bạn cài Claude Code, Codex hoặc Antigravity chỉ bằng một dòng lệnh: [bắt đầu chương cuối](#/doc/terminal-01-terminal-la-gi).

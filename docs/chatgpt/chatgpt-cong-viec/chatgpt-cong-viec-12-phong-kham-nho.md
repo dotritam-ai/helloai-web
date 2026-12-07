@@ -62,3 +62,7 @@ Yêu cầu: tối đa 150 chữ, câu ngắn, không dùng thuật ngữ, chia t
 Không ghi tên thuốc hay liều lượng. Để trống chỗ đó cho bác sĩ điền.
 Đánh dấu những câu bạn không chắc để mình kiểm lại.
 ```
+
+## Chương cuối: mở khoá sức mạnh thật sự của AI
+
+Bạn đã dùng AI trong khung chat. Những màn AI tự làm web, tự sửa hàng trăm tệp bạn thấy trên mạng đều chạy trong terminal. Chương cuối chỉ bạn cài Claude Code, Codex hoặc Antigravity chỉ bằng một dòng lệnh: [bắt đầu chương cuối](#/doc/terminal-01-terminal-la-gi).

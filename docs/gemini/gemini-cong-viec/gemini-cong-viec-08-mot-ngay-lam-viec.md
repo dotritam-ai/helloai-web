@@ -74,3 +74,7 @@ Mình là chủ [loại hình kinh doanh], có [số người] nhân viên.
 Với mỗi việc, hãy cho mình biết: phần nào bạn có thể làm nháp, phần nào mình phải tự làm hoặc tự kiểm, và mình cần đưa cho bạn thông tin gì.
 Trình bày thành bảng.
 ```
+
+## Chương cuối: mở khoá sức mạnh thật sự của AI
+
+Bạn đã dùng AI trong khung chat. Những màn AI tự làm web, tự sửa hàng trăm tệp bạn thấy trên mạng đều chạy trong terminal. Chương cuối chỉ bạn cài Claude Code, Codex hoặc Antigravity chỉ bằng một dòng lệnh: [bắt đầu chương cuối](#/doc/terminal-01-terminal-la-gi).

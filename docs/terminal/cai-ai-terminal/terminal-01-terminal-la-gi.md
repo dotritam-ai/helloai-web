@@ -9,7 +9,23 @@ date: 2026-12-07
 
 # Terminal là gì và mở nó ở đâu
 
-Các trợ lý AI mạnh nhất cho việc làm web, sửa tệp, xử lý dữ liệu đều có bản chạy trong terminal: Claude Code của Anthropic, Codex của OpenAI, Antigravity của Google. Trước khi cài chúng, bạn cần quen với cái cửa sổ đen này. Nó không khó như vẻ ngoài.
+Bạn hẳn đã thấy trên mạng: một người gõ một câu, AI tự dựng nguyên trang web, tự sửa hàng trăm tệp, tự làm bảng báo cáo từ cả thư mục dữ liệu. Những màn đó không làm trong khung chat. Chúng chạy trong **terminal**, bằng Claude Code của Anthropic, Codex của OpenAI hoặc Antigravity của Google.
+
+Khung chat chỉ trả lời bằng chữ, bạn phải tự chép đi dán lại. AI trong terminal thì làm thẳng trên máy bạn: tạo tệp, sửa tệp, chạy thử, rồi báo lại. Đây là chương cuối, phần mở khoá sức mạnh thật sự của AI.
+
+```ui terminal
+os: mac
+title: claude — tiem-banh-nha-lan
+lines: › Làm trang web giới thiệu tiệm bánh, có bảng giá và nút gọi điện
+  > ● Mình sẽ tạo 3 tệp: index.html, style.css, menu.json
+  ! ✔ Created index.html
+  ! ✔ Created style.css
+  ! ✔ Created menu.json
+  > Xong. Mở index.html để xem trang web của tiệm.
+caption: Một câu yêu cầu, AI tự tạo cả trang web trên máy bạn. Đây là thứ bạn sẽ làm được ở cuối chương
+```
+
+Trước khi cài, bạn cần quen với cái cửa sổ đen này. Nó không khó như vẻ ngoài.
 
 **Cần có trước:** một máy tính Mac hoặc Windows. Không cần biết lập trình.
 

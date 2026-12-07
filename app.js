@@ -1028,13 +1028,22 @@
     pane.classList.toggle("map-open", open); pane.querySelectorAll("[data-hh-map]").forEach((x) => x.setAttribute("aria-expanded", String(open))); });
   document.addEventListener("keydown", (e) => { if ((e.key === "Enter" || e.key === " ") && e.target.classList && e.target.classList.contains("lc-tg")) { e.preventDefault(); e.target.click(); } });
   function hocHome() {
-    const live = ACADEMY.filter((a) => !a.soon && acOrdered(a).length).sort((x, y) => (HH_RANK[x.id] ?? 9) - (HH_RANK[y.id] ?? 9)); if (!live.length) return "";
+    const live = ACADEMY.filter((a) => !a.soon && !a.final && acOrdered(a).length).sort((x, y) => (HH_RANK[x.id] ?? 9) - (HH_RANK[y.id] ?? 9)); if (!live.length) return "";
     const A = live.find((a) => { const S = xpState(a); return S.n && S.at < S.L.length; }) || live[0], mk = hhMapKind();
     return `<div class="hh hh2 hh-lo1 hh-mk${mk} lc-v1 mo1">${secHead("Học AI,", "đi tới đâu sáng tới đó")}${secSub("Chọn AI bạn đang dùng, học từ bài 1. Mỗi bài chỉ vài phút.")}
       <div class="hhA-tabs" role="tablist" aria-label="Chọn lộ trình">${live.map((a) => `<button type="button" role="tab" data-hh-go="${esc(a.id)}" aria-selected="${a === A}"><span class="xp-logo">${acLogo(a)}</span><b>${esc(a.name)}</b></button>`).join("")}</div>
       ${live.map((a) => `<div class="hh-pane" data-hh-pane="${esc(a.id)}"${a === A ? "" : " hidden"}>${hhCard(a)}<div class="lc-right">${hhRoad(a, mk)}${xpState(a).L.length > 4 ? hhHint(a, mk) : ""}</div></div>`).join("")}
-      ${secFoot(`<a class="mg-more" href="#/lop-5">Xem tất cả lộ trình →</a>`)}</div>`;
+      ${finalCard(true)}${secFoot(`<a class="mg-more" href="#/lop-5">Xem tất cả lộ trình →</a>`)}</div>`;
   }
+  /* Chương cuối (07/12/2026): lộ trình có "final": true trong hoc-ai.json (cài AI vào terminal) không nằm chung lưới, mà thành một thẻ lớn
+     đặt cuối trang Học AI và cuối mục Học AI trang chủ: phần "mở khoá sức mạnh thật sự của AI". */
+  const finalCard = (small) => { const a = ACADEMY.find((x) => x.final && !x.soon && acOrdered(x).length); if (!a) return "";
+    const L = acOrdered(a), done = xpDone(), n = L.filter((d) => done.has(d.id)).length;
+    return `<a class="fc${small ? " fc-s" : ""}" href="#/hoc/${esc(a.id)}"><div class="fc-tx"><span class="fc-k">${esc(a.chapter || "Chương cuối")} · ${L.length} bài</span>
+        <h3 aria-level="2">${esc(a.name)}</h3>${small ? "" : `<p>${esc(a.desc || "")}</p>`}
+        <span class="fc-go">${n ? `Học tiếp · ${n}/${L.length} bài` : "Mở khoá ngay"} <i>→</i></span></div>
+      <div class="fc-vis" aria-hidden="true"><div class="fc-term"><i></i><i></i><i></i><p><b>$</b> claude</p><p class="o">✻ Đang tạo trang web cho tiệm…</p><p class="g">✔ Created index.html</p><p class="g">✔ Created style.css</p><p><b>$</b> <em></em></p></div>
+        <div class="fc-logos">${["claude-color", "codex", "google-antigravity"].map((b) => `<span><img src="/logo/thuong-hieu/${b}.svg" alt="" width="26" height="26"></span>`).join("")}</div></div></a>`; };
   /* #/lop-5 · cổng Học AI: mỗi academy một thẻ (thêm academy mới trong hoc-ai.json) */
   function hocHub() {
     const app = cur;
@@ -1049,14 +1058,14 @@
         <div class="xp-hr">${xpRing(n, all.length)}
           ${nx ? `<a class="xp-cta" ${xpLink(nx)}>${CS.n ? "Học tiếp " + esc(cont.name) : "Bắt đầu từ " + esc(cont.name)} <i>→</i></a>` : ""}</div>
       </section>
-      <div class="ac-grid xp-hubg">${ACADEMY.map((a) => { const L = acOrdered(a), t = L.length, soon = a.soon || !t, S = soon ? null : xpState(a), d = S ? S.L[S.at] : null;
+      <div class="ac-grid xp-hubg">${ACADEMY.filter((a) => !a.final).map((a) => { const L = acOrdered(a), t = L.length, soon = a.soon || !t, S = soon ? null : xpState(a), d = S ? S.L[S.at] : null;
         return `<${soon ? "div" : `a href="#/hoc/${esc(a.id)}"`} class="ac-card ${esc(a.tone || "h-lime")}${soon ? " soon" : ""}${a === cont ? " cur" : ""}">
           <div class="ac-top"><span class="ac-logo">${acLogo(a)}</span>${soon ? `<span class="ac-tag">Sắp có</span>` : `<span class="ac-tag on">${S.n ? `${S.n}/${t} bài` : "Miễn phí"}</span>`}</div>
           <h3 aria-level="2">${esc(a.name)}</h3><p>${esc(a.desc || "")}</p>
           <div class="ac-meta">${soon ? `<span>${esc(a.by || "Đang chuẩn bị")}</span>` : acStat(a).map((x) => `<span>${x}</span>`).join("")}</div>
           ${soon ? "" : `<span class="ac-trail">${L.slice(0, 14).map((x, i) => `<i class="${done.has(x.id) ? "d" : i === S.at ? "n" : ""}"></i>`).join("")}${t > 14 ? `<em>+${t - 14}</em>` : ""}</span>
           ${d ? `<span class="ac-next"><small>${S.n ? "Bài tiếp theo" : "Bài đầu tiên"}</small>${esc(d.title)}</span>` : `<span class="ac-next"><small>Đã đi hết</small>Bấm để ôn lại</span>`}
-          <span class="ac-go">${S.n ? "Học tiếp" : "Bắt đầu khám phá"} <i>→</i></span>`}</${soon ? "div" : "a"}>`; }).join("")}</div>`;
+          <span class="ac-go">${S.n ? "Học tiếp" : "Bắt đầu khám phá"} <i>→</i></span>`}</${soon ? "div" : "a"}>`; }).join("")}</div>${finalCard()}`;
     toTop(app);
   }
   /* ---------- Học AI kiểu khám phá (05/12/2026): kiểu Đường mòn ----------
