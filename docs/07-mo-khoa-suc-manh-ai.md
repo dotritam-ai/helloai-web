@@ -1,12 +1,12 @@
 ---
-title: Siêu năng lực AI
+title: Unlock siêu sức mạnh AI
 bai: 7
 chuong: cuoi
 desc: Chương cuối. Những màn AI tự làm web, tự sửa hàng trăm tệp bạn thấy trên mạng đều chạy trong terminal. Bạn mở terminal, cài Claude Code, Codex hoặc Antigravity bằng một dòng lệnh và giao việc đầu tiên.
 date: 2026-12-07
 ---
 
-# Siêu năng lực AI
+# Unlock siêu sức mạnh AI
 
 Bạn hẳn đã thấy trên mạng: một người gõ một câu, AI tự dựng nguyên trang web, tự sửa hàng trăm tệp, tự làm bảng báo cáo từ cả thư mục dữ liệu. Những màn đó không làm trong khung chat. Chúng chạy trong **terminal**, bằng Claude Code của Anthropic, Codex của OpenAI hoặc Antigravity của Google.
 

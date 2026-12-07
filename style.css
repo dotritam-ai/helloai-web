@@ -3271,3 +3271,13 @@ a.cm-i:hover, a.cm-i:focus-visible { border-color:#8BD13C; transform:translateY(
 /* 6 · áo choàng tối giản (chốt hình 07/12/2026): một khối đặc, cổ cong, gấu 3 mũi nhọn */
 .fi-cb { fill:#C6F264; stroke:#C6F264; stroke-width:2; stroke-linejoin:round; }
 .lc-st.fin-n .fin-ic { width:62%; height:62%; }
+/* bài chương cuối (chốt 07/12/2026): cùng cỡ chấm 54px và cùng kiểu chữ với các bài bên cạnh; chỉ khác chấm xanh tối viền neon có áo choàng */
+.lc-st.fin-n .xp-dot { --s:54px; margin:0 0 16px; box-shadow:0 0 0 2px #8BD13C, 0 0 14px rgba(139,209,60,.55); animation:none; }
+.lc-st.fin-n .xp-dot::before { inset:-7px; border-width:1px; }
+.lc-st.fin-n small { color:var(--muted); font-weight:400; letter-spacing:0; text-transform:none; font-size:12px; }
+.lc-st.fin-n b { font-size:16px; }
+.lc-st.fin-n > a:hover .xp-dot { transform:none; }
+.xp2 .xp-s.fin a { background:none; box-shadow:none; animation:none; color:inherit; padding:12px 16px 12px 0; margin-left:-30px; align-items:center; }
+.xp2 .xp-s.fin .xp-dot { background:radial-gradient(120% 110% at 30% 0%, #357d22 0%, #12300f 55%, #050805 100%); box-shadow:0 0 0 2px #8BD13C, 0 0 12px rgba(139,209,60,.5); }
+.xp2 .xp-s.fin .xp-dot svg { width:58%; height:58%; } .xp2 .xp-s.fin .fi-cb { fill:#C6F264; stroke:#C6F264; stroke-width:2; }
+.xp2 .xp-s.fin small { color:var(--muted); font-weight:400; text-transform:none; letter-spacing:0; } .xp2 .xp-s.fin b { color:inherit; font-size:17px; }

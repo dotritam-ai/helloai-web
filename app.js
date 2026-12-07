@@ -1012,7 +1012,7 @@
     6: '<svg viewBox="0 0 48 48"><path class="fi-cape fi-cb" d="M16 8Q24 13 32 8L42 42 33 38 24 43 15 38 6 42Z"/></svg>' };
   const finShape = (c) => `<i class="xp-dot fin-btn fb-${finK()}"><span class="fin-ic">${c === "done" ? '<b class="fin-ok">✓</b>' : FIN_IC[finK()]}</span></i>`;
   const finNode = (d, c, cls, i) => `<li class="${cls} ${c} fin fin-orb fin-n"><a ${xpLink(d)}>${finShape(c)}
-        <small>Chương cuối · Bài ${String(i + 1).padStart(2, "0")}<em class="xp-min">${d.minutes || 1} phút</em></small><b>${esc(d.title)}</b></a></li>`;
+        <small>Bài ${String(i + 1).padStart(2, "0")}<em class="xp-min">${d.minutes || 1} phút</em></small><b>${esc(d.title)}</b></a></li>`;
   const hhRoad = (A, mk) => { const S = xpState(A), L = S.L, vis = mk === "1" ? 7 : 8, left = L.length - vis, more = L.length > vis + (mk === "1" ? 1 : 0);   // hiện sẵn 2 hàng (người dùng chốt 06/12/2026: bên phải thẻ không để trống); lộ trình dài thì trạm "+N" ở ô thứ 8 mở hết
     return `<ol class="lc-line${mk === "3" && more ? " hh-fade" : ""}">${L.map((d, i) => { const c = xpCls(d, i, S);
         if (d.chuong === "cuoi") return finNode(d, c, `lc-st${more && i >= vis ? " x" : ""}${i === L.length - 1 ? " last" : ""}`, i);
@@ -1219,8 +1219,8 @@
     const items = S.L.map((d, i) => { const K = xpKhoa(A, d), head = K && K.id !== last ? `<li class="xp-mile${i > S.at ? " ahead" : ""}"><span>Chặng ${(A.courses || []).indexOf(K) + 1}</span><b>${esc(K.name)}</b></li>` : ""; last = K ? K.id : last;
       const st = xpCls(d, i, S), dist = Math.max(0, i - S.at);
       const fin = d.chuong === "cuoi";
-      return `${head}<li class="xp-s ${st}${i > show ? " far" : ""}${fin ? " fin" : ""}" style="--d:${Math.min(dist, 6)}"><a ${xpLink(d)}><i class="xp-dot">${st === "done" ? "✓" : st === "now" ? acLogo(A) : fin ? "⚡" : i + 1}</i>
-        <span><small>${fin ? "Chương cuối · " : ""}Bài ${hocNo(d, i)}${st === "now" ? " · bạn đang ở đây" : ""}<em class="xp-min">${d.minutes || 1} phút</em></small><b>${esc(d.title)}</b>${st === "now" || fin ? `<p>${esc(d.desc || "")}</p>` : ""}${st === "now" ? `<u>${S.n ? "Học tiếp" : "Bắt đầu học"} →</u>` : ""}</span></a></li>`; }).join("");
+      return `${head}<li class="xp-s ${st}${i > show ? " far" : ""}${fin ? " fin" : ""}" style="--d:${Math.min(dist, 6)}"><a ${xpLink(d)}><i class="xp-dot">${st === "done" ? "✓" : st === "now" ? acLogo(A) : fin ? FIN_IC[6] : i + 1}</i>
+        <span><small>Bài ${hocNo(d, i)}${st === "now" ? " · bạn đang ở đây" : ""}<em class="xp-min">${d.minutes || 1} phút</em></small><b>${esc(d.title)}</b>${st === "now" ? `<p>${esc(d.desc || "")}</p>` : ""}${st === "now" ? `<u>${S.n ? "Học tiếp" : "Bắt đầu học"} →</u>` : ""}</span></a></li>`; }).join("");
     const hid = Math.max(0, S.L.length - show - 1);
     return `<ol class="xp2${hid ? " fold" : ""}">${items}</ol>${hid ? `<button class="xp-more" type="button" data-xp-more>Còn ${hid} bài phía trước · Hé xem đoạn tiếp</button>` : ""}`; };
   /* #/hoc/<id> · trang một academy */
