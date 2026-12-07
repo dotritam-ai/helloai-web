@@ -15,6 +15,12 @@ Người mới thường thất vọng vì câu trả lời đầu chưa đúng 
 
 "Sửa lại đi" không giúp gì nhiều. "Bỏ đoạn mở đầu, đưa giá lên dòng đầu tiên" thì Claude làm được ngay.
 
+```ui claude-chat
+ask: Bỏ đoạn mở đầu, đưa giá lên dòng đầu tiên.
+answer: Combo gội dưỡng sinh 45 phút: 199k. Áp dụng 11h–14h, từ thứ Hai đến thứ Năm. Nhắn tiệm trước một ngày để được giữ chỗ nhé.
+caption: Góp ý cụ thể chỗ cần đổi, Claude sửa đúng chỗ đó ngay.
+```
+
 Nếu cuộc trò chuyện đã đi lạc quá xa, mở cuộc trò chuyện mới với lời yêu cầu rõ hơn thường nhanh hơn là cố kéo lại.
 
 ## Bốn chỗ hay vấp và cách gỡ
@@ -38,6 +44,12 @@ Dùng AI giỏi không chỉ là biết bấm nút nào, mà là có óc phán �
 Làm sao biết Claude có giỏi đúng việc của bạn? Người trong nghề gọi cách kiểm tra này là **eval** (viết tắt của evaluation, nghĩa là đánh giá). Nghe to tát nhưng làm rất đơn giản.
 
 Anh chủ xưởng in vẫn tự tay tính báo giá cho đơn in hộp giấy. Anh lấy năm đơn tháng trước, những đơn anh đã tính xong và biết chắc con số đúng. Anh đưa cho Claude thông tin đầu vào của từng đơn, nhờ nó tính, rồi so với kết quả của mình.
+
+```ui claude-chat
+ask: Đơn 500 hộp kraft 20x20cm, in 1 màu. Giấy 2.100đ/hộp, in 600đ/hộp, bế dán 400đ/hộp. Tính báo giá, ghi rõ từng bước.
+answer: Bước 1, giấy: 500 × 2.100đ = 1.050.000đ. Bước 2, in: 500 × 600đ = 300.000đ. Bước 3, bế dán: 500 × 400đ = 200.000đ. Tổng: 1.550.000đ. Mình chưa có phí cán màng, bạn cho thêm nhé.
+caption: So từng bước với cách bạn tự tính, chỗ lệch cho biết phải kiểm lại đâu.
+```
 
 Chỗ nào lệch, anh xem lý do. Có khi Claude thiếu thông tin, ví dụ chưa biết phí cán màng. Lần sau anh ghi thêm vào lời yêu cầu. Có khi nó sai hẳn ở một bước, và anh biết bước đó mình phải tự làm.
 

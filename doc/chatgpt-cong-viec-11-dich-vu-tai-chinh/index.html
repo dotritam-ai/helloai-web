@@ -124,7 +124,8 @@
 <!-- Roboto 500: chỉ dùng cho nút "Tiếp tục với Google" trong hộp đăng nhập (chuẩn nhận diện Google); tải không chặn hiển thị -->
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@500&display=swap" media="print" onload="this.media='all'">
-<link rel="stylesheet" href="style.css?v=tde-6">
+<link rel="stylesheet" href="style.css?v=bh-5">
+<link rel="stylesheet" href="ui.css?v=bh-5">
 <!-- Ba tệp dữ liệu app.js luôn lấy đầu tiên trên mọi trang: tải song song với app.js, không chờ app.js chạy xong mới xin.
      (crossorigin là bắt buộc để fetch() trong app.js dùng lại đúng bản đã tải, không tải hai lần.) -->
 <link rel="preload" href="docs/index.json" as="fetch" crossorigin>
@@ -159,7 +160,6 @@
     <div id="app"><div class="ssr"><h1>Nghề kế toán, bảo hiểm dùng AI thế nào</h1><p>Bạn biết những loại việc ChatGPT hỗ trợ trong ngành tài chính, và cách đưa AI vào một văn phòng nhỏ sao cho kiểm tra lại được.</p><h2>Ngành này khác ở chỗ nào</h2>
 <p>Một văn phòng dịch vụ kế toán năm người, một đại lý bảo hiểm, một nhóm tư vấn tài chính cá nhân. Quy mô nhỏ, nhưng làm việc với tiền và hồ sơ của người khác, dưới nhiều quy định.</p>
 <p>Ở những nơi như vậy, một câu trả lời nghe hay là chưa đủ. Nó phải rõ ràng, nhất quán giữa các lần, và kiểm tra lại được: ai hỏi cũng chỉ ra được con số đó lấy từ đâu.</p>
-<p>Trang tài liệu của OpenAI cho ngành này chủ yếu là kho tài nguyên dành cho tổ chức lớn. Trong đó có một bộ câu lệnh mẫu (lời yêu cầu soạn sẵn để gửi cho AI) soạn cho ChatGPT Enterprise, một buổi hội thảo ghi hình và các tài liệu hướng dẫn triển khai. Bài này rút ra phần một văn phòng nhỏ dùng được.</p>
 <p><b>ChatGPT Enterprise.</b> Phiên bản ChatGPT dành cho doanh nghiệp. Bộ câu lệnh mẫu cho ngành tài chính được soạn cho phiên bản này.</p>
 <h2>Năm loại việc AI hỗ trợ</h2>
 <ul><li><b>Phân tích số liệu và lập mô hình.</b> Mô hình ở đây là bảng tính toán. AI giúp dựng bảng, thử kịch bản, tìm điểm bất thường.</li><li><b>Tìm kiếm và tổng hợp.</b> Đọc nhiều nguồn rồi gom thành một bản tóm tắt.</li><li><b>Đọc hiểu quy định.</b> Diễn giải một chính sách, một quy định thuế bằng lời dễ hiểu để bạn nắm ý trước khi đọc bản gốc.</li><li><b>Soát hợp đồng và hồ sơ.</b> Tìm các điều khoản đáng chú ý, so hai phiên bản của một tài liệu.</li><li><b>Rút dữ liệu.</b> Lấy số từ tài liệu đưa vào bảng tính, hỗ trợ thao tác trên Excel và phần mềm kế toán.</li></ul>
@@ -218,6 +218,7 @@ Ghi rõ rằng bản này cần được đối chiếu với quy định hiện
   </div>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="app.js?v=tde-6"></script>
+<script src="ui.js?v=bh-5"></script>
+<script src="app.js?v=bh-5"></script>
 </body>
 </html>

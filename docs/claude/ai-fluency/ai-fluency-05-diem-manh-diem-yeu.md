@@ -49,4 +49,10 @@ Hỏi AI về một chủ đề bạn rành nhất, ví dụ nghề của bạn 
 Trong câu trả lời vừa rồi, phần nào bạn chắc chắn, phần nào bạn không chắc và mình nên tự kiểm tra lại? Liệt kê ngắn gọn.
 ```
 
+```ui claude-chat
+ask: Trong câu trả lời vừa rồi, phần nào bạn chắc chắn, phần nào mình nên tự kiểm tra lại?
+answer: Chắc chắn: các bước ủ bột và nhồi bột cơ bản. Không chắc: nhiệt độ và thời gian nướng cụ thể cho lò của bạn, giá bột mì hiện nay. Hai phần đó bạn nên tự kiểm lại.
+caption: Hỏi thẳng AI chỗ nào nó không chắc, rồi tự kiểm tra đúng những chỗ đó.
+```
+
 Bạn sẽ thấy tận mắt AI sai kiểu gì, ngay trên sân nhà của mình.

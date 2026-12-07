@@ -102,5 +102,23 @@
       }
     ],
     "logoScale": 0.8
+  },
+  {
+    "id": "terminal",
+    "name": "AI trong Terminal",
+    "by": "Lộ trình do Hello AI tự soạn",
+    "desc": "Cài và dùng trợ lý AI chạy trong terminal: Claude Code, Codex, Antigravity. Cho người đã quen khung chat, muốn AI làm thẳng trên máy.",
+    "tone": "h-lime",
+    "own": true,
+    "note": "Lệnh cài lấy từ trang hướng dẫn chính thức của Anthropic, OpenAI và Google, kiểm tra ngày 07/12/2026. Hãng có thể đổi lệnh theo thời gian.",
+    "src": "https://code.claude.com/docs/en/setup",
+    "srcName": "Hướng dẫn cài Claude Code của Anthropic",
+    "courses": [
+      {
+        "id": "cai-ai-terminal",
+        "name": "Cài AI vào terminal",
+        "desc": "Mở terminal, cài một dòng lệnh, giao việc đầu tiên."
+      }
+    ]
   }
 ]

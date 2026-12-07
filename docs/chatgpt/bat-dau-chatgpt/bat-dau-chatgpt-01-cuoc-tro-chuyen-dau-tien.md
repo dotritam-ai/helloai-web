@@ -30,6 +30,12 @@ Ví dụ, chủ một quán cà phê sân vườn gõ:
 
 *"Quán mình sắp có món trà vải hoa hồng. Viết giúp 3 dòng giới thiệu để in lên menu, giọng nhẹ nhàng."*
 
+```ui chatgpt-chat
+ask: Quán mình sắp có món trà vải hoa hồng. Viết giúp 3 dòng giới thiệu để in lên menu, giọng nhẹ nhàng.
+answer: Trà vải hoa hồng: vải ngọt thanh quyện hương hồng dịu nhẹ. Một ngụm mát lành cho buổi chiều thong thả giữa vườn. Thêm chút đá, thêm chút bình yên.
+caption: Gõ prompt vào ô Ask anything, rồi bấm nút mũi tên để gửi
+```
+
 Prompt thường là chữ. Nhưng bạn cũng có thể gửi kèm một tấm ảnh, một đoạn ghi âm hoặc một tệp tài liệu. Chụp tấm menu cũ rồi hỏi "chỗ nào khó đọc" cũng là một prompt.
 
 ## Đừng dừng ở câu trả lời đầu
@@ -41,6 +47,12 @@ Prompt thường là chữ. Nhưng bạn cũng có thể gửi kèm một tấm 
 - *"Viết thêm một bản giọng trẻ trung cho Instagram."*
 
 ChatGPT nhớ những gì đã nói trong cùng cuộc trò chuyện, nên bạn không phải kể lại từ đầu. Chỉnh hai ba lượt thường ra thứ dùng được.
+
+```ui chatgpt-chat
+ask: Ngắn hơn nữa, mỗi dòng dưới 12 chữ.
+answer: Đây là bản ngắn hơn: Vải ngọt thanh, hồng thơm dịu. Một ngụm mát lành giữa vườn. Chiều thong thả cùng trà vải hoa hồng.
+caption: Nhắn tiếp ngay trong cùng cuộc trò chuyện, không cần kể lại từ đầu
+```
 
 ## Nên nhờ việc gì trước
 

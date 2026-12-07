@@ -35,7 +35,19 @@ Có hai kiểu sai hay gặp.
 
 **Bịa** (tiếng Anh gọi là hallucination, nghĩa là ảo giác). AI đưa ra thông tin không có thật nhưng viết rất tự tin. Chủ một xưởng in hỏi "quy định mới nhất về in bao bì thực phẩm". Gemini có thể kể ra một văn bản kèm số hiệu nghe rất thật, mà thật ra không tồn tại.
 
+```ui gemini-chat
+ask: Quy định mới nhất về in bao bì thực phẩm là gì?
+answer: Theo Thông tư 00/2099/TT-MẪU về ghi nhãn thực phẩm, bao bì phải ghi rõ tên sản phẩm, thành phần, hạn sử dụng và mã truy xuất nguồn gốc in nổi trên mặt trước.
+caption: Ví dụ câu bịa: số hiệu văn bản nghe rất thật nhưng có thể không tồn tại
+```
+
 **Hiểu nhầm ý.** Anh chủ quán hỏi "cách bảo quản đá". Anh muốn nói đá viên pha chế. AI lại trả lời về đá ốp lát. Lỗi này dễ thấy hơn, và sửa bằng cách nói rõ thêm.
+
+```ui gemini-chat
+ask: Cách bảo quản đá?
+answer: Để giữ đá luôn bền đẹp, bạn nên lau bằng khăn mềm, tránh chất tẩy có axit và phủ lớp chống thấm định kỳ 1 đến 2 năm một lần.
+caption: Gemini hiểu nhầm sang đá ốp lát, hãy nói rõ: đá viên dùng pha chế
+```
 
 ## Dùng thế nào cho đúng
 

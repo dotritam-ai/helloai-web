@@ -34,6 +34,12 @@ Phần giữa vẫn là của bạn: hiểu khách, chọn hướng, quyết đ�
 
 **Đưa việc đang dở.** AI sửa giỏi hơn viết từ số không. Một caption (dòng chữ đi kèm bài đăng) bạn viết vội, nhờ nó chỉnh giọng và làm thêm bản cho Zalo, bản cho TikTok, bản in tờ rơi.
 
+```ui chatgpt-chat
+ask: Viết lại caption này theo 3 hướng, giữ giá 299k: Váy linen mới về, mặc mát, chỉ còn size M.
+answer: Hướng 1, tiện dụng: Đi làm hay đi chơi đều xinh, váy linen 299k mặc mát cả ngày. Hướng 2, khan hiếm: Chỉ còn size M, váy linen 299k. Hướng 3, cảm xúc: Mùa hè nhẹ tênh cùng váy linen 299k.
+caption: Đưa caption bạn viết vội, xin nhiều hướng rồi chọn một và nói lý do
+```
+
 **Người quyết cuối là bạn.** AI không biết câu đùa nào khách của bạn sẽ thấy vô duyên. Nó cũng không biết quy định quảng cáo của ngành bạn. Sắc thái, độ chính xác và việc duyệt bài đều cần mắt người.
 
 ## Tính năng nào cho việc nào

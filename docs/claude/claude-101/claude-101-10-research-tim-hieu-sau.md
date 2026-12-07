@@ -46,6 +46,12 @@ Ví dụ hợp với Research: chủ shop quần áo online muốn so sánh ba �
 - **Tiêu chí so sánh.** Những điều bạn thật sự quan tâm.
 - **Hình thức báo cáo.** Bảng so sánh, tóm tắt đầu trang, độ dài.
 
+```ui claude-chat
+ask: Shop quần áo online ở TP.HCM cần chọn GHN, GHTK hoặc Viettel Post. So sánh phí, thời gian giao, chính sách đền bù. Tóm tắt 5 dòng rồi lập bảng.
+answer: Tóm tắt: phí nội thành của ba hãng chênh nhau không nhiều. Khác biệt lớn nằm ở thời gian giao đi tỉnh và mức đền bù tối đa khi mất hàng. Hàng giá trị cao nên khai giá để được đền đủ [1][2][3].
+caption: Số trong ngoặc vuông dẫn về nguồn. Hãy mở thử vài nguồn trước khi quyết.
+```
+
 ## Đọc báo cáo bằng con mắt khó tính
 
 Có nguồn không có nghĩa là đúng. Trước khi dựa vào báo cáo để tiêu tiền:

@@ -31,6 +31,12 @@ Một bản nghiên cứu sai hướng thì dài mấy cũng bỏ. Trước khi 
 
 Bạn đọc đề cương, gạch bớt, thêm vào. Ví dụ bạn không quan tâm chuỗi lớn, chỉ quan tâm quán cùng cỡ với mình. Nói ngay lúc này thì kết quả sau đó đúng trọng tâm.
 
+```ui chatgpt-chat
+ask: Mình định mở thêm điểm bán ở quận 7. Trước khi tìm, hãy đưa đề cương: các câu hỏi nhỏ, loại nguồn sẽ dùng, tiêu chí đánh giá.
+answer: Đề cương gồm 4 câu hỏi: đối thủ cùng cỡ quanh đó, giá thuê mặt bằng, khách khu vực là ai, giờ cao điểm. Nguồn: bản đồ, trang cho thuê, bài đánh giá. Tiêu chí: tin trong 12 tháng. Bạn muốn thêm hay bỏ gì?
+caption: Duyệt đề cương trước, gạch bớt hoặc thêm ý, rồi mới cho chạy nghiên cứu
+```
+
 ## Ba yêu cầu nên có trong mọi lần nghiên cứu
 
 **Nguồn cho từng ý quan trọng.** Không phải một danh sách link ở cuối, mà là ý nào đi với nguồn nấy. Khi việc hệ trọng, bảo nó đánh giá luôn độ tin cậy của nguồn: trang chính thức, báo, hay một bài viết cá nhân.

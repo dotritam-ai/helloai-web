@@ -15,6 +15,12 @@ Chị Hạnh mở tiệm bánh ở Đà Nẵng. Năm ngoái chị chép về m�
 
 Công cụ AI thay đổi liên tục. Nếu chỉ học thuộc nút bấm và câu lệnh mẫu, bạn sẽ phải học lại mãi. Khóa này chọn hướng khác: học cách nghĩ và cách làm việc với AI. Những thứ đó dùng được với mọi công cụ, kể cả công cụ chưa ra đời.
 
+```ui claude-chat
+ask: Mình là chủ tiệm bánh ở Đà Nẵng. Viết bài đăng giới thiệu bánh bông lan trứng muối mới, khoảng 60 chữ, giọng thân thiện, cho dân văn phòng.
+answer: Chiều nay ghé tiệm thử bông lan trứng muối mới ra lò nha! Cốt bánh mềm xốp, sốt bơ béo nhẹ, trứng muối bùi bùi, ăn cùng ly trà là đủ năng lượng cho buổi chiều. Đặt trước qua Zalo để giữ phần nhé.
+caption: Không cần câu lệnh thần kỳ: nói rõ mình là ai, cần gì, cho ai đọc.
+```
+
 ## Thành thạo AI nghĩa là gì
 
 **AI Fluency.** Tạm dịch là "thành thạo AI": khả năng làm việc với AI sao cho được việc, đỡ tốn công, đúng đạo đức và an toàn.

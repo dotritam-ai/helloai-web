@@ -43,6 +43,13 @@ Ví dụ: một spa muốn hiểu vì sao khách ít quay lại. Chủ spa có b
 
 AI vẫn tìm ra được quy luật, ví dụ nhóm dịch vụ nào khách hay quay lại. Không thông tin riêng tư nào của khách rời khỏi spa.
 
+```ui claude-chat
+ask: Đây là lịch hẹn 3 tháng của spa, tên khách đã đổi thành Khách 1, Khách 2. Nhóm dịch vụ nào khách hay quay lại nhất?
+file: lich-hen-an-danh.xlsx
+answer: Khách làm chăm sóc da mặt quay lại nhiều nhất: 41 trên 63 khách đặt lần hai trong 6 tuần. Gội dưỡng sinh có tỷ lệ quay lại thấp nhất, chỉ khoảng 1 trên 5 khách.
+caption: Bảng đã che tên và số điện thoại, AI vẫn tìm ra quy luật.
+```
+
 ## Soát lại, nói thật, đứng tên
 
 Chịu trách nhiệm gồm ba việc nhỏ:

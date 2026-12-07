@@ -33,6 +33,12 @@ Chị Vy quản lý một phòng khám nha khoa nhỏ. Trước khi dán bất c
 
 Không có nghĩa là mỗi tin nhắn phải ghi "viết bằng AI". Hãy hỏi: nếu người nhận biết AI có tham gia, họ có thấy bị lừa không? Trợ lý tự động trả lời khách thì nên nói rõ đó là trợ lý tự động. Bài dự thi, bài nộp cho đối tác thì theo quy định của nơi nhận. Nhân viên trong tiệm cũng nên biết việc nào được dùng AI, việc nào không.
 
+```ui claude-chat
+ask: Soạn câu mở đầu cho trợ lý tự động trả lời tin nhắn khách của phòng khám nha khoa.
+answer: Xin chào, đây là trợ lý tự động của phòng khám. Mình có thể giúp đặt lịch, báo giờ làm việc và giá dịch vụ. Câu hỏi về răng miệng sẽ được bác sĩ trả lời trực tiếp.
+caption: Nói rõ đây là trợ lý tự động để khách không thấy bị lừa.
+```
+
 ## Trước khi đưa ra: kiểm tra và đứng tên
 
 **Deployment Diligence, cẩn trọng khi đưa ra dùng.** Kiểm tra lại và nhận trách nhiệm về mọi thứ bạn gửi đi, đăng lên, in ra.

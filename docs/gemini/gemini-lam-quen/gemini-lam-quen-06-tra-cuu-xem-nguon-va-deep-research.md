@@ -28,6 +28,12 @@ Hai điều cần nhớ:
 
 Anh chủ một phòng khám nha khoa hỏi về xu hướng niềng răng trong suốt. Gemini trả lời kèm vài đường dẫn. Anh mở ra và thấy một trong số đó là bài quảng cáo của một hãng. Anh bỏ ý đó, giữ lại các ý có nguồn đáng tin hơn.
 
+```ui gemini-chat
+ask: Xu hướng niềng răng trong suốt ở Việt Nam gần đây thế nào?
+answer: Niềng răng trong suốt ngày càng được người trẻ đi làm quan tâm vì ít lộ, dễ tháo khi ăn. Nhiều phòng khám đã có gói trả góp. Xem các đường dẫn ở phần Sources bên dưới để kiểm từng ý.
+caption: Bấm Sources để mở danh sách nguồn, rồi đọc xem trang nào đáng tin
+```
+
 ## Tìm hiểu sâu một chủ đề với Deep Research
 
 **Deep Research.** Chế độ nghiên cứu sâu. Thay vì trả lời ngay, Gemini đọc nhiều nguồn rồi viết cho bạn một bản báo cáo. Mặc định nó tìm trên Google Search.
@@ -44,6 +50,12 @@ Các bước trên máy tính, theo trang trợ giúp của Google:
 6. Mở báo cáo. Bạn có thể xuất nó sang Google Docs để sửa và lưu.
 
 Lưu ý: tính năng này dành cho người từ 18 tuổi trở lên và cần đăng nhập. Số lần nghiên cứu mỗi ngày có giới hạn.
+
+```ui gemini-chat
+ask: Thị trường cà phê đặc sản ở Việt Nam: khách là ai, các thương hiệu lớn bán gì, giá ra sao?
+answer: Đây là kế hoạch nghiên cứu: 1. Tìm nhóm khách chính của cà phê đặc sản. 2. Liệt kê các thương hiệu lớn và sản phẩm chủ lực. 3. So sánh mức giá. Bấm Edit plan để sửa, hoặc Start research để bắt đầu.
+caption: Đọc kỹ kế hoạch trước khi bấm Start research, chưa đúng hướng thì bấm Edit plan
+```
 
 ## Đọc một bản báo cáo như thế nào
 

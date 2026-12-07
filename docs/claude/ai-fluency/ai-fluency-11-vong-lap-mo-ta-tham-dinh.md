@@ -34,6 +34,12 @@ Cô Ngân mở lớp dạy làm bánh tại nhà ở Cần Thơ, cần bài gi�
 
 **Vòng 3.** Cô dán một tin nhắn cảm ơn của học viên cũ và dặn: "Viết giản dị như cách chị này nói chuyện." Cô tự thêm một câu về lý do mình mở lớp. Bài lần này là của cô.
 
+```ui claude-chat
+ask: Viết lại giản dị như cách chị học viên này nói chuyện. Giữ ý lớp 6 người và mang bánh về cho con.
+answer: Lớp nhỏ thôi, mỗi buổi 6 người nên cô kèm được từng bạn. Học xong là mang bánh về cho con ăn liền. Ai chưa từng làm bánh cũng theo được, cứ hỏi thoải mái nha.
+caption: Vòng 3: đưa mẫu giọng văn, rồi tự thêm câu của mình để bài là của bạn.
+```
+
 Mỗi vòng, cô không chỉ sửa bài. Cô hiểu rõ hơn mình muốn gì.
 
 ## Chỉnh sao cho AI hiểu
@@ -46,6 +52,12 @@ Mỗi vòng, cô không chỉ sửa bài. Cô hiểu rõ hơn mình muốn gì.
 | Chưa đúng ý mình | Giữ phần hai. Phần ba đổi giọng, bớt trang trọng, bỏ các từ khen ngợi |
 
 Nói rõ cả chỗ đã tốt để AI giữ lại.
+
+```ui claude-chat
+ask: Giữ phần hai. Phần ba đổi giọng, bớt trang trọng, bỏ các từ khen ngợi.
+answer: Đã sửa: phần hai giữ nguyên. Phần ba giờ viết như lời nói chuyện, bỏ các chữ “tuyệt vời”, “hoàn hảo”. Bạn đọc thử, chỗ nào còn cứng mình chỉnh tiếp.
+caption: Nói rõ chỗ giữ lại và chỗ cần đổi, AI sửa đúng hướng.
+```
 
 ## Khi nào dừng, khi nào làm lại từ đầu
 

@@ -54,3 +54,9 @@ Hãy giải thích cho một chủ [loại hình kinh doanh] chưa biết gì v�
 ```
 
 Sau đó hỏi thêm: "Hôm qua tiệm mình bán được bao nhiêu đơn?" Bạn sẽ thấy AI chỉ biết thứ bạn đã đưa cho nó.
+
+```ui claude-chat
+ask: Hôm qua tiệm mình bán được bao nhiêu đơn?
+answer: Mình không xem được sổ bán hàng hay phần mềm thu ngân của tiệm, nên không biết con số này. Bạn dán số liệu hôm qua vào đây, mình cộng và tóm tắt giúp ngay.
+caption: AI chỉ biết thứ nằm trên bàn làm việc của nó, tức là thứ bạn đưa vào.
+```

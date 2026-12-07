@@ -29,6 +29,12 @@ Dùng khi câu hỏi có đáp án gọn và cần mới. Ví dụ của một c
 
 Mẹo nhỏ: nói thẳng là bạn cần thông tin mới, ví dụ thêm "hãy tìm trên web" vào yêu cầu.
 
+```ui chatgpt-chat
+ask: Hãy tìm trên web: hãng nào đang bay thẳng Cam Ranh đi Hà Nội?
+answer: Theo các nguồn mới nhất, Vietnam Airlines và Vietjet Air đang khai thác chặng bay thẳng Cam Ranh đi Hà Nội, khoảng 2 giờ bay. Lịch bay đổi theo mùa, nên kiểm lại trên trang chính thức của hãng trước khi báo khách.
+caption: Thêm chữ tìm trên web để ChatGPT tra tin mới, rồi mở nguồn được dẫn để kiểm
+```
+
 ## Deep research: giao hẳn một đề tài
 
 **Deep research.** Nghiên cứu sâu. Thay vì tra một lần rồi đáp, ChatGPT tự lập kế hoạch, tìm nhiều lượt, cân nhắc các nguồn, rồi viết thành một bản báo cáo có dẫn nguồn. Việc này mất thời gian hơn hẳn, khoảng 5 đến 30 phút.
@@ -38,6 +44,12 @@ Dùng khi câu hỏi không có đáp án một dòng. Cũng công ty du lịch 
 *"Mình định mở tour ngắm san hô cho khách gia đình ở Ninh Thuận. Tìm hiểu các đơn vị đang làm tour tương tự, mức giá họ công bố, mùa nào đẹp, và những điều khách hay phàn nàn trong các bài đánh giá."*
 
 Trong lúc nó làm, bạn đi lo việc khác. Quay lại là có bản báo cáo để đọc.
+
+```ui chatgpt-chat
+ask: Mở tour ngắm san hô cho khách gia đình ở Ninh Thuận: tìm đơn vị làm tour tương tự, giá công bố, mùa đẹp và điều khách hay phàn nàn.
+answer: Trước khi bắt đầu, mình hỏi nhanh 2 điều: bạn quan tâm khu vực nào ở Ninh Thuận, và chỉ tour trong ngày hay cả tour ngủ lại? Bạn trả lời xong, mình bắt đầu nghiên cứu, mất khoảng 5 đến 30 phút.
+caption: Deep research thường hỏi lại vài câu trước khi chạy, trong lúc chờ bạn làm việc khác
+```
 
 ## Chọn cái nào
 

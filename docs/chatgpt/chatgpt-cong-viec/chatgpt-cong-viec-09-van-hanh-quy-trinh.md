@@ -26,6 +26,12 @@ Vận hành không cần ý tưởng lớn. Nó cần mọi người biết rõ:
 
 Ô thứ hai và thứ ba là nơi rắc rối hay nấp.
 
+```ui chatgpt-chat
+ask: Xếp các tin nhắn này thành 4 ô: đã chắc, chưa rõ, cần quyết, ai phụ trách. Chỉ dùng thông tin mình dán.
+answer: Đã chắc: khách sạn giữ 20 phòng cho đoàn 40 khách. Chưa rõ: nhà xe chưa xác nhận giờ đón ngày 2. Cần quyết: bữa trưa ngày 3 lúc 11h30 hay 12h30. Phụ trách: Lan gọi nhà xe, Tú chốt nhà hàng.
+caption: Dán nguyên tin nhắn gốc, đừng kể lại theo trí nhớ
+```
+
 **Viết cập nhật để khỏi bị hỏi lại.** Một bản cập nhật tốt trả lời trước ba câu: ai làm, khi nào xong, bước tiếp là gì. Nhờ AI viết lại tin nhắn của bạn theo khuôn đó trước khi gửi vào nhóm.
 
 **Làm khuôn cho việc lặp lại.** Báo cáo tuần, bàn giao ca, báo sự cố, quy trình từng bước (tiếng Anh gọi là SOP, tức bản hướng dẫn làm một việc theo đúng trình tự). Kể cho AI nghe bạn đang làm việc đó thế nào, nó viết thành bản hướng dẫn mà nhân viên mới đọc là làm được.

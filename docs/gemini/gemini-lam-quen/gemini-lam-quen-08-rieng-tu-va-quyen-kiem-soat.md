@@ -24,6 +24,12 @@ Vì vậy, quy tắc đơn giản là: thứ gì bạn không dám đưa cho m�
 
 Vẫn cần AI giúp thì hãy **che bớt**. Thay tên khách bằng "Khách A". Thay con số thật bằng số làm tròn. Gemini vẫn giúp được, còn thông tin thật thì ở lại với bạn.
 
+```ui gemini-chat
+ask: Soạn tin nhắn nhắc lịch hẹn cho Khách A, 15 giờ thứ Năm, giọng lịch sự.
+answer: Chào chị A, spa xin nhắc chị lịch hẹn lúc 15 giờ thứ Năm này. Nếu cần đổi giờ, chị cứ nhắn lại cho spa nhé. Hẹn gặp chị!
+caption: Tên thật đã thay bằng Khách A, Gemini vẫn soạn được tin nhắn
+```
+
 ## Xem và xóa lịch sử ở đâu
 
 **Gemini History.** Nơi ghi lại các cuộc trò chuyện của bạn với Gemini. Với tài khoản cá nhân, bạn là người quản lý nó.

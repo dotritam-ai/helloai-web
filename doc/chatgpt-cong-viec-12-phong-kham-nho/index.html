@@ -124,7 +124,8 @@
 <!-- Roboto 500: chỉ dùng cho nút "Tiếp tục với Google" trong hộp đăng nhập (chuẩn nhận diện Google); tải không chặn hiển thị -->
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@500&display=swap" media="print" onload="this.media='all'">
-<link rel="stylesheet" href="style.css?v=tde-6">
+<link rel="stylesheet" href="style.css?v=bh-5">
+<link rel="stylesheet" href="ui.css?v=bh-5">
 <!-- Ba tệp dữ liệu app.js luôn lấy đầu tiên trên mọi trang: tải song song với app.js, không chờ app.js chạy xong mới xin.
      (crossorigin là bắt buộc để fetch() trong app.js dùng lại đúng bản đã tải, không tải hai lần.) -->
 <link rel="preload" href="docs/index.json" as="fetch" crossorigin>
@@ -159,7 +160,7 @@
     <div id="app"><div class="ssr"><h1>Ở phòng khám, AI lo giấy tờ, bác sĩ quyết định</h1><p>Bạn biết những việc trong phòng khám mà ChatGPT có thể hỗ trợ, cách đặt yêu cầu cho rõ, và ranh giới không được vượt khi liên quan đến người bệnh.</p><h2>Thời gian của bác sĩ đi đâu</h2>
 <p>Ở một phòng khám nha khoa ba ghế, bác sĩ cũng là chủ. Ngoài giờ khám, chị còn ghi hồ sơ, viết dặn dò sau nhổ răng, tra lại phác đồ (trình tự điều trị chuẩn cho một bệnh), và giải thích cho người nhà bệnh nhân.</p>
 <p>Tài liệu của OpenAI cho ngành y viết cho người hành nghề, không phải cho người bệnh tự chữa. Ý chính: AI giúp bớt thời gian tìm bằng chứng, đối chiếu hướng dẫn và ghi chép. Người khám và quyết định vẫn là bác sĩ.</p>
-<p><b>ChatGPT for Healthcare.</b> Một không gian làm việc riêng mà OpenAI giới thiệu cho cơ sở y tế, được thiết kế theo yêu cầu bảo mật dữ liệu y tế của Mỹ (gọi là HIPAA) và trả lời kèm trích dẫn từ nguồn y khoa. Bài này không bàn điều kiện sử dụng ở Việt Nam, vì trang gốc không nói.</p>
+<p><b>ChatGPT for Healthcare.</b> Một không gian làm việc riêng mà OpenAI giới thiệu cho cơ sở y tế, được thiết kế theo yêu cầu bảo mật dữ liệu y tế của Mỹ (gọi là HIPAA) và trả lời kèm trích dẫn từ nguồn y khoa.</p>
 <h2>Những chặng AI có thể hỗ trợ</h2>
 <p>Có ba nhóm việc, đi dọc theo một ca khám.</p>
 <p><b>Hỗ trợ suy nghĩ.</b> Gợi ý xét nghiệm nên cân nhắc, liệt kê các chẩn đoán có thể và điểm khác nhau giữa chúng, phác thảo kế hoạch điều trị để bác sĩ xem lại.</p>
@@ -170,7 +171,6 @@
 <ul><li><b>Vai trò của bạn.</b> Bác sĩ răng hàm mặt, điều dưỡng, lễ tân.</li><li><b>Bối cảnh.</b> Phòng khám tư, khám ngoại trú, trang thiết bị có gì.</li><li><b>Thông tin ca bệnh ở mức cần thiết.</b> Tuổi, tình trạng, điều đang nghi ngờ.</li><li><b>Kết quả muốn nhận.</b> Danh sách xếp theo ưu tiên, ghi chép theo mẫu, hay tờ dặn dò.</li></ul>
 <p>Hai mẹo đáng dùng. Khi nhờ gợi ý xét nghiệm, hỏi thêm kết quả đó sẽ làm thay đổi cách xử trí ra sao. Khi viết cho bệnh nhân, nói rõ người đọc là ai, ví dụ người lớn tuổi, ít quen thuật ngữ, để lời văn vừa tầm.</p>
 <h2>Ranh giới không được vượt</h2>
-<p>Phần này là của riêng bài học này, vì trang gốc gần như không nhắc tới.</p>
 <ul><li><b>AI không khám bệnh.</b> Mọi gợi ý về chẩn đoán và điều trị phải được người có chứng chỉ hành nghề kiểm lại. Trách nhiệm chuyên môn không chuyển sang máy được.</li><li><b>Bảo vệ danh tính người bệnh.</b> Không dán họ tên, số điện thoại, số căn cước, ảnh chụp có mặt bệnh nhân vào ô chat. Mô tả ca bệnh không kèm thông tin nhận dạng.</li><li><b>Kiểm nguồn.</b> Câu trả lời có trích dẫn vẫn phải mở nguồn ra xem. Hướng dẫn nước ngoài chưa chắc khớp với quy định và thuốc đang lưu hành ở Việt Nam.</li><li><b>Tờ dặn dò phải được đọc lại.</b> Liều thuốc, thời gian kiêng, dấu hiệu cần quay lại khám: sai một chữ là có hậu quả.</li></ul>
 <h2>Thử ngay</h2>
 <p>Chọn một thủ thuật phòng khám bạn làm thường xuyên. Nhờ AI viết tờ dặn dò, rồi tự soát từng dòng trước khi in.</p>
@@ -214,6 +214,7 @@ Không ghi tên thuốc hay liều lượng. Để trống chỗ đó cho bác s
   </div>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="app.js?v=tde-6"></script>
+<script src="ui.js?v=bh-5"></script>
+<script src="app.js?v=bh-5"></script>
 </body>
 </html>

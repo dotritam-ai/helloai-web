@@ -25,6 +25,12 @@ Vì thế AI có thể đỡ cho bạn nhiều việc. Nhưng cũng vì thế, n
 
 Ví dụ: một quán cà phê nhờ AI viết bài quảng cáo món mới. AI tự thêm câu "nguyên liệu hữu cơ 100%" cho hay. Chủ quán đăng luôn vì đang bận. Quán không hề dùng nguyên liệu hữu cơ. Lỗi nhỏ, nhưng uy tín là của quán, không phải của AI.
 
+```ui claude-chat
+ask: Viết bài quảng cáo ngắn cho món cà phê muối mới của quán, để đăng Facebook.
+answer: Ra mắt Cà phê muối! Lớp kem muối béo mặn quyện cùng cà phê rang đậm, làm từ nguyên liệu hữu cơ 100%. Ghé quán thử ngay hôm nay nhé!
+caption: Câu “hữu cơ 100%” do AI tự thêm. Quán không dùng, đăng lên là mất uy tín.
+```
+
 ## Bốn việc cần làm tốt khi dùng AI
 
 Dùng AI giỏi gói lại trong bốn việc, khoá học này gọi là bốn năng lực. Người ta đặt tên cho bộ bốn này là **khung 4D**, vì tên tiếng Anh của cả bốn đều bắt đầu bằng chữ D. Khung này thuộc Khung Thành thạo AI (AI Fluency Framework) của hai tác giả Rick Dakan và Joseph Feller.
@@ -57,6 +63,12 @@ Mình là chủ [loại hình kinh doanh] ở [nơi kinh doanh], có [số ngư�
 Hãy hỏi mình từng câu một, tối đa 6 câu, để hiểu giá trị, mục tiêu và giới hạn của tiệm.
 Sau khi mình trả lời xong, hãy viết lại thành một trang bối cảnh dưới 200 chữ.
 Chỉ dùng thông tin mình đã nói. Không tự thêm chi tiết.
+```
+
+```ui claude-chat
+ask: Mình là chủ tiệm bánh ở Huế, có 4 người làm. Hãy hỏi mình từng câu một, tối đa 6 câu, để hiểu giá trị, mục tiêu và giới hạn của tiệm.
+answer: Mình bắt đầu nhé. Câu 1: Điều gì tiệm mình nhất định giữ, dù bận đến đâu? Ví dụ: chỉ dùng bơ thật, hay không nói quá về sản phẩm. Bạn trả lời xong mình hỏi câu 2.
+caption: AI hỏi từng câu một. Bạn trả lời thật, nó sẽ ghép thành trang bối cảnh.
 ```
 
 Đọc lại bản AI viết. Sửa chỗ nào chưa đúng với tiệm bạn, rồi lưu vào ghi chú trên điện thoại.

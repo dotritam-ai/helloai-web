@@ -27,6 +27,12 @@ Hãy nghĩ tới lúc bạn thuê thợ chụp ảnh cho tiệm. Bạn không n�
 
 Ghép lại: *"Ảnh bìa Facebook, khổ ngang. Một bó cúc họa mi gói giấy kraft đặt trên bàn gỗ cạnh cửa sổ, nắng sớm, kiểu ảnh chụp thật tông ấm, nền mờ. Không có người, không có chữ."*
 
+```ui chatgpt-chat
+ask: Ảnh bìa Facebook, khổ ngang. Một bó cúc họa mi gói giấy kraft trên bàn gỗ, nắng sớm, ảnh chụp thật tông ấm. Không người, không chữ.
+answer: Đây là ảnh bìa khổ ngang: bó cúc họa mi gói giấy kraft trên bàn gỗ, nắng sớm chiếu xiên, nền mờ tông ấm. Bạn muốn chỉnh gì, cứ nói từng điểm một.
+caption: Ảnh hiện ngay trong khung chat, bấm vào ảnh để xem lớn và tải về
+```
+
 ## Sửa mỗi lần một thứ
 
 Ảnh đầu tiên hiếm khi đúng hết. Đừng viết lại toàn bộ lời tả. Giữ nguyên, chỉ đổi một điểm:
@@ -35,6 +41,12 @@ Ghép lại: *"Ảnh bìa Facebook, khổ ngang. Một bó cúc họa mi gói gi
 - *"Góc chụp từ trên xuống."*
 
 Đổi ba thứ cùng lúc thì khi ảnh xấu đi, bạn không biết lỗi do thứ nào.
+
+```ui chatgpt-chat
+ask: Giữ nguyên tất cả, đổi giấy gói sang màu xanh rêu.
+answer: Đã đổi giấy gói sang màu xanh rêu. Bó hoa, bàn gỗ, ánh nắng sớm và bố cục vẫn giữ như ảnh trước.
+caption: Mỗi lượt chỉ đổi một điểm để biết thay đổi nào làm ảnh đẹp lên hay xấu đi
+```
 
 ## Khi bạn có sẵn ảnh
 

@@ -17,6 +17,12 @@ Mở claude.ai, bạn thấy một ô nhập tin nhắn ở giữa. Cột bên t
 
 Câu bạn gõ vào ô đó gọi là **prompt** (lời yêu cầu). Không cần viết kiểu máy móc. Cứ nói như đang nhờ một đồng nghiệp: tự nhiên, gọn, đủ ý.
 
+```ui claude-chat
+ask: Mình là chủ spa nhỏ ở Đà Nẵng. Viết tin nhắn Zalo nhắc khách lịch hẹn ngày mai, dưới 40 chữ, xưng em gọi chị.
+answer: Dạ chị ơi, em nhắc chị lịch chăm sóc da lúc 9h sáng mai (thứ Bảy) tại Spa Mộc nha. Chị cần đổi giờ cứ nhắn em qua số 0905 123 456 ạ. Hẹn gặp chị!
+caption: Gõ yêu cầu vào ô giữa màn hình, bấm nút mũi tên màu cam để gửi
+```
+
 ## Ba phần của một yêu cầu rõ ràng
 
 Trước khi bấm gửi, tự hỏi ba điều.
@@ -41,6 +47,13 @@ Kể bằng lời đôi khi không đủ. Bạn có thể đính kèm tệp ngay
 
 Nút **+** trong ô nhập tin nhắn là nơi bạn thêm tệp và bật thêm công cụ cho Claude. Giao diện có thể thay đổi theo thời gian, nhưng ý chính vẫn vậy: càng cho Claude xem đúng thứ bạn đang nhìn, câu trả lời càng sát.
 
+```ui claude-chat
+ask: Đây là bảng giá của Spa Mộc. Viết tin nhắn giới thiệu combo chăm sóc da cho khách mới, dưới 50 chữ.
+file: bang-gia-spa.pdf
+answer: Dạ chào chị, Spa Mộc đang có combo chăm sóc da cơ bản 60 phút giá 350k, tặng kèm đắp mặt nạ dưỡng ẩm. Chị muốn đặt lịch cứ nhắn em giờ rảnh nhé!
+caption: Bấm nút + để đính kèm tệp. Thẻ tệp hiện trong ô nhập trước khi gửi.
+```
+
 ## Câu trả lời đầu tiên chưa phải là cuối
 
 Đọc xong, đừng đóng lại nếu chưa ưng. Nhắn tiếp ngay bên dưới:
@@ -50,6 +63,12 @@ Nút **+** trong ô nhập tin nhắn là nơi bạn thêm tệp và bật thêm
 - "Viết thêm một bản cho khách mới, lịch sự hơn."
 
 Claude nhớ những gì đã nói trong cùng cuộc trò chuyện, nên bạn không phải kể lại từ đầu. Sức mạnh nằm ở chỗ trao đổi qua lại, không nằm ở một câu lệnh hoàn hảo.
+
+```ui claude-chat
+ask: Ngắn hơn một nửa, bỏ câu chào.
+answer: 9h sáng mai (thứ Bảy) chị có lịch chăm sóc da tại Spa Mộc. Cần đổi giờ, chị nhắn 0905 123 456 ạ.
+caption: Nhắn tiếp ngay bên dưới, Claude sửa bản cũ mà không cần kể lại.
+```
 
 Khi dùng lâu, bạn còn có thể để Claude ghi nhớ sở thích của mình và đóng gói cách làm quen thuộc thành kỹ năng dùng lại. Phần kỹ năng sẽ học ở bài 7.
 

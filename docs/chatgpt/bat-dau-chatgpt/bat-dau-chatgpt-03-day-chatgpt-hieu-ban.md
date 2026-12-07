@@ -40,6 +40,12 @@ Khác với lời dặn cố định, Memory lớn dần theo thời gian và b�
 
 Bạn cũng xem và quản lý các điều đã lưu trong cài đặt, mục Personalization rồi Memory.
 
+```ui chatgpt-chat
+ask: Hãy nhớ rằng tiệm mình nghỉ thứ Hai hằng tuần.
+answer: Mình đã ghi nhớ: tiệm bánh của bạn nghỉ thứ Hai hằng tuần. Lần sau soạn thông báo hay lịch đăng bài, mình sẽ tính tới ngày nghỉ này.
+caption: Lưu xong, ChatGPT hiện dòng nhỏ Memory updated phía trên câu trả lời
+```
+
 ## Nên để gì vào đâu
 
 | Loại thông tin | Để ở đâu |

@@ -39,12 +39,24 @@ Ví dụ, chị chủ một tiệm bánh ngọt gõ:
 
 *"Tiệm mình sắp bán bánh su kem vị trà sữa. Viết giúp 3 câu giới thiệu để đăng Facebook, giọng vui vẻ."*
 
+```ui gemini-chat
+ask: Tiệm mình sắp bán bánh su kem vị trà sữa. Viết giúp 3 câu giới thiệu để đăng Facebook, giọng vui vẻ.
+answer: 1. Su kem trà sữa đã cập bến, vỏ giòn nhân béo thơm lừng! 2. Một miếng su kem, ngọt ngào cả buổi chiều. 3. Ghé tiệm hôm nay để là người thử đầu tiên nha!
+caption: Gõ yêu cầu vào ô ở phía dưới màn hình rồi bấm nút gửi
+```
+
 Vài giây sau có câu trả lời. Đừng dừng ở đó. Nhắn tiếp như đang nói với nhân viên:
 
 - *"Ngắn hơn, mỗi câu dưới 15 chữ."*
 - *"Thêm giờ mở cửa 7 giờ sáng đến 9 giờ tối."*
 
 Bạn không cần kể lại từ đầu. Trong cùng một cuộc trò chuyện, Gemini vẫn theo được những gì hai bên vừa nói.
+
+```ui gemini-chat
+ask: Ngắn hơn, mỗi câu dưới 15 chữ. Thêm giờ mở cửa 7 giờ sáng đến 9 giờ tối.
+answer: 1. Su kem trà sữa mới về, béo thơm lừng! 2. Một miếng su kem, ngọt cả buổi chiều. 3. Tiệm mở cửa từ 7 giờ sáng đến 9 giờ tối, ghé nha!
+caption: Nhắn tiếp trong cùng cuộc trò chuyện, Gemini vẫn nhớ bài đang viết
+```
 
 Khi chuyển sang việc khác, bấm **New chat** (cuộc trò chuyện mới) ở góc trên bên trái. Mỗi việc một cuộc trò chuyện thì câu trả lời đỡ lẫn lộn. Tên nút trên màn hình tiếng Việt có thể ghi hơi khác, nhưng vị trí thì giống nhau.
 

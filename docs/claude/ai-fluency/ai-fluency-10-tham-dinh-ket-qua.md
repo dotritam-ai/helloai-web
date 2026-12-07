@@ -27,11 +27,23 @@ Anh Long chủ homestay ở Hội An nhờ AI viết phần giới thiệu phòn
 - Có đúng yêu cầu không? Anh cần đoạn ngắn, AI đưa nửa trang.
 - Có hợp với khách của mình không? Giọng văn quá bóng bẩy so với một homestay gia đình.
 
+```ui claude-chat
+ask: Viết đoạn giới thiệu ngắn cho phòng homestay gia đình của mình ở Hội An.
+answer: Phòng đôi rộng rãi, cửa sổ nhìn ra vườn chuối xanh mát, chỉ cách phố cổ 5 phút đi bộ. Buổi sáng có bánh mì và cà phê phin do chủ nhà tự pha.
+caption: AI viết “5 phút đi bộ”, thực tế phải đi xe. Đây là lỗi nội dung cần bắt.
+```
+
 ## Lớp 2: lập luận có vững không
 
 **Process Discernment, thẩm định cách làm.** Xem AI đã đi tới kết quả bằng đường nào.
 
 Anh Long nhờ AI gợi ý giá phòng mùa thấp điểm. AI đưa ra một con số. Con số nghe hợp lý, nhưng anh hỏi lại: "Bạn dựa vào đâu?" Hóa ra AI giả định quanh đó không có đối thủ, một điều sai hoàn toàn. Kết luận đẹp mà đứng trên giả định sai thì không dùng được. Hãy tập thói quen yêu cầu AI trình bày từng bước suy nghĩ.
+
+```ui claude-chat
+ask: Bạn dựa vào đâu để gợi ý giá 450.000đ một đêm cho mùa thấp điểm?
+answer: Mình giả định quanh homestay của bạn ít chỗ lưu trú cạnh tranh. Nếu khu đó có nhiều homestay cùng hạng, giá mùa thấp điểm nên thấp hơn, khoảng 300.000–350.000đ.
+caption: Hỏi lại “dựa vào đâu” để lộ ra giả định sai sau một con số đẹp.
+```
 
 ## Lớp 3: cách trao đổi có giúp bạn không
 

@@ -40,6 +40,7 @@ def md(text):
     text = re.sub(r"^---\s*\n.*?\n---\s*\n", "", text.replace("\r", ""), flags=re.S)
     text = re.sub(r"<!--.*?-->", "", text, flags=re.S)
     out, para, lst, code, table = [], [], None, None, []
+    ui_block = False
 
     def flush():
         nonlocal para, lst, table
@@ -55,12 +56,13 @@ def md(text):
     for line in text.split("\n"):
         if code is not None:
             if line.startswith("```"):
-                out.append("<pre><code>" + E("\n".join(code)) + "</code></pre>"); code = None
+                if not ui_block: out.append("<pre><code>" + E("\n".join(code)) + "</code></pre>")
+                code = None
             else:
                 code.append(line)
             continue
         if line.startswith("```"):
-            flush(); code = []; continue
+            flush(); code = []; ui_block = line[3:].strip().lower().startswith("ui "); continue
         if not line.strip():
             flush(); continue
         m = re.match(r"^(#{1,4})\s+(.+)", line)

@@ -30,6 +30,12 @@ Mô tả và Thẩm định diễn ra ngay trên màn hình: bạn gõ, AI trả
 
 Ví dụ: một shop quần áo online cần mô tả cho mẫu váy mới. Chủ shop gõ "viết mô tả sản phẩm". AI trả về một đoạn chung chung, mẫu váy nào cũng dùng được. Chủ shop nhận ra mình chưa cho AI biết chất vải, dáng váy, khách của shop là ai. Chị gõ lại, đầy đủ hơn. Lần hai dùng được.
 
+```ui claude-chat
+ask: Viết mô tả cho váy linen xanh rêu, dáng suông, khách là nữ văn phòng 25–35 tuổi, khoảng 60 chữ.
+answer: Váy linen xanh rêu dáng suông, thoáng mát suốt ngày dài ở văn phòng. Chất vải mềm, ít nhăn, dễ phối với giày búp bê hay sandal. Mặc đi làm hay đi cà phê cuối tuần đều nhẹ nhàng, thanh lịch.
+caption: Lượt hai đã có chất vải, dáng váy và khách hàng, nên đoạn viết dùng được ngay.
+```
+
 Nhận ra đoạn đầu chung chung là Thẩm định. Gõ lại cho đủ ý là Mô tả. Hai việc này xoay quanh nhau, lần sau tốt hơn lần trước.
 
 ## Hai câu hỏi trước và sau khi chat
@@ -47,6 +53,12 @@ Cũng shop quần áo đó: viết mô tả sản phẩm thì giao cho AI đư�
 Nhiều người mất thời gian vì không biết lúc nào nên dừng sửa. Trước khi giao việc, hãy viết ra một câu: kết quả thế nào thì mình chấp nhận.
 
 Với tin nhắn nhắc lịch, "đủ tốt" có thể là: đúng ngày giờ, lịch sự, dưới ba dòng. Với bảng báo giá gửi khách lớn, "đủ tốt" phải khắt khe hơn nhiều: mọi con số đều do bạn tự dò lại.
+
+```ui claude-chat
+ask: Viết tin nhắn nhắc khách lịch hẹn lúc 15h chiều mai. Yêu cầu: đúng ngày giờ, lịch sự, dưới ba dòng.
+answer: Dạ chào chị, em nhắc chị có lịch hẹn lúc 15h chiều mai tại tiệm ạ. Chị cần đổi giờ cứ nhắn em nhé. Cảm ơn chị!
+caption: Ghi sẵn tiêu chuẩn “đủ tốt” vào yêu cầu, rồi chỉ việc so kết quả với nó.
+```
 
 Có tiêu chuẩn rồi, Thẩm định trở nên nhanh. Bạn chỉ cần so kết quả với câu đã viết.
 

@@ -34,6 +34,13 @@ Chưa đúng ý thì nói tiếp như đang trò chuyện: "Đổi nền sang m�
 
 Bạn có thể tải ảnh của mình lên và nhờ đổi. Ví dụ, anh Tùng chụp ly trà đào bằng điện thoại, nền phía sau là quầy pha chế bừa bộn. Anh nhờ: "Giữ nguyên ly trà, đổi nền thành mặt bàn gỗ sáng màu."
 
+```ui gemini-chat
+ask: Giữ nguyên ly trà, đổi nền thành mặt bàn gỗ sáng màu.
+answer: Đây là ảnh đã đổi nền: ly trà đào giữ nguyên, phía sau là mặt bàn gỗ sáng màu. Bạn muốn nền sáng hơn hay thêm chút nắng không?
+file: tra-dao.jpg
+caption: Tải ảnh lên trong ô nhập, nói rõ phần giữ nguyên và phần cần đổi
+```
+
 Gemini cũng nhận nhiều ảnh cùng lúc để ghép thành một ảnh mới, ví dụ đặt ba món vào chung một khung hình. Khả năng này tuỳ vào mẫu AI bạn đang chọn trong ứng dụng.
 
 Ảnh đã tạo nằm trong mục Library (thư viện) ở thanh bên. Muốn lấy về máy, rê chuột lên ảnh và chọn tải bản đủ cỡ.

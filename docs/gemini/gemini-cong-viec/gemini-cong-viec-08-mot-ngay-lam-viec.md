@@ -17,6 +17,12 @@ Bảy bài trước, mỗi bài là một việc riêng: email, tài liệu, tó
 
 **Buổi sáng, hộp thư.** Có một chuỗi thư dài với công ty đặt bánh cho tiệc cuối năm. Chị nhờ Gemini rút ra ba phần: đã chốt, còn treo, việc cần làm. Hoá ra bên kia vẫn chờ chị xác nhận ngày giao. Chị nhờ soạn thư trả lời, tự điền ngày và số lượng, đọc lại rồi gửi.
 
+```ui gemini-chat
+ask: Từ chuỗi thư đặt bánh tiệc cuối năm, rút ra ba phần: đã chốt, còn treo, việc cần làm.
+answer: Đã chốt: công ty đặt bánh cho tiệc cuối năm. Còn treo: ngày giao bánh. Việc cần làm: chị xác nhận ngày giao với công ty, bên kia đang chờ chị trả lời.
+caption: Tách chuỗi thư dài thành ba phần để thấy ngay việc đang chờ mình
+```
+
 **Giữa buổi, tài liệu.** Một công ty khác xin báo giá. Chị nhờ Gemini viết bản nháp, dặn để trống các ô giá. Chị điền giá thật, sửa lời chào cho giống cách tiệm vẫn nói.
 
 **Đầu giờ chiều, con số.** Chị mở bảng bán hàng và hỏi: tuần rồi loại bánh nào bán chậm nhất. Trước khi quyết định bớt loại đó, chị tự cộng lại một ngày để chắc Gemini tính đúng.
@@ -51,6 +57,12 @@ Nói gọn: giao phần nháp, phần sắp xếp, phần tóm tắt. Giữ con 
 - **Mỗi khi gặp việc lặp lại.** Lưu câu yêu cầu đã cho kết quả tốt vào một tệp ghi chú. Lần sau chỉ cần đổi chi tiết.
 
 Sau một tháng, nhìn lại: việc nào Gemini thật sự giúp bạn nhanh hơn thì giữ, việc nào sửa lại còn lâu hơn tự làm thì bỏ.
+
+```ui gemini-chat
+ask: Đây là việc đang dở tuần này. Sắp theo thứ tự ưu tiên và chỉ ra việc nào đang chờ người khác.
+answer: Ưu tiên 1: xác nhận ngày giao bánh tiệc cuối năm. Ưu tiên 2: gửi báo giá cho công ty mới. Ưu tiên 3: soạn bài đăng món bánh mới. Đang chờ người khác: công ty mới phản hồi báo giá.
+caption: Mỗi đầu tuần dán danh sách việc dở, Gemini sắp thứ tự giúp bạn
+```
 
 ## Thử ngay
 

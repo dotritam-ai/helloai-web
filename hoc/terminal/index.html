@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="vi" data-sb="3">
+<head>
+<!-- TỰ SINH bởi tools/tao-trang.py từ index.html. Đừng sửa tay: sửa index.html hoặc nội dung .md rồi chạy lại công cụ. -->
+<meta charset="utf-8">
+<!-- Mọi đường dẫn tương đối (logo/, docs/, *.md) tính từ gốc web, kể cả khi đang ở /tin/, /doc/... -->
+<base href="/">
+<script>document.documentElement.classList.add("js")</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI trong Terminal · Hello AI Vietnam</title>
+<meta name="description" content="Cài và dùng trợ lý AI chạy trong terminal: Claude Code, Codex, Antigravity. Cho người đã quen khung chat, muốn AI làm thẳng trên máy.">
+<link rel="icon" href="logo/hello-ai/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="logo/hello-ai/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="logo/hello-ai/favicon-180.png">
+<link rel="canonical" href="https://helloaivn.com/hoc/terminal/">
+<meta name="theme-color" content="#C6F264">
+<meta name="robots" content="index, follow">
+<!-- Thẻ chia sẻ link (Zalo, Facebook, Messenger, X, LinkedIn). Ảnh: og-image.png 1200×630, tạo lại bằng tools/og/tao-anh.sh -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Hello AI Vietnam">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:url" content="https://helloaivn.com/hoc/terminal/">
+<meta property="og:title" content="AI trong Terminal · Hello AI Vietnam">
+<meta property="og:description" content="Cài và dùng trợ lý AI chạy trong terminal: Claude Code, Codex, Antigravity. Cho người đã quen khung chat, muốn AI làm thẳng trên máy.">
+<meta property="og:image" content="https://helloaivn.com/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Hello AI Vietnam: Hãy học AI như một chủ doanh nghiệp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="AI trong Terminal · Hello AI Vietnam">
+<meta name="twitter:description" content="Cài và dùng trợ lý AI chạy trong terminal: Claude Code, Codex, Antigravity. Cho người đã quen khung chat, muốn AI làm thẳng trên máy.">
+<meta name="twitter:image" content="https://helloaivn.com/og-image.png">
+<link rel="manifest" href="site.webmanifest">
+<!--
+  ===== CHỖ DÁN MÃ XÁC MINH VÀ THỐNG KÊ (chưa có mã, nên đang để trống) =====
+  1) Google Search Console: chọn cách xác minh "Thẻ HTML", Google đưa một dòng dạng
+       <meta name="google-site-verification" content="MÃ-CỦA-BẠN">
+     Dán dòng đó ngay dưới ghi chú này.
+  2) Cloudflare Web Analytics (khuyên dùng: miễn phí, không cookie, không cần bảng hỏi đồng ý):
+     Cloudflare đưa một dòng <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "..."}'></script>
+     Dán dòng đó ngay dưới ghi chú này.
+  3) Hoặc Google Analytics 4: Google đưa một khối <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXX"></script><script>...</script>
+     Dán cả khối ngay dưới ghi chú này. Web đổi trang bằng đường dẫn thật (/tin/, /kho/...) không tải lại,
+     GA4 tự đếm nhờ "Lượt xem trang dựa trên sự kiện lịch sử trình duyệt" (bật sẵn trong Enhanced measurement).
+-->
+<!-- Google Search Console: đã xác minh bằng file google4502ceadc033dee6.html ở gốc web (đừng xoá file đó) -->
+<!-- Google Analytics 4 · tài sản "Hello AI Vietnam" · mã G-H70317CD9X (dán 05/12/2026) -->
+<!-- Tệp gtag/js (khoảng 180KB) được tải SAU khi trang đã hiện xong (sự kiện load, lúc trình duyệt rảnh; chậm nhất 5 giây)
+     để không tranh đường truyền với chữ và ảnh. Hàng đợi dataLayer vẫn ghi ngay từ đầu nên lượt xem trang và
+     các sự kiện gtag('event', ...) trong app.js không mất: gtag/js tải xong sẽ gửi hết. -->
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-H70317CD9X');
+  (function () {
+    var da = false;
+    function tai() {
+      if (da) return; da = true;
+      var s = document.createElement('script');
+      s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtag/js?id=G-H70317CD9X';
+      document.head.appendChild(s);
+    }
+    function luc_ranh() { if ('requestIdleCallback' in window) requestIdleCallback(tai, { timeout: 2000 }); else setTimeout(tai, 200); }
+    if (document.readyState === 'complete') luc_ranh(); else window.addEventListener('load', luc_ranh);
+    setTimeout(tai, 5000);
+  })();
+</script>
+<!-- ===== HẾT CHỖ DÁN MÃ ===== -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://helloaivn.com/#org",
+      "name": "Hello AI Vietnam",
+      "alternateName": "Billion Studio",
+      "url": "https://helloaivn.com/",
+      "logo": "https://helloaivn.com/logo/hello-ai/favicon-180.png",
+      "image": "https://helloaivn.com/og-image.png",
+      "description": "Hello AI Vietnam của Billion Studio: bộ đồ nghề AI và lộ trình tự học AI cho chủ doanh nghiệp Việt.",
+      "sameAs": [],
+      "contactPoint": { "@type": "ContactPoint", "contactType": "sales", "email": "business@helloaivn.com", "availableLanguage": ["vi"] }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://helloaivn.com/#website",
+      "name": "Hello AI Vietnam",
+      "url": "https://helloaivn.com/",
+      "inLanguage": "vi-VN",
+      "description": "Hãy học AI như một chủ doanh nghiệp. Kho prompt, skill, repo, lộ trình tự học AI, xếp hạng model AI và tin tức AI.",
+      "publisher": { "@id": "https://helloaivn.com/#org" }
+    }
+  ]
+}
+</script>
+<!-- ===== PHÔNG CHỮ (tự lưu trong thư mục fonts/, không còn chờ Google Fonts mới hiện trang) =====
+  Giao diện mặc định chỉ dùng Montserrat (tệp biến thiên, đậm 400 tới 700) và Be Vietnam Pro 600 (chữ trên nút).
+  Tệp woff2 lấy nguyên từ Google Fonts (giấy phép OFL), chia 3 phần: vi (chữ có dấu tiếng Việt), latin, latin-ext.
+  Thứ tự khai báo (vi, latin-ext, latin) và dải ký tự giữ đúng như Google Fonts để chữ hiện y hệt trước đây: đừng đảo.
+  Hai tệp dùng trên mọi trang (latin, vi) được tải sớm bằng preload.
+  Giao diện thử (?theme=...) cần thêm Be Vietnam Pro đủ độ đậm và Noto Serif: đoạn mã bên dưới tải từ Google Fonts khi đó. -->
+<link rel="preload" href="fonts/montserrat-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/montserrat-vi.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Montserrat";font-style:normal;font-weight:400 700;font-display:swap;src:url(fonts/montserrat-vi.woff2) format("woff2");unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB}
+@font-face{font-family:"Montserrat";font-style:normal;font-weight:400 700;font-display:swap;src:url(fonts/montserrat-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Montserrat";font-style:normal;font-weight:400 700;font-display:swap;src:url(fonts/montserrat-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Be Vietnam Pro";font-style:normal;font-weight:600;font-display:swap;src:url(fonts/be-vietnam-pro-600-vi.woff2) format("woff2");unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB}
+@font-face{font-family:"Be Vietnam Pro";font-style:normal;font-weight:600;font-display:swap;src:url(fonts/be-vietnam-pro-600-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Be Vietnam Pro";font-style:normal;font-weight:600;font-display:swap;src:url(fonts/be-vietnam-pro-600-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+</style>
+<script>
+  (function () {
+    if (!/[?&]theme=/.test(location.search)) return;
+    var l = document.createElement('link');
+    l.rel = 'stylesheet';
+    l.href = 'https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Be+Vietnam+Pro:wght@300;400;500;600;700&family=Noto+Serif:wght@700&display=swap';
+    document.head.appendChild(l);
+  })();
+</script>
+<!-- Roboto 500: chỉ dùng cho nút "Tiếp tục với Google" trong hộp đăng nhập (chuẩn nhận diện Google); tải không chặn hiển thị -->
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@500&display=swap" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="style.css?v=bh-5">
+<link rel="stylesheet" href="ui.css?v=bh-5">
+<!-- Ba tệp dữ liệu app.js luôn lấy đầu tiên trên mọi trang: tải song song với app.js, không chờ app.js chạy xong mới xin.
+     (crossorigin là bắt buộc để fetch() trong app.js dùng lại đúng bản đã tải, không tải hai lần.) -->
+<link rel="preload" href="docs/index.json" as="fetch" crossorigin>
+<link rel="preload" href="slogan.md" as="fetch" crossorigin>
+<link rel="preload" href="hoc-ai.json" as="fetch" crossorigin>
+</head>
+<body>
+<a class="skip-link" href="/" data-skip>Bỏ qua menu, tới nội dung</a>
+<div class="shell mag">
+  <!-- Thanh menu trên đầu trang (chốt 04/12/2026): logo bên trái, menu có chữ bên phải -->
+  <aside class="rail">
+    <a class="rail-logo" href="/" aria-label="Hello AI Vietnam"><img class="mark" src="logo/hello-ai/bieu-tuong_den.svg" alt="Hello AI Vietnam" width="240" height="240"><img class="word" src="logo/hello-ai/ngang_den.svg" alt="Hello AI Vietnam" width="838" height="252"></a>
+    <nav class="rail-nav">
+      <a href="/model/" class="r-lime" data-route="model" title="Top AI · bảng xếp hạng model AI">
+        <svg viewBox="0 0 24 24"><path d="M7 3h10v6a5 5 0 0 1-10 0z"/><path d="M7 5H4.5v1.5A3.5 3.5 0 0 0 8 10M17 5h2.5v1.5A3.5 3.5 0 0 1 16 10"/><path d="M12 14v4M8 21h8M9.5 18h5"/></svg><span class="rl">Top AI</span></a>
+      <a href="/lop-5/" class="r-orange" data-route="lop-5" title="Học AI · AI từ bước 0">
+        <svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v15H6a2 2 0 0 0-2 2z"/><path d="M4 20a2 2 0 0 0 2 2h13v-4"/></svg><span class="rl">Học AI</span></a>
+      <a href="/toi-uu/" class="r-teal" data-route="toi-uu" title="Tối ưu AI · nhanh hơn, tốn ít lượt hơn">
+        <svg viewBox="0 0 24 24"><path d="M4 16a8 8 0 1 1 16 0"/><path d="m12 16 4-5"/><path d="M4 20h16"/></svg><span class="rl">Tối ưu</span></a>
+      <a href="/tin/" class="r-red" data-route="tin" title="Chuyên gia chia sẻ cách dùng AI">
+        <svg viewBox="0 0 24 24"><path d="M4 5h13v14a2 2 0 0 0 2 2H6a2 2 0 0 1-2-2z"/><path d="M17 9h3v10a2 2 0 0 1-4 0M7.5 9h6M7.5 13h6M7.5 17h3.5"/></svg><span class="rl">Chuyên gia</span></a>
+      <a href="/kho/" class="r-blue" data-route="kho" title="Kho AI · prompt, skill, repo">
+        <svg viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg><span class="rl">Kho AI</span></a>
+      <a class="rail-help coin-link" href="/ho-tro/" data-route="ho-tro" title="Dịch vụ tích hợp AI">
+        <picture><source srcset="logo/icon-nguoi.png" media="(prefers-reduced-motion: reduce)"><img src="logo/icon-nguoi-lac.webp" alt="" width="22" height="22" decoding="async" fetchpriority="low"></picture><span class="rl">Dịch vụ</span></a>
+    </nav>
+  </aside>
+
+  <!-- Cột giữa -->
+  <main class="main">
+    <a class="brand-bar" href="/" aria-label="Hello AI Vietnam · Trang chủ"><img src="logo/hello-ai/ngang_den.svg" alt="Hello AI Vietnam" width="838" height="252"></a>
+    <div id="app"><div class="ssr"><h1>AI trong Terminal</h1><p>Cài và dùng trợ lý AI chạy trong terminal: Claude Code, Codex, Antigravity. Cho người đã quen khung chat, muốn AI làm thẳng trên máy.</p><p>Lộ trình do Hello AI tự soạn</p><h2>Cài AI vào terminal</h2><p>Mở terminal, cài một dòng lệnh, giao việc đầu tiên.</p><ul><li><a href="/doc/terminal-01-terminal-la-gi/">Terminal là gì và mở nó ở đâu</a>: Bạn biết terminal là cửa sổ gõ lệnh có sẵn trong máy, mở được nó trên Mac và Windows, và gõ thử hai lệnh đầu tiên.</li><li><a href="/doc/terminal-02-cai-claude-code-codex-antigravity/">Cài Claude Code, Codex và Antigravity bằng một dòng lệnh</a>: Bạn cài được trợ lý AI trong terminal của Anthropic, OpenAI hoặc Google trên Mac hay Windows, đăng nhập và thấy màn hình chào đầu tiên.</li><li><a href="/doc/terminal-03-giao-viec-dau-tien/">Giao việc đầu tiên cho AI trong terminal</a>: Bạn tạo một thư mục dự án, nhờ AI trong terminal làm một trang web giới thiệu cửa hàng, duyệt từng thay đổi và mở kết quả lên xem.</li></ul><p>Tài liệu tham khảo: <a href="https://code.claude.com/docs/en/setup">Hướng dẫn cài Claude Code của Anthropic</a></p></div></div>
+    <footer class="mg-foot rd-foot">
+      <!-- Liên hệ phòng kinh doanh (05/12/2026). Đổi địa chỉ thư thì sửa cả JSON-LD "contactPoint" phía trên. -->
+      <div class="foot-biz">
+        <p class="foot-biz-t">Hợp tác kinh doanh liên hệ:</p>
+        <a class="foot-biz-mail" href="mailto:business@helloaivn.com"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg>business@helloaivn.com</a>
+      </div>
+      <!-- Chân trang 3 cột (07/12/2026, học theo chân trang The Rundown) -->
+      <div class="rf-top">
+        <div class="rf-brand"><img src="logo/hello-ai/ngang_den.svg" alt="Hello AI Vietnam" width="838" height="252" loading="lazy">
+          <p>Mỗi ngày 5 phút học AI. Không hết lượt, không phí tiền.</p><span class="rf-zalo">Zalo · Facebook · Messenger · Sắp mở</span></div>
+        <nav class="rf-col" aria-label="Cập nhật"><b>Cập nhật</b><a href="/model/">Top AI</a><a href="/tin/">Góc nhìn chuyên gia</a><a href="/kho/">Kho AI</a></nav>
+        <nav class="rf-col" aria-label="Học AI"><b>Học AI</b><a href="/lop-5/">Lộ trình học</a><a href="/toi-uu/">Tối ưu AI</a><a href="/bo-nang-cap/">Bộ nâng cấp</a></nav>
+        <nav class="rf-col" aria-label="Hello AI"><b>Hello AI</b><a href="/ho-tro/">Dịch vụ tích hợp AI</a><a href="mailto:business@helloaivn.com">Hợp tác kinh doanh</a><a href="/chinh-sach-bao-mat/">Chính sách bảo mật</a></nav>
+      </div>
+      <p class="rf-bot">© 2026 Billion Studio · <a href="llms.txt" target="_blank" rel="noopener">llms.txt</a></p>
+    </footer>
+  </main>
+
+</div>
+<!-- Kho tool: "thế giới" riêng, phóng ra khi bấm vào cổng Kho trên trang chủ -->
+<div class="kw o3" id="kho-world" role="dialog" aria-modal="true" aria-label="Kho AI" hidden>
+  <div class="kw-shell">
+    <aside class="kw-side">
+      <div class="kw-brand"><img class="d" src="logo/hello-ai/bieu-tuong_den.svg" alt="" width="240" height="240"><b>Kho AI</b></div>
+      <nav class="kw-nav" id="kw-nav" aria-label="Các ngăn trong kho"></nav>
+      <a class="kw-exit" href="/" title="Thoát kho, về Hello AI (Esc)" aria-label="Thoát kho, về Hello AI">
+        <svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg><span>Về Hello AI</span></a>
+    </aside>
+    <main class="kw-main">
+      <div class="kw-top"><span class="kw-crumb">Hello AI <i>/</i> <b>Kho AI</b></span></div>
+      <div id="kho-app" tabindex="-1"></div>
+    </main>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="ui.js?v=bh-5"></script>
+<script src="app.js?v=bh-5"></script>
+</body>
+</html>

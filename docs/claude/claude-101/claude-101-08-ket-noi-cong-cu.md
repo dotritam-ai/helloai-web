@@ -17,6 +17,12 @@ Công việc thật của bạn không nằm trong khung chat. Nó nằm trong h
 
 Chủ quán cà phê có thể hỏi: "Tìm email nhà cung cấp hạt báo giá tháng này, so với bảng giá cũ trong thư mục chung." Không phải mở từng nơi.
 
+```ui claude-chat
+ask: Tìm email nhà cung cấp hạt báo giá tháng này, so với bảng giá cũ trong thư mục chung.
+answer: Email ngày 3/12 của nhà cung cấp Cầu Đất báo giá Arabica 285.000đ/kg, tăng 15.000đ so với tệp bang-gia-hat.xlsx trong Drive. Robusta giữ nguyên 165.000đ/kg.
+caption: Nối Gmail và Google Drive rồi, Claude tự tìm và so, bạn khỏi chép qua lại.
+```
+
 ## Hai loại đầu nối
 
 - **Web connectors.** Nối tới dịch vụ chạy trên mạng như Google Drive, Gmail, Slack, Notion.
@@ -33,6 +39,12 @@ Anthropic có một danh mục connector để bạn tìm theo tên hoặc theo 
 3. Đăng nhập bằng tài khoản sẵn có của bạn.
 4. Đọc kỹ danh sách quyền Claude xin, rồi mới đồng ý.
 5. Quay lại Claude, thử một câu đơn giản để xem đã thông chưa.
+
+```ui claude-chat
+ask: Trong Google Drive của mình có thư mục nào tên Bảng giá không?
+answer: Có. Mình thấy thư mục Bảng giá gồm 4 tệp, mới nhất là bang-gia-hat.xlsx sửa ngày 28/11. Bạn muốn mình mở tệp nào?
+caption: Bước 5: hỏi một câu đơn giản để biết kết nối đã thông.
+```
 
 Ở gói tổ chức, người chủ tài khoản công ty phải thêm connector cho cả công ty trước. Bạn ngắt kết nối được bất cứ lúc nào.
 

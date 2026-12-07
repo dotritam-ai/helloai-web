@@ -44,4 +44,10 @@ chừa khoảng trống bên phải để đặt chữ.
 - Màu chữ và màu nền **khác hẳn nhau**
 - Làm 2 bản, sau 2 ngày xem bản nào được bấm nhiều hơn
 
+```ui gemini-chat
+ask: Gợi ý 5 dòng chữ cho ảnh bìa video mẹo nấu ăn 15 phút, mỗi dòng tối đa 4 chữ, đọc được trên điện thoại.
+answer: 1. Nấu 15 phút thôi! 2. Đừng gọi đồ ăn! 3. Bữa tối siêu tốc. 4. Tan làm vẫn kịp. 5. Ngon mà nhanh. Bạn nên chọn 2 dòng để làm 2 bản ảnh bìa so sánh.
+caption: Nhờ AI nghĩ chữ ngắn, còn chữ trên ảnh thì tự thêm bằng Canva hoặc CapCut
+```
+
 > AI vẽ đẹp nhưng chưa chắc đúng chữ tiếng Việt. Thường nên nhờ AI vẽ hình, còn chữ thì tự thêm bằng Canva hoặc CapCut.

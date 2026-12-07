@@ -124,7 +124,8 @@
 <!-- Roboto 500: chỉ dùng cho nút "Tiếp tục với Google" trong hộp đăng nhập (chuẩn nhận diện Google); tải không chặn hiển thị -->
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@500&display=swap" media="print" onload="this.media='all'">
-<link rel="stylesheet" href="style.css?v=tde-6">
+<link rel="stylesheet" href="style.css?v=bh-5">
+<link rel="stylesheet" href="ui.css?v=bh-5">
 <!-- Ba tệp dữ liệu app.js luôn lấy đầu tiên trên mọi trang: tải song song với app.js, không chờ app.js chạy xong mới xin.
      (crossorigin là bắt buộc để fetch() trong app.js dùng lại đúng bản đã tải, không tải hai lần.) -->
 <link rel="preload" href="docs/index.json" as="fetch" crossorigin>
@@ -156,7 +157,7 @@
   <!-- Cột giữa -->
   <main class="main">
     <a class="brand-bar" href="/" aria-label="Hello AI Vietnam · Trang chủ"><img src="logo/hello-ai/ngang_den.svg" alt="Hello AI Vietnam" width="838" height="252"></a>
-    <div id="app"><div class="ssr"><h1>Học AI, đi tới đâu sáng tới đó</h1><ul><li><a href="/hoc/buoc-0/">AI từ bước 0</a>: Bài ngắn, mỗi bài một phút, cho người mới gặp AI lần đầu. (6 bài)</li><li><a href="/hoc/claude/">Claude Academy</a>: Học dùng Claude từ đầu, theo đúng thứ tự các khoá chính thức của Anthropic, viết bằng tiếng Việt cho chủ doanh nghiệp. (35 bài)</li><li><a href="/hoc/chatgpt/">ChatGPT Academy</a>: Học dùng ChatGPT từ đầu, theo thứ tự các hướng dẫn chính thức của OpenAI, viết bằng tiếng Việt cho chủ doanh nghiệp. (24 bài)</li><li><a href="/hoc/gemini/">Gemini Academy</a>: Học dùng Gemini của Google từ đầu: làm quen, rồi đưa vào email, tài liệu, bảng tính và bài trình bày. (16 bài)</li></ul></div></div>
+    <div id="app"><div class="ssr"><h1>Học AI, đi tới đâu sáng tới đó</h1><ul><li><a href="/hoc/buoc-0/">AI từ bước 0</a>: Bài ngắn, mỗi bài một phút, cho người mới gặp AI lần đầu. (6 bài)</li><li><a href="/hoc/claude/">Claude Academy</a>: Học dùng Claude từ đầu, theo đúng thứ tự các khoá chính thức của Anthropic, viết bằng tiếng Việt cho chủ doanh nghiệp. (35 bài)</li><li><a href="/hoc/chatgpt/">ChatGPT Academy</a>: Học dùng ChatGPT từ đầu, theo thứ tự các hướng dẫn chính thức của OpenAI, viết bằng tiếng Việt cho chủ doanh nghiệp. (24 bài)</li><li><a href="/hoc/gemini/">Gemini Academy</a>: Học dùng Gemini của Google từ đầu: làm quen, rồi đưa vào email, tài liệu, bảng tính và bài trình bày. (16 bài)</li><li><a href="/hoc/terminal/">AI trong Terminal</a>: Cài và dùng trợ lý AI chạy trong terminal: Claude Code, Codex, Antigravity. Cho người đã quen khung chat, muốn AI làm thẳng trên máy. (3 bài)</li></ul></div></div>
     <footer class="mg-foot rd-foot">
       <!-- Liên hệ phòng kinh doanh (05/12/2026). Đổi địa chỉ thư thì sửa cả JSON-LD "contactPoint" phía trên. -->
       <div class="foot-biz">
@@ -192,6 +193,7 @@
   </div>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="app.js?v=tde-6"></script>
+<script src="ui.js?v=bh-5"></script>
+<script src="app.js?v=bh-5"></script>
 </body>
 </html>

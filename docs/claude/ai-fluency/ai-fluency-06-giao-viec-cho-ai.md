@@ -58,4 +58,10 @@ Hãy chia việc thành các bước nhỏ. Với mỗi bước, đề xuất: m
 Nói thẳng bước nào bạn không nên làm thay mình.
 ```
 
+```ui claude-chat
+ask: Mình là chủ spa, cần làm khuyến mãi tháng 3 để kéo khách cũ quay lại. Chia việc thành bước nhỏ: mình làm, bạn làm, hay làm chung?
+answer: Chọn dịch vụ giảm giá: chị tự làm, vì chị biết dịch vụ nào còn lời. Tính mức giảm: em gợi ý phương án, chị quyết. Viết 3 mẫu tin nhắn: em viết, chị sửa. Chọn khách để gửi: em không nên làm thay chị.
+caption: Chỗ nào bạn không đồng ý là chỗ bạn hiểu việc của mình hơn AI.
+```
+
 Đọc bảng AI đề xuất và sửa lại theo ý bạn. Chỗ nào bạn không đồng ý chính là chỗ bạn hiểu việc của mình hơn AI.

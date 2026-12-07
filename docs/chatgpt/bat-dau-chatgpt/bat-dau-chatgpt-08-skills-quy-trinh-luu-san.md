@@ -37,6 +37,12 @@ Lấy ví dụ một trung tâm tiếng Anh cho thiếu nhi. Cuối mỗi tháng
 4. **Dùng.** ChatGPT có thể tự áp dụng skill khi thấy phù hợp. Bạn cũng có thể gọi đích danh bằng cách gõ @ rồi tên skill.
 5. **Chia sẻ hoặc giữ riêng.** Nếu thiết lập của không gian làm việc cho phép, bạn chia sẻ skill cho đồng nghiệp. Chủ không gian làm việc quyết định ai được chia sẻ và cài skill.
 
+```ui chatgpt-chat
+ask: Giúp mình tạo skill viết thư nhận xét cuối tháng cho phụ huynh. Đầu vào: bảng điểm và ghi chú giáo viên. Không so sánh các bé với nhau.
+answer: Đây là bản nháp skill Thư nhận xét tháng: đọc bảng điểm và ghi chú, viết mỗi bé một thư khoảng 120 chữ, khen trước góp ý sau, không so sánh với bạn khác. Bạn xem lại các bước rồi chọn Install.
+caption: Đọc kỹ bản nháp, chỉnh chỗ chưa đúng rồi mới chọn Install để cài skill
+```
+
 ## Skill, GPT và project khác nhau thế nào
 
 Ba thứ này dễ lẫn. Mỗi thứ trả lời một câu hỏi riêng.

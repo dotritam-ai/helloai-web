@@ -33,6 +33,12 @@ Hiểu hai chặng này, bạn sẽ thấy điểm mạnh và điểm yếu củ
 
 **Kiến thức có ngày dừng.** Mô hình chỉ biết những gì có trước thời điểm nó được huấn luyện (tiếng Anh là knowledge cutoff). Quy định mới ban hành, giá nguyên liệu tháng này, nó có thể không biết.
 
+```ui claude-chat
+ask: Giá bơ nhập khẩu tuần này bao nhiêu một ký?
+answer: Mình không có giá thị trường cập nhật theo tuần, con số mình nêu ra có thể đã cũ. Bạn cho mình giá bơ vừa nhập, mình tính giá vốn mỗi chiếc bánh giúp nhé.
+caption: Câu trả lời tốt nói rõ giới hạn thay vì đoán ra một con số.
+```
+
 **Trí nhớ trong một cuộc chat có hạn.** Tài liệu quá dài hoặc cuộc trò chuyện quá dài, AI có thể bỏ sót phần đầu.
 
 **Dễ vấp ở bài toán nhiều bước.** Việc phải suy luận qua nhiều tầng thì cần người dò lại.
@@ -56,3 +62,9 @@ Chọn một chủ đề bạn rành nhất, ví dụ nghề của bạn. Hỏi 
 ```
 
 Câu 1 thường khá tốt. Câu 2, hãy thử tìm xem các nguồn đó có thật không. Câu 3, xem AI có nói rõ nó không chắc về tin mới hay không. Sau năm phút, bạn sẽ tự thấy nên tin AI ở đâu và cần soát ở đâu.
+
+```ui claude-chat
+ask: Hãy nêu 3 nguồn cụ thể để mình đọc thêm về làm bánh mì.
+answer: 1. Sách “Bánh mì Việt Nam từ A đến Z” (NXB Trẻ, 2019). 2. Trang King Arthur Baking, mục Bread. 3. Sách “Flour Water Salt Yeast” của Ken Forkish.
+caption: Tự tìm thử từng nguồn: có cái có thật, có cái có thể do AI bịa.
+```

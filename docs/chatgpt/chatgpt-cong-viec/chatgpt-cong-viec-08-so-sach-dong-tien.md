@@ -41,6 +41,13 @@ ChatGPT không thay được sự hiểu biết của người làm tài chính.
 
 **Phán đoán là của người.** AI không biết khoản chi tăng vì bạn chủ động nhập hàng sớm hay vì thất thoát. Nó cũng không thay được kế toán hay tư vấn thuế. Các việc liên quan đến thuế và pháp luật, hãy hỏi người có chuyên môn.
 
+```ui chatgpt-chat
+ask: Chỉ ra 3 khoản thay đổi nhiều nhất giữa tháng 10 và 11, ghi số tiền và phần trăm, nói rõ cách tính. Không đoán nguyên nhân.
+answer: Nguyên liệu tăng 4,2 triệu (+18%), điện nước tăng 1,1 triệu (+12%), lương giảm 2 triệu (-8%). Cách tính: cộng cột số tiền theo nhóm chi, lấy tháng 11 trừ tháng 10. Dòng ngày 12/11 có vẻ bị nhập trùng, bạn kiểm lại.
+file: thu-chi-thang-10-11.xlsx
+caption: Có kết quả rồi, chọn một con số và tự cộng tay để kiểm
+```
+
 ## Tính năng dùng đến
 
 **Data analysis (Phân tích dữ liệu).** Bạn tải file Excel hoặc CSV lên. ChatGPT trả lại bảng, biểu đồ và lời giải thích, ví dụ so thực tế với kế hoạch.

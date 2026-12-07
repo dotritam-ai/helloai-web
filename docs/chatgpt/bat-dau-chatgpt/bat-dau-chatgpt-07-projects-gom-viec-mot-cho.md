@@ -33,6 +33,12 @@ Cách lập gồm ba bước:
 
 Xong. Từ giờ, mỗi lần làm việc gì về gói chụp này, bạn mở project rồi chat trong đó.
 
+```ui chatgpt-chat
+ask: Viết bài giới thiệu gói chụp mùa thu, khoảng 80 chữ, để đăng Facebook.
+answer: Theo bảng giá trong project, đây là bản nháp: Thu Huế dịu dàng nhất khi có hai người. Gói chụp Mùa Thu gồm 2 buổi chụp, 40 ảnh chỉnh màu, giá 8,5 triệu. Đặt lịch sớm để chọn ngày đẹp nhé.
+caption: Chat trong project: ChatGPT tự dùng bảng giá và lời dặn đã lưu, bạn không phải kể lại
+```
+
 ## Việc nào đáng lập project
 
 Không phải việc gì cũng cần. Hỏi mình một câu: tuần sau mình có quay lại việc này không?

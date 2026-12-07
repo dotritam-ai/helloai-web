@@ -25,6 +25,12 @@ Tính năng này có hay không là tuỳ gói tài khoản Google của bạn. 
 
 **Ứng dụng Gemini.** Không thấy nút đó trong Gmail thì bạn vẫn làm được việc y hệt. Mở gemini.google.com, dán thư của khách vào, nói bạn muốn trả lời thế nào. Xong thì chép bản nháp về Gmail.
 
+```ui gemini-chat
+ask: Mình là chủ xưởng in. Dưới đây là thư khách phàn nàn giao hộp bánh trễ. Viết thư xin lỗi, giọng ấm áp, không tự thêm ngày giao mới.
+answer: Chào anh, xưởng in thành thật xin lỗi vì đơn hộp bánh đã giao trễ so với hẹn. Xưởng hiểu việc này làm anh lỡ kế hoạch. Xưởng sẽ báo anh ngày giao chính xác trong hôm nay ạ.
+caption: Dán thư của khách vào ô chat, nói ý muốn trả lời, rồi chép bản nháp về Gmail
+```
+
 ## Đưa đủ bốn thứ để thư ra đúng
 
 Một câu "viết thư trả lời khách" sẽ cho ra một lá thư chung chung. Hãy nói thêm:
@@ -35,6 +41,12 @@ Một câu "viết thư trả lời khách" sẽ cho ra một lá thư chung chu
 - **Giọng văn.** Lịch sự mà ấm áp, hay ngắn gọn dứt khoát.
 
 Khi trả lời một thư có sẵn, hãy để Gemini nhìn thấy thư đó. Trong Gmail, bạn bấm trả lời rồi mới nhờ viết. Trong ứng dụng Gemini, bạn dán cả thư vào. Có thư gốc trước mặt, nó ít viết sai chi tiết hơn.
+
+```ui gemini-chat
+ask: Đây là thư nhà cung cấp giấy báo tăng giá. Viết thư trả lời: đồng ý giá mới, xin giữ giá cũ cho các đơn đã đặt. Giọng lịch sự.
+answer: Kính gửi Quý công ty, xưởng in đã nhận thông báo điều chỉnh giá giấy. Xưởng đồng ý áp dụng giá mới, và mong Quý công ty giữ giá cũ cho các đơn đã đặt trước ngày thông báo. Rất mong nhận phản hồi.
+caption: Có thư gốc trước mặt, Gemini ít viết sai chi tiết hơn
+```
 
 ## Ba việc phải tự làm trước khi gửi
 

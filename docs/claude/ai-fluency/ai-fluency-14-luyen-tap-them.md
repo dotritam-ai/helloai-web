@@ -57,4 +57,10 @@ Mình muốn chơi kể chuyện nối tiếp với bạn. Luật chơi:
 Bạn đi trước.
 ```
 
+```ui claude-chat
+ask: Chơi kể chuyện nối tiếp nhé. Nhân vật: cô Ba bán bánh xèo. Mỗi lượt 2 câu, mỗi lượt có một món ăn. Bạn đi trước.
+answer: Sáng nay cô Ba dậy từ 4 giờ, đổ mẻ bánh xèo vàng giòn đầu tiên cho khách đi chợ sớm. Bỗng một vị khách lạ ghé vào, không gọi bánh xèo mà hỏi mua một chén chè đậu xanh.
+caption: Bắt lỗi khi AI phạm luật chơi cũng là đang tập Thẩm định.
+```
+
 Chơi xong, tự hỏi: AI có giữ đúng luật không, và mình nên viết luật thế nào để lần sau nó giữ tốt hơn? Nếu câu luật mới hiệu quả, đó là dòng đầu tiên cho cuốn sổ của bạn.

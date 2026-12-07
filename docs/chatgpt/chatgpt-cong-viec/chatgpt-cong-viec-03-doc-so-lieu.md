@@ -31,6 +31,13 @@ Khi làm ngay trong bảng tính, hãy nói rõ: dùng trang tính nào, trang n
 
 **Xin cách làm trước, kết luận sau.** Bảo nó xem qua bảng, nói nó thấy gì, và định kiểm tra những giả thuyết nào. Bạn duyệt rồi mới cho chạy. Cách này bắt được hiểu lầm từ sớm.
 
+```ui chatgpt-chat
+ask: Mình đang tính bỏ ca tối thứ Hai và thứ Ba. Trước hết cho biết bảng có gì, chỗ nào thiếu hoặc bất thường. Chưa cần kết luận.
+answer: Bảng có 30 ngày, 4 cột: ngày, ca, số đơn, tiền. Ngày 14 thiếu dữ liệu ca tối. Mình định so số đơn và tiền ca tối thứ Hai, thứ Ba với các tối khác. Bạn duyệt thì mình chạy.
+file: doanh-thu-30-ngay.csv
+caption: Xin AI nói nó thấy gì và định kiểm gì, bạn duyệt rồi mới cho kết luận
+```
+
 **Nói rõ biểu đồ.** Vẽ cái gì, chia theo ngày trong tuần hay theo món, ghi nhãn ra sao.
 
 **Xin thứ dùng lại được.** Một bảng sạch cuối cùng, hoặc năm dòng tóm tắt để dán vào nhóm Zalo.

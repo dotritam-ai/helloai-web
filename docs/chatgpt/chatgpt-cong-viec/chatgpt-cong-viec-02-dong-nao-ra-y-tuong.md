@@ -48,6 +48,12 @@ Sai lầm phổ biến là vừa nghĩ ý vừa chê ý. Hãy tách làm ba lư�
 
 Lượt phản biện rất đáng làm. Nó lôi ra những giả định bạn chưa kịp nghĩ tới, khi sửa vẫn còn rẻ.
 
+```ui chatgpt-chat
+ask: Chọn một phương án duy nhất và nói vì sao nó có thể thất bại.
+answer: Mình chọn combo gội dưỡng sinh 45 phút, giá riêng cho khung 11 giờ đến 14 giờ. Nó có thể thất bại vì khách văn phòng chỉ nghỉ trưa 1 tiếng, tính cả đi lại thì 45 phút là quá sát.
+caption: Lượt 3: buộc AI chốt một hướng rồi tự chỉ ra chỗ dễ hỏng
+```
+
 ## Khi đầu óc đang rối
 
 Có lúc bạn chưa biết mình muốn hỏi gì. Ý cứ lộn xộn trong đầu.

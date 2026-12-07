@@ -25,6 +25,12 @@ AI viết rất trôi chảy nên ta dễ tin quá tay. Bài này gom những th
 
 **Để ý góc nhìn bị lệch.** AI học từ chữ nghĩa của con người, nên có thể mang theo định kiến của con người. Nhờ AI lọc hồ sơ ứng viên mà thấy nó cứ ưu ái một nhóm tuổi hay một giới tính, hãy dừng lại và hỏi vì sao. Một cách đơn giản là yêu cầu nó trình bày thêm góc nhìn ngược lại.
 
+```ui chatgpt-chat
+ask: Bạn vừa xếp các ứng viên dưới 25 tuổi lên đầu. Vì sao? Hãy trình bày thêm góc nhìn ngược lại.
+answer: Bạn hỏi đúng: tin tuyển không yêu cầu tuổi, mình đã nghiêng về ứng viên trẻ mà không có lý do. Nếu chỉ xét kinh nghiệm và lịch làm, hai ứng viên trên 40 tuổi lại hợp vị trí này hơn.
+caption: Thấy câu trả lời lệch, hỏi thẳng vì sao và xin thêm góc nhìn ngược lại
+```
+
 **Pháp lý, sức khỏe, tiền bạc cần người có chuyên môn.** AI giúp bạn hiểu sơ một hợp đồng thuê nhà hay chuẩn bị câu hỏi trước khi gặp kế toán. Quyết định cuối thì nên qua luật sư, bác sĩ, kế toán thật.
 
 **Cần tin mới thì bật tìm kiếm.** Mô hình AI, bộ máy đứng sau ChatGPT, có thể chưa biết chuyện vừa xảy ra. ChatGPT có **Search.** Tính năng cho nó tra thông tin hiện tại trên mạng. Và **Deep research.** Tính năng nghiên cứu nhiều bước rồi viết báo cáo có dẫn nguồn. Dùng xong, hãy bấm vào nguồn được dẫn để xem nó có nói đúng như vậy không.

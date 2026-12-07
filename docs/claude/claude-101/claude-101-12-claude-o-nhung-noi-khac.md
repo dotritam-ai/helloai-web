@@ -22,11 +22,30 @@ Nguyên tắc chọn rất gọn: việc của bạn đang nằm ở đâu thì 
 **Claude Code.** Công cụ lập trình. Claude hiểu bộ mã nguồn, viết mã, chạy lệnh và xử lý cả chuỗi việc phát triển phần mềm theo lời tả bằng tiếng thường.
 Hợp khi: công ty bạn có lập trình viên, hoặc đang thuê người làm web, làm ứng dụng. Nếu không, bạn bỏ qua được.
 
+```ui terminal
+os: mac
+title: Terminal — zsh
+lines: $ cd web-dat-ban
+  $ claude
+  > ✻ Welcome to Claude Code!
+  › Thêm ô chọn số khách vào trang đặt bàn
+  # Đọc tệp dat-ban.html…
+  ! ✓ Đã thêm ô Số khách (1–20 người) và chạy thử trang.
+caption: Claude Code chạy trong cửa sổ terminal, bạn tả việc bằng lời thường.
+```
+
 **Claude Tag.** Claude trong Slack, ứng dụng nhắn tin nội bộ. Bạn gọi tên Claude ngay trong một luồng trao đổi để nhờ tóm tắt, soạn câu trả lời hay gom lại những gì nhóm đã bàn.
 Hợp khi: nhóm của bạn trao đổi công việc trên Slack hằng ngày.
 
 **Claude Design.** Biến lời tả, bản phác tay hoặc ảnh chụp màn hình thành bản mẫu giao diện bấm được, dưới dạng artifact (thành phẩm để giữ, đã học ở bài 6) để sửa tiếp và chia sẻ. Dùng được ngay trong cuộc trò chuyện, trong tab Artifacts, và có cả một không gian riêng.
 Hợp khi: bạn muốn hình dung trang đặt bàn hay trang giới thiệu sản phẩm trước khi thuê người làm thật.
+
+```ui claude-chat
+ask: Làm bản mẫu trang đặt bàn cho quán cà phê: chọn ngày, giờ, số khách, nút xác nhận màu nâu.
+answer: Bản mẫu ở khung bên phải đã bấm thử được: chọn ngày, giờ, số khách rồi xác nhận. Bạn có muốn thêm ô ghi chú, ví dụ “cần ghế trẻ em”, không?
+artifact: Trang đặt bàn · bản mẫu
+caption: Bản mẫu bấm được hiện ở khung bên phải, xem trước khi thuê người làm thật.
+```
 
 **Claude for Microsoft 365.** Claude hiện ở khung bên cạnh trong Excel, PowerPoint, Word và Outlook. Bạn hỏi và nhờ sửa ngay trên tệp đang mở.
 Hợp khi: sổ sách của bạn nằm trong Excel. Ví dụ nhờ giải thích một công thức rối, lần ra ô gây lỗi, dựng nhanh biểu đồ doanh thu.
@@ -60,3 +79,5 @@ Trong một ngày làm việc ở [loại hình kinh doanh], mình mở nhiều 
 Ở mỗi nơi, mình thường làm: [mô tả ngắn].
 Hãy chỉ ra việc nào tốn thời gian nhất mà AI có thể đỡ, và mình nên chuẩn bị gì trước khi thử.
 ```
+
+**Muốn cài Claude Code ngay?** Bài [Cài Claude Code, Codex và Antigravity bằng một dòng lệnh](#/doc/terminal-02-cai-claude-code-codex-antigravity) có mô phỏng từng bước cho Mac và Windows.

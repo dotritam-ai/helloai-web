@@ -29,6 +29,12 @@ Nên tạo project khi bạn có một mảng việc kéo dài và lặp lại: 
 
 Ví dụ của một phòng khám nha khoa: "Luôn xưng phòng khám, gọi khách là anh chị. Không hứa kết quả điều trị. Câu ngắn, không dùng từ chuyên môn nếu chưa giải thích."
 
+```ui claude-chat
+ask: Soạn tin nhắc khách tái khám sau 6 tháng.
+answer: Dạ, phòng khám xin nhắc anh chị đã đến hẹn kiểm tra răng định kỳ 6 tháng. Anh chị nhắn lại ngày giờ thuận tiện để phòng khám xếp lịch nhé.
+caption: Câu hỏi rất ngắn, nhưng Claude đã theo lời dặn: xưng phòng khám, gọi anh chị.
+```
+
 **Project knowledge.** Tài liệu nền. Bạn tải lên bảng giá, quy trình đón khách, các câu hỏi thường gặp. Claude tra các tài liệu này mỗi khi trả lời trong project, bạn không phải tải lại.
 
 Khi tài liệu nhiều tới mức không đọc hết một lượt được, Claude tự chuyển sang cách tìm trong kho và chỉ lấy ra phần liên quan tới câu hỏi. Bạn không cần làm gì thêm.
@@ -56,6 +62,12 @@ Chưa cần tạo project thật. Hãy soạn trước lời dặn cho mảng vi
 Mình muốn lập một góc làm việc với AI cho mảng [tên mảng việc] của [loại hình kinh doanh].
 Hãy hỏi mình 5 câu về khách hàng, giọng văn và điều cần tránh.
 Sau đó viết giúp mình một đoạn lời dặn cố định dưới 120 chữ.
+```
+
+```ui claude-chat
+ask: Mình muốn lập góc làm việc với AI cho mảng chăm sóc khách của phòng khám nha khoa. Hãy hỏi mình 5 câu về khách hàng, giọng văn và điều cần tránh.
+answer: Mình hỏi từng câu nhé. Câu 1: Khách của phòng khám chủ yếu là ai, gia đình có trẻ nhỏ hay người đi làm? Bạn trả lời xong mình hỏi tiếp câu 2.
+caption: Trả lời đủ 5 câu, Claude viết đoạn lời dặn để bạn dán vào project.
 ```
 
 Viết xong, liệt kê ba tài liệu bạn sẽ nạp vào làm tài liệu nền.

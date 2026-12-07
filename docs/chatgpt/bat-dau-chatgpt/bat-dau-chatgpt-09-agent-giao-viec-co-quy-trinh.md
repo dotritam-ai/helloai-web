@@ -46,6 +46,12 @@ Trong ChatGPT, bạn dựng agent bằng cách trò chuyện với trình tạo 
 
 Trước khi dùng thật, hãy thử ở phần xem trước (preview). Đừng chỉ thử với dữ liệu sạch đẹp. Đưa cả trường hợp lộn xộn: đơn thiếu ngày hẹn, ghi chú mơ hồ. Agent xử lý ca khó thế nào mới cho bạn biết lời dặn còn hở chỗ nào.
 
+```ui chatgpt-chat
+ask: Chạy thử với bảng đơn hôm qua của ba tiệm.
+answer: Hôm qua ba tiệm có 142 đơn, 4 đơn trễ hẹn, đều ở tiệm số 2. Có 1 đơn thiếu ngày hẹn nên mình chưa xếp được, cần người kiểm. Mình chỉ đọc và báo cáo, chưa nhắn cho khách nào.
+caption: Thử ở phần preview trước, nhất là với ca lộn xộn như đơn thiếu ngày hẹn
+```
+
 Sửa xong lần nào, thử lại lần đó. Khi chia sẻ cho nhóm, ghi kèm vài dòng: agent này làm việc gì, dùng lúc nào, cần đầu vào gì, kết quả trông ra sao.
 
 Một lưu ý: ở tài khoản doanh nghiệp, người quản trị quyết định ai được dựng agent và kết nối nào được dùng. Nếu bạn chưa thấy tính năng này thì cũng không sao. Phần thiết kế trên giấy dưới đây vẫn đáng làm.

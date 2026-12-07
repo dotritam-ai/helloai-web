@@ -33,6 +33,12 @@ Nếu bạn chỉ gõ "viết email chào hàng in bao bì", bạn nhận về m
 
 Hãy đưa vào những gì bạn biết: ghi chú buổi gặp, đơn đang ở bước nào, người bạn nói chuyện giữ vai trò gì, lần trước họ chê điều gì. Thư viết ra sẽ nói đúng chuyện của khách đó.
 
+```ui chatgpt-chat
+ask: Đây là ghi chú buổi gặp trưởng phòng mua hàng hôm thứ Ba. Viết thư theo dõi 120 chữ, chỉ dùng điều có trong ghi chú.
+answer: Kính gửi anh Minh, cảm ơn anh đã dành thời gian hôm thứ Ba. Như đã thống nhất, xưởng gửi 3 mẫu hộp trước ngày 15 để anh duyệt. Chưa rõ trong ghi chú: số lượng đơn đầu tiên, bạn nên hỏi lại.
+caption: Dán ghi chú thật của buổi gặp, thư viết ra mới nói đúng chuyện của khách đó
+```
+
 Và nhớ rằng AI mài sắc suy nghĩ của bạn chứ không thay nó. Phán đoán khi nào nên gọi, lúc nào nên lùi, và sự tin cậy khách dành cho bạn, những thứ đó là của người bán.
 
 ## Tính năng hợp với việc bán hàng

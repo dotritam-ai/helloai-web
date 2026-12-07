@@ -31,6 +31,12 @@ Lấy ví dụ một phòng khám nha khoa muốn nhắc khách cũ quay lại l
 
 Không cần nhiều giới hạn. Hai ba cái đúng chỗ tốt hơn mười cái chung chung.
 
+```ui chatgpt-chat
+ask: Viết tin Zalo nhắc khách quá 6 tháng chưa tái khám. Phòng khám ở Đà Nẵng, mở cả Chủ nhật. Tối đa 4 dòng, 2 bản, không hứa giảm giá.
+answer: Bản 1: Chào anh chị, đã hơn 6 tháng mình chưa gặp lại. Phòng khám mở cả Chủ nhật, anh chị ghé lấy cao răng nhé. Bản 2: Anh chị dạo này khỏe không ạ? Cuối tuần phòng khám vẫn mở, hẹn gặp anh chị.
+caption: Một tin nhắn đủ bốn phần: đích đến, bối cảnh, hình thức, giới hạn
+```
+
 ## Sửa bằng tin nhắn, đừng làm lại từ đầu
 
 Kết quả chưa ưng thì đừng xóa cuộc trò chuyện. Nói cụ thể chỗ cần đổi.

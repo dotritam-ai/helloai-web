@@ -36,6 +36,12 @@ Câu ngắn, nói như đang trò chuyện.
 Chia 2 cột: LỜI NÓI và HÌNH ẢNH TRÊN MÀN HÌNH.
 ```
 
+```ui chatgpt-chat
+ask: Viết lời cho video 45 giây về mẹo nấu ăn 15 phút cho người đi làm. Theo 4 phần, chia 2 cột LỜI NÓI và HÌNH ẢNH TRÊN MÀN HÌNH.
+answer: Câu mở đầu | LỜI NÓI: Đừng gọi đồ ăn nếu bạn chưa biết món này! | HÌNH ẢNH: cận cảnh chảo đang nóng. Vấn đề | LỜI NÓI: Tan làm mệt, chẳng muốn nấu? | HÌNH ẢNH: đồng hồ chỉ 18h30.
+caption: AI viết theo đúng 4 phần, mỗi phần có lời nói và hình ảnh đi kèm
+```
+
 ## Dạy AI nói giống bạn
 
 AI viết đúng nhưng chưa giống bạn. Cho AI xem vài đoạn bạn từng nói:

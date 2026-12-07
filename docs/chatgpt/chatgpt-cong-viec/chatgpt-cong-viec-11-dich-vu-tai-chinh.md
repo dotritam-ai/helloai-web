@@ -15,8 +15,6 @@ Một văn phòng dịch vụ kế toán năm người, một đại lý bảo h
 
 Ở những nơi như vậy, một câu trả lời nghe hay là chưa đủ. Nó phải rõ ràng, nhất quán giữa các lần, và kiểm tra lại được: ai hỏi cũng chỉ ra được con số đó lấy từ đâu.
 
-Trang tài liệu của OpenAI cho ngành này chủ yếu là kho tài nguyên dành cho tổ chức lớn. Trong đó có một bộ câu lệnh mẫu (lời yêu cầu soạn sẵn để gửi cho AI) soạn cho ChatGPT Enterprise, một buổi hội thảo ghi hình và các tài liệu hướng dẫn triển khai. Bài này rút ra phần một văn phòng nhỏ dùng được.
-
 **ChatGPT Enterprise.** Phiên bản ChatGPT dành cho doanh nghiệp. Bộ câu lệnh mẫu cho ngành tài chính được soạn cho phiên bản này.
 
 ## Năm loại việc AI hỗ trợ
@@ -28,6 +26,13 @@ Trang tài liệu của OpenAI cho ngành này chủ yếu là kho tài nguyên 
 - **Rút dữ liệu.** Lấy số từ tài liệu đưa vào bảng tính, hỗ trợ thao tác trên Excel và phần mềm kế toán.
 
 Mọi mục trên đều là hỗ trợ. Kết luận chuyên môn gửi cho khách vẫn do người có nghề đọc, kiểm và ký.
+
+```ui chatgpt-chat
+ask: So bản hợp đồng dịch vụ kế toán mới này với bản cũ, liệt kê các điều khoản đã đổi.
+answer: Có 3 điểm đổi: phạt chậm thanh toán tăng từ 0,05% lên 0,1% mỗi ngày; thời hạn báo chấm dứt rút từ 30 còn 15 ngày; phí dịch vụ tính theo quý thay vì theo tháng. Người có nghề nên đọc lại trước khi ký.
+file: hop-dong-ban-moi.pdf
+caption: AI tìm chỗ khác nhau, còn kết luận gửi khách vẫn do người có nghề kiểm và ký
+```
 
 ## Bốn chặng để đưa AI vào văn phòng
 

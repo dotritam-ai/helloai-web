@@ -29,6 +29,12 @@ Chưa nên chọn: làm lại toàn bộ website, hay bất cứ thứ gì dính
 
 Anh Phúc có xưởng in ở Biên Hòa. Dự án của anh: làm sổ tay cho thợ mới. Lúc đầu anh chỉ nói được vậy. Anh nhờ AI hỏi lại mình, và qua vài câu hỏi anh mới nhận ra: sổ tay dành cho người chưa từng đứng máy, chỉ cần gói trong vài trang, và điều quan trọng nhất là an toàn khi thay dao cắt.
 
+```ui claude-chat
+ask: Mình muốn làm sổ tay cho thợ mới ở xưởng in. Hãy hỏi mình từng câu một để làm rõ mục tiêu.
+answer: Được, mình bắt đầu nhé. Câu 1: Thợ mới đã từng đứng máy in chưa, hay hoàn toàn chưa biết gì? Bạn trả lời xong mình hỏi câu tiếp theo.
+caption: AI đóng vai người hỏi, còn bạn là người biết chuyện của xưởng.
+```
+
 Đây là kiểu làm việc "cùng nghĩ" ở bài 2. Bạn không cần biết hết câu trả lời trước khi bắt đầu. Hãy để AI đóng vai người hỏi, còn bạn là người biết chuyện.
 
 ## Lập bảng phân công

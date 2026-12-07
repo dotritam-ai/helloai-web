@@ -31,6 +31,13 @@ Một lưu ý nhỏ: Gemini làm việc tốt nhất với bảng Google Sheets 
 
 **Đọc số và vẽ biểu đồ.** Hỏi câu gắn với một quyết định: "Tháng này mẫu nào bán chậm nhất? Mình đang tính xả hàng." Bạn cũng có thể nhờ vẽ biểu đồ doanh thu theo tuần. Biểu đồ được chèn vào một trang tính mới.
 
+```ui gemini-chat
+ask: Tháng này mẫu nào bán chậm nhất? Mình đang tính xả hàng.
+answer: Mẫu bán chậm nhất tháng này là váy suông kẻ caro: 6 chiếc, phần lớn cỡ L. Trước khi xả hàng, bạn có thể thử giảm giá riêng cỡ L trên kênh bán chạy nhất.
+file: don-hang.xlsx
+caption: Không có Gemini trong Sheets thì tải bảng về và đính kèm vào ứng dụng Gemini
+```
+
 ## Hai điều dễ bị bất ngờ
 
 **Biểu đồ không tự cập nhật.** Biểu đồ Gemini tạo từ số liệu trong bảng sẽ đứng yên khi bạn thêm đơn mới. Tuần sau muốn xem thì nhờ vẽ lại.
@@ -44,6 +51,12 @@ Gemini có thể hiểu sai một cột, ví dụ tính cả đơn đã huỷ. T
 - **Xem nó đã tính thế nào.** Mở phần Analysis steps (các bước phân tích) nếu có, hoặc hỏi thẳng: "Bạn đã dùng cột nào, bỏ dòng nào?"
 - **Cộng tay một mẫu nhỏ.** Chọn một ngày, tự cộng, so với số của Gemini.
 - **Nói rõ nghĩa của cột.** "Thành tiền là sau giảm giá. Trạng thái Huỷ thì không tính."
+
+```ui gemini-chat
+ask: Bạn đã dùng cột nào, bỏ dòng nào?
+answer: Mình cộng cột Thành tiền và bỏ 14 dòng có trạng thái Huỷ. Nếu Thành tiền là giá trước giảm giá, bạn báo mình để tính lại nhé.
+caption: Hỏi thẳng cách tính để chắc Gemini không cộng cả đơn đã huỷ
+```
 
 Trước khi đính kèm bảng vào ứng dụng Gemini, hãy xoá cột tên và số điện thoại khách. Câu hỏi về doanh thu không cần những thứ đó.
 

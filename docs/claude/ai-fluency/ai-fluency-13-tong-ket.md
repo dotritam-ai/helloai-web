@@ -54,4 +54,10 @@ Trước đây mình từng gặp chuyện này khi dùng AI: [kể lại lần 
 Theo bạn, lần đó mình thiếu kỹ năng nào trong bốn kỹ năng? Hỏi lại mình nếu cần thêm chi tiết, rồi gợi ý một việc cụ thể mình nên làm khác đi.
 ```
 
+```ui claude-chat
+ask: Trước đây AI viết sai giá trong tin nhắn và mình gửi luôn cho khách. Lần đó mình thiếu kỹ năng nào?
+answer: Chủ yếu là Trách nhiệm: kiểm tra lần cuối trước khi gửi. Một phần là Thẩm định, vì con số tiền luôn cần dò lại. Lần sau, mọi tin có giá đều đối chiếu bảng giá trước khi bấm gửi nhé.
+caption: Gọi đúng tên kỹ năng còn thiếu giúp bạn biết lần sau sửa ở đâu.
+```
+
 Viết một dòng bên dưới tờ giấy cũ: lần sau mình sẽ làm khác đi điều gì.

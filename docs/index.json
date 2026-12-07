@@ -250,8 +250,8 @@
     "bai": 1,
     "desc": "AI giống một người bạn đã đọc rất nhiều sách. Bạn hỏi, bạn ấy trả lời. Bài này giải thích AI làm được gì và không làm được gì.",
     "date": "2026-11-29",
-    "minutes": 1,
-    "chars": 1365
+    "minutes": 2,
+    "chars": 1665
   },
   {
     "id": "02-noi-chuyen-voi-ai",
@@ -261,8 +261,8 @@
     "bai": 2,
     "desc": "Câu bạn gửi cho AI gọi là prompt. Nói rõ 3 điều: bạn là ai, bạn cần gì, bạn muốn kết quả trông thế nào.",
     "date": "2026-11-29",
-    "minutes": 1,
-    "chars": 1236
+    "minutes": 2,
+    "chars": 2038
   },
   {
     "id": "03-chon-chu-de-kenh",
@@ -272,8 +272,8 @@
     "bai": 3,
     "desc": "Trước khi quay video đầu tiên, hãy trả lời 3 câu hỏi: kênh nói về gì, dành cho ai, xem xong người ta được gì.",
     "date": "2026-11-29",
-    "minutes": 1,
-    "chars": 1342
+    "minutes": 2,
+    "chars": 2091
   },
   {
     "id": "04-viet-loi-video-ngan",
@@ -284,7 +284,7 @@
     "desc": "Video ngắn chỉ có 3 giây để giữ người xem. Dùng khung 4 bước để AI viết lời cho bạn, đúng giọng của bạn.",
     "date": "2026-11-29",
     "minutes": 2,
-    "chars": 1459
+    "chars": 1875
   },
   {
     "id": "05-nho-ai-ve-hinh",
@@ -294,8 +294,8 @@
     "bai": 5,
     "desc": "Ảnh bìa (thumbnail) quyết định người ta có bấm xem không. Tả cho AI 5 điều, AI vẽ giúp bạn.",
     "date": "2026-11-29",
-    "minutes": 1,
-    "chars": 1332
+    "minutes": 2,
+    "chars": 1704
   },
   {
     "id": "06-len-lich-va-xem-ket-qua",
@@ -305,8 +305,8 @@
     "bai": 6,
     "desc": "Đăng đều quan trọng hơn đăng nhiều. Nhờ AI lập lịch 30 ngày, rồi nhờ AI đọc số liệu để biết video nào nên làm tiếp.",
     "date": "2026-11-29",
-    "minutes": 1,
-    "chars": 1375
+    "minutes": 2,
+    "chars": 2158
   },
   {
     "id": "bat-dau-chatgpt-01-cuoc-tro-chuyen-dau-tien",
@@ -318,8 +318,8 @@
     "khoa": "bat-dau-chatgpt",
     "desc": "Bạn mở được cuộc trò chuyện đầu tiên, biết sửa câu trả lời bằng tin nhắn tiếp theo và chọn được việc phù hợp để bắt đầu.",
     "date": "2026-12-04",
-    "minutes": 3,
-    "chars": 3044
+    "minutes": 4,
+    "chars": 3663
   },
   {
     "id": "bat-dau-chatgpt-02-viet-yeu-cau-bon-phan",
@@ -331,8 +331,8 @@
     "khoa": "bat-dau-chatgpt",
     "desc": "Bạn viết được một yêu cầu đủ bốn phần gồm đích đến, bối cảnh, hình thức và giới hạn, rồi biết chỉnh kết quả bằng tin nhắn tiếp theo.",
     "date": "2026-12-04",
-    "minutes": 3,
-    "chars": 2935
+    "minutes": 4,
+    "chars": 3374
   },
   {
     "id": "bat-dau-chatgpt-03-day-chatgpt-hieu-ban",
@@ -345,7 +345,7 @@
     "desc": "Bạn cài được lời dặn cố định và biết bảo ChatGPT nhớ hay quên điều gì, để khỏi giới thiệu lại bản thân ở mỗi cuộc trò chuyện.",
     "date": "2026-12-04",
     "minutes": 3,
-    "chars": 3062
+    "chars": 3357
   },
   {
     "id": "bat-dau-chatgpt-04-dua-tep-cho-chatgpt-doc",
@@ -357,8 +357,8 @@
     "khoa": "bat-dau-chatgpt",
     "desc": "Bạn tải được bảng tính, tài liệu hay ảnh lên ChatGPT, biết nên hỏi gì về tệp đó và hiểu Apps dùng để nối dữ liệu bên ngoài.",
     "date": "2026-12-04",
-    "minutes": 3,
-    "chars": 3069
+    "minutes": 4,
+    "chars": 3862
   },
   {
     "id": "bat-dau-chatgpt-05-tra-cuu-va-nghien-cuu-sau",
@@ -370,8 +370,8 @@
     "khoa": "bat-dau-chatgpt",
     "desc": "Bạn biết khi nào dùng Search để lấy tin mới, khi nào dùng Deep research để có báo cáo kỹ, và cách kiểm tra nguồn được dẫn.",
     "date": "2026-12-04",
-    "minutes": 3,
-    "chars": 3114
+    "minutes": 4,
+    "chars": 3969
   },
   {
     "id": "bat-dau-chatgpt-06-tao-anh-bang-loi-ta",
@@ -383,8 +383,8 @@
     "khoa": "bat-dau-chatgpt",
     "desc": "Bạn tả được một tấm ảnh đủ ý để ChatGPT vẽ, biết sửa từng chút một và tránh rắc rối về hình người thật hay thương hiệu.",
     "date": "2026-12-04",
-    "minutes": 3,
-    "chars": 3148
+    "minutes": 4,
+    "chars": 3805
   },
   {
     "id": "bat-dau-chatgpt-07-projects-gom-viec-mot-cho",
@@ -396,8 +396,8 @@
     "khoa": "bat-dau-chatgpt",
     "desc": "Bạn biết lúc nào nên lập một project, cần bỏ gì vào đó và cách giữ cho việc này không lẫn sang việc khác.",
     "date": "2026-12-04",
-    "minutes": 3,
-    "chars": 3247
+    "minutes": 4,
+    "chars": 3638
   },
   {
     "id": "bat-dau-chatgpt-08-skills-quy-trinh-luu-san",
@@ -410,7 +410,7 @@
     "desc": "Bạn hiểu skill là gì, chọn được một việc lặp lại đáng biến thành skill và viết được bản mô tả các bước cho nó.",
     "date": "2026-12-04",
     "minutes": 4,
-    "chars": 3631
+    "chars": 4077
   },
   {
     "id": "bat-dau-chatgpt-09-agent-giao-viec-co-quy-trinh",
@@ -423,7 +423,7 @@
     "desc": "Bạn hiểu agent, kiểu AI tự chạy một việc theo lịch, gồm những phần nào, nhận ra việc nào hợp để giao và phác được một agent trên giấy.",
     "date": "2026-12-04",
     "minutes": 4,
-    "chars": 3842
+    "chars": 4177
   },
   {
     "id": "chatgpt-cong-viec-01-viet-nhanh-hon",
@@ -436,7 +436,7 @@
     "desc": "Bạn biết cách nhờ ChatGPT viết nháp, sửa và gọt một bài viết công việc theo bốn bước, và biết phải tự kiểm tra điều gì trước khi gửi đi.",
     "date": "2026-12-04",
     "minutes": 3,
-    "chars": 2758
+    "chars": 3067
   },
   {
     "id": "chatgpt-cong-viec-02-dong-nao-ra-y-tuong",
@@ -449,7 +449,7 @@
     "desc": "Bạn biết cách dùng ChatGPT để nghĩ ra nhiều phương án cho một quyết định, rồi gom nhóm, so sánh và chốt lại một hướng có kế hoạch làm.",
     "date": "2026-12-04",
     "minutes": 3,
-    "chars": 2668
+    "chars": 3012
   },
   {
     "id": "chatgpt-cong-viec-03-doc-so-lieu",
@@ -461,8 +461,8 @@
     "khoa": "chatgpt-cong-viec",
     "desc": "Bạn biết cách đưa một bảng số liệu cho ChatGPT, hỏi đúng câu để ra điều cần biết, và kiểm tra lại con số trước khi quyết định.",
     "date": "2026-12-04",
-    "minutes": 3,
-    "chars": 2930
+    "minutes": 4,
+    "chars": 3371
   },
   {
     "id": "chatgpt-cong-viec-04-nghien-cuu-co-nguon",
@@ -474,8 +474,8 @@
     "khoa": "chatgpt-cong-viec",
     "desc": "Bạn phân biệt được tra nhanh và nghiên cứu sâu trong ChatGPT, biết yêu cầu dẫn nguồn và biết hỏi còn thiếu điều gì trước khi tin kết quả.",
     "date": "2026-12-04",
-    "minutes": 3,
-    "chars": 2855
+    "minutes": 4,
+    "chars": 3303
   },
   {
     "id": "chatgpt-cong-viec-05-marketing-mot-minh",
@@ -488,7 +488,7 @@
     "desc": "Bạn biết ChatGPT giúp được gì ở đầu và cuối một chiến dịch nhỏ, tính năng nào dùng cho việc gì, và nên đo hiệu quả bằng cái gì.",
     "date": "2026-12-04",
     "minutes": 3,
-    "chars": 2946
+    "chars": 3340
   },
   {
     "id": "chatgpt-cong-viec-06-ban-hang-chuan-bi-ky",
@@ -500,8 +500,8 @@
     "khoa": "chatgpt-cong-viec",
     "desc": "Bạn biết dùng ChatGPT để tìm hiểu khách, chuẩn bị buổi gặp, viết thư theo dõi và soạn báo giá, trong khi mối quan hệ vẫn do bạn giữ.",
     "date": "2026-12-04",
-    "minutes": 3,
-    "chars": 2975
+    "minutes": 4,
+    "chars": 3404
   },
   {
     "id": "chatgpt-cong-viec-07-cham-soc-khach-sau-ban",
@@ -513,8 +513,8 @@
     "khoa": "chatgpt-cong-viec",
     "desc": "Bạn biết dùng ChatGPT để gom thông tin về từng khách, nhận ra khách sắp rời đi và chuẩn bị các lần hỏi thăm, gia hạn cho chu đáo.",
     "date": "2026-12-04",
-    "minutes": 3,
-    "chars": 3137
+    "minutes": 4,
+    "chars": 3560
   },
   {
     "id": "chatgpt-cong-viec-08-so-sach-dong-tien",
@@ -526,8 +526,8 @@
     "khoa": "chatgpt-cong-viec",
     "desc": "Bạn biết dùng ChatGPT để so thực tế với kế hoạch, thử các kịch bản thu chi và viết báo cáo tháng, mà không để con số bị sai lệch.",
     "date": "2026-12-04",
-    "minutes": 3,
-    "chars": 2995
+    "minutes": 4,
+    "chars": 3466
   },
   {
     "id": "chatgpt-cong-viec-09-van-hanh-quy-trinh",
@@ -539,8 +539,8 @@
     "khoa": "chatgpt-cong-viec",
     "desc": "Bạn biết dùng ChatGPT để gom thông tin rời rạc thành bức tranh rõ việc, viết cập nhật ít bị hỏi lại và soạn quy trình cho việc lặp lại.",
     "date": "2026-12-04",
-    "minutes": 3,
-    "chars": 3020
+    "minutes": 4,
+    "chars": 3410
   },
   {
     "id": "chatgpt-cong-viec-10-quan-ly-con-nguoi",
@@ -552,8 +552,8 @@
     "khoa": "chatgpt-cong-viec",
     "desc": "Bạn biết dùng ChatGPT để chuẩn bị buổi nói chuyện với nhân viên, viết góp ý rõ và công bằng, và tạo khuôn cho việc quản lý lặp lại.",
     "date": "2026-12-04",
-    "minutes": 3,
-    "chars": 2968
+    "minutes": 4,
+    "chars": 3372
   },
   {
     "id": "chatgpt-cong-viec-11-dich-vu-tai-chinh",
@@ -565,8 +565,8 @@
     "khoa": "chatgpt-cong-viec",
     "desc": "Bạn biết những loại việc ChatGPT hỗ trợ trong ngành tài chính, và cách đưa AI vào một văn phòng nhỏ sao cho kiểm tra lại được.",
     "date": "2026-12-04",
-    "minutes": 3,
-    "chars": 3223
+    "minutes": 4,
+    "chars": 3355
   },
   {
     "id": "chatgpt-cong-viec-12-phong-kham-nho",
@@ -578,8 +578,8 @@
     "khoa": "chatgpt-cong-viec",
     "desc": "Bạn biết những việc trong phòng khám mà ChatGPT có thể hỗ trợ, cách đặt yêu cầu cho rõ, và ranh giới không được vượt khi liên quan đến người bệnh.",
     "date": "2026-12-04",
-    "minutes": 3,
-    "chars": 3143
+    "minutes": 4,
+    "chars": 3447
   },
   {
     "id": "nen-tang-ai-01-ai-la-gi-va-doan-chu-ra-sao",
@@ -591,8 +591,8 @@
     "khoa": "nen-tang-ai",
     "desc": "Bạn hiểu AI là gì, vì sao nó trả lời trôi chảy mà vẫn có lúc sai, và khi nào nên chọn kiểu trả lời nhanh hay kiểu nghĩ kỹ.",
     "date": "2026-12-04",
-    "minutes": 3,
-    "chars": 3091
+    "minutes": 4,
+    "chars": 3438
   },
   {
     "id": "nen-tang-ai-02-ai-den-tay-ban-bang-cach-nao",
@@ -605,7 +605,7 @@
     "desc": "Bạn phân biệt được ba cánh cửa của OpenAI là ChatGPT, Codex và API, và biết cánh cửa nào dành cho mình.",
     "date": "2026-12-04",
     "minutes": 4,
-    "chars": 3258
+    "chars": 3644
   },
   {
     "id": "nen-tang-ai-03-dung-ai-an-toan-co-trach-nhiem",
@@ -618,7 +618,7 @@
     "desc": "Bạn có một bộ thói quen để dùng AI mà không lộ thông tin, không tin nhầm và không làm mất lòng khách hay nhân viên.",
     "date": "2026-12-04",
     "minutes": 4,
-    "chars": 3262
+    "chars": 3655
   },
   {
     "id": "ai-fluency-01-thanh-thao-ai-la-gi",
@@ -631,7 +631,7 @@
     "desc": "Bạn hiểu thành thạo AI là thói quen làm việc chứ không phải mẹo, và biết mình sẽ học gì trong cả khóa.",
     "date": "2026-12-04",
     "minutes": 3,
-    "chars": 2354
+    "chars": 2802
   },
   {
     "id": "ai-fluency-02-ba-cach-lam-viec-voi-ai",
@@ -644,7 +644,7 @@
     "desc": "Bạn phân biệt được ba kiểu làm việc với AI là sai việc, cùng nghĩ và giao quyền, rồi chọn đúng kiểu cho từng việc.",
     "date": "2026-12-04",
     "minutes": 3,
-    "chars": 2447
+    "chars": 3167
   },
   {
     "id": "ai-fluency-03-khung-4d",
@@ -657,7 +657,7 @@
     "desc": "Bạn nắm bốn kỹ năng dùng AI qua bốn câu tự hỏi và tự chấm được mình đang mạnh, yếu ở đâu.",
     "date": "2026-12-04",
     "minutes": 3,
-    "chars": 2695
+    "chars": 3099
   },
   {
     "id": "ai-fluency-04-ai-tao-sinh-hoat-dong-the-nao",
@@ -669,8 +669,8 @@
     "khoa": "ai-fluency",
     "desc": "Bạn hiểu AI viết ra câu trả lời từ đâu, để biết vì sao phải đưa thông tin cho nó và vì sao phải kiểm tra lại.",
     "date": "2026-12-04",
-    "minutes": 3,
-    "chars": 2995
+    "minutes": 4,
+    "chars": 3308
   },
   {
     "id": "ai-fluency-05-diem-manh-diem-yeu",
@@ -683,7 +683,7 @@
     "desc": "Bạn biết những việc AI làm tốt, bốn chỗ AI dễ sai và cách đề phòng trước khi giao việc.",
     "date": "2026-12-04",
     "minutes": 3,
-    "chars": 2629
+    "chars": 2994
   },
   {
     "id": "ai-fluency-06-giao-viec-cho-ai",
@@ -696,7 +696,7 @@
     "desc": "Bạn biết ba điều cần nghĩ trước khi giao việc cho AI và chia được một việc nhỏ thành phần của mình, phần của AI.",
     "date": "2026-12-04",
     "minutes": 3,
-    "chars": 2693
+    "chars": 3130
   },
   {
     "id": "ai-fluency-07-lap-ke-hoach-du-an",
@@ -709,7 +709,7 @@
     "desc": "Bạn chọn được một dự án nhỏ của mình, làm rõ mục tiêu cùng AI và có bảng phân công để dùng tiếp trong khóa.",
     "date": "2026-12-04",
     "minutes": 3,
-    "chars": 2617
+    "chars": 2950
   },
   {
     "id": "ai-fluency-08-mo-ta-ro-rang",
@@ -721,8 +721,8 @@
     "khoa": "ai-fluency",
     "desc": "Bạn biết ba điều cần nói rõ với AI là muốn gì, làm theo cách nào, cư xử ra sao và sửa được một yêu cầu sơ sài.",
     "date": "2026-12-04",
-    "minutes": 3,
-    "chars": 2736
+    "minutes": 4,
+    "chars": 3543
   },
   {
     "id": "ai-fluency-09-sau-ky-thuat-viet-yeu-cau",
@@ -734,8 +734,8 @@
     "khoa": "ai-fluency",
     "desc": "Bạn dùng được sáu kỹ thuật đơn giản để AI hiểu ý nhanh hơn và biết nhờ chính AI sửa câu yêu cầu cho mình.",
     "date": "2026-12-04",
-    "minutes": 3,
-    "chars": 2599
+    "minutes": 4,
+    "chars": 3395
   },
   {
     "id": "ai-fluency-10-tham-dinh-ket-qua",
@@ -747,8 +747,8 @@
     "khoa": "ai-fluency",
     "desc": "Bạn biết soi kết quả của AI qua ba lớp là nội dung, cách lập luận và cách trao đổi trước khi quyết định dùng.",
     "date": "2026-12-04",
-    "minutes": 3,
-    "chars": 2680
+    "minutes": 4,
+    "chars": 3347
   },
   {
     "id": "ai-fluency-11-vong-lap-mo-ta-tham-dinh",
@@ -760,8 +760,8 @@
     "khoa": "ai-fluency",
     "desc": "Bạn biết cách đi nhiều vòng nói, xem, sửa cùng AI để kết quả tốt dần lên thay vì bỏ cuộc sau lần đầu.",
     "date": "2026-12-04",
-    "minutes": 3,
-    "chars": 2693
+    "minutes": 4,
+    "chars": 3385
   },
   {
     "id": "ai-fluency-12-trach-nhiem",
@@ -774,7 +774,7 @@
     "desc": "Bạn biết ba việc cần làm để dùng AI có trách nhiệm và viết được vài dòng cam kết cho dự án của mình.",
     "date": "2026-12-04",
     "minutes": 3,
-    "chars": 2875
+    "chars": 3224
   },
   {
     "id": "ai-fluency-13-tong-ket",
@@ -787,7 +787,7 @@
     "desc": "Bạn ôn lại bốn kỹ năng dùng AI qua ba kiểu làm việc và chọn được bước tiếp theo để luyện tập.",
     "date": "2026-12-04",
     "minutes": 3,
-    "chars": 2636
+    "chars": 3027
   },
   {
     "id": "ai-fluency-14-luyen-tap-them",
@@ -799,8 +799,8 @@
     "khoa": "ai-fluency",
     "desc": "Bạn có ba cách luyện tiếp gồm kế hoạch rèn kỹ năng cá nhân, sổ câu yêu cầu của riêng mình và một buổi chơi cùng AI.",
     "date": "2026-12-04",
-    "minutes": 3,
-    "chars": 2767
+    "minutes": 4,
+    "chars": 3151
   },
   {
     "id": "ai-fluency-doanh-nghiep-nho-01-thanh-thao-ai-cho-chu-tiem",
@@ -812,8 +812,8 @@
     "khoa": "ai-fluency-doanh-nghiep-nho",
     "desc": "Bạn hiểu dùng AI giỏi khác gì với chỉ biết dùng, và viết được một trang giới thiệu tiệm để AI hiểu việc của bạn.",
     "date": "2026-12-04",
-    "minutes": 3,
-    "chars": 3195
+    "minutes": 4,
+    "chars": 3936
   },
   {
     "id": "ai-fluency-doanh-nghiep-nho-02-khung-4d-hai-vong-lap",
@@ -825,8 +825,8 @@
     "khoa": "ai-fluency-doanh-nghiep-nho",
     "desc": "Bạn biết bốn câu hỏi nên tự hỏi khi nhờ AI một việc, hai câu dùng ngay trong lúc chat, hai câu dùng trước và sau đó.",
     "date": "2026-12-04",
-    "minutes": 3,
-    "chars": 2986
+    "minutes": 4,
+    "chars": 3725
   },
   {
     "id": "ai-fluency-doanh-nghiep-nho-03-ai-gioi-gi-yeu-gi",
@@ -838,8 +838,8 @@
     "khoa": "ai-fluency-doanh-nghiep-nho",
     "desc": "Bạn hiểu AI học như thế nào, vì sao nó có thể nói sai một cách tự tin, và biết việc nào cần tự kiểm tra.",
     "date": "2026-12-04",
-    "minutes": 3,
-    "chars": 2972
+    "minutes": 4,
+    "chars": 3586
   },
   {
     "id": "ai-fluency-doanh-nghiep-nho-04-hoi-xem-hoi-lai",
@@ -851,8 +851,8 @@
     "khoa": "ai-fluency-doanh-nghiep-nho",
     "desc": "Bạn biết dùng kinh nghiệm nghề để sửa câu hỏi qua từng lượt, và biết đối chiếu câu trả lời của AI với nguồn chính thức.",
     "date": "2026-12-04",
-    "minutes": 3,
-    "chars": 2813
+    "minutes": 4,
+    "chars": 3579
   },
   {
     "id": "ai-fluency-doanh-nghiep-nho-05-giao-du-lieu-minh-bach",
@@ -864,8 +864,8 @@
     "khoa": "ai-fluency-doanh-nghiep-nho",
     "desc": "Bạn biết chọn thông tin nào được đưa cho AI, cách che thông tin riêng trong một tài liệu, và cách nói thật về phần việc AI đã góp.",
     "date": "2026-12-04",
-    "minutes": 3,
-    "chars": 2899
+    "minutes": 4,
+    "chars": 3307
   },
   {
     "id": "ai-fluency-doanh-nghiep-nho-06-ghep-thanh-quy-trinh",
@@ -877,8 +877,8 @@
     "khoa": "ai-fluency-doanh-nghiep-nho",
     "desc": "Bạn biết chia việc lặp lại thành ba rổ, và dựng được một quy trình dùng AI có hướng dẫn rõ, có thử nghiệm, có bước duyệt.",
     "date": "2026-12-04",
-    "minutes": 3,
-    "chars": 2689
+    "minutes": 4,
+    "chars": 3332
   },
   {
     "id": "ai-fluency-doanh-nghiep-nho-07-con-nguoi-cam-lai",
@@ -890,8 +890,8 @@
     "khoa": "ai-fluency-doanh-nghiep-nho",
     "desc": "Bạn hiểu vai trò người giám sát AI trong tiệm mình và viết được một trang quy định dùng AI cho cả nhóm.",
     "date": "2026-12-04",
-    "minutes": 3,
-    "chars": 2919
+    "minutes": 4,
+    "chars": 3721
   },
   {
     "id": "ai-fluency-doanh-nghiep-nho-08-tong-ket-buoc-tiep-theo",
@@ -903,8 +903,8 @@
     "khoa": "ai-fluency-doanh-nghiep-nho",
     "desc": "Bạn ôn lại bốn năng lực dùng AI, chọn được một việc thật để áp dụng trong tuần tới và biết cách giữ lại những gì đã học cho cả nhóm.",
     "date": "2026-12-04",
-    "minutes": 3,
-    "chars": 2930
+    "minutes": 4,
+    "chars": 3352
   },
   {
     "id": "claude-101-01-claude-la-gi",
@@ -916,8 +916,8 @@
     "khoa": "claude-101",
     "desc": "Bạn hiểu Claude là gì, nó giỏi những việc nào và có thể mở nó ở đâu để bắt đầu dùng cho công việc hằng ngày.",
     "date": "2026-12-04",
-    "minutes": 3,
-    "chars": 2904
+    "minutes": 4,
+    "chars": 3713
   },
   {
     "id": "claude-101-02-cuoc-tro-chuyen-dau-tien",
@@ -929,8 +929,8 @@
     "khoa": "claude-101",
     "desc": "Bạn biết mở một cuộc trò chuyện, viết yêu cầu đủ ba phần, đính kèm tài liệu và nhắn tiếp để sửa câu trả lời cho đúng ý.",
     "date": "2026-12-04",
-    "minutes": 3,
-    "chars": 2847
+    "minutes": 4,
+    "chars": 3829
   },
   {
     "id": "claude-101-03-de-ket-qua-tot-hon",
@@ -942,8 +942,8 @@
     "khoa": "claude-101",
     "desc": "Bạn biết sửa những lỗi hay gặp khi mới dùng AI, biết bốn kỹ năng dùng AI và tự thử xem Claude có đáng tin với việc của mình không.",
     "date": "2026-12-04",
-    "minutes": 3,
-    "chars": 2823
+    "minutes": 4,
+    "chars": 3500
   },
   {
     "id": "claude-101-04-ba-kieu-lam-viec-tren-may-tinh",
@@ -955,8 +955,8 @@
     "khoa": "claude-101",
     "desc": "Bạn phân biệt được trò chuyện qua lại, giao trọn một việc và viết phần mềm, rồi chọn đúng kiểu trước khi bắt đầu.",
     "date": "2026-12-04",
-    "minutes": 3,
-    "chars": 2785
+    "minutes": 4,
+    "chars": 3486
   },
   {
     "id": "claude-101-05-projects-goc-lam-viec-rieng",
@@ -968,8 +968,8 @@
     "khoa": "claude-101",
     "desc": "Bạn biết tạo một project, viết lời dặn cố định, nạp tài liệu nền và hiểu các mức chia sẻ khi làm việc theo nhóm.",
     "date": "2026-12-04",
-    "minutes": 3,
-    "chars": 2784
+    "minutes": 4,
+    "chars": 3488
   },
   {
     "id": "claude-101-06-artifacts-thanh-pham-dung-duoc",
@@ -981,8 +981,8 @@
     "khoa": "claude-101",
     "desc": "Bạn biết nhờ Claude tạo tài liệu, bộ trình chiếu, bản thiết kế để giữ lại, sửa theo ba cách và chia sẻ cho người khác.",
     "date": "2026-12-04",
-    "minutes": 3,
-    "chars": 2779
+    "minutes": 4,
+    "chars": 3549
   },
   {
     "id": "claude-101-07-skills-day-claude-quy-trinh",
@@ -994,8 +994,8 @@
     "khoa": "claude-101",
     "desc": "Bạn biết dạy Claude một cách làm để dùng lại nhiều lần, phân biệt skill có sẵn với skill tự tạo, và biết khi nào dùng skill thay vì project.",
     "date": "2026-12-04",
-    "minutes": 3,
-    "chars": 2969
+    "minutes": 4,
+    "chars": 3720
   },
   {
     "id": "claude-101-08-ket-noi-cong-cu",
@@ -1007,8 +1007,8 @@
     "khoa": "claude-101",
     "desc": "Bạn biết cách cho Claude đọc hộp thư và thư mục của mình, các bước cấp quyền, và ba điều an toàn khi cho AI chạm vào dữ liệu thật.",
     "date": "2026-12-04",
-    "minutes": 3,
-    "chars": 2841
+    "minutes": 4,
+    "chars": 3481
   },
   {
     "id": "claude-101-09-tim-kiem-trong-cong-ty",
@@ -1021,7 +1021,7 @@
     "desc": "Bạn hiểu Enterprise Search dùng để làm gì, ai cài đặt, ai đăng nhập và vì sao mỗi người chỉ thấy đúng phần mình được phép xem.",
     "date": "2026-12-04",
     "minutes": 3,
-    "chars": 2766
+    "chars": 3114
   },
   {
     "id": "claude-101-10-research-tim-hieu-sau",
@@ -1034,7 +1034,7 @@
     "desc": "Bạn biết Research làm việc ra sao, khi nào nên dùng thay cho tra cứu nhanh và cách viết đề bài để nhận về một báo cáo có nguồn.",
     "date": "2026-12-04",
     "minutes": 3,
-    "chars": 2791
+    "chars": 3246
   },
   {
     "id": "claude-101-11-vi-du-theo-vai-tro",
@@ -1046,8 +1046,8 @@
     "khoa": "claude-101",
     "desc": "Bạn chọn được hai ba việc cụ thể để thử ngay theo đúng vai trò của mình, và biết tìm thêm ý tưởng ở đâu.",
     "date": "2026-12-04",
-    "minutes": 3,
-    "chars": 2993
+    "minutes": 4,
+    "chars": 3753
   },
   {
     "id": "claude-101-12-claude-o-nhung-noi-khac",
@@ -1059,8 +1059,8 @@
     "khoa": "claude-101",
     "desc": "Bạn biết năm công cụ mang Claude tới nơi công việc đang diễn ra và nhận ra công cụ nào hợp với mình, công cụ nào chưa cần.",
     "date": "2026-12-04",
-    "minutes": 3,
-    "chars": 3082
+    "minutes": 4,
+    "chars": 3976
   },
   {
     "id": "claude-101-13-buoc-tiep-theo",
@@ -1072,8 +1072,8 @@
     "khoa": "claude-101",
     "desc": "Bạn nhìn lại cả khoá trong vài phút, chọn một việc nhỏ lặp lại để bắt đầu và biết nên học gì tiếp.",
     "date": "2026-12-04",
-    "minutes": 3,
-    "chars": 2925
+    "minutes": 4,
+    "chars": 3326
   },
   {
     "id": "gemini-cong-viec-01-email-khach-va-nha-cung-cap",
@@ -1085,8 +1085,8 @@
     "khoa": "gemini-cong-viec",
     "desc": "Bạn biết nhờ Gemini soạn nháp email cho khách và nhà cung cấp, chỉnh giọng văn, và kiểm tra lại trước khi bấm gửi.",
     "date": "2026-12-05",
-    "minutes": 3,
-    "chars": 3027
+    "minutes": 4,
+    "chars": 3876
   },
   {
     "id": "gemini-cong-viec-02-soan-va-sua-tai-lieu",
@@ -1098,8 +1098,8 @@
     "khoa": "gemini-cong-viec",
     "desc": "Bạn biết nhờ Gemini viết bản nháp đầu cho báo giá, nội quy, tin tuyển dụng, rồi sửa từng đoạn cho gọn và đúng giọng.",
     "date": "2026-12-05",
-    "minutes": 3,
-    "chars": 2917
+    "minutes": 4,
+    "chars": 3691
   },
   {
     "id": "gemini-cong-viec-03-tom-tat-va-bien-ban-hop",
@@ -1111,8 +1111,8 @@
     "khoa": "gemini-cong-viec",
     "desc": "Bạn biết nhờ Gemini rút một chuỗi thư, một tài liệu dài hay ghi chép cuộc họp thành danh sách việc cần làm, có người phụ trách và hạn.",
     "date": "2026-12-05",
-    "minutes": 3,
-    "chars": 3009
+    "minutes": 4,
+    "chars": 3729
   },
   {
     "id": "gemini-cong-viec-04-bang-tinh-ban-hang",
@@ -1124,8 +1124,8 @@
     "khoa": "gemini-cong-viec",
     "desc": "Bạn biết nhờ Gemini dựng bảng theo dõi, viết công thức, vẽ biểu đồ từ số bán hàng đơn giản và tự kiểm lại con số.",
     "date": "2026-12-05",
-    "minutes": 3,
-    "chars": 3106
+    "minutes": 4,
+    "chars": 3723
   },
   {
     "id": "gemini-cong-viec-05-bai-trinh-bay-ngan",
@@ -1137,8 +1137,8 @@
     "khoa": "gemini-cong-viec",
     "desc": "Bạn biết nhờ Gemini dựng từng trang chiếu, viết lại chữ cho gọn và tạo hình minh hoạ cho một bài trình bày ngắn.",
     "date": "2026-12-05",
-    "minutes": 3,
-    "chars": 3118
+    "minutes": 4,
+    "chars": 3541
   },
   {
     "id": "gemini-cong-viec-06-tao-va-sua-anh",
@@ -1151,7 +1151,7 @@
     "desc": "Bạn biết tả một tấm ảnh để Gemini tạo ra, sửa ảnh có sẵn bằng lời, và biết lúc nào không nên dùng ảnh do AI tạo.",
     "date": "2026-12-05",
     "minutes": 3,
-    "chars": 2931
+    "chars": 3240
   },
   {
     "id": "gemini-cong-viec-07-canvas-lam-viec-song-song",
@@ -1163,8 +1163,8 @@
     "khoa": "gemini-cong-viec",
     "desc": "Bạn biết mở Canvas trong ứng dụng Gemini để soạn một tài liệu hoặc một công cụ nhỏ, sửa từng đoạn tại chỗ và xuất sang Google Docs.",
     "date": "2026-12-05",
-    "minutes": 3,
-    "chars": 3215
+    "minutes": 4,
+    "chars": 3589
   },
   {
     "id": "gemini-cong-viec-08-mot-ngay-lam-viec",
@@ -1176,8 +1176,8 @@
     "khoa": "gemini-cong-viec",
     "desc": "Bạn ghép các kỹ năng đã học vào một ngày làm việc, có một nếp hàng tuần đơn giản, và biết việc nào giao cho Gemini, việc nào giữ lại.",
     "date": "2026-12-05",
-    "minutes": 3,
-    "chars": 3281
+    "minutes": 4,
+    "chars": 4010
   },
   {
     "id": "gemini-lam-quen-01-gemini-la-gi-va-gap-o-dau",
@@ -1189,8 +1189,8 @@
     "khoa": "gemini-lam-quen",
     "desc": "Bạn biết Gemini là gì, mở nó ở đâu trên máy tính và điện thoại, và gửi được cuộc trò chuyện đầu tiên.",
     "date": "2026-12-05",
-    "minutes": 3,
-    "chars": 3062
+    "minutes": 4,
+    "chars": 3736
   },
   {
     "id": "gemini-lam-quen-02-ai-tao-sinh-va-vi-sao-co-the-sai",
@@ -1202,8 +1202,8 @@
     "khoa": "gemini-lam-quen",
     "desc": "Bạn hiểu bằng lời thường cách Gemini tạo ra câu trả lời, vì sao nó có lúc bịa, và biết kiểm tra gì trước khi dùng.",
     "date": "2026-12-05",
-    "minutes": 3,
-    "chars": 2978
+    "minutes": 4,
+    "chars": 3555
   },
   {
     "id": "gemini-lam-quen-03-bon-phan-cua-loi-yeu-cau",
@@ -1215,8 +1215,8 @@
     "khoa": "gemini-lam-quen",
     "desc": "Bạn viết được lời yêu cầu có đủ vai, việc, bối cảnh và định dạng để Gemini trả lời sát ý hơn ngay từ lần đầu.",
     "date": "2026-12-05",
-    "minutes": 3,
-    "chars": 2898
+    "minutes": 4,
+    "chars": 3639
   },
   {
     "id": "gemini-lam-quen-04-nam-thoi-quen-hoi-hay-hon",
@@ -1228,8 +1228,8 @@
     "khoa": "gemini-lam-quen",
     "desc": "Bạn biết năm thói quen khi hỏi Gemini, từ nói tự nhiên, chỉnh dần, chia nhỏ việc lớn đến nhờ chính nó sửa lời yêu cầu.",
     "date": "2026-12-05",
-    "minutes": 3,
-    "chars": 2701
+    "minutes": 4,
+    "chars": 3382
   },
   {
     "id": "gemini-lam-quen-05-dua-tep-cho-gemini-doc",
@@ -1241,8 +1241,8 @@
     "khoa": "gemini-lam-quen",
     "desc": "Bạn đính kèm được tệp vào cuộc trò chuyện, biết nên hỏi gì về tệp đó và biết kiểm lại những con số quan trọng.",
     "date": "2026-12-05",
-    "minutes": 3,
-    "chars": 3177
+    "minutes": 4,
+    "chars": 3922
   },
   {
     "id": "gemini-lam-quen-06-tra-cuu-xem-nguon-va-deep-research",
@@ -1255,7 +1255,7 @@
     "desc": "Bạn biết mở phần nguồn của câu trả lời để kiểm chứng và biết dùng Deep Research khi cần một bản tìm hiểu dài hơn.",
     "date": "2026-12-05",
     "minutes": 4,
-    "chars": 3286
+    "chars": 4053
   },
   {
     "id": "gemini-lam-quen-07-gems-va-skills-tro-ly-luu-san",
@@ -1268,7 +1268,7 @@
     "desc": "Bạn hiểu Gems và skills là gì, biết viết bản hướng dẫn cho một việc lặp lại và lưu lại để lần sau khỏi dặn từ đầu.",
     "date": "2026-12-05",
     "minutes": 4,
-    "chars": 3963
+    "chars": 4329
   },
   {
     "id": "gemini-lam-quen-08-rieng-tu-va-quyen-kiem-soat",
@@ -1280,7 +1280,46 @@
     "khoa": "gemini-lam-quen",
     "desc": "Bạn biết điều gì không nên đưa vào cuộc trò chuyện, xem và xóa lịch sử ở đâu, và kiểm tra gì trước khi làm theo câu trả lời.",
     "date": "2026-12-05",
-    "minutes": 4,
-    "chars": 4008
+    "minutes": 5,
+    "chars": 4307
+  },
+  {
+    "id": "terminal-01-terminal-la-gi",
+    "file": "docs/terminal/cai-ai-terminal/terminal-01-terminal-la-gi.md",
+    "type": "Hướng dẫn",
+    "title": "Terminal là gì và mở nó ở đâu",
+    "bai": 1,
+    "academy": "terminal",
+    "khoa": "cai-ai-terminal",
+    "desc": "Bạn biết terminal là cửa sổ gõ lệnh có sẵn trong máy, mở được nó trên Mac và Windows, và gõ thử hai lệnh đầu tiên.",
+    "date": "2026-12-07",
+    "minutes": 3,
+    "chars": 2535
+  },
+  {
+    "id": "terminal-02-cai-claude-code-codex-antigravity",
+    "file": "docs/terminal/cai-ai-terminal/terminal-02-cai-claude-code-codex-antigravity.md",
+    "type": "Hướng dẫn",
+    "title": "Cài Claude Code, Codex và Antigravity bằng một dòng lệnh",
+    "bai": 2,
+    "academy": "terminal",
+    "khoa": "cai-ai-terminal",
+    "desc": "Bạn cài được trợ lý AI trong terminal của Anthropic, OpenAI hoặc Google trên Mac hay Windows, đăng nhập và thấy màn hình chào đầu tiên.",
+    "date": "2026-12-07",
+    "minutes": 2,
+    "chars": 2104
+  },
+  {
+    "id": "terminal-03-giao-viec-dau-tien",
+    "file": "docs/terminal/cai-ai-terminal/terminal-03-giao-viec-dau-tien.md",
+    "type": "Hướng dẫn",
+    "title": "Giao việc đầu tiên cho AI trong terminal",
+    "bai": 3,
+    "academy": "terminal",
+    "khoa": "cai-ai-terminal",
+    "desc": "Bạn tạo một thư mục dự án, nhờ AI trong terminal làm một trang web giới thiệu cửa hàng, duyệt từng thay đổi và mở kết quả lên xem.",
+    "date": "2026-12-07",
+    "minutes": 3,
+    "chars": 2412
   }
 ]

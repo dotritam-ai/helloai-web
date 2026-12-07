@@ -29,6 +29,13 @@ Lấy tệp từ Drive cần thêm một bước: bạn phải cho phép Gemini 
 
 Tên nút ở trên là theo giao diện tiếng Anh. Giao diện tiếng Việt có thể ghi khác một chút.
 
+```ui gemini-chat
+ask: Trong báo giá này, thời hạn thanh toán là bao lâu? Chỉ ra nằm ở trang nào.
+answer: Thời hạn thanh toán là 30 ngày kể từ ngày giao hàng, ghi ở trang 4, mục 5.2. Lưu ý thêm: trang 5 ghi phạt chậm thanh toán, bạn nên đọc kỹ đoạn này.
+file: bao-gia-nha-cung-cap.pdf
+caption: Tệp đính kèm hiện ngay trên câu hỏi, mở tệp gốc để kiểm lại trang 4
+```
+
 ## Hỏi gì với một tệp
 
 Đừng chỉ gửi tệp rồi chờ. Tệp là nguyên liệu, câu hỏi của bạn mới là việc cần làm. Vài cách hỏi hay dùng:
@@ -39,6 +46,13 @@ Tên nút ở trên là theo giao diện tiếng Anh. Giao diện tiếng Việt
 - **Đọc số liệu.** Gửi bảng tính doanh thu và hỏi món nào bán chạy nhất theo từng tháng. Với bảng tính, Gemini còn vẽ được biểu đồ.
 
 Chị chủ một shop quần áo online gửi tệp ghi lại 200 lời nhận xét của khách và hỏi: *"Khách khen gì nhiều nhất, chê gì nhiều nhất? Mỗi bên 3 ý, kèm một câu trích làm ví dụ."* Việc đọc mất cả buổi tối giờ xong trong vài phút.
+
+```ui gemini-chat
+ask: Khách khen gì nhiều nhất, chê gì nhiều nhất? Mỗi bên 3 ý, kèm một câu trích làm ví dụ.
+answer: Khen: vải mát, giao nhanh, đóng gói đẹp. Ví dụ: Áo mặc mát, đúng như hình. Chê: cỡ hơi nhỏ, màu khác ảnh, phản hồi tin nhắn chậm. Ví dụ: Áo cỡ M mà mặc như S.
+file: nhan-xet-khach.xlsx
+caption: Gemini đọc cả tệp 200 lời nhận xét rồi gom lại thành ý chính
+```
 
 ## Những điều cần biết trước
 

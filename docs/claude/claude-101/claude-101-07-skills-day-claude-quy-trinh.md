@@ -21,6 +21,12 @@ Nhân viên mới ở tiệm bánh được phát một tờ quy trình đóng h
 
 **Skill của Anthropic.** Do Anthropic làm và bảo trì. Nhờ chúng mà Claude tạo được tệp Excel, Word, PowerPoint và PDF. Claude tự gọi khi phù hợp, bạn không cần cài hay bật gì riêng. Ví dụ bạn nhờ: "Lập bảng Excel theo dõi chi phí tháng, có công thức tính tổng". Kết quả là một tệp tải về được.
 
+```ui claude-chat
+ask: Lập bảng Excel theo dõi chi phí tháng, có công thức tính tổng.
+answer: Mình đã tạo tệp chi-phi-thang-12.xlsx gồm các cột Ngày, Khoản chi, Nhóm, Số tiền. Dòng cuối có công thức tự cộng tổng, thêm dòng mới là tổng tự cập nhật. Bấm vào tệp để tải về.
+caption: Claude dùng skill Excel có sẵn và trả về một tệp tải được.
+```
+
 **Skill tự tạo.** Do bạn hoặc công ty bạn soạn cho việc riêng. Chẳng hạn:
 
 - Cách xưởng in soạn báo giá: thứ tự các mục, cách ghi điều khoản thanh toán.
@@ -36,6 +42,13 @@ Bạn thường không phải nghĩ tới việc chọn skill. Claude tự chọ
 Bạn không cần biết lập trình. Cứ tả quy trình cho Claude như dạy một nhân viên mới: việc này làm khi nào, gồm những bước gì, thành phẩm trông ra sao, lỗi nào hay gặp. Claude giúp bạn đóng gói thành skill.
 
 Mẹo để skill tốt: đưa một ví dụ đã làm đúng. Một báo giá mẫu nói được nhiều hơn mười dòng mô tả.
+
+```ui claude-chat
+ask: Giúp mình tạo skill soạn báo giá của xưởng in. Đây là một báo giá mẫu đã làm đúng.
+file: bao-gia-mau.pdf
+answer: Báo giá mẫu có 4 phần: thông tin khách, bảng hạng mục, thời gian giao, điều khoản thanh toán. Trước khi đóng gói thành skill, cho mình hỏi: xưởng thường lấy cọc bao nhiêu phần trăm?
+caption: Đưa một báo giá mẫu, Claude dựa vào đó để hỏi thêm rồi đóng gói quy trình.
+```
 
 ## Cẩn thận với skill lấy từ bên ngoài
 

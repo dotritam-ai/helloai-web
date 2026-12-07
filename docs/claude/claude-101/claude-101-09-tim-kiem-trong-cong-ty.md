@@ -19,6 +19,12 @@ Công ty mười người đã đủ để thông tin tản mát. Chính sách n
 
 Enterprise Search thêm vào cột bên trái một mục riêng mang tên công ty bạn, kiểu "Hỏi [tên công ty]". Bạn có thể coi nó là một project (góc làm việc riêng, bài 5) dựng sẵn cho cả tổ chức. Bạn hỏi một câu, Claude tìm qua các công cụ đã nối, gom lại thành một câu trả lời và ghi rõ lấy từ nguồn nào để bạn mở ra kiểm tra.
 
+```ui claude-chat
+ask: Muốn tạm ứng thì làm theo các bước nào?
+answer: Theo tài liệu Quy trình tài chính 2026 trong Drive: điền mẫu tạm ứng, quản lý trực tiếp duyệt, kế toán chuyển tiền trong 2 ngày làm việc. Trên Slack, kế toán có nhắc mẫu mới áp dụng từ tháng 11.
+caption: Câu trả lời gom từ nhiều nơi và ghi rõ nguồn để bạn mở ra kiểm tra.
+```
+
 ## Những câu hỏi hợp với nó
 
 Nó mạnh nhất khi câu trả lời nằm rải ở nhiều nơi:

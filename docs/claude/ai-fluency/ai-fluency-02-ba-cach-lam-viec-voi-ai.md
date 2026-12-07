@@ -23,11 +23,23 @@ Vì vậy thành thạo AI gồm bốn thứ đi cùng nhau: tay nghề thực h
 
 Ví dụ: bạn dán 30 tin nhắn của khách vào và nhờ AI xếp thành ba nhóm là hỏi giá, hỏi size, khiếu nại. Việc có đầu có cuối, bạn biết chính xác mình muốn gì.
 
+```ui claude-chat
+ask: Xếp 30 tin nhắn khách dưới đây thành 3 nhóm: hỏi giá, hỏi size, khiếu nại. Mỗi nhóm ghi số lượng.
+answer: Hỏi giá: 14 tin. Hỏi size: 11 tin. Khiếu nại: 5 tin, chủ yếu về giao chậm và sai màu. Bạn muốn mình soạn sẵn câu trả lời mẫu cho từng nhóm không?
+caption: Kiểu sai việc: việc rõ ràng, có đầu có cuối, dễ kiểm tra.
+```
+
 ## Kiểu 2: cùng nghĩ
 
 **Augmentation.** Tạm gọi là cộng tác: bạn và AI cùng suy nghĩ, qua lại nhiều lượt, mỗi bên góp một phần.
 
 Ví dụ: bạn đang phân vân có nên mở thêm chi nhánh. Bạn kể tình hình, AI hỏi lại, nêu vài góc nhìn bạn chưa tính tới, bạn phản biện. Quyết định cuối vẫn là của bạn, nhưng bạn nghĩ được rộng hơn khi có người cùng bàn.
+
+```ui claude-chat
+ask: Mình phân vân có nên mở thêm chi nhánh. Đừng trả lời ngay, hãy hỏi mình 3 câu trước.
+answer: Được, mình hỏi trước nhé. 1. Tiệm hiện tại đã có lãi đều mấy tháng liền? 2. Ai sẽ trông chi nhánh mới khi bạn ở tiệm cũ? 3. Khu định mở đã có khách quen của bạn chưa?
+caption: Kiểu cùng nghĩ: AI hỏi lại để bạn nghĩ rộng hơn, quyết định vẫn là của bạn.
+```
 
 ## Kiểu 3: giao quyền
 

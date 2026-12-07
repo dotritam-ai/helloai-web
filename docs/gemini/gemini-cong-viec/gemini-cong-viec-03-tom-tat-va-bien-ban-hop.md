@@ -27,6 +27,12 @@ Cả ba đều tuỳ gói tài khoản Google của bạn.
 
 **Ứng dụng Gemini.** Cách này ai cũng dùng được. Dán chuỗi thư, đính kèm tài liệu, hoặc dán ghi chép cuộc họp của bạn vào gemini.google.com rồi nhờ tóm tắt. Với họp bằng tiếng Việt, đây là cách chắc nhất: cử một người ghi nhanh các ý, sau đó nhờ Gemini sắp lại.
 
+```ui gemini-chat
+ask: Dưới đây là chuỗi thư về đoàn khách đi Hà Giang. Chia ba phần: đã chốt, còn treo, việc cần làm kèm người phụ trách và hạn.
+answer: Đã chốt: nhà xe đón đoàn sáng thứ Bảy. Còn treo: khách sạn chưa xác nhận số phòng. Việc cần làm: gửi danh sách khách cho khách sạn, người phụ trách: chưa rõ, hạn: chưa rõ.
+caption: Xin ba phần rõ ràng, thiếu thông tin thì Gemini ghi chưa rõ thay vì đoán
+```
+
 ## Xin danh sách việc, không xin đoạn văn
 
 Câu "tóm tắt giúp mình" thường cho ra vài dòng chung chung. Hãy nói rõ bạn cần ba phần:
@@ -42,6 +48,12 @@ Câu cuối rất quan trọng. Nếu không dặn, Gemini có thể gán việc
 Bản tóm tắt có thể bỏ sót một ý nhỏ mà lại là ý quyết định, ví dụ nhà xe chỉ giữ giá đến hết tuần. Trước khi gửi danh sách việc vào nhóm, hãy làm hai việc.
 
 Một, đối chiếu từng con số, ngày tháng, tên người với bản gốc. Hai, hỏi thêm: "Có điều kiện, hạn chót hay lời từ chối nào trong bản gốc mà bản tóm tắt chưa nhắc tới không?"
+
+```ui gemini-chat
+ask: Có điều kiện, hạn chót hay lời từ chối nào trong bản gốc mà bản tóm tắt chưa nhắc tới không?
+answer: Có một điểm bị sót: nhà xe chỉ giữ giá đến hết tuần này. Bạn nên chốt với nhà xe trước cuối tuần để không bị tăng giá.
+caption: Hỏi thêm câu này để bắt những ý nhỏ mà quan trọng
+```
 
 Với cuộc họp, hãy gửi bản ghi chú cho người dự họp xem lại. Họ nhớ những điều AI không nghe ra.
 

@@ -15,7 +15,7 @@ date: 2026-12-04
 
 Tài liệu của OpenAI cho ngành y viết cho người hành nghề, không phải cho người bệnh tự chữa. Ý chính: AI giúp bớt thời gian tìm bằng chứng, đối chiếu hướng dẫn và ghi chép. Người khám và quyết định vẫn là bác sĩ.
 
-**ChatGPT for Healthcare.** Một không gian làm việc riêng mà OpenAI giới thiệu cho cơ sở y tế, được thiết kế theo yêu cầu bảo mật dữ liệu y tế của Mỹ (gọi là HIPAA) và trả lời kèm trích dẫn từ nguồn y khoa. Bài này không bàn điều kiện sử dụng ở Việt Nam, vì trang gốc không nói.
+**ChatGPT for Healthcare.** Một không gian làm việc riêng mà OpenAI giới thiệu cho cơ sở y tế, được thiết kế theo yêu cầu bảo mật dữ liệu y tế của Mỹ (gọi là HIPAA) và trả lời kèm trích dẫn từ nguồn y khoa.
 
 ## Những chặng AI có thể hỗ trợ
 
@@ -38,9 +38,13 @@ Một yêu cầu tốt trong ngành y cần bốn thứ:
 
 Hai mẹo đáng dùng. Khi nhờ gợi ý xét nghiệm, hỏi thêm kết quả đó sẽ làm thay đổi cách xử trí ra sao. Khi viết cho bệnh nhân, nói rõ người đọc là ai, ví dụ người lớn tuổi, ít quen thuật ngữ, để lời văn vừa tầm.
 
-## Ranh giới không được vượt
+```ui chatgpt-chat
+ask: Viết tờ dặn dò sau nhổ răng khôn cho bệnh nhân lớn tuổi, tối đa 150 chữ, chia Nên làm, Tránh làm, Khi nào cần gọi phòng khám.
+answer: Nên làm: cắn chặt gạc 30 phút, chườm lạnh bên má, ăn cháo nguội. Tránh làm: súc miệng mạnh, dùng ống hút, hút thuốc trong 24 giờ. Gọi phòng khám khi: máu chảy không ngừng sau 2 giờ, sưng tăng sau ngày 3, hoặc sốt.
+caption: Nói rõ người đọc là ai, rồi bác sĩ soát từng dòng trước khi in
+```
 
-Phần này là của riêng bài học này, vì trang gốc gần như không nhắc tới.
+## Ranh giới không được vượt
 
 - **AI không khám bệnh.** Mọi gợi ý về chẩn đoán và điều trị phải được người có chứng chỉ hành nghề kiểm lại. Trách nhiệm chuyên môn không chuyển sang máy được.
 - **Bảo vệ danh tính người bệnh.** Không dán họ tên, số điện thoại, số căn cước, ảnh chụp có mặt bệnh nhân vào ô chat. Mô tả ca bệnh không kèm thông tin nhận dạng.

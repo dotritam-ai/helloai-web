@@ -35,6 +35,12 @@ ChatGPT lo được phần lớn nửa giấy tờ. Nó biến những mẩu th�
 
 Thông tin về một khách thường nằm ở bốn năm chỗ: sổ điểm danh, nhóm Zalo, sổ thu tiền, trí nhớ của nhân viên. Trước lần gia hạn hay khi khách phàn nàn, hãy gom lại và nhờ AI ghép thành một trang: khách dùng dịch vụ đều không, đã từng nói gì, gần đây có gì thay đổi.
 
+```ui chatgpt-chat
+ask: Tóm tắt khách này trước kỳ gia hạn: học có đều không, từng góp ý gì, gần đây thay đổi gì. Ghi rõ chỗ nào là suy đoán.
+answer: Bé Na đi học 6/12 buổi tháng này, giảm từ 11/12 tháng trước. Mẹ bé từng góp ý giờ học hơi muộn. Suy đoán: có thể vướng lịch học thêm ở trường, nên hỏi lại trước khi mời gia hạn.
+caption: Gom sổ điểm danh, tin Zalo, sổ thu tiền vào một lần nhờ, AI ghép thành một trang
+```
+
 Trang đó giúp bạn bước vào cuộc nói chuyện với đủ thông tin, thay vì hỏi lại khách điều họ đã kể ba lần.
 
 Việc nào lặp lại, hãy làm thành mẫu. Bản ghi sau mỗi cuộc gọi nên có cùng một khuôn, để ai trong tiệm đọc cũng hiểu.

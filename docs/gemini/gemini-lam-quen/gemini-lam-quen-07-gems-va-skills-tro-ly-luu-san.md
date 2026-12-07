@@ -36,6 +36,12 @@ Thêm một mẹo cho skill: ghi rõ **khi nào** nên dùng nó, và kèm một
 
 Bạn cũng có thể đính kèm tệp làm tài liệu tham khảo, ví dụ bảng giá hay chính sách đổi trả. Khi đó trợ lý trả lời dựa trên tệp của bạn.
 
+```ui gemini-chat
+ask: Khách hỏi: Kem chống nắng này da dầu dùng được không? Mua rồi có đổi được không?
+answer: Dạ chào chị, shop cảm ơn chị đã hỏi. Chị cho shop xin tên sản phẩm để shop kiểm tra loại da phù hợp ạ. Nếu đã mua, shop hỗ trợ đổi trả trong 7 ngày khi sản phẩm còn nguyên tem.
+caption: Trợ lý đã nhớ lời dặn: xưng shop, đổi trả 7 ngày, tối đa 4 câu
+```
+
 ## Tạo ở đâu
 
 Theo trang trợ giúp, trên máy tính:

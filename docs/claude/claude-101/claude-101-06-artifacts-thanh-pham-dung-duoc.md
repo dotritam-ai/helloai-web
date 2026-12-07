@@ -15,6 +15,13 @@ Có thứ bạn chỉ cần đọc một lần rồi thôi, như lời giải th
 
 **Artifacts.** Những thành phẩm đứng riêng mà Claude tạo ra: tài liệu, bộ trình chiếu, bản thiết kế, biểu đồ, công cụ nhỏ bấm được. Chúng mở trong một khung cạnh cuộc trò chuyện, bạn thấy thành phẩm thật hiện dần, không phải một khối chữ dài trôi trong khung chat.
 
+```ui claude-chat
+ask: Biến ghi chú này thành kế hoạch khuyến mãi tháng 12 một trang, gồm mục tiêu, việc cần làm, ai phụ trách, hạn chót.
+answer: Mình đã tạo tài liệu một trang ở khung bên phải, gồm đủ 4 mục. Hạn chót của phần in tờ rơi mình để trống vì ghi chú chưa có ngày, bạn điền giúp nhé.
+artifact: Kế hoạch khuyến mãi tháng 12
+caption: Thành phẩm mở ở khung bên phải, tách khỏi dòng chat để bạn giữ và sửa tiếp.
+```
+
 Claude tự tạo artifact khi thấy thứ bạn xin đáng để giữ. Muốn chắc chắn, cứ nói: "tạo dưới dạng artifact".
 
 ## Ba công cụ cho ba loại việc thường gặp
@@ -36,6 +43,13 @@ Một điểm dễ lẫn: artifact mở và sửa ngay trong Claude, chia sẻ b
 3. **Nhờ trong cuộc trò chuyện.** "Đổi tông màu sang xanh lá, rút phần giới thiệu còn hai câu."
 
 Ba cách dùng xen kẽ được. Chỗ nhỏ thì tự sửa cho nhanh, chỗ lớn thì nhờ.
+
+```ui claude-chat
+ask: Đổi tông màu sang xanh lá, rút phần giới thiệu còn hai câu.
+answer: Đã sửa: màu chủ đạo chuyển sang xanh lá, phần giới thiệu còn hai câu. Các mục khác giữ nguyên, bạn xem bản mới ở khung bên phải nhé.
+artifact: Kế hoạch khuyến mãi tháng 12
+caption: Nhờ trong cuộc trò chuyện là cách sửa hợp với những chỗ cần đổi lớn.
+```
 
 ## Cất ở đâu, đưa cho ai
 

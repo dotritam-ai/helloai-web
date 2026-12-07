@@ -43,6 +43,12 @@ Giống bảng tính, cuộc trò chuyện trong khung bên sẽ mất khi bạn
 
 Các tính năng trên cần một gói Google Workspace hoặc Google AI phù hợp, tức là tuỳ gói tài khoản Google của bạn. Chưa có thì mở ứng dụng Gemini, nhờ viết dàn ý từng trang: tiêu đề, ba dòng nội dung, gợi ý hình. Sau đó bạn chép vào Slides. Chậm hơn một chút, kết quả vẫn dùng tốt.
 
+```ui gemini-chat
+ask: Viết dàn ý một trang chiếu về ba thói quen làm hỏng răng sữa, cho phụ huynh mầm non: tiêu đề, ba dòng nội dung, gợi ý hình.
+answer: Tiêu đề: Ba thói quen làm hỏng răng sữa. Nội dung: 1. Ngậm bình sữa khi ngủ. 2. Ăn vặt đồ ngọt cả ngày. 3. Bỏ đánh răng buổi tối. Hình gợi ý: tranh màu nước, một bé đang đánh răng.
+caption: Chưa có Gemini trong Slides thì nhờ dàn ý từng trang rồi chép vào Slides
+```
+
 ## Thử ngay
 
 Nghĩ tới một bài nói ngắn bạn sắp cần: giới thiệu dịch vụ, hướng dẫn nhân viên mới, báo cáo tháng. Gửi mẫu sau trong Gemini.

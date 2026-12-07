@@ -32,6 +32,12 @@ Ví dụ: một tiệm hoa sắp vào mùa cao điểm và cần một tờ hư�
 - **Thẩm định.** Dò từng mức giá, từng giờ giao hàng trong bản nháp với thực tế của tiệm.
 - **Chịu trách nhiệm.** Chủ tiệm đọc bản cuối, cho một nhân viên cũ đọc thử, rồi mới in.
 
+```ui claude-chat
+ask: Mình là chủ tiệm hoa. Tuần tới cần tờ hướng dẫn một trang A4 cho nhân viên thời vụ. Lập kế hoạch theo 4 phần.
+answer: 1. Nhờ AI: bố cục, lời văn. Bạn tự viết: cách bó hoa, xử lý đơn gấp. 2. Không đưa số điện thoại khách quen. 3. Dò từng mức giá, giờ giao hàng. 4. Nhờ một nhân viên cũ đọc thử trước khi in.
+caption: Bốn phần của kế hoạch chính là Giao việc, Mô tả, Thẩm định, Chịu trách nhiệm.
+```
+
 Xong việc, tự hỏi ba câu: điều gì chạy tốt, mình phải sửa bao nhiêu, lần sau làm khác đi chỗ nào.
 
 ## Để không quên sau khoá học

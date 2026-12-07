@@ -37,6 +37,12 @@ Chọn xong việc cho rổ "AI lo", bạn cần thêm ba thứ.
 
 **Thử với tình huống thật.** Lấy mười câu hỏi khách đã từng gửi, cho AI trả lời thử. Câu nào sai, sửa hướng dẫn rồi thử lại. Đừng đưa vào dùng khi chưa thử.
 
+```ui claude-chat
+ask: Khách hỏi: tour Huế mấy giờ đón ở khách sạn?
+answer: Dạ, xe đón lúc 7h15 tại sảnh khách sạn ạ. Anh chị nhớ mang theo giấy tờ tuỳ thân và có mặt trước 5 phút nhé.
+caption: Thử bằng câu khách từng hỏi. Câu nào sai thì sửa hướng dẫn rồi thử lại.
+```
+
 **Bước duyệt.** Luôn có một người xem lại. Lúc đầu xem mọi câu trả lời. Khi đã ổn định, xem ngẫu nhiên một phần mỗi tuần.
 
 ## Bốn năng lực nằm ở đâu
@@ -59,6 +65,12 @@ Mình là chủ [loại hình kinh doanh]. Đây là các việc lặp lại h�
 [dán danh sách, mỗi việc ghi kèm: AI lo / AI nháp, người quyết / người lo]
 Hãy chỉ ra việc nào mình xếp có thể chưa hợp lý và giải thích ngắn gọn vì sao.
 Với mỗi việc ở rổ "AI lo", hãy nêu một rủi ro mình cần đề phòng.
+```
+
+```ui claude-chat
+ask: Mình là chủ công ty du lịch nhỏ. Đây là 6 việc lặp lại và rổ mình đã xếp. Việc nào xếp chưa hợp?
+answer: Việc “trả lời yêu cầu hoàn tiền” nên chuyển sang rổ Người lo, vì có hệ quả tiền bạc và cần cảm thông. Ở rổ AI lo, rủi ro lớn nhất là báo sai giờ đón khi lịch thay đổi.
+caption: Đọc phản biện của AI, nhưng quyết định xếp rổ vẫn là của bạn.
 ```
 
 Đọc phần phản biện, nhưng quyết định cuối vẫn là của bạn. Bạn hiểu khách của mình hơn AI. Giữ lại danh sách này, bài 7 sẽ dùng tiếp.

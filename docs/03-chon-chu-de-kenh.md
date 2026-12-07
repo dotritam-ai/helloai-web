@@ -32,6 +32,12 @@ Chấm điểm mỗi điều từ 1 đến 10: nhiều người muốn xem khôn
 Trình bày thành bảng và chọn giúp mình 1 chủ đề.
 ```
 
+```ui gemini-chat
+ask: Mình muốn làm kênh video ngắn. 3 điều mình biết rõ: nấu ăn nhanh, Excel, chăm cây. Chấm điểm từng điều và chọn giúp mình 1 chủ đề.
+answer: Nấu ăn nhanh: 9/10, nhiều người đi làm cần, bạn quay đều được. Excel: 7/10, hữu ích nhưng khó làm hình đẹp. Chăm cây: 6/10. Mình gợi ý chủ đề: Mẹo nấu ăn 15 phút cho người đi làm.
+caption: Điền 3 điều của bạn vào mẫu, AI chấm điểm và gợi ý một chủ đề
+```
+
 ## Bước 2: Chọn người xem
 
 Kênh tốt nói chuyện với **một người cụ thể**, giống như viết thư cho một người bạn.
@@ -51,3 +57,9 @@ Một câu nói rõ: **xem kênh này, bạn được gì.** Đặt câu này v�
 | Chưa rõ | Rõ ràng |
 |---|---|
 | Kênh chia sẻ về AI | Mỗi ngày 1 cách dùng AI giúp bạn bớt 1 giờ làm việc |
+
+```ui chatgpt-chat
+ask: Viết 3 câu hứa cho kênh Mẹo nấu ăn 15 phút cho người đi làm. Mỗi câu nói rõ người xem được gì.
+answer: 1. Mỗi ngày 1 món ngon, nấu xong trong 15 phút. 2. Tan làm về vẫn kịp có bữa tối tử tế. 3. Đi chợ ít, nấu nhanh, cả nhà vẫn ăn ngon.
+caption: Chọn câu bạn thích nhất rồi đặt vào phần giới thiệu kênh
+```

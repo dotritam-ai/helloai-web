@@ -26,6 +26,12 @@ Yêu cầu càng cụ thể, bản nháp càng gần thứ bạn cần. So sánh
 
 Câu thứ hai cho Gemini biết ai đọc, đăng ở đâu, cần những mục nào.
 
+```ui gemini-chat
+ask: Viết tin tuyển lễ tân cho spa nhỏ ở Đà Nẵng, ca chiều và tối, đăng Facebook, ngắn, có mục quyền lợi và cách ứng tuyển.
+answer: Spa tại Đà Nẵng tuyển lễ tân ca chiều và tối. Yêu cầu: nói chuyện nhẹ nhàng, dùng máy tính cơ bản. Quyền lợi: lương [mức lương], môi trường thân thiện. Ứng tuyển: nhắn tin fanpage hoặc gọi [số điện thoại].
+caption: Không có Help me write trong Docs thì gửi yêu cầu này trong ứng dụng Gemini
+```
+
 ## Sửa một đoạn đã có
 
 Bạn không cần nhờ viết lại cả trang. Hãy bôi đen đúng đoạn muốn sửa, bấm Help me write, rồi chọn một gợi ý có sẵn hoặc gõ yêu cầu riêng. Gemini làm được những việc như rút ngắn, viết kỹ hơn, đổi giọng văn, hoặc chuyển đoạn văn sang một dạng khác.
@@ -39,6 +45,12 @@ Vài yêu cầu chị Vy hay dùng:
 - "Chuyển các quyền lợi thành gạch đầu dòng."
 
 Tính năng này có hay không là tuỳ gói tài khoản Google của bạn. Không thấy nút thì mở ứng dụng Gemini, dán đoạn văn vào, nhờ sửa, rồi chép kết quả về Docs.
+
+```ui gemini-chat
+ask: Viết lại đoạn nội quy này cho dễ nghe hơn, bớt giọng ra lệnh: Cấm dùng điện thoại trong giờ làm.
+answer: Trong giờ làm, mình cùng cất điện thoại để tập trung chăm sóc khách nhé. Có việc gấp, bạn báo quản lý rồi nghe máy ở phòng nghỉ.
+caption: Dán đúng đoạn cần sửa, nhờ sửa, rồi chép kết quả về Docs
+```
 
 ## Phần Gemini không viết thay bạn được
 

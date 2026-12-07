@@ -39,6 +39,12 @@ Lấy ví dụ một xưởng in áo thun ở Thủ Đức có sáu nhân viên.
 
 Thứ tự này đúng với đa số doanh nghiệp nhỏ: dùng sản phẩm có sẵn trước, hiểu AI giúp được gì, rồi mới tính chuyện xây riêng. Xây riêng khi chưa rõ nhu cầu thì dễ tốn tiền mà không ai dùng.
 
+```ui chatgpt-chat
+ask: Xưởng in áo thun của mình có 6 người, không ai biết lập trình. Muốn viết báo giá nhanh hơn thì cần gì?
+answer: Dùng ChatGPT là đủ, không cần thuê lập trình. Bạn dán bảng giá in theo số lượng và mô tả đơn của khách, mình soạn báo giá trong vài giây để bạn duyệt rồi gửi.
+caption: Không cần cài đặt: mở chatgpt.com, gõ câu hỏi vào ô Ask anything là dùng được
+```
+
 ## Một điều dễ nhầm
 
 ChatGPT không phải là "toàn bộ AI", và cũng không phải là mô hình. ChatGPT là sản phẩm. Mô hình là bộ máy chạy bên trong. Một sản phẩm có thể đổi sang mô hình mới hơn mà giao diện bạn dùng vẫn vậy, giống quán đổi đầu bếp nhưng giữ nguyên bảng hiệu.

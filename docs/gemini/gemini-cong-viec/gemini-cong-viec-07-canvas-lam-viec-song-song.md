@@ -21,6 +21,12 @@ Canvas sinh ra để giải quyết chuyện đó. Hết bài này, bạn sửa 
 
 Để mở, bạn vào gemini.google.com, tìm Canvas trong menu công cụ ngay dưới ô nhập, chọn nó, rồi gõ yêu cầu như thường. Bạn cần đăng nhập tài khoản Google. Muốn kết quả ở một dạng cụ thể thì nói rõ trong yêu cầu.
 
+```ui gemini-chat
+ask: Soạn bản hướng dẫn nhận phòng cho khách homestay ở Đà Lạt, có mục giờ nhận trả phòng và gửi xe.
+answer: Mình đã soạn bản hướng dẫn nhận phòng trong Canvas, gồm hai mục: giờ nhận và trả phòng, chỗ gửi xe. Thông tin bạn chưa đưa, mình để [trong ngoặc vuông] để bạn tự điền.
+caption: Chọn Canvas trong menu công cụ dưới ô nhập trước khi gửi yêu cầu
+```
+
 Canvas nằm trong ứng dụng Gemini, nên bạn không cần Gemini trong Docs hay Gmail mới dùng được.
 
 ## Sửa tài liệu ngay tại chỗ

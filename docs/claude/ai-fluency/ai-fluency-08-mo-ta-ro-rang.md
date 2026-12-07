@@ -33,6 +33,12 @@ Ví dụ: "Trước tiên đọc ba bài đăng cũ mình dán bên dưới đ�
 
 Ví dụ: "Trả lời ngắn gọn. Nếu ý tưởng của mình dở, cứ nói thẳng và giải thích vì sao. Thiếu thông tin thì hỏi lại, đừng tự đoán." Phần này hay bị bỏ quên nhất, và nó quyết định bạn có một cộng sự biết góp ý hay chỉ có một người gật đầu.
 
+```ui claude-chat
+ask: Nếu ý tưởng của mình dở, cứ nói thẳng. Mình định đặt tên món trà đào mới là “Đào Tiên”.
+answer: Nói thẳng nhé: “Đào Tiên” dễ nhớ nhưng nhiều quán đã dùng, khách khó nhận ra là của tiệm bạn. Mình gợi ý hai tên riêng hơn: “Đào Sân Trường” và “Đào Chiều Thứ Sáu”.
+caption: Dặn AI cách cư xử, bạn có người góp ý thật thay vì người chỉ gật đầu.
+```
+
 ## Trước và sau
 
 | Sơ sài | Rõ ràng |
@@ -41,6 +47,13 @@ Ví dụ: "Trả lời ngắn gọn. Nếu ý tưởng của mình dở, cứ n�
 | Góp ý bảng giá giúp mình | Đọc bảng giá bên dưới như một khách lần đầu ghé tiệm. Chỉ ra 3 chỗ khó hiểu nhất, xếp từ nặng đến nhẹ. Chưa cần viết lại |
 
 Dòng thứ hai trong bảng có đủ cả ba phần: sản phẩm là ba chỗ khó hiểu, cách làm là đọc bằng con mắt khách mới, cách thể hiện là chỉ góp ý chứ chưa sửa.
+
+```ui claude-chat
+ask: Đọc bảng giá bên dưới như một khách lần đầu ghé tiệm. Chỉ ra 3 chỗ khó hiểu nhất, xếp từ nặng đến nhẹ. Chưa cần viết lại.
+file: bang-gia-tra-sua.pdf
+answer: 1. Combo A và Combo B không ghi gồm những món gì. 2. Giá size L không rõ đã gồm topping hay chưa. 3. Chữ “Best seller” gắn ở 6 món, khách không biết món nào thật sự nổi bật.
+caption: Đủ ba phần: sản phẩm, cách làm, cách thể hiện. AI chỉ góp ý, chưa sửa.
+```
 
 ## Thử ngay
 

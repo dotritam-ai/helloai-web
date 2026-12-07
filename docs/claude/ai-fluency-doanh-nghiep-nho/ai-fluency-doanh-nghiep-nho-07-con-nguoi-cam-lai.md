@@ -40,6 +40,13 @@ Một trang giấy là đủ. Trang đó cần ba phần:
 
 Viết ngắn, dùng từ dễ hiểu, dán ở nơi cả nhóm nhìn thấy. Nhân viên biết rõ giới hạn thì yên tâm dùng AI hơn.
 
+```ui claude-chat
+ask: Soạn trang quy định dùng AI cho phòng khám nha khoa 5 người, gồm 3 phần: việc được dùng AI, việc chỉ con người làm, ai chịu trách nhiệm.
+answer: Mình đã soạn bản nháp một trang ở khung bên phải. Phần 2 ghi rõ thông tin riêng của bệnh nhân không được dán vào AI. Bạn điền tên người duyệt cho đúng nhé.
+artifact: Quy định dùng AI · Phòng khám nha khoa
+caption: Bản quy định hiện ở khung bên phải, sửa xong in ra dán cho cả nhóm.
+```
+
 ## Thử quy định bằng tình huống khó
 
 Một quy định chỉ tốt khi nó trả lời được các tình huống thật. Hãy thử nó trước khi áp dụng:
@@ -49,6 +56,12 @@ Một quy định chỉ tốt khi nó trả lời được các tình huống th
 - Khách hỏi thẳng "tin nhắn này do máy viết à". Nhân viên trả lời thế nào?
 
 Chỗ nào quy định chưa trả lời được, bổ sung chỗ đó.
+
+```ui claude-chat
+ask: Khách hỏi thẳng: tin nhắn này do máy viết à? Gợi ý cho nhân viên một câu trả lời thật thà.
+answer: Gợi ý: “Dạ, phòng khám có dùng công cụ AI hỗ trợ soạn tin, bác sĩ đã đọc lại trước khi gửi ạ. Anh chị cần hỏi thêm gì, em xin trả lời trực tiếp.”
+caption: Quy định tốt phải trả lời được cả những câu hỏi khó như thế này.
+```
 
 ## Thử ngay
 

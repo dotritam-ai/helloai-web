@@ -37,6 +37,12 @@ Chị Hạnh có một spa ở Đà Nẵng. Lần đầu chị gõ:
 
 Kết quả: một bài dài, chữ nghĩa kêu, dùng cho spa nào cũng được.
 
+```ui gemini-chat
+ask: Viết bài khuyến mãi cho spa.
+answer: Chào đón mùa mới, spa dành tặng quý khách chương trình ưu đãi đặc biệt với hàng loạt dịch vụ chăm sóc sắc đẹp đẳng cấp, mang đến trải nghiệm thư giãn tuyệt vời...
+caption: Câu thiếu bối cảnh cho ra bài chung chung, spa nào dùng cũng được
+```
+
 Chị viết lại, đủ bốn phần:
 
 - **Persona:** Mình là chủ một spa nhỏ ở Đà Nẵng, khách chủ yếu là nữ nhân viên văn phòng.
@@ -45,6 +51,12 @@ Chị viết lại, đủ bốn phần:
 - **Format:** Tối đa 80 chữ, giọng nhẹ nhàng, có một câu kêu gọi nhắn tin đặt lịch ở cuối.
 
 Lần này bài viết nói đúng nỗi lo của khách: gội xong vẫn kịp giờ làm. Gemini không giỏi lên. Chỉ là chị đã đưa đủ thông tin.
+
+```ui gemini-chat
+ask: Mình có spa ở Đà Nẵng, khách là nữ văn phòng. Viết bài Facebook ưu đãi gội đầu dưỡng sinh trưa thứ Hai đến thứ Năm, tối đa 80 chữ.
+answer: Trưa bận vẫn kịp gội đầu dưỡng sinh! Từ thứ Hai đến thứ Năm, spa giảm giá gói gội đầu buổi trưa. Thư giãn nhẹ nhàng, gội xong vẫn kịp giờ làm buổi chiều. Nhắn tin cho spa để đặt lịch nhé!
+caption: Đủ bốn phần, bài viết nói đúng nỗi lo của khách: gội xong vẫn kịp giờ làm
+```
 
 ## Ba lỗi hay gặp
 

@@ -27,6 +27,12 @@ Nó cũng làm tốt ba việc khác: viết lại cho gọn, đổi giọng cho
 
 **Bước 4. Sửa bằng lời nhận xét cụ thể.** Đây là bước nhiều người làm hỏng. Câu "viết hay hơn đi" không giúp gì, vì AI không biết bạn thấy dở ở đâu. Hãy chỉ đúng chỗ: "Đoạn mở đầu dài quá, rút còn một câu", "Bỏ chữ 'quý khách', gọi là 'anh chị'".
 
+```ui chatgpt-chat
+ask: Đoạn mở đầu dài quá, rút còn một câu. Bỏ chữ "quý khách", gọi là "anh chị".
+answer: Tiệm bánh nghỉ Tết từ 28 tháng Chạp, anh chị nhớ đặt bánh trước ngày 25 để tiệm kịp làm nhé. Phần còn lại mình giữ nguyên như bản trước.
+caption: Chỉ đúng chỗ cần sửa, thay vì nói viết hay hơn đi
+```
+
 Với bài dài như bảng giới thiệu dịch vụ, hãy xin dàn ý trước. Duyệt dàn ý xong mới cho viết. Sửa dàn ý mất một phút, sửa cả bài mất nửa tiếng.
 
 ## Giữ giọng của mình

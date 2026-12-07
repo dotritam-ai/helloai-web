@@ -111,6 +111,9 @@
 - [Nhờ Gemini tra cứu và tự kiểm nguồn](https://helloaivn.com/docs/gemini/gemini-lam-quen/gemini-lam-quen-06-tra-cuu-xem-nguon-va-deep-research.md): Bạn biết mở phần nguồn của câu trả lời để kiểm chứng và biết dùng Deep Research khi cần một bản tìm hiểu dài hơn.
 - [Khỏi dặn lại từ đầu với Gems và skills](https://helloaivn.com/docs/gemini/gemini-lam-quen/gemini-lam-quen-07-gems-va-skills-tro-ly-luu-san.md): Bạn hiểu Gems và skills là gì, biết viết bản hướng dẫn cho một việc lặp lại và lưu lại để lần sau khỏi dặn từ đầu.
 - [Dùng Gemini sao cho an toàn](https://helloaivn.com/docs/gemini/gemini-lam-quen/gemini-lam-quen-08-rieng-tu-va-quyen-kiem-soat.md): Bạn biết điều gì không nên đưa vào cuộc trò chuyện, xem và xóa lịch sử ở đâu, và kiểm tra gì trước khi làm theo câu trả lời.
+- [Terminal là gì và mở nó ở đâu](https://helloaivn.com/docs/terminal/cai-ai-terminal/terminal-01-terminal-la-gi.md): Bạn biết terminal là cửa sổ gõ lệnh có sẵn trong máy, mở được nó trên Mac và Windows, và gõ thử hai lệnh đầu tiên.
+- [Cài Claude Code, Codex và Antigravity bằng một dòng lệnh](https://helloaivn.com/docs/terminal/cai-ai-terminal/terminal-02-cai-claude-code-codex-antigravity.md): Bạn cài được trợ lý AI trong terminal của Anthropic, OpenAI hoặc Google trên Mac hay Windows, đăng nhập và thấy màn hình chào đầu tiên.
+- [Giao việc đầu tiên cho AI trong terminal](https://helloaivn.com/docs/terminal/cai-ai-terminal/terminal-03-giao-viec-dau-tien.md): Bạn tạo một thư mục dự án, nhờ AI trong terminal làm một trang web giới thiệu cửa hàng, duyệt từng thay đổi và mở kết quả lên xem.
 
 ## Trang trên web
 

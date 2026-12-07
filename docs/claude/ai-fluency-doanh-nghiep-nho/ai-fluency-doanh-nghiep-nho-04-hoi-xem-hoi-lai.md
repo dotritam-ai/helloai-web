@@ -38,6 +38,12 @@ Ví dụ: một xưởng in nhỏ muốn tìm hiểu về giấy thân thiện m
 
 AI không tự biết máy của xưởng hay khách của xưởng. Người trong nghề đưa thông tin đó vào, và câu trả lời tốt lên qua từng lượt.
 
+```ui claude-chat
+ask: Chỉ lấy loại giấy dày 250–350gsm, an toàn khi tiếp xúc thực phẩm, để in hộp bánh.
+answer: Với hai điều kiện đó, còn 3 loại hợp: giấy kraft không tẩy trắng, giấy Ivory dùng cho thực phẩm, giấy bột bã mía. Mình xếp thành bảng so sánh và đánh dấu chỗ chưa chắc nhé?
+caption: Lượt 2 thêm điều kiện của xưởng, danh sách ngắn hẳn và sát việc hơn.
+```
+
 ## Với luật và quy định, luôn dò nguồn gốc
 
 Bài 3 đã nói: AI có thể bịa mà nghe rất thật, và kiến thức của nó có ngày dừng. Hai điểm yếu này nguy hiểm nhất khi bạn hỏi về quy định: thuế, giấy phép, an toàn thực phẩm, nhãn hàng hoá.
@@ -48,6 +54,12 @@ Cách làm an toàn:
 - Yêu cầu AI nói rõ từng ý lấy từ văn bản nào.
 - Tự mở văn bản đó trên trang của cơ quan nhà nước để dò lại. Nếu không tìm thấy, xem như ý đó chưa được xác nhận.
 - Việc hệ trọng thì hỏi thêm người có chuyên môn, như kế toán hoặc luật sư.
+
+```ui claude-chat
+ask: Mình làm bánh đóng hộp ở Đà Nẵng. Nhãn hàng hoá cần ghi những gì? Ghi rõ từng ý lấy từ văn bản nào.
+answer: Theo Nghị định 43/2017/NĐ-CP (sửa đổi bởi Nghị định 111/2021), nhãn cần: tên hàng, thành phần, khối lượng, ngày sản xuất, hạn dùng, tên cơ sở. Có thể đã có văn bản mới hơn, bạn nên tự dò lại.
+caption: AI ghi tên văn bản để bạn tự mở trang chính thức và dò lại.
+```
 
 ## Thử ngay
 

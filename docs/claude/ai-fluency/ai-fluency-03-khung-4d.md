@@ -32,6 +32,12 @@ Anh Tâm có công ty du lịch nhỏ ở Huế, cần soạn lịch trình ba n
 - Thẩm định: anh đọc bản nháp và thấy AI xếp hai điểm quá xa nhau trong một buổi sáng. Anh yêu cầu sửa. Anh cũng tự gọi điện kiểm tra giờ mở cửa từng điểm.
 - Trách nhiệm: trước khi gửi khách, anh rà giá vé một lần nữa. Lịch trình mang tên công ty anh, sai thì anh chịu.
 
+```ui claude-chat
+ask: Soạn lịch trình 3 ngày ở Huế cho đoàn 12 khách trên 60 tuổi, không leo dốc nhiều, có nghỉ trưa.
+answer: Ngày 1: sáng tham quan Đại Nội, đi xe điện trong khuôn viên. Nghỉ trưa 11h30–14h tại khách sạn. Chiều đi thuyền trên sông Hương. Ngày 2 và 3 mình xếp tương tự, mỗi buổi chỉ một điểm.
+caption: Mô tả rõ số khách, độ tuổi, giới hạn đi lại. Thẩm định vẫn là việc của anh Tâm.
+```
+
 ## Bốn kỹ năng đi cùng nhau
 
 4D không phải bốn bước làm một lần rồi xong. Chúng đan vào nhau. Thẩm định xong thường phải mô tả lại. Mô tả lại xong có khi nhận ra nên giao việc theo cách khác.

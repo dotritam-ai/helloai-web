@@ -37,6 +37,12 @@ Câu trả lời đầu là bản nháp. Nhắn tiếp để uốn:
 
 Bạn có thể đổi độ dài, đổi giọng, nhờ viết đơn giản hơn. Dưới câu trả lời mới nhất còn có nút **Regenerate** (tạo lại). Bấm vào để Gemini viết một bản khác cho cùng yêu cầu, rồi bạn chọn bản thích hơn.
 
+```ui gemini-chat
+ask: Giọng trẻ hơn, bớt trang trọng.
+answer: Ê các bạn ơi, quán trà sữa ngay gần trường khai trương thứ Bảy này nè! Tan học ghé làm một ly, rủ cả hội đi cho vui nha!
+caption: Nhắn tiếp để uốn giọng văn, không cần viết lại yêu cầu từ đầu
+```
+
 ## 4. Chia việc lớn thành bước nhỏ
 
 Anh Tuấn mở một công ty du lịch nhỏ ở Quy Nhơn. Anh gõ một câu: *"Lên toàn bộ kế hoạch ra mắt tour 3 ngày 2 đêm."* Anh nhận về một bản dài nhưng chỗ nào cũng hời hợt.
@@ -55,6 +61,12 @@ Mỗi bước anh đọc, sửa, rồi mới đi tiếp. Sai ở đâu thì ch�
 Không biết viết prompt, tức lời yêu cầu, sao cho hay? Hãy hỏi luôn Gemini. Tài liệu Prompting guide 101 của Google gọi cách này là biến Gemini thành người biên tập prompt cho bạn.
 
 Bạn dán lời yêu cầu còn vụng của mình vào và nhờ nó viết lại cho rõ hơn. Đọc bản mới, sửa chỗ chưa đúng ý, rồi gửi bản đó như một yêu cầu thật.
+
+```ui gemini-chat
+ask: Đây là lời yêu cầu mình định gửi cho AI: bài đăng khai trương quán trà sữa. Hãy viết lại cho rõ ràng và đầy đủ hơn.
+answer: Bản rõ hơn: Quán trà sữa của mình khai trương thứ Bảy này gần trường cấp ba. Viết bài đăng mời học sinh ghé thử, dưới 80 chữ, giọng vui. Thông tin nên thêm: địa chỉ, giờ mở cửa, ưu đãi khai trương.
+caption: Gemini viết lại lời yêu cầu và chỉ ra thông tin bạn còn thiếu
+```
 
 Cách này còn giúp bạn học nhanh: nhìn bản nó sửa, bạn thấy mình đã quên nói điều gì.
 

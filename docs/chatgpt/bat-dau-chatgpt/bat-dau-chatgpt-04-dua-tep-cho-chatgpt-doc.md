@@ -26,9 +26,23 @@ Tải tệp lên mà chỉ gõ "xem giúp" thì kết quả sẽ chung chung. H�
 
 Bạn cũng có thể yêu cầu cách trình bày: dạng bảng, dạng biểu đồ, hay gạch đầu dòng.
 
+```ui chatgpt-chat
+ask: Tóm tắt trong 5 dòng. Chỉ ra điều khoản nào bất lợi cho shop và điều gì còn chưa rõ.
+answer: Tóm tắt: hợp đồng 12 tháng, phí giao tính theo cân nặng, đối soát mỗi thứ Sáu. Bất lợi nhất: Điều 6 cho bên giao hàng tăng phí, chỉ cần báo trước 3 ngày. Chưa rõ: ai chịu tiền khi hàng hỏng.
+file: hop-dong-giao-hang.pdf
+caption: Bấm dấu + cạnh ô nhập, chọn Add photos or files, tệp hiện thành thẻ trên tin nhắn
+```
+
 ## Lấy kết quả về
 
 ChatGPT không chỉ trả lời bằng chữ. Nó có thể tạo ra tệp mới để bạn tải về, ví dụ một bảng tính đã cập nhật hay một tệp PDF. Hãy nói trước bạn muốn nhận dạng nào: *"Xuất kết quả thành tệp Excel, mỗi tháng một trang tính."*
+
+```ui chatgpt-chat
+ask: Xuất kết quả thành tệp Excel, mỗi tháng một trang tính.
+answer: Mình đã tạo tệp doanh-thu-theo-thang.xlsx gồm 3 trang tính cho 3 tháng. Mỗi trang có doanh thu theo tuần và dòng tổng ở cuối. Bấm vào tên tệp để tải về.
+file: don-hang-3-thang.xlsx
+caption: Tệp ChatGPT tạo ra hiện thành đường dẫn trong câu trả lời, bấm vào để tải về
+```
 
 Ba thói quen nên có khi làm việc với tệp:
 

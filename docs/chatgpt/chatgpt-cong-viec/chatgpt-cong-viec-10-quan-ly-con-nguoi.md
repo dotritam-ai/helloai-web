@@ -27,6 +27,12 @@ Phần lớn chủ nhỏ chưa từng được dạy cách quản lý người. 
 
 Hỏi "làm sao góp ý cho nhân viên" thì bạn nhận về bài giảng. Đưa ghi chú thật thì bạn nhận về thứ dùng được: buổi trò chuyện lần trước nói gì, công việc dạo này ra sao, vị trí đó cần đạt điều gì.
 
+```ui chatgpt-chat
+ask: Kỹ thuật viên ở spa mình đi trễ 5 lần trong tháng, 2 khách đã phàn nàn. Gợi ý một câu mở đầu không gây đối đầu.
+answer: Thử mở đầu: Chị muốn nói chuyện về lịch làm, vì thấy mấy tuần nay em hơi vất vả buổi sáng. Em thấy sao? Sau đó mới nêu 5 lần trễ và 2 lời phàn nàn, rồi cùng thống nhất giờ đến.
+caption: Đưa sự việc cụ thể, không ghi tên thật, để nhận lời khuyên dùng được
+```
+
 Một lưu ý khi đưa thông tin: chỉ đưa thứ cần cho việc đang làm. Chuyện riêng của nhân viên như sức khỏe hay gia đình thì không cần và không nên dán vào.
 
 ## Trách nhiệm vẫn ở bạn

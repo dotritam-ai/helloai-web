@@ -118,6 +118,8 @@
         const lang = l.slice(3).trim().toLowerCase(); const buf = []; i++;
         while (i < lines.length && !/^```/.test(lines[i])) buf.push(lines[i++]);
         i++;
+        // Khối ```ui <loại>```: giao diện mô phỏng (ui.js), không phải prompt
+        if (/^ui\s/.test(lang)) { if (window.HelloUI) out.push(window.HelloUI.html(lang.slice(3).trim(), buf.join("\n"))); continue; }
         blocks.push(buf.join("\n")); const n = blocks.length - 1;
         let label = "Prompt", btns = `<button class="btn sm" data-copy-block="${n}">Sao chép</button>
           <button class="btn sm" data-ai="chatgpt" data-block="${n}">ChatGPT</button>

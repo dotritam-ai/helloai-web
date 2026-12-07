@@ -31,11 +31,23 @@ Viết prompt tốt không cần từ khóa bí mật. Nó là cách dặn dò r
 
 **6. Giao vai và giọng.** Chị viết: "Hãy viết như một người bán hoa lâu năm, ấm áp, nói chuyện thật thà." Vai và giọng cho AI biết nên đứng ở đâu để nói.
 
+```ui claude-chat
+ask: Viết như một người bán hoa lâu năm, ấm áp, thật thà: giới thiệu dịch vụ hoa cưới của tiệm ở Đà Lạt, dưới 120 chữ, không nêu giá.
+answer: Hoa cưới ở tiệm mình hái từ vườn quanh Đà Lạt lúc sáng sớm, đến tay cô dâu vẫn tươi như vừa cắt. Đặt từ Sài Gòn cũng đừng lo: bạn chỉ cần kể màu váy và không khí buổi tiệc, phần còn lại để tiệm lo.
+caption: Bối cảnh, giới hạn, vai và giọng gộp trong một yêu cầu cho ra bài đúng ý.
+```
+
 Bạn không cần dùng cả sáu mỗi lần. Việc đơn giản thì bối cảnh và giới hạn là đủ. Việc khó mới cần thêm.
 
 ## Nhờ AI sửa câu yêu cầu cho bạn
 
 Một mẹo ít người biết: AI có thể giúp bạn viết prompt tốt hơn. Hãy đưa câu yêu cầu của bạn và hỏi nó còn thiếu thông tin gì. Nó sẽ chỉ ra những chỗ nó phải đoán. Đó chính là những chỗ bạn nên nói rõ.
+
+```ui claude-chat
+ask: Câu này còn thiếu gì khiến bạn phải đoán: “Viết bài giới thiệu hoa cưới”?
+answer: Mình phải đoán ba điều: bài đăng ở đâu (Facebook, website hay tờ rơi), người đọc là ai, và dài bao nhiêu. Bạn cho mình biết ba điều đó, mình sẽ viết lại câu yêu cầu đầy đủ hơn.
+caption: AI chỉ ra chỗ nó phải đoán, đó là chỗ bạn nên nói rõ.
+```
 
 ## Lần đầu chưa đúng là chuyện thường
 

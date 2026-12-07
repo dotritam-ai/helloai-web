@@ -19,6 +19,12 @@ Bạn hỏi: *"Viết giúp mình lời chúc sinh nhật cho mẹ, ngắn, ấm
 
 AI trả lời ngay một đoạn lời chúc. Không cần biết code, không cần cài gì cả.
 
+```ui chatgpt-chat
+ask: Viết giúp mình lời chúc sinh nhật cho mẹ, ngắn, ấm áp.
+answer: Chúc mẹ tuổi mới luôn khỏe mạnh, vui vẻ và cười thật nhiều. Cảm ơn mẹ đã luôn thương yêu, chăm lo cho con. Con thương mẹ nhiều lắm!
+caption: Gõ câu hỏi bằng lời thường vào ô chat rồi bấm gửi, AI trả lời ngay
+```
+
 ## AI giỏi việc gì?
 
 - **Viết:** lời chúc, bài đăng, kịch bản video, email

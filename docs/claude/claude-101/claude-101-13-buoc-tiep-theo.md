@@ -35,6 +35,12 @@ Cách chắc hơn: chọn đúng một việc. Việc đó nên nhỏ, lặp l�
 
 Làm việc đó với Claude bốn tuần liền. Tuần đầu sẽ chậm hơn tự làm. Tới tuần thứ ba, bạn đã có lời yêu cầu ưng ý, có thể đã có một project, và biết rõ chỗ nào phải tự kiểm tra.
 
+```ui claude-chat
+ask: Mình là chủ quán cà phê. Lập kế hoạch 4 tuần cho việc soạn lịch đăng bài mỗi sáng thứ Hai, mỗi tuần một dòng.
+answer: Tuần 1: tự viết rồi so với bản của AI, ghi chỗ khác nhau. Tuần 2: lưu lời yêu cầu ưng ý nhất. Tuần 3: tạo project có lời dặn về giọng quán. Tuần 4: chỉ sửa bản AI, đo xem đỡ bao nhiêu phút.
+caption: Một việc nhỏ, làm bốn tuần liền, đủ để thành thói quen.
+```
+
 Khi việc đầu tiên đã trơn tru, thêm việc thứ hai.
 
 ## Học gì tiếp

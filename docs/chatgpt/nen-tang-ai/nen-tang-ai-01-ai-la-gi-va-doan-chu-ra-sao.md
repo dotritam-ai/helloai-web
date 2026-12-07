@@ -27,6 +27,12 @@ Loại mô hình đứng sau ChatGPT gọi là **mô hình ngôn ngữ lớn** (
 
 Bạn gõ "Kính gửi quý khách, tiệm xin thông báo lịch nghỉ", mô hình đoán chữ tiếp theo nhiều khả năng là "Tết". Rồi chữ sau đó. Rồi chữ sau nữa. Đoán nối đoán thành cả một bức thư.
 
+```ui chatgpt-chat
+ask: Viết tiếp giúp mình: Kính gửi quý khách, tiệm xin thông báo lịch nghỉ
+answer: Kính gửi quý khách, tiệm xin thông báo lịch nghỉ Tết Nguyên đán từ 28 tháng Chạp đến hết mùng 5. Tiệm mở cửa lại từ mùng 6. Kính chúc quý khách năm mới an khang!
+caption: Mỗi chữ hiện ra là một lần mô hình đoán chữ hợp lý nhất để viết tiếp
+```
+
 Điều này giải thích hai chuyện cùng lúc:
 
 - **Vì sao nó viết hay.** Nó đã thấy vô số cách con người viết, nên câu chữ rất tự nhiên.

@@ -25,6 +25,12 @@ Dùng khi:
 - Bạn muốn tự cân nhắc ở từng bước, như khi sửa một bài đăng.
 - Việc nhỏ và nhanh: một câu hỏi, một đoạn cần viết lại, một ảnh chụp màn hình báo cáo quảng cáo mà bạn chưa hiểu.
 
+```ui claude-chat
+ask: Quán mình sắp ra dòng trà trái cây mùa hè. Gợi ý 5 tên ngắn, dễ nhớ, hợp khách sinh viên.
+answer: 1. Trà Nắng. 2. Mát Hè. 3. Trà Ơi. 4. Hè Chill. 5. Trái Mọng. Bạn thích hướng vui nhộn hay nhẹ nhàng? Mình đi sâu theo hướng đó.
+caption: Kiểu trò chuyện: câu trả lời này quyết định câu bạn hỏi tiếp theo.
+```
+
 ## Kiểu 2: giao trọn một việc
 
 **Cowork.** Bạn tả kết quả mong muốn, Claude tự lên kế hoạch, tự làm các bước rồi mang thành phẩm về. Bạn duyệt kế hoạch và duyệt kết quả, không phải tự nối từng bước.
@@ -36,6 +42,12 @@ Dùng khi:
 - Việc lặp lại theo lịch. Bạn đặt một lần, ví dụ bản tổng hợp sáng thứ Hai, và Claude tự chạy đúng hẹn.
 
 Giao việc không có nghĩa là buông tay. Trước khi làm, Claude có thể hỏi lại vài câu và cho bạn xem kế hoạch. Trong lúc làm, bạn theo dõi và chỉnh hướng được. Khi được đặt ở chế độ hỏi trước khi hành động, nó dừng lại xin phép ở những bước quan trọng như gửi email hay chia sẻ tệp.
+
+```ui claude-chat
+ask: Mở thư mục Hoá đơn tháng 11, cộng tiền theo nhà cung cấp, lưu bảng tổng hợp vào chính thư mục đó.
+answer: Kế hoạch của mình: 1. Đọc 23 tệp hoá đơn trong thư mục. 2. Cộng tiền theo từng nhà cung cấp. 3. Lưu tong-hop-thang-11.xlsx vào thư mục đó. Bạn duyệt để mình bắt đầu nhé?
+caption: Claude cho xem kế hoạch trước. Bạn duyệt rồi nó mới làm.
+```
 
 Lưu ý: giao việc kiểu này cần gói trả phí. Với công ty dùng gói Team hoặc Enterprise, người quản trị quyết định có bật hay không.
 
