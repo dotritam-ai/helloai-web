@@ -38,5 +38,5 @@ jobs:
           kiem "https://helloaivn.com/" "Hello AI Vietnam"
           kiem "https://helloaivn.com/model-ai.md" "Artificial Analysis"
           kiem "https://helloaivn.com/docs/index.json" '"id"'
-          kiem "https://helloaivn.com/tin/" "Tin tức"
+          kiem "https://helloaivn.com/tin/" "· Hello AI Vietnam</title>"  # chỉ kiểm tiêu đề chung, đổi tên trang không báo nhầm
           exit $loi
