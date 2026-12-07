@@ -3130,3 +3130,7 @@ a.cm-i:hover, a.cm-i:focus-visible { border-color:#8BD13C; transform:translateY(
 .cm-ic.cm-zalo svg { width:40px; height:40px; }
 .cm-ic.cm-fbpage svg { transform:translateY(2px); }
 .cm-ic.cm-messenger svg path[stroke] { stroke:#8b3dff; }
+
+/* ===== Tiêu đề "Tối ưu cùng Hello AI" (chốt 07/12/2026): chỉ chữ, cùng hệ với tiêu đề Học AI: dòng nhẹ + dòng đậm gradient xanh phát sáng, logo ô trắng viền neon ===== */
+.tu-head h2 b { background:linear-gradient(100deg, #4C9A2A 0%, #8BD13C 55%, #6fbf2e 100%); -webkit-background-clip:text; background-clip:text; color:transparent; filter:drop-shadow(0 0 16px rgba(139,209,60,.55)); }
+.tu-head h2 img { width:.86em; height:.86em; margin:0 .2em 0 .08em; background:#fff; border-radius:22%; padding:.13em; box-sizing:border-box; box-shadow:0 0 0 1.5px #8BD13C, 0 0 14px rgba(139,209,60,.8); }

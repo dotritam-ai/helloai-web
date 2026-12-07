@@ -795,7 +795,7 @@
   // Cách hiển thị "ô lớn + ô nhỏ" (người dùng chọn 06/12/2026): bài đầu là ô chủ đạo, chữ trái hình phải; các bài sau là ô nhỏ.
   const tuCard = (a, i) => { const tx = `<small>Bài ${tuNo(i)}</small><h3>${a.title}</h3><p>${a.gain}</p>`;
     return `<a class="tu-card" href="#/toi-uu/${a.id}">${i ? tx : `<div class="tu-tx">${tx}<span class="tu-go">Đọc bài →</span></div>`}<div class="tu-th">${a.thumb()}</div></a>`; };
-  const tuHead = (right, top) => `<div class="mg-sec-head tu-head"><h2${top ? ' role="heading" aria-level="1"' : ""}>Tối ưu<br><b>cùng <img src="logo/hello-ai/bieu-tuong_den.svg" alt="" width="240" height="240">Hello AI</b></h2>${right || ""}</div>`;
+    const tuHead = (right, top) => `<div class="mg-sec-head tu-head"><h2${top ? ' role="heading" aria-level="1"' : ""}>Tối ưu<br><b>cùng <img src="logo/hello-ai/bieu-tuong_den.svg" alt="" width="240" height="240">Hello AI</b></h2>${right || ""}</div>`;
   const tuGrid = () => `<div class="tu-grid">${TU.map(tuCard).join("")}</div>`;
   /* Trang chủ · mục Tối ưu (chốt 06/12/2026): "Lọc theo việc, xếp chính phụ". Chịu được 10 đến 50 bài mà mục không dài ra.
      Hàng nhãn nhóm kèm số bài (Tất cả · Tiết kiệm lượt · Cách hỏi · …); bấm nhãn đổi bài tại chỗ.
