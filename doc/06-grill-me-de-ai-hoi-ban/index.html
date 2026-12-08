@@ -7,28 +7,28 @@
 <base href="/">
 <script>document.documentElement.classList.add("js")</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Viết lời cho video ngắn cùng AI · Hello AI Vietnam</title>
-<meta name="description" content="Video ngắn chỉ có 3 giây để giữ người xem. Dùng khung 4 bước để AI viết lời cho bạn, đúng giọng của bạn.">
+<title>Grill me: để AI hỏi bạn trước · Hello AI Vietnam</title>
+<meta name="description" content="Bạn biết cách bảo AI hỏi bạn từng câu một trước khi làm, để việc lớn ra đúng ý mà không cần nghĩ sẵn mọi thứ.">
 <link rel="icon" href="logo/hello-ai/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="logo/hello-ai/favicon-32.png" sizes="32x32">
 <link rel="apple-touch-icon" href="logo/hello-ai/favicon-180.png">
-<link rel="canonical" href="https://helloaivn.com/doc/04-viet-loi-video-ngan/">
+<link rel="canonical" href="https://helloaivn.com/doc/06-grill-me-de-ai-hoi-ban/">
 <meta name="theme-color" content="#C6F264">
 <meta name="robots" content="index, follow">
 <!-- Thẻ chia sẻ link (Zalo, Facebook, Messenger, X, LinkedIn). Ảnh: og-image.png 1200×630, tạo lại bằng tools/og/tao-anh.sh -->
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Hello AI Vietnam">
 <meta property="og:locale" content="vi_VN">
-<meta property="og:url" content="https://helloaivn.com/doc/04-viet-loi-video-ngan/">
-<meta property="og:title" content="Viết lời cho video ngắn cùng AI · Hello AI Vietnam">
-<meta property="og:description" content="Video ngắn chỉ có 3 giây để giữ người xem. Dùng khung 4 bước để AI viết lời cho bạn, đúng giọng của bạn.">
+<meta property="og:url" content="https://helloaivn.com/doc/06-grill-me-de-ai-hoi-ban/">
+<meta property="og:title" content="Grill me: để AI hỏi bạn trước · Hello AI Vietnam">
+<meta property="og:description" content="Bạn biết cách bảo AI hỏi bạn từng câu một trước khi làm, để việc lớn ra đúng ý mà không cần nghĩ sẵn mọi thứ.">
 <meta property="og:image" content="https://helloaivn.com/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Hello AI Vietnam: Hãy học AI như một chủ doanh nghiệp">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Viết lời cho video ngắn cùng AI · Hello AI Vietnam">
-<meta name="twitter:description" content="Video ngắn chỉ có 3 giây để giữ người xem. Dùng khung 4 bước để AI viết lời cho bạn, đúng giọng của bạn.">
+<meta name="twitter:title" content="Grill me: để AI hỏi bạn trước · Hello AI Vietnam">
+<meta name="twitter:description" content="Bạn biết cách bảo AI hỏi bạn từng câu một trước khi làm, để việc lớn ra đúng ý mà không cần nghĩ sẵn mọi thứ.">
 <meta name="twitter:image" content="https://helloaivn.com/og-image.png">
 <link rel="manifest" href="site.webmanifest">
 <!--
@@ -124,8 +124,8 @@
 <!-- Roboto 500: chỉ dùng cho nút "Tiếp tục với Google" trong hộp đăng nhập (chuẩn nhận diện Google); tải không chặn hiển thị -->
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@500&display=swap" media="print" onload="this.media='all'">
-<link rel="stylesheet" href="style.css?v=bh-33">
-<link rel="stylesheet" href="ui.css?v=bh-33">
+<link rel="stylesheet" href="style.css?v=bh-34">
+<link rel="stylesheet" href="ui.css?v=bh-34">
 <!-- Ba tệp dữ liệu app.js luôn lấy đầu tiên trên mọi trang: tải song song với app.js, không chờ app.js chạy xong mới xin.
      (crossorigin là bắt buộc để fetch() trong app.js dùng lại đúng bản đã tải, không tải hai lần.) -->
 <link rel="preload" href="docs/index.json" as="fetch" crossorigin>
@@ -157,31 +157,22 @@
   <!-- Cột giữa -->
   <main class="main">
     <a class="brand-bar" href="/" aria-label="Hello AI Vietnam · Trang chủ"><img src="logo/hello-ai/ngang_den.svg" alt="Hello AI Vietnam" width="838" height="252"></a>
-    <div id="app"><div class="ssr"><h1>Viết lời cho video ngắn cùng AI</h1><p>Video ngắn chỉ có 3 giây để giữ người xem. Dùng khung 4 bước để AI viết lời cho bạn, đúng giọng của bạn.</p><h2>Là gì?</h2>
-<p>Lời video ngắn giống một câu chuyện tí hon có <b>4 phần</b>. Bạn đưa khung, AI viết chữ. Giống kể chuyện cười: mở đầu phải gây tò mò, giữa phải có chuyện, cuối phải có điểm nhấn.</p>
+    <div id="app"><div class="ssr"><h1>Grill me: để AI hỏi bạn trước</h1><p>Bạn biết cách bảo AI hỏi bạn từng câu một trước khi làm, để việc lớn ra đúng ý mà không cần nghĩ sẵn mọi thứ.</p><h2>Là gì?</h2>
+<p><b>Grill me</b> là tiếng Anh, nghĩa là &quot;hỏi vặn tôi&quot;. Thay vì bạn cố nghĩ ra một câu hỏi thật đủ, bạn bảo AI phỏng vấn bạn trước, từng câu một, cho tới khi nó đủ thông tin. Giống đi may áo: thợ may đo vai, đo eo, hỏi kiểu dáng xong mới cắt vải, nên áo vừa người.</p>
 <h2>Khái niệm chính</h2>
-<p><b>Khung 4 phần.</b> Mỗi phần có thời gian và việc riêng. <i>Ví dụ:</i></p>
-<table><tr><td>Phần</td><td>Thời gian</td><td>Làm gì</td></tr><tr><td><b>Câu mở đầu</b></td><td>3 giây đầu</td><td>Nói ngay điều gây tò mò</td></tr><tr><td><b>Vấn đề</b></td><td>đến giây 10</td><td>Người xem thấy &quot;đúng là mình bị vậy&quot;</td></tr><tr><td><b>Cách giải</b></td><td>đến giây 45</td><td>1 đến 3 bước, có ví dụ</td></tr><tr><td><b>Lời mời</b></td><td>cuối video</td><td>Một việc duy nhất: theo dõi, lưu, bình luận</td></tr></table>
-<p><b>Câu mở đầu.</b> Câu đầu tiên quyết định người xem có ở lại hay lướt qua. <i>Ví dụ:</i> &quot;Đừng làm X nếu bạn chưa biết điều này&quot;.</p>
-<p><b>Giọng của bạn.</b> AI viết đúng nhưng chưa giống bạn, nên cần cho AI xem cách bạn nói. <i>Ví dụ:</i> gửi 3 đoạn bạn từng nói trong video để AI bắt chước.</p>
+<p><b>Hỏi từng câu một.</b> AI hỏi một câu, bạn trả lời, rồi nó mới hỏi câu tiếp. <i>Ví dụ:</i> &quot;Buổi họp này dành cho ai?&quot; rồi sau đó &quot;Họp bao lâu?&quot;</p>
+<p><b>Chưa làm vội.</b> Bạn dặn AI đừng làm gì cho tới khi bạn trả lời xong. <i>Ví dụ:</i> AI chưa viết kế hoạch, chỉ hỏi cho đủ ý đã.</p>
+<p><b>Dùng cho việc lớn.</b> Hợp nhất khi việc to mà bạn chưa nghĩ kỹ: kế hoạch, đề xuất, bài thuyết trình. <i>Ví dụ:</i> &quot;Lên kế hoạch tiệc tất niên công ty 30 người.&quot;</p>
 <h2>Làm thế nào?</h2>
-<ol><li>Chép mẫu dưới đây, điền chủ đề và người xem rồi gửi cho AI.</li></ol>
-<pre><code>Viết lời cho video 45 giây về chủ đề: [chủ đề].
-Người xem là: [ai].
-Theo 4 phần: Câu mở đầu (3 giây) → Vấn đề → Cách giải 3 bước → Lời mời theo dõi.
-Câu ngắn, nói như đang trò chuyện.
-Chia 2 cột: LỜI NÓI và HÌNH ẢNH TRÊN MÀN HÌNH.</code></pre>
-<ol><li>Dạy AI nói giống bạn bằng cách gửi vài đoạn bạn từng nói.</li></ol>
-<pre><code>Đây là 3 đoạn mình từng nói trong video:
-[đoạn 1]
-[đoạn 2]
-[đoạn 3]
-Hãy nhận xét cách mình nói: câu dài hay ngắn, hay dùng từ gì, mở đầu ra sao.
-Từ giờ viết theo đúng giọng này.</code></pre>
-<ol><li>Thử ngay: chọn một trong 5 câu mở đầu dưới đây, thay X bằng chủ đề của bạn và nhờ AI viết tiếp.</li></ol>
-<ul><li>&quot;Đừng làm X nếu bạn chưa biết điều này&quot;</li><li>&quot;Mình đã thử X trong 7 ngày, và đây là kết quả&quot;</li><li>&quot;90% người làm X đều sai chỗ này&quot;</li><li>&quot;Làm X chỉ trong 30 giây&quot;</li><li>&quot;Nếu được làm lại từ đầu, mình sẽ làm X&quot;</li></ul>
+<ol><li>Mở AI, dán câu dặn &quot;hỏi tôi trước&quot; lên đầu, rồi viết việc cần làm ngay bên dưới.</li></ol>
+<pre><code>Trước khi làm, hãy hỏi tôi từng câu một cho tới khi bạn đủ thông tin để làm thật tốt. Đừng làm gì cho tới khi tôi trả lời xong.
+
+Việc của tôi: [việc cần làm, ví dụ: viết đề xuất xin ngân sách mua máy in mới cho phòng]</code></pre>
+<ol><li>Trả lời từng câu AI hỏi. Không biết thì cứ nói &quot;chưa biết, bạn gợi ý giúp&quot;.</li></ol>
+<ol><li>Khi AI hỏi đủ, nó sẽ tự làm. Đọc kết quả rồi nhắn tiếp để sửa nếu cần.</li></ol>
+<ol><li>Thử ngay: dùng mẫu trên cho một việc bạn đang lăn tăn tuần này, ví dụ kế hoạch họp đầu tháng hoặc bài thuyết trình cho khách.</li></ol>
 <h2>Mẹo nhỏ</h2>
-<ul><li>Đọc to lời AI viết trước khi quay, chỗ nào nói vấp thì sửa lại cho tự nhiên.</li><li>Cuối video chỉ mời một việc thôi, mời nhiều quá người xem không làm việc nào cả.</li></ul><p><a href="/hoc/buoc-0/">← AI từ bước 0</a></p></div></div>
+<ul><li>Trả lời ngắn cũng được, vài chữ là đủ, AI sẽ hỏi thêm nếu cần.</li><li>Đang vội thì thêm câu &quot;<b>hỏi tối đa 5 câu</b> thôi&quot;.</li><li>Việc nhỏ như tin nhắn ngắn thì không cần Grill me, cứ hỏi thẳng là nhanh hơn.</li></ul><p><a href="/hoc/buoc-0/">← AI từ bước 0</a></p></div></div>
     <footer class="mg-foot rd-foot">
       <!-- Liên hệ phòng kinh doanh (05/12/2026). Đổi địa chỉ thư thì sửa cả JSON-LD "contactPoint" phía trên. -->
       <div class="foot-biz">
@@ -217,7 +208,7 @@ Từ giờ viết theo đúng giọng này.</code></pre>
   </div>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="ui.js?v=bh-33"></script>
-<script src="app.js?v=bh-33"></script>
+<script src="ui.js?v=bh-34"></script>
+<script src="app.js?v=bh-34"></script>
 </body>
 </html>

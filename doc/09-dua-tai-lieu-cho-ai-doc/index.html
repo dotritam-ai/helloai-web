@@ -7,28 +7,28 @@
 <base href="/">
 <script>document.documentElement.classList.add("js")</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Nhờ AI vẽ hình và ảnh bìa video · Hello AI Vietnam</title>
-<meta name="description" content="Ảnh bìa (thumbnail) quyết định người ta có bấm xem không. Tả cho AI 5 điều, AI vẽ giúp bạn.">
+<title>Đưa tài liệu cho AI đọc · Hello AI Vietnam</title>
+<meta name="description" content="Bạn gửi được tệp PDF, Word, Excel hay ảnh chụp cho AI, nhờ tóm tắt và hỏi đáp có ghi rõ số trang.">
 <link rel="icon" href="logo/hello-ai/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="logo/hello-ai/favicon-32.png" sizes="32x32">
 <link rel="apple-touch-icon" href="logo/hello-ai/favicon-180.png">
-<link rel="canonical" href="https://helloaivn.com/doc/05-nho-ai-ve-hinh/">
+<link rel="canonical" href="https://helloaivn.com/doc/09-dua-tai-lieu-cho-ai-doc/">
 <meta name="theme-color" content="#C6F264">
 <meta name="robots" content="index, follow">
 <!-- Thẻ chia sẻ link (Zalo, Facebook, Messenger, X, LinkedIn). Ảnh: og-image.png 1200×630, tạo lại bằng tools/og/tao-anh.sh -->
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Hello AI Vietnam">
 <meta property="og:locale" content="vi_VN">
-<meta property="og:url" content="https://helloaivn.com/doc/05-nho-ai-ve-hinh/">
-<meta property="og:title" content="Nhờ AI vẽ hình và ảnh bìa video · Hello AI Vietnam">
-<meta property="og:description" content="Ảnh bìa (thumbnail) quyết định người ta có bấm xem không. Tả cho AI 5 điều, AI vẽ giúp bạn.">
+<meta property="og:url" content="https://helloaivn.com/doc/09-dua-tai-lieu-cho-ai-doc/">
+<meta property="og:title" content="Đưa tài liệu cho AI đọc · Hello AI Vietnam">
+<meta property="og:description" content="Bạn gửi được tệp PDF, Word, Excel hay ảnh chụp cho AI, nhờ tóm tắt và hỏi đáp có ghi rõ số trang.">
 <meta property="og:image" content="https://helloaivn.com/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Hello AI Vietnam: Hãy học AI như một chủ doanh nghiệp">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Nhờ AI vẽ hình và ảnh bìa video · Hello AI Vietnam">
-<meta name="twitter:description" content="Ảnh bìa (thumbnail) quyết định người ta có bấm xem không. Tả cho AI 5 điều, AI vẽ giúp bạn.">
+<meta name="twitter:title" content="Đưa tài liệu cho AI đọc · Hello AI Vietnam">
+<meta name="twitter:description" content="Bạn gửi được tệp PDF, Word, Excel hay ảnh chụp cho AI, nhờ tóm tắt và hỏi đáp có ghi rõ số trang.">
 <meta name="twitter:image" content="https://helloaivn.com/og-image.png">
 <link rel="manifest" href="site.webmanifest">
 <!--
@@ -124,8 +124,8 @@
 <!-- Roboto 500: chỉ dùng cho nút "Tiếp tục với Google" trong hộp đăng nhập (chuẩn nhận diện Google); tải không chặn hiển thị -->
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@500&display=swap" media="print" onload="this.media='all'">
-<link rel="stylesheet" href="style.css?v=bh-33">
-<link rel="stylesheet" href="ui.css?v=bh-33">
+<link rel="stylesheet" href="style.css?v=bh-34">
+<link rel="stylesheet" href="ui.css?v=bh-34">
 <!-- Ba tệp dữ liệu app.js luôn lấy đầu tiên trên mọi trang: tải song song với app.js, không chờ app.js chạy xong mới xin.
      (crossorigin là bắt buộc để fetch() trong app.js dùng lại đúng bản đã tải, không tải hai lần.) -->
 <link rel="preload" href="docs/index.json" as="fetch" crossorigin>
@@ -157,22 +157,23 @@
   <!-- Cột giữa -->
   <main class="main">
     <a class="brand-bar" href="/" aria-label="Hello AI Vietnam · Trang chủ"><img src="logo/hello-ai/ngang_den.svg" alt="Hello AI Vietnam" width="838" height="252"></a>
-    <div id="app"><div class="ssr"><h1>Nhờ AI vẽ hình và ảnh bìa video</h1><p>Ảnh bìa (thumbnail) quyết định người ta có bấm xem không. Tả cho AI 5 điều, AI vẽ giúp bạn.</p><h2>Là gì?</h2>
-<p>AI vẽ hình theo lời bạn tả. <b>Tả càng giống đang kể cho họa sĩ nghe, hình càng đúng.</b> Nói <i>&quot;vẽ con mèo&quot;</i> thì ra con mèo bất kỳ. Nói <i>&quot;con mèo vàng đang ngủ trên sofa xanh, nắng sáng chiếu qua cửa sổ&quot;</i> thì ra đúng bức bạn nghĩ.</p>
+    <div id="app"><div class="ssr"><h1>Đưa tài liệu cho AI đọc</h1><p>Bạn gửi được tệp PDF, Word, Excel hay ảnh chụp cho AI, nhờ tóm tắt và hỏi đáp có ghi rõ số trang.</p><h2>Là gì?</h2>
+<p>Bạn nhận một hợp đồng 30 trang hay một báo cáo dài, nhưng không có thời gian đọc hết. Bạn có thể đưa tệp đó cho AI đọc trước. Giống như nhờ một đồng nghiệp chăm chỉ đọc giúp, rồi kể lại ý chính và trả lời câu hỏi của bạn.</p>
 <h2>Khái niệm chính</h2>
-<p><b>Tả theo 5 điều.</b> Một lời tả tốt có: ai hoặc cái gì, đang làm gì, ở đâu, kiểu hình (ảnh thật, tranh vẽ, hoạt hình 3D), khung hình. <i>Ví dụ:</i> một cô gái, đang bất ngờ, trong quán cà phê, ảnh chụp thật, ngang 16:9.</p>
-<p><b>Khung hình.</b> Tỉ lệ ngang dọc của hình, phải hợp với nơi bạn đăng. <i>Ví dụ:</i> ngang 16:9 cho YouTube, dọc 9:16 cho TikTok.</p>
-<p><b>Thumbnail.</b> Là tấm ảnh nhỏ hiện trước khi người ta bấm xem video. <i>Ví dụ:</i> một khuôn mặt bất ngờ kèm dòng chữ &quot;Nấu 15 phút thôi!&quot;.</p>
+<p><b>Đính kèm tệp.</b> Bạn gửi tệp vào khung chat để AI đọc được nội dung bên trong. <i>Ví dụ:</i> gửi tệp PDF báo giá, tệp Word biên bản họp, tệp Excel doanh số hoặc ảnh chụp hóa đơn.</p>
+<p><b>Tóm tắt.</b> AI rút tài liệu dài thành vài ý ngắn để bạn nắm nhanh. <i>Ví dụ:</i> báo cáo 20 trang còn 5 gạch đầu dòng.</p>
+<p><b>Hỏi đáp trên tài liệu.</b> Bạn hỏi câu cụ thể, AI tìm câu trả lời ngay trong tệp. <i>Ví dụ:</i> &quot;Hợp đồng này hết hạn ngày nào?&quot;</p>
 <h2>Làm thế nào?</h2>
-<ol><li>Tả hình theo đủ 5 điều, chừa chỗ trống để đặt chữ.</li></ol>
-<pre><code>Một cô gái Việt Nam 25 tuổi bất ngờ nhìn màn hình điện thoại,
-đang ngồi trong quán cà phê buổi sáng, ảnh chụp thật,
-ánh sáng mềm, khung hình ngang 16:9,
-chừa khoảng trống bên phải để đặt chữ.</code></pre>
-<ol><li>Nhờ AI gợi ý chữ ngắn cho ảnh bìa, tối đa 4 chữ.</li></ol>
-<ol><li>Tự thêm chữ lên hình bằng Canva hoặc CapCut, chữ to, màu chữ khác hẳn màu nền.</li><li>Thử ngay: làm 2 bản ảnh bìa, sau 2 ngày xem bản nào được bấm nhiều hơn.</li></ol>
+<ol><li>Trong khung chat, bấm nút <b>+</b>, chọn tệp từ máy tính hoặc điện thoại. Chờ tệp tải lên xong.</li><li>Nhờ AI tóm tắt:</li></ol>
+<pre><code>Tóm tắt tài liệu này thành 5 ý chính, mỗi ý một câu ngắn.
+Viết cho người chưa đọc tài liệu, dễ hiểu.</code></pre>
+<ol><li>Hỏi câu cụ thể và yêu cầu ghi số trang để bạn tự đối chiếu:</li></ol>
+<pre><code>Theo tài liệu này, [câu hỏi của bạn]?
+Trả lời ngắn và ghi rõ thông tin nằm ở trang nào.
+Nếu tài liệu không nói, hãy trả lời &quot;không thấy trong tài liệu&quot;.</code></pre>
+<ol><li>Thử ngay: chọn một tài liệu không bí mật, ví dụ thông báo nghỉ lễ hay hướng dẫn sử dụng máy in. Bấm <b>+</b>, gửi lên, nhờ tóm tắt 5 ý rồi hỏi thêm một câu.</li></ol>
 <h2>Mẹo nhỏ</h2>
-<ul><li>AI vẽ đẹp nhưng chưa chắc đúng chữ tiếng Việt, nên nhờ AI vẽ hình còn chữ thì tự thêm.</li><li>Ảnh bìa nên có một khuôn mặt với cảm xúc rõ, nhìn trên điện thoại vẫn thấy ngay.</li><li>Hình chưa ưng thì sửa từng điều một trong lời tả, đừng viết lại từ đầu.</li></ul><p><a href="/hoc/buoc-0/">← AI từ bước 0</a></p></div></div>
+<ul><li><b>Không đưa tài liệu có thông tin cá nhân</b> như số căn cước, lương, số tài khoản, hay <b>bí mật công ty</b>. Nếu cần, hãy xóa hoặc che phần đó trước.</li><li>Luôn hỏi &quot;<b>ghi ở trang nào</b>&quot; rồi tự mở ra đối chiếu. AI đôi khi đọc nhầm hoặc tự bịa thêm.</li><li>Ảnh chụp tài liệu nên rõ nét, đủ sáng, không bị nghiêng thì AI đọc chính xác hơn.</li></ul><p><a href="/hoc/buoc-0/">← AI từ bước 0</a></p></div></div>
     <footer class="mg-foot rd-foot">
       <!-- Liên hệ phòng kinh doanh (05/12/2026). Đổi địa chỉ thư thì sửa cả JSON-LD "contactPoint" phía trên. -->
       <div class="foot-biz">
@@ -208,7 +209,7 @@ chừa khoảng trống bên phải để đặt chữ.</code></pre>
   </div>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="ui.js?v=bh-33"></script>
-<script src="app.js?v=bh-33"></script>
+<script src="ui.js?v=bh-34"></script>
+<script src="app.js?v=bh-34"></script>
 </body>
 </html>

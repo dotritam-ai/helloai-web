@@ -7,28 +7,28 @@
 <base href="/">
 <script>document.documentElement.classList.add("js")</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Nói chuyện với AI sao cho đúng ý · Hello AI Vietnam</title>
-<meta name="description" content="Câu bạn gửi cho AI gọi là prompt. Nói rõ 3 điều: bạn là ai, bạn cần gì, bạn muốn kết quả trông thế nào.">
+<title>Bắt AI nhắc lại yêu cầu · Hello AI Vietnam</title>
+<meta name="description" content="Bạn biết cách bảo AI kể lại yêu cầu bằng lời của nó, để sửa chỗ hiểu sai trước khi nó bắt tay làm.">
 <link rel="icon" href="logo/hello-ai/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="logo/hello-ai/favicon-32.png" sizes="32x32">
 <link rel="apple-touch-icon" href="logo/hello-ai/favicon-180.png">
-<link rel="canonical" href="https://helloaivn.com/doc/02-noi-chuyen-voi-ai/">
+<link rel="canonical" href="https://helloaivn.com/doc/07-bat-ai-nhac-lai-yeu-cau/">
 <meta name="theme-color" content="#C6F264">
 <meta name="robots" content="index, follow">
 <!-- Thẻ chia sẻ link (Zalo, Facebook, Messenger, X, LinkedIn). Ảnh: og-image.png 1200×630, tạo lại bằng tools/og/tao-anh.sh -->
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Hello AI Vietnam">
 <meta property="og:locale" content="vi_VN">
-<meta property="og:url" content="https://helloaivn.com/doc/02-noi-chuyen-voi-ai/">
-<meta property="og:title" content="Nói chuyện với AI sao cho đúng ý · Hello AI Vietnam">
-<meta property="og:description" content="Câu bạn gửi cho AI gọi là prompt. Nói rõ 3 điều: bạn là ai, bạn cần gì, bạn muốn kết quả trông thế nào.">
+<meta property="og:url" content="https://helloaivn.com/doc/07-bat-ai-nhac-lai-yeu-cau/">
+<meta property="og:title" content="Bắt AI nhắc lại yêu cầu · Hello AI Vietnam">
+<meta property="og:description" content="Bạn biết cách bảo AI kể lại yêu cầu bằng lời của nó, để sửa chỗ hiểu sai trước khi nó bắt tay làm.">
 <meta property="og:image" content="https://helloaivn.com/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Hello AI Vietnam: Hãy học AI như một chủ doanh nghiệp">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Nói chuyện với AI sao cho đúng ý · Hello AI Vietnam">
-<meta name="twitter:description" content="Câu bạn gửi cho AI gọi là prompt. Nói rõ 3 điều: bạn là ai, bạn cần gì, bạn muốn kết quả trông thế nào.">
+<meta name="twitter:title" content="Bắt AI nhắc lại yêu cầu · Hello AI Vietnam">
+<meta name="twitter:description" content="Bạn biết cách bảo AI kể lại yêu cầu bằng lời của nó, để sửa chỗ hiểu sai trước khi nó bắt tay làm.">
 <meta name="twitter:image" content="https://helloaivn.com/og-image.png">
 <link rel="manifest" href="site.webmanifest">
 <!--
@@ -124,8 +124,8 @@
 <!-- Roboto 500: chỉ dùng cho nút "Tiếp tục với Google" trong hộp đăng nhập (chuẩn nhận diện Google); tải không chặn hiển thị -->
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@500&display=swap" media="print" onload="this.media='all'">
-<link rel="stylesheet" href="style.css?v=bh-33">
-<link rel="stylesheet" href="ui.css?v=bh-33">
+<link rel="stylesheet" href="style.css?v=bh-34">
+<link rel="stylesheet" href="ui.css?v=bh-34">
 <!-- Ba tệp dữ liệu app.js luôn lấy đầu tiên trên mọi trang: tải song song với app.js, không chờ app.js chạy xong mới xin.
      (crossorigin là bắt buộc để fetch() trong app.js dùng lại đúng bản đã tải, không tải hai lần.) -->
 <link rel="preload" href="docs/index.json" as="fetch" crossorigin>
@@ -157,23 +157,20 @@
   <!-- Cột giữa -->
   <main class="main">
     <a class="brand-bar" href="/" aria-label="Hello AI Vietnam · Trang chủ"><img src="logo/hello-ai/ngang_den.svg" alt="Hello AI Vietnam" width="838" height="252"></a>
-    <div id="app"><div class="ssr"><h1>Nói chuyện với AI sao cho đúng ý</h1><p>Câu bạn gửi cho AI gọi là prompt. Nói rõ 3 điều: bạn là ai, bạn cần gì, bạn muốn kết quả trông thế nào.</p><h2>Là gì?</h2>
-<p>Câu bạn gõ gửi cho AI gọi là <b>prompt</b> (đọc là &quot;prôm&quot;). Prompt càng rõ, AI trả lời càng đúng ý. Giống nhờ người giúp việc mới: nói <i>&quot;Nấu cơm đi&quot;</i> thì họ nấu theo cách của họ, còn nói <i>&quot;Nấu cơm cho 4 người, cơm hơi mềm, xong trước 6 giờ&quot;</i> thì họ làm đúng ý bạn.</p>
+    <div id="app"><div class="ssr"><h1>Bắt AI nhắc lại yêu cầu</h1><p>Bạn biết cách bảo AI kể lại yêu cầu bằng lời của nó, để sửa chỗ hiểu sai trước khi nó bắt tay làm.</p><h2>Là gì?</h2>
+<p>Trước khi làm, bạn bảo AI nhắc lại bằng lời của nó: bạn cần gì, cho ai, kết quả trông thế nào. Đọc lại là thấy ngay nó hiểu đúng hay sai. Giống gọi món ở quán: nhân viên đọc lại &quot;2 phở bò, 1 không hành&quot; để bạn sửa trước khi bếp nấu.</p>
 <h2>Khái niệm chính</h2>
-<p><b>Bạn là ai.</b> Cho AI biết bạn đang làm gì để AI hiểu hoàn cảnh. <i>Ví dụ:</i> &quot;Mình đang làm kênh TikTok về nấu ăn.&quot;</p>
-<p><b>Bạn cần gì.</b> Nói rõ một việc cụ thể cần làm. <i>Ví dụ:</i> &quot;Viết lời cho video 30 giây về món trứng chiên.&quot;</p>
-<p><b>Kết quả trông thế nào.</b> Nói độ dài, giọng văn, hình thức bạn muốn. <i>Ví dụ:</i> &quot;Câu ngắn, vui vẻ, có 3 bước.&quot;</p>
+<p><b>Nhắc lại.</b> AI kể lại yêu cầu của bạn bằng lời của nó, chưa làm gì cả. <i>Ví dụ:</i> &quot;Bạn cần báo giá in 500 tờ rơi, gửi chị Lan bên công ty ABC, dạng bảng.&quot;</p>
+<p><b>Xác nhận.</b> Bạn đọc, thấy đúng thì gõ &quot;Đúng rồi, làm đi&quot;. Sai chỗ nào thì sửa chỗ đó. <i>Ví dụ:</i> &quot;Sai rồi, là 1.000 tờ chứ không phải 500.&quot;</p>
+<p><b>Khác Grill me thế nào.</b> Grill me là AI hỏi bạn, hợp khi bạn chưa nghĩ kỹ. Nhắc lại là AI kể lại cho bạn kiểm tra, hợp khi bạn đã biết rõ mình muốn gì. <i>Ví dụ:</i> Đã có sẵn số liệu báo giá thì dùng Nhắc lại cho nhanh.</p>
 <h2>Làm thế nào?</h2>
-<ol><li>Viết câu có đủ 3 điều: bạn là ai, bạn cần gì, kết quả trông thế nào.</li></ol>
-<ol><li>Soát lại câu của bạn, đổi chỗ chung chung thành chỗ cụ thể.</li></ol>
-<table><tr><td>Chưa rõ</td><td>Rõ ràng</td></tr><tr><td>Viết bài về AI</td><td>Viết bài Facebook 100 chữ giải thích AI cho người lớn tuổi, giọng thân thiện</td></tr><tr><td>Cho tôi ý tưởng video</td><td>Cho tôi 10 ý tưởng video 30 giây về mẹo học tiếng Anh cho học sinh</td></tr></table>
-<ol><li>Thử ngay: chép mẫu dưới đây, thay chữ trong [ngoặc vuông] rồi bấm gửi.</li></ol>
-<pre><code>Mình là [bạn là ai].
-Hãy giúp mình [việc cần làm].
-Kết quả cần: [độ dài, giọng văn, hình thức].
-Nếu thiếu thông tin, hãy hỏi lại mình trước.</code></pre>
+<ol><li>Viết yêu cầu như bình thường, rồi thêm câu dặn dưới đây vào cuối.</li></ol>
+<pre><code>Trước khi làm, hãy nhắc lại bằng lời của bạn: tôi cần gì, cho ai, kết quả trông thế nào. Chờ tôi xác nhận rồi mới làm.</code></pre>
+<ol><li>Đọc kỹ phần AI nhắc lại. Tìm chỗ sai về số liệu, người nhận, độ dài, giọng văn.</li></ol>
+<ol><li>Sửa chỗ sai bằng một câu ngắn, ví dụ &quot;Khổ A5 chứ không phải A4, còn lại đúng, làm đi&quot;.</li></ol>
+<ol><li>Thử ngay: lấy một việc bạn biết rõ, như thông báo đổi giờ họp cho cả phòng, thêm câu dặn trên và xem AI nhắc lại có đúng không.</li></ol>
 <h2>Mẹo nhỏ</h2>
-<ul><li>Luôn thêm câu cuối &quot;hãy hỏi lại mình trước&quot; để AI không đoán bừa.</li><li>Câu trả lời còn chung chung thì đừng xóa đi làm lại, cứ nói thêm điều bạn muốn sửa.</li><li>Lưu lại những prompt dùng tốt để lần sau chỉ cần thay vài chữ.</li></ul><p><a href="/hoc/buoc-0/">← AI từ bước 0</a></p></div></div>
+<ul><li>Lưu 2 câu dặn (Grill me và Nhắc lại) vào <b>ghi chú</b> trên điện thoại hoặc máy tính để dán nhanh.</li><li>Việc có nhiều số liệu như báo giá, lịch họp thì càng nên bắt AI nhắc lại.</li><li>AI nhắc lại đúng hết thì chỉ cần gõ &quot;Đúng, làm đi&quot;.</li></ul><p><a href="/hoc/buoc-0/">← AI từ bước 0</a></p></div></div>
     <footer class="mg-foot rd-foot">
       <!-- Liên hệ phòng kinh doanh (05/12/2026). Đổi địa chỉ thư thì sửa cả JSON-LD "contactPoint" phía trên. -->
       <div class="foot-biz">
@@ -209,7 +206,7 @@ Nếu thiếu thông tin, hãy hỏi lại mình trước.</code></pre>
   </div>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="ui.js?v=bh-33"></script>
-<script src="app.js?v=bh-33"></script>
+<script src="ui.js?v=bh-34"></script>
+<script src="app.js?v=bh-34"></script>
 </body>
 </html>

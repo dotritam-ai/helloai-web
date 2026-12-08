@@ -3,8 +3,25 @@
     "id": "buoc-0",
     "name": "AI từ bước 0",
     "by": "Hello AI",
-    "desc": "Bài ngắn, mỗi bài một phút, cho người mới gặp AI lần đầu.",
-    "tone": "h-lime"
+    "desc": "Bài ngắn, mỗi bài vài phút: hiểu AI, làm việc với AI cho đúng ý, rồi dùng AI vào việc hằng ngày.",
+    "tone": "h-lime",
+    "courses": [
+      {
+        "id": "hieu-ai",
+        "name": "Hiểu AI",
+        "desc": "AI là gì, hay sai ở đâu, hạn chế gì, vì sao lúc giỏi lúc dở."
+      },
+      {
+        "id": "lam-viec",
+        "name": "Làm việc với AI",
+        "desc": "Hỏi cho đúng ý, để AI hỏi lại bạn, bắt AI nhắc lại yêu cầu."
+      },
+      {
+        "id": "dung-vao-viec",
+        "name": "Dùng AI vào việc",
+        "desc": "Viết, đọc tài liệu, tạo hình, sắp xếp việc, rồi mở khoá siêu sức mạnh AI."
+      }
+    ]
   },
   {
     "id": "claude",

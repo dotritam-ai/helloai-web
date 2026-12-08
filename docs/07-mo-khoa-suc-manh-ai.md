@@ -1,8 +1,9 @@
 ---
 title: Unlock siêu sức mạnh AI
-bai: 7
+bai: 12
+khoa: dung-vao-viec
 chuong: cuoi
-desc: Những màn AI tự làm web, tự sửa hàng trăm tệp bạn thấy trên mạng đều chạy trong terminal. Bạn cài Claude Code, Codex hoặc Antigravity bằng một dòng lệnh và giao việc đầu tiên.
+desc: Những màn AI tự làm web, tự sửa hàng trăm tệp bạn thấy trên mạng đều chạy trong terminal. Bạn cài Claude Code, Codex hoặc Antigravity bằng một dòng lệnh, rồi kiểm tra đã cài xong.
 date: 2026-12-07
 ---
 

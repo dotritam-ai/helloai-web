@@ -7,28 +7,28 @@
 <base href="/">
 <script>document.documentElement.classList.add("js")</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Lên lịch đăng bài và xem kết quả · Hello AI Vietnam</title>
-<meta name="description" content="Đăng đều quan trọng hơn đăng nhiều. Nhờ AI lập lịch 30 ngày, rồi nhờ AI đọc số liệu để biết video nào nên làm tiếp.">
+<title>Vì sao AI lúc thông minh, lúc ngớ ngẩn? · Hello AI Vietnam</title>
+<meta name="description" content="Hiểu vì sao cùng một AI có lúc trả lời rất hay, có lúc rất chung chung, và biết cách lấy được câu trả lời tốt.">
 <link rel="icon" href="logo/hello-ai/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="logo/hello-ai/favicon-32.png" sizes="32x32">
 <link rel="apple-touch-icon" href="logo/hello-ai/favicon-180.png">
-<link rel="canonical" href="https://helloaivn.com/doc/06-len-lich-va-xem-ket-qua/">
+<link rel="canonical" href="https://helloaivn.com/doc/04-luc-thong-minh-luc-ngo-ngan/">
 <meta name="theme-color" content="#C6F264">
 <meta name="robots" content="index, follow">
 <!-- Thẻ chia sẻ link (Zalo, Facebook, Messenger, X, LinkedIn). Ảnh: og-image.png 1200×630, tạo lại bằng tools/og/tao-anh.sh -->
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Hello AI Vietnam">
 <meta property="og:locale" content="vi_VN">
-<meta property="og:url" content="https://helloaivn.com/doc/06-len-lich-va-xem-ket-qua/">
-<meta property="og:title" content="Lên lịch đăng bài và xem kết quả · Hello AI Vietnam">
-<meta property="og:description" content="Đăng đều quan trọng hơn đăng nhiều. Nhờ AI lập lịch 30 ngày, rồi nhờ AI đọc số liệu để biết video nào nên làm tiếp.">
+<meta property="og:url" content="https://helloaivn.com/doc/04-luc-thong-minh-luc-ngo-ngan/">
+<meta property="og:title" content="Vì sao AI lúc thông minh, lúc ngớ ngẩn? · Hello AI Vietnam">
+<meta property="og:description" content="Hiểu vì sao cùng một AI có lúc trả lời rất hay, có lúc rất chung chung, và biết cách lấy được câu trả lời tốt.">
 <meta property="og:image" content="https://helloaivn.com/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Hello AI Vietnam: Hãy học AI như một chủ doanh nghiệp">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Lên lịch đăng bài và xem kết quả · Hello AI Vietnam">
-<meta name="twitter:description" content="Đăng đều quan trọng hơn đăng nhiều. Nhờ AI lập lịch 30 ngày, rồi nhờ AI đọc số liệu để biết video nào nên làm tiếp.">
+<meta name="twitter:title" content="Vì sao AI lúc thông minh, lúc ngớ ngẩn? · Hello AI Vietnam">
+<meta name="twitter:description" content="Hiểu vì sao cùng một AI có lúc trả lời rất hay, có lúc rất chung chung, và biết cách lấy được câu trả lời tốt.">
 <meta name="twitter:image" content="https://helloaivn.com/og-image.png">
 <link rel="manifest" href="site.webmanifest">
 <!--
@@ -124,8 +124,8 @@
 <!-- Roboto 500: chỉ dùng cho nút "Tiếp tục với Google" trong hộp đăng nhập (chuẩn nhận diện Google); tải không chặn hiển thị -->
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@500&display=swap" media="print" onload="this.media='all'">
-<link rel="stylesheet" href="style.css?v=bh-33">
-<link rel="stylesheet" href="ui.css?v=bh-33">
+<link rel="stylesheet" href="style.css?v=bh-34">
+<link rel="stylesheet" href="ui.css?v=bh-34">
 <!-- Ba tệp dữ liệu app.js luôn lấy đầu tiên trên mọi trang: tải song song với app.js, không chờ app.js chạy xong mới xin.
      (crossorigin là bắt buộc để fetch() trong app.js dùng lại đúng bản đã tải, không tải hai lần.) -->
 <link rel="preload" href="docs/index.json" as="fetch" crossorigin>
@@ -157,28 +157,20 @@
   <!-- Cột giữa -->
   <main class="main">
     <a class="brand-bar" href="/" aria-label="Hello AI Vietnam · Trang chủ"><img src="logo/hello-ai/ngang_den.svg" alt="Hello AI Vietnam" width="838" height="252"></a>
-    <div id="app"><div class="ssr"><h1>Lên lịch đăng bài và xem kết quả</h1><p>Đăng đều quan trọng hơn đăng nhiều. Nhờ AI lập lịch 30 ngày, rồi nhờ AI đọc số liệu để biết video nào nên làm tiếp.</p><h2>Là gì?</h2>
-<p>Kênh lớn lên nhờ <b>đăng đều</b> và <b>học từ những video làm tốt.</b> Giống tập thể dục: mỗi ngày 15 phút tốt hơn một ngày 3 tiếng rồi nghỉ cả tháng. AI giúp bạn lập lịch và đọc số liệu.</p>
+    <div id="app"><div class="ssr"><h1>Vì sao AI lúc thông minh, lúc ngớ ngẩn?</h1><p>Hiểu vì sao cùng một AI có lúc trả lời rất hay, có lúc rất chung chung, và biết cách lấy được câu trả lời tốt.</p><h2>Là gì?</h2>
+<p>Cùng một AI, hỏi rõ thì trả lời xuất sắc, hỏi mơ hồ thì trả lời chung chung. Giống như bạn nhờ đồng nghiệp &quot;làm cái báo cáo nhé&quot;: người đó sẽ làm đại một bản. Còn nếu bạn nói rõ báo cáo gì, cho ai, hạn khi nào, kết quả khác hẳn. Phần lớn chất lượng câu trả lời nằm ở <b>cách bạn hỏi</b>.</p>
 <h2>Khái niệm chính</h2>
-<p><b>Nhịp đăng.</b> Số video mỗi tuần mà bạn giữ được trong 3 tháng. <i>Ví dụ:</i> 3 video mỗi tuần.</p>
-<p><b>Lịch 30 ngày.</b> Bảng ghi trước ngày nào đăng gì, đổi kiểu video xen kẽ. <i>Ví dụ:</i> hướng dẫn, kể chuyện, so sánh, hỏi đáp.</p>
-<p><b>3 con số cần xem.</b> Mỗi con số cho biết một phần của video đang tốt hay chưa. <i>Ví dụ:</i></p>
-<table><tr><td>Con số</td><td>Nói lên điều gì</td><td>Nếu thấp thì sửa gì</td></tr><tr><td><b>Người xem qua 3 giây đầu</b></td><td>Câu mở đầu có hấp dẫn không</td><td>Viết lại câu mở đầu</td></tr><tr><td><b>Thời gian xem trung bình</b></td><td>Người ta có xem đến cuối không</td><td>Cắt bớt đoạn giữa</td></tr><tr><td><b>Lượt lưu và chia sẻ</b></td><td>Video có đáng giữ lại không</td><td>Thêm mẹo dùng được ngay</td></tr></table>
+<p><b>Thiếu bối cảnh.</b> AI không biết bạn là ai, làm nghề gì, viết cho ai, nên nó trả lời theo kiểu trung bình cho tất cả mọi người. <i>Ví dụ:</i> &quot;viết email chào hàng&quot; cho ra một bản ai dùng cũng được, chẳng hợp với ai.</p>
+<p><b>Câu hỏi mơ hồ.</b> Câu hỏi càng ngắn và chung, AI càng phải tự đoán ý bạn. <i>Ví dụ:</i> &quot;tóm tắt giúp tôi&quot; mà không nói tóm tắt mấy dòng, để làm gì.</p>
+<p><b>Chat dài lẫn nhiều việc.</b> Một cuộc trò chuyện dồn nhiều việc khác nhau sẽ làm AI lẫn lộn. <i>Ví dụ:</i> đang viết thư mời họp thì nó chèn cả giá sản phẩm từ việc báo giá trước đó.</p>
+<p><b>Chọn bản AI nhẹ cho việc khó.</b> Mỗi AI có bản nhẹ (nhanh, dùng nhiều) và bản mạnh (chậm hơn, suy nghĩ kỹ hơn); việc khó mà dùng bản nhẹ thì dễ hời hợt. <i>Ví dụ:</i> phân tích bảng doanh thu 12 tháng bằng bản nhẹ, nó bỏ sót xu hướng quan trọng.</p>
 <h2>Làm thế nào?</h2>
-<ol><li>Chọn nhịp đăng bạn giữ được, rồi nhờ AI lập lịch 30 ngày.</li></ol>
-<pre><code>Kênh của mình nói về [chủ đề], dành cho [người xem].
-Mình đăng được [số] video mỗi tuần.
-Lập lịch 30 ngày dạng bảng: Ngày | Chủ đề | Câu mở đầu | Kiểu video.
-Đổi kiểu video xen kẽ: hướng dẫn, kể chuyện, so sánh, hỏi đáp.</code></pre>
-<ol><li>Đăng theo lịch và ghi lại 3 con số của mỗi video.</li><li>Mỗi 2 tuần, chép số liệu 10 video gần nhất và gửi cho AI đọc giúp.</li></ol>
-<pre><code>Đây là số liệu 10 video gần nhất của mình:
-[dán số liệu]
-1. Video nào tốt nhất, video nào kém nhất? Vì sao?
-2. 3 video tốt nhất giống nhau ở điểm nào?
-3. Gợi ý 5 video tiếp theo dựa trên điểm giống nhau đó.</code></pre>
-<ol><li>Thử ngay: điền chủ đề và số video mỗi tuần của bạn vào mẫu ở bước 1 và lấy lịch 30 ngày đầu tiên.</li></ol>
+<ol><li>Thêm bối cảnh: bạn là ai, viết cho ai, dài bao nhiêu, giọng thế nào. Thay vì &quot;viết email chào hàng&quot;, hãy hỏi như sau.</li></ol>
+<ol><li>Mỗi việc một cuộc trò chuyện riêng, đừng dồn nhiều việc vào một chỗ.</li><li>Việc khó như phân tích số liệu, so sánh hợp đồng, hãy chọn bản AI mạnh hơn hoặc bật chế độ <b>suy nghĩ</b> nếu có.</li><li>Thử ngay: lấy một câu bạn từng hỏi AI mà kết quả dở, viết lại theo mẫu dưới rồi hỏi lại.</li></ol>
+<pre><code>Tôi là [vị trí], đang cần [việc cụ thể] cho [người đọc].
+Yêu cầu: [độ dài], giọng [lịch sự / thân thiện], có [điều bắt buộc phải có].</code></pre>
 <h2>Mẹo nhỏ</h2>
-<ul><li>Đăng đều quan trọng hơn đăng nhiều, chọn nhịp vừa sức thay vì nhịp thật dày.</li><li>Làm đều như vậy, kênh sẽ tự &quot;học&quot; được người xem thích gì.</li><li>Lỡ trễ lịch vài hôm thì cứ đăng tiếp video kế, đừng bỏ luôn cả lịch.</li></ul><p><a href="/hoc/buoc-0/">← AI từ bước 0</a></p></div></div>
+<ul><li>Kết quả dở thì mở cuộc trò chuyện mới với yêu cầu rõ hơn, thay vì sửa mãi trong cuộc cũ.</li><li>AI có yếu tố <b>ngẫu nhiên</b>: cùng một câu hỏi có thể ra hai đáp án khác nhau. Chưa ưng thì bấm tạo lại để có bản khác.</li><li>Đưa một ví dụ mẫu bạn thích, AI sẽ bắt chước khá sát.</li></ul><p><a href="/hoc/buoc-0/">← AI từ bước 0</a></p></div></div>
     <footer class="mg-foot rd-foot">
       <!-- Liên hệ phòng kinh doanh (05/12/2026). Đổi địa chỉ thư thì sửa cả JSON-LD "contactPoint" phía trên. -->
       <div class="foot-biz">
@@ -214,7 +206,7 @@ Lập lịch 30 ngày dạng bảng: Ngày | Chủ đề | Câu mở đầu | Ki
   </div>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="ui.js?v=bh-33"></script>
-<script src="app.js?v=bh-33"></script>
+<script src="ui.js?v=bh-34"></script>
+<script src="app.js?v=bh-34"></script>
 </body>
 </html>
