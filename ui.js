@@ -37,6 +37,9 @@
     lock: '<svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>',
     copy: '<svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg>'
   };
+  // Logo hệ điều hành (simple-icons): dùng cho mọi nút chuyển máy
+  const OSI = { mac: '<svg class="os-ic os-mac" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg>', win: '<svg class="os-ic os-win" viewBox="0 0 24 24" aria-hidden="true"><path d="M0,0H11.377V11.372H0ZM12.623,0H24V11.372H12.623ZM0,12.623H11.377V24H0Zm12.623,0H24V24H12.623"/></svg>' };
+  const osBtn = (os) => `${OSI[os]}<span>${os === "mac" ? "macOS" : "Windows"}</span>`;
   const ic = (n) => `<i class="u-ic">${I[n]}</i>`;
 
   // khung trình duyệt: 3 chấm + ô địa chỉ, để người xem nhận ra "đây là trang web thật"
@@ -71,7 +74,7 @@
         <div class="u-msg u-ai">${ansHead}<div class="u-ai-tx"><span class="u-think"><i></i><i></i><i></i></span><p class="u-stream"></p>${artCard}${kind === "claude-chat" ? `<img class="u-spark" src="${L("claude-color")}" alt="" width="22" height="22">` : ""}</div></div></div>`;
     const main = `<div class="u-main">${greet}${thread}${box}${kind === "claude-chat" ? '<small class="u-disc">Claude can make mistakes. Please double-check responses.</small>' : kind === "chatgpt-chat" ? '<small class="u-disc">ChatGPT can make mistakes. Check important info.</small>' : '<small class="u-disc">Gemini can make mistakes, so double-check it</small>'}</div>`;
     const cap = o.caption ? `<figcaption>${esc(o.caption)}</figcaption>` : "";
-    return `<figure class="ui ui-chat${art ? " has-art" : ""}" data-ui="chat" data-ask="${esc(o.ask)}" data-answer="${esc(o.answer)}" role="img" aria-label="${esc(`Mô phỏng ${b.name}: bạn gõ “${o.ask || ""}”, ${b.name} trả lời “${(o.answer || "").slice(0, 160)}”`)}">
+    return `<figure class="ui ui-chat${art ? " has-art" : ""}" data-ui="chat" data-kind="${kind}" data-o="${esc(JSON.stringify(o))}" data-ask="${esc(o.ask)}" data-answer="${esc(o.answer)}" role="img" aria-label="${esc(`Mô phỏng ${b.name}: bạn gõ “${o.ask || ""}”, ${b.name} trả lời “${(o.answer || "").slice(0, 160)}”`)}">
       ${browser(b.url, `${side}${main}${art}`, b.cls)}<i class="u-cur" aria-hidden="true"></i>${cap}</figure>`;
   };
 
@@ -112,7 +115,7 @@
   const installer = () => {
     const tabs = TOOLS.map((t, k) => `<button type="button" role="tab" aria-selected="${!k}" data-ct="${k}"><img src="${L(t.logo)}" alt="" width="22" height="22"><span><b>${esc(t.name)}</b><small>${esc(t.by)}</small></span></button>`).join("");
     const panes = TOOLS.map((t, k) => `<div class="ct-pane" data-cp="${k}"${k ? " hidden" : ""}>
-        <div class="ct-os" role="tablist" aria-label="Hệ điều hành">${["mac", "win"].map((os, j) => `<button type="button" data-os="${os}" aria-selected="${!j}">${os === "mac" ? " macOS" : "⊞ Windows"}</button>`).join("")}</div>
+        <div class="ct-os" role="tablist" aria-label="Hệ điều hành">${["mac", "win"].map((os, j) => `<button type="button" data-os="${os}" aria-selected="${!j}">${osBtn(os)}</button>`).join("")}</div>
         ${["mac", "win"].map((os, j) => `<div class="ct-run" data-run="${os}"${j ? " hidden" : ""}>
           ${termWin(os, os === "win" ? "Windows PowerShell" : "Terminal — zsh", termLines(`$ ${t.inst[os]}\n! ${t.done}\n$ ${t.check}\n> ${t.out}`), "t-" + t.id)}
           <div class="ct-rows">${cmdRow("A", "Lệnh cài", t.inst[os])}${cmdRow("B", "Lệnh kiểm tra", t.check)}<p class="ct-ok">Máy in ra <code>${esc(t.out)}</code> là đã cài xong.</p></div></div>`).join("")}
@@ -226,7 +229,7 @@
       while (n && !/^H[23]$/.test(n.tagName) && n.tagName !== "HR") { win.push(n); n = n.nextElementSibling; }
       if (n && n.tagName === "HR") n.remove();             // dòng "---" trong bài = hết phần riêng cho Windows
       const box = document.createElement("div"); box.className = "kb-os";
-      box.innerHTML = `<div class="kb-osbar" role="tablist" aria-label="Chọn hệ điều hành"><button type="button" role="tab" data-kos="mac"> macOS</button><button type="button" role="tab" data-kos="win">⊞ Windows</button></div><div data-kpane="mac"></div><div data-kpane="win"></div>`;
+      box.innerHTML = `<div class="kb-osbar" role="tablist" aria-label="Chọn hệ điều hành"><button type="button" role="tab" data-kos="mac">${osBtn("mac")}</button><button type="button" role="tab" data-kos="win">${osBtn("win")}</button></div><div data-kpane="mac"></div><div data-kpane="win"></div>`;
       h.before(box); mac.forEach((x) => box.children[1].append(x)); win.forEach((x) => box.children[2].append(x)); h.remove(); wh.remove();
     });
   }
@@ -238,6 +241,26 @@
       sp.innerHTML = esc(n.nodeValue).replace(/\[\[mac:(.*?)\|win:(.*?)\]\]/g, (m, a, b) => `<span data-osv="mac">${a}</span><span data-osv="win">${b}</span>`);
       n.replaceWith(...sp.childNodes); });
   }
+
+  /* Bài theo khung (AI từ bước 0): mỗi khung chat có 3 tab logo ChatGPT · Claude · Gemini, cùng câu hỏi, đúng giao diện từng AI.
+     Chọn một lần, mọi khung trong trang đổi theo và web nhớ lựa chọn. */
+  const AIK = "hello-ai-pick", AIS = [["chatgpt-chat", "ChatGPT", "openai"], ["claude-chat", "Claude", "claude-color"], ["gemini-chat", "Gemini", "gemini"]];
+  const setAI = (k) => { try { localStorage.setItem(AIK, k); } catch (e) {}
+    document.querySelectorAll(".ui-ai").forEach((w) => { w.querySelectorAll("[data-aik]").forEach((b) => b.setAttribute("aria-selected", String(b.dataset.aik === k))); w.querySelectorAll(":scope > .ui-chat").forEach((f) => { f.hidden = f.dataset.kind !== k; }); }); };
+  function aiTabs(root) {
+    let pick = null; try { pick = localStorage.getItem(AIK); } catch (e) {}
+    root.querySelectorAll("figure.ui-chat:not([data-in-ai])").forEach((fig) => {
+      let o = {}; try { o = JSON.parse(fig.dataset.o || "{}"); } catch (e) {}
+      const w = document.createElement("div"); w.className = "ui-ai";
+      w.innerHTML = `<div class="ai-tabs" role="tablist" aria-label="Chọn AI bạn dùng">${AIS.map(([k, n, lg]) => `<button type="button" role="tab" data-aik="${k}"><img src="${L(lg)}" alt="" width="22" height="22"><span>${n}</span></button>`).join("")}</div>`;
+      fig.before(w);
+      AIS.forEach(([k]) => { let f; if (k === fig.dataset.kind) f = fig; else { const t = document.createElement("div"); t.innerHTML = chat(k, Object.assign({}, o, { artifact: "" })); f = t.firstElementChild; }
+        f.dataset.inAi = "1"; w.append(f); });
+      if (!pick) pick = fig.dataset.kind;
+    });
+    if (pick) setAI(pick);
+  }
+  document.addEventListener("click", (e) => { const b = e.target.closest && e.target.closest("[data-aik]"); if (b) setAI(b.dataset.aik); });
   function khung(art) {
     if (!art || art.dataset.kb) return; const hs = [...art.querySelectorAll(":scope > h2")];
     const hit = hs.map((h) => KB.find(([re]) => re.test(h.textContent.trim())));
@@ -263,9 +286,9 @@
     osTabs(art); osInline(art);
     art.querySelectorAll(".kb").forEach((sec) => { if (!sec.querySelector(".kb-os, .ui-ct, span[data-osv]")) return;
       sec.classList.add("kb-has-os"); const bar = document.createElement("div"); bar.className = "kb-osbar kb-osmain"; bar.setAttribute("role", "tablist");
-      bar.innerHTML = `<span>Máy của bạn:</span><button type="button" role="tab" data-kos="mac"> macOS</button><button type="button" role="tab" data-kos="win">⊞ Windows</button>`;
+      bar.innerHTML = `<span>Máy của bạn:</span><button type="button" role="tab" data-kos="mac">${osBtn("mac")}</button><button type="button" role="tab" data-kos="win">${osBtn("win")}</button>`;
       sec.querySelector(".kb-h").append(bar); });
-    keys(art); setOS(myOS());
+    aiTabs(art); keys(art); setOS(myOS());
   }
   document.addEventListener("click", (e) => { const b = e.target.closest && e.target.closest("[data-kos]"); if (b) setOS(b.dataset.kos); });
   new MutationObserver(() => { const a = document.querySelector("article.md:not([data-kb])"); if (a) khung(a); }).observe(document.documentElement, { childList: true, subtree: true });

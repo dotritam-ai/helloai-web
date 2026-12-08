@@ -261,3 +261,24 @@
 .ct-ok code { background:#eef2e4; border-radius:5px; padding:1px 5px; }
 @media (max-width:760px) { .kb-osmain { margin:8px 0 0; } }
 .md .ct-cmd code { background:none !important; border:0 !important; color:#C6F264 !important; padding:0 !important; }
+
+/* ===== 3 tab chọn AI (logo ChatGPT · Claude · Gemini) trên mỗi khung chat (08/12/2026) ===== */
+.ui-ai { margin:18px 0 20px; }
+.ai-tabs { display:flex; gap:8px; margin:0 0 10px; flex-wrap:wrap; }
+.ai-tabs button { display:inline-flex; align-items:center; gap:8px; padding:7px 14px 7px 8px; border-radius:99px; border:1px solid #dfe4d3; background:#fff; cursor:pointer; font:700 14px/1.2 inherit; color:#1f1f1f; transition:box-shadow .2s, background .2s; }
+.ai-tabs button img { width:26px; height:26px; border-radius:8px; background:#fff; padding:2px; box-sizing:border-box; box-shadow:0 0 0 1px #eceee6; }
+.ai-tabs button[aria-selected="true"] { background:#000; color:#C6F264; border-color:#000; box-shadow:0 0 0 2px #8BD13C, 0 0 14px rgba(139,209,60,.45); }
+.ui-ai > .ui-chat { margin:0; } .ui-ai > .ui-chat[hidden] { display:none !important; }
+/* ===== logo hệ điều hành trên nút chuyển máy ===== */
+.os-ic { width:16px; height:16px; flex:none; fill:currentColor; }
+.os-win { fill:#0078D4; }
+[aria-selected="true"] > .os-win { fill:#4cc2ff; }
+.kb-osbar button, .ct-os button { display:inline-flex; align-items:center; gap:7px; padding:7px 16px; }
+.kb-osbar button span, .ct-os button span { line-height:1; }
+@media (max-width:760px) { .ai-tabs button { padding:6px 12px 6px 6px; font-size:13px; } .ai-tabs button img { width:22px; height:22px; } }
+/* logo to, rõ */
+.ai-tabs { gap:10px; }
+.ai-tabs button { padding:8px 18px 8px 8px; font-size:15px; gap:10px; }
+.ai-tabs button img { width:32px; height:32px; border-radius:9px; padding:3px; }
+.os-ic { width:20px; height:20px; }
+.kb-osbar button, .ct-os button { padding:8px 18px; font-size:14px; gap:8px; }
