@@ -1004,12 +1004,13 @@
      Trên đường bài học nó là một trạm nổi bật kiểu lá bài xanh tối neon, có 3 logo Claude Code · Codex · Antigravity, vẫn cùng hệ thiết kế. */
   // Nút chương cuối (chốt 07/12/2026): tấm áo choàng xanh chanh gấu 3 mũi nhọn, giữa lưng có tia sét, trong chấm xanh tối viền neon cùng cỡ các bài khác.
   const FIN_CAPE = '<svg viewBox="0 0 48 48"><path class="fi-cape fi-cb fi-long" d="M16 2.5Q24 7.5 32 2.5L42 43.5 33 39.5 24 44.5 15 39.5 6 43.5Z"/><path class="fi-bolt" d="M26.5 11L18 26h6.5l-3 11.5 10-16h-6.5l3-10.5z"/></svg>';
-  const finShape = (c) => `<i class="xp-dot fin-btn"><span class="fin-ic">${c === "done" ? '<b class="fin-ok">✓</b>' : FIN_CAPE}</span></i>`;
+  const finShape = (c) => `<i class="xp-dot fin-btn"><span class="fin-ic">${FIN_CAPE}</span></i>`;
   const finNode = (d, c, cls, i) => `<li class="${cls} ${c} fin fin-orb fin-n"><a ${xpLink(d)}>${finShape(c)}
         <small>Bài ${String(i + 1).padStart(2, "0")}<em class="xp-min">${d.minutes || 1} phút</em></small><b>${esc(d.title)}</b></a></li>`;
-  const hhRoad = (A, mk) => { const S = xpState(A), L = S.L, vis = mk === "1" ? 7 : 8, left = L.length - vis, more = L.length > vis + (mk === "1" ? 1 : 0);   // hiện sẵn 2 hàng (người dùng chốt 06/12/2026: bên phải thẻ không để trống); lộ trình dài thì trạm "+N" ở ô thứ 8 mở hết
+  const hhRoad = (A, mk) => { const S = xpState(A), L = S.L, fin = L.length > 0 && L[L.length - 1].chuong === "cuoi",   // bài chương cuối (áo choàng) luôn hiện ở ô cuối, kể cả khi thu gọn (08/12/2026)
+      more = L.length > (mk === "1" ? 8 : 8), vis = (mk === "1" ? 7 : 8) - (fin && more ? 1 : 0), left = L.length - vis - (fin && more ? 1 : 0);   // hiện sẵn 2 hàng (người dùng chốt 06/12/2026: bên phải thẻ không để trống); lộ trình dài thì trạm "+N" ở ô thứ 8 mở hết
     return `<ol class="lc-line${mk === "3" && more ? " hh-fade" : ""}">${L.map((d, i) => { const c = xpCls(d, i, S);
-        if (d.chuong === "cuoi") return finNode(d, c, `lc-st${more && i >= vis ? " x" : ""}${i === L.length - 1 ? " last" : ""}`, i);
+        if (d.chuong === "cuoi") return finNode(d, c, `lc-st${i === L.length - 1 ? " last" : ""}`, i);
         return `<li class="lc-st ${c}${more && i >= vis ? " x" : ""}${i === L.length - 1 ? " last" : ""}"><a ${xpLink(d)}><i class="xp-dot">${c === "done" ? "✓" : i + 1}</i>
         <small>Bài ${String(i + 1).padStart(2, "0")}<em class="xp-min">${d.minutes || 1} phút</em></small><b>${esc(d.title)}</b></a></li>`; }).join("")}
       ${mk === "1" && more ? `<li class="lc-st hh-mapnode"><button type="button" data-hh-map aria-expanded="false" aria-label="Mở thêm ${left} bài">${moBtn("down")}
@@ -1213,7 +1214,7 @@
     const items = S.L.map((d, i) => { const K = xpKhoa(A, d), head = K && K.id !== last ? `<li class="xp-mile${i > S.at ? " ahead" : ""}"><span>Chặng ${(A.courses || []).indexOf(K) + 1}</span><b>${esc(K.name)}</b></li>` : ""; last = K ? K.id : last;
       const st = xpCls(d, i, S), dist = Math.max(0, i - S.at);
       const fin = d.chuong === "cuoi";
-      return `${head}<li class="xp-s ${st}${i > show ? " far" : ""}${fin ? " fin" : ""}" style="--d:${Math.min(dist, 6)}"><a ${xpLink(d)}><i class="xp-dot">${st === "done" ? "✓" : st === "now" ? acLogo(A) : fin ? FIN_CAPE : i + 1}</i>
+      return `${head}<li class="xp-s ${st}${i > show ? " far" : ""}${fin ? " fin" : ""}" style="--d:${Math.min(dist, 6)}"><a ${xpLink(d)}><i class="xp-dot">${fin ? FIN_CAPE : st === "done" ? "✓" : st === "now" ? acLogo(A) : i + 1}</i>
         <span><small>Bài ${hocNo(d, i)}${st === "now" ? " · bạn đang ở đây" : ""}<em class="xp-min">${d.minutes || 1} phút</em></small><b>${esc(d.title)}</b>${st === "now" ? `<p>${esc(d.desc || "")}</p>` : ""}${st === "now" ? `<u>${S.n ? "Học tiếp" : "Bắt đầu học"} →</u>` : ""}</span></a></li>`; }).join("");
     const hid = Math.max(0, S.L.length - show - 1);
     return `<ol class="xp2${hid ? " fold" : ""}">${items}</ol>${hid ? `<button class="xp-more" type="button" data-xp-more>Còn ${hid} bài phía trước · Hé xem đoạn tiếp</button>` : ""}`; };

@@ -3300,3 +3300,10 @@ a.cm-i:hover, a.cm-i:focus-visible { border-color:#8BD13C; transform:translateY(
 /* Đầu bài học (08/12/2026): chỉ còn tiêu đề, không khung màu, không nút */
 .doc-head.ls-head { background:none !important; padding:0 !important; margin:6px 0 18px; box-shadow:none !important; border:0 !important; }
 .doc-head.ls-head h1 { margin:0; font-size:clamp(28px, 3.4vw, 42px); line-height:1.15; letter-spacing:-.03em; }
+/* bài chương cuối luôn nằm ô cuối: thu gọn = 6 bài · nút +N · áo choàng; mở ra = hết bài · áo choàng · nút thu gọn */
+.lc-line > .hh-mapnode { order:1; } .lc-line > .lc-st.fin { order:2; } .lc-line > .lc-less { order:3; }
+.map-open .lc-line > .hh-mapnode { display:none; }
+/* bài chương cuối đã học: vẫn hiện áo choàng (nền xanh chanh, áo xanh tối) */
+.lc-st.fin-n.done .xp-dot, .xp2 .xp-s.fin.done .xp-dot { background:radial-gradient(120% 110% at 30% 0%, #e2ff9a 0%, #C6F264 60%, #8BD13C 100%) !important; }
+.lc-st.fin-n.done .fi-long, .xp2 .xp-s.fin.done .fi-long { fill:#12300f; stroke:#12300f; }
+.lc-st.fin-n.done .fi-bolt, .xp2 .xp-s.fin.done .fi-bolt { fill:#C6F264; }

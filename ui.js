@@ -320,5 +320,13 @@
   }
   new MutationObserver(() => { document.querySelectorAll("article.md:not([data-kk]), .ct-steps:not([data-kk])").forEach((a) => { a.dataset.kk = "1"; keys(a); }); }).observe(document.documentElement, { childList: true, subtree: true });
 
+
+  /* Tự cập nhật (08/12/2026): khi web có bản mới (đổi ?v= trong trang), trang đang mở tự tải lại lúc người xem quay lại tab
+     hoặc mỗi 10 phút, để không ai phải tự bấm Ctrl+F5. */
+  const myV = (document.querySelector('script[src*="ui.js?v="]') || {}).src?.split("v=")[1];
+  const checkV = () => { if (!myV || document.hidden) return;
+    fetch("/?vc=" + Date.now(), { cache: "no-store" }).then((r) => r.text()).then((h) => { const m = h.match(/ui\.js\?v=([\w-]+)/); if (m && m[1] !== myV) location.reload(); }).catch(() => {}); };
+  document.addEventListener("visibilitychange", checkV); setInterval(checkV, 600000); setTimeout(checkV, 4000);
+
   window.HelloUI = { html, boot, khung, keys };
 })();
