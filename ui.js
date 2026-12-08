@@ -38,7 +38,7 @@
     copy: '<svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg>'
   };
   // Logo hệ điều hành (simple-icons): dùng cho mọi nút chuyển máy
-  const OSI = { mac: '<svg class="os-ic os-mac" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg>', win: '<svg class="os-ic os-win" viewBox="0 0 24 24" aria-hidden="true"><path d="M0,0H11.377V11.372H0ZM12.623,0H24V11.372H12.623ZM0,12.623H11.377V24H0Zm12.623,0H24V24H12.623"/></svg>' };
+  const OSI = { mac: '<svg class="os-ic os-mac" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg>', win: '<svg class="os-ic os-win" viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="hw11" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3CCBF4"/><stop offset="1" stop-color="#0F6CDB"/></linearGradient></defs><g fill="url(#hw11)"><rect x="1" y="1" width="10.6" height="10.6" rx="1"/><rect x="12.4" y="1" width="10.6" height="10.6" rx="1"/><rect x="1" y="12.4" width="10.6" height="10.6" rx="1"/><rect x="12.4" y="12.4" width="10.6" height="10.6" rx="1"/></g></svg>' };
   const osBtn = (os) => `${OSI[os]}<span>${os === "mac" ? "macOS" : "Windows"}</span>`;
   const ic = (n) => `<i class="u-ic">${I[n]}</i>`;
 
@@ -111,14 +111,14 @@
       done: "✔ Installed agy", check: "agy --version", out: "agy 1.2.0",
       note: "Chỉ cần tài khoản Google cá nhân." }
   ];
-  const cmdRow = (n, label, c) => `<div class="ct-row"><span class="ct-n">${n}</span><span class="ct-l">${label}</span><span class="ct-cmd"><code>${esc(c)}</code><button type="button" data-copy-txt="${esc(c)}">Sao chép</button></span></div>`;
+  const cmdRow = (n, label, c) => `<div class="ct-row"><span class="ct-l"><b>${n}</b>${label}</span><span class="ct-cmd"><code>${esc(c)}</code><button type="button" class="ct-copy" data-copy-txt="${esc(c)}" aria-label="Sao chép lệnh">${I.copy}<span>Sao chép</span></button></span></div>`;
   const installer = () => {
     const tabs = TOOLS.map((t, k) => `<button type="button" role="tab" aria-selected="${!k}" data-ct="${k}"><img src="${L(t.logo)}" alt="" width="22" height="22"><span><b>${esc(t.name)}</b><small>${esc(t.by)}</small></span></button>`).join("");
     const panes = TOOLS.map((t, k) => `<div class="ct-pane" data-cp="${k}"${k ? " hidden" : ""}>
         <div class="ct-os" role="tablist" aria-label="Hệ điều hành">${["mac", "win"].map((os, j) => `<button type="button" data-os="${os}" aria-selected="${!j}">${osBtn(os)}</button>`).join("")}</div>
         ${["mac", "win"].map((os, j) => `<div class="ct-run" data-run="${os}"${j ? " hidden" : ""}>
           ${termWin(os, os === "win" ? "Windows PowerShell" : "Terminal — zsh", termLines(`$ ${t.inst[os]}\n! ${t.done}\n$ ${t.check}\n> ${t.out}`), "t-" + t.id)}
-          <div class="ct-rows">${cmdRow("A", "Lệnh cài", t.inst[os])}${cmdRow("B", "Lệnh kiểm tra", t.check)}<p class="ct-ok">Máy in ra <code>${esc(t.out)}</code> là đã cài xong.</p></div></div>`).join("")}
+          <div class="ct-rows">${cmdRow("A", "Lệnh cài", t.inst[os])}${cmdRow("B", "Lệnh kiểm tra", t.check)}<p class="ct-ok">✓ Máy in ra <code>${esc(t.out)}</code> là đã cài xong.</p></div></div>`).join("")}
         <p class="ct-note">${t.note}</p></div>`).join("");
     return `<figure class="ui ui-ct" data-ui="ct"><div class="ct-tabs" role="tablist" aria-label="Chọn công cụ">${tabs}</div>${panes}</figure>`;
   };
@@ -192,7 +192,7 @@
   // bấm tab công cụ / hệ điều hành / sao chép lệnh
   document.addEventListener("click", (e) => {
     const c = e.target.closest && e.target.closest("[data-copy-txt]");
-    if (c) { navigator.clipboard && navigator.clipboard.writeText(c.dataset.copyTxt).then(() => { const t = c.textContent; c.textContent = "Đã chép ✓"; setTimeout(() => { c.textContent = t; }, 1600); }); return; }
+    if (c) { navigator.clipboard && navigator.clipboard.writeText(c.dataset.copyTxt).then(() => { const sp = c.querySelector("span") || c, t = sp.textContent; sp.textContent = "Đã chép"; c.classList.add("ok"); setTimeout(() => { sp.textContent = t; c.classList.remove("ok"); }, 1600); }); return; }
     const t = e.target.closest && e.target.closest("[data-ct]"), os = e.target.closest && e.target.closest("[data-os]");
     if (t) { const f = t.closest(".ui-ct"); f.querySelectorAll("[data-ct]").forEach((x) => x.setAttribute("aria-selected", String(x === t)));
       f.querySelectorAll("[data-cp]").forEach((p) => { p.hidden = p.dataset.cp !== t.dataset.ct; }); }
