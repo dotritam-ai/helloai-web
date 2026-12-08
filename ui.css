@@ -288,3 +288,10 @@
 .ai-tabs button img { width:20px; height:20px; border-radius:6px; padding:2px; box-shadow:none; }
 .ai-tabs button[aria-selected="true"] { background:#f1f8df; color:#12300f; border-color:#a9d65e; box-shadow:none; }
 @media (max-width:760px) { .ai-tabs button { padding:3px 9px 3px 4px; font-size:12px; } .ai-tabs button img { width:18px; height:18px; } }
+/* nút chuyển máy: nhỏ gọn, cùng kiểu ô chọn AI (08/12/2026) */
+.kb-osbar, .ct-os { background:none; padding:0; gap:6px; border-radius:0; }
+.kb-osbar button, .ct-os button { display:inline-flex; align-items:center; gap:6px; padding:4px 11px 4px 8px; border-radius:99px; border:1px solid #e6e9df; background:#fff; font:600 12.5px/1.2 inherit; color:#5b6157; }
+.kb-osbar button[aria-selected="true"], .ct-os button[aria-selected="true"] { background:#f1f8df; color:#12300f; border-color:#a9d65e; }
+.os-ic { width:14px; height:14px; }
+.os-mac { fill:#111; } .os-win, [aria-selected="true"] > .os-win { fill:#0078D4; }
+.kb-osmain > span { font-size:12px; padding:0 4px 0 0; }
