@@ -123,11 +123,19 @@
     return `<figure class="ui ui-ct" data-ui="ct"><div class="ct-tabs" role="tablist" aria-label="Chọn công cụ">${tabs}</div>${panes}</figure>`;
   };
 
+
+  /* 3 hàng ngang: logo AI · lệnh · Sao chép (08/12/2026). "lenh-cai" = lệnh cài, "lenh-kiem-tra" = lệnh kiểm tra.
+     Lệnh cài đổi theo nút macOS/Windows của phần (mỗi máy một dòng lệnh, chỉ hiện dòng của máy đang chọn). */
+  const cmdBox = (c, os) => `<span class="ct-cmd"${os ? ` data-osv="${os}"` : ""}><code>${esc(c)}</code><button type="button" class="ct-copy" data-copy-txt="${esc(c)}" aria-label="Sao chép lệnh">${I.copy}<span>Sao chép</span></button></span>`;
+  const lenh = (check) => `<figure class="ui ui-lenh">${TOOLS.map((t) => `<div class="lh-row"><span class="lh-ai"><img src="${L(t.logo)}" alt="" width="26" height="26"><b>${esc(t.name.replace(/ CLI$/, ""))}</b></span>
+      <span class="lh-cmds">${check ? cmdBox(t.check) : cmdBox(t.inst.mac, "mac") + cmdBox(t.inst.win, "win")}</span>${check ? `<span class="lh-out">→ ${esc(t.out)}</span>` : ""}</div>`).join("")}</figure>`;
   function html(kind, body) {
     const o = parse(body);
     if (BRAND[kind]) return chat(kind, o);
     if (kind === "terminal") return terminal(o);
     if (kind === "cai-terminal") return installer();
+    if (kind === "lenh-cai") return lenh(false);
+    if (kind === "lenh-kiem-tra") return lenh(true);
     return "";
   }
 
@@ -284,7 +292,7 @@
             grid.append(card); p.remove(); }); } }
     });
     osTabs(art); osInline(art);
-    art.querySelectorAll(".kb").forEach((sec) => { if (!sec.querySelector(".kb-os, .ui-ct, span[data-osv]")) return;
+    art.querySelectorAll(".kb").forEach((sec) => { if (!sec.querySelector(".kb-os, .ui-ct, span[data-osv], .ui-lenh")) return;
       sec.classList.add("kb-has-os"); const bar = document.createElement("div"); bar.className = "kb-osbar kb-osmain"; bar.setAttribute("role", "tablist");
       bar.innerHTML = `<span>Máy của bạn:</span><button type="button" role="tab" data-kos="mac">${osBtn("mac")}</button><button type="button" role="tab" data-kos="win">${osBtn("win")}</button>`;
       sec.querySelector(".kb-h").append(bar); });

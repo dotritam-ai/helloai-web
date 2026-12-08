@@ -11,7 +11,7 @@ date: 2026-12-07
 
 ## Là gì?
 
-Bạn hẳn đã thấy trên mạng: một người gõ một câu, AI tự dựng nguyên trang web, tự sửa hàng trăm tệp. Những màn đó không làm trong khung chat mà chạy trong **terminal**, bằng Claude Code, Codex hoặc Antigravity. Khung chat chỉ trả lời bằng chữ, còn AI trong terminal làm thẳng trên máy bạn: tạo tệp, sửa tệp, rồi báo lại.
+Những màn AI tự làm web, tự sửa hàng trăm tệp bạn thấy trên mạng không nằm trong khung chat. Chúng chạy trong **terminal**, bằng các trợ lý như **Claude Code**, **Codex** hay **Antigravity**. Cài chúng vào máy nghĩa là bạn cho AI **can thiệp sâu hơn vào máy tính**: tự mở, tạo, sửa tệp để làm việc cho bạn. AI vẫn có giới hạn, luôn hỏi bạn trước khi làm và không chiếm quyền máy. Đổi lại, sức mạnh tăng lên thì rủi ro cũng tăng, ví dụ xoá nhầm hay sửa nhầm tệp.
 
 ```ui terminal
 os: mac
@@ -25,19 +25,19 @@ lines: › Làm trang web giới thiệu tiệm bánh, có bảng giá và nút 
 caption: Một câu yêu cầu, AI tự tạo cả trang web trên máy bạn. Đây là thứ bạn sẽ làm được ở cuối chương
 ```
 
+> **Lưu ý quan trọng:** cài AI vào terminal là giao cho AI nhiều quyền hơn trên máy của bạn. Quyền của AI càng cao thì trách nhiệm quản lý rủi ro của bạn càng lớn: đọc kỹ trước khi cho phép, và chỉ cho AI làm việc trong thư mục bạn đã chọn.
+
 ## Khái niệm chính
 
-**Terminal.** Cửa sổ để gõ chữ ra lệnh cho máy tính, giống một ô chat nhưng nói chuyện thẳng với máy. *Ví dụ:* trên Mac nó tên là **Terminal**, trên Windows là **PowerShell**.
+**Terminal.** Một cửa sổ để nói chuyện với máy tính bằng chữ thay vì bấm chuột. *Ví dụ:* giống như thay vì bấm nút trên điều khiển TV, em gõ "mở kênh 3" và TV làm ngay.
 
-**Trợ lý AI trong terminal.** Bản AI chạy trong cửa sổ terminal, được phép tạo và sửa tệp trên máy bạn sau khi hỏi ý bạn. *Ví dụ:* **Claude Code** của Anthropic, **Codex** của OpenAI, **Antigravity** của Google.
-
-**Lệnh kiểm tra.** Một dòng lệnh hỏi máy "đã cài chưa, bản nào". *Ví dụ:* gõ `claude --version`, máy in ra số phiên bản là đã cài xong.
+**Claude Code, Codex, Antigravity.** Một bạn trợ lý AI sống trong cửa sổ terminal, được phép mở, viết và sửa tệp trong máy giúp em, nhưng luôn hỏi em trước khi làm. *Ví dụ:* như một bạn lớp trưởng được cô giao chìa khoá tủ lớp: làm được nhiều việc hơn, nên em phải dặn kỹ và kiểm tra lại.
 
 ## Làm thế nào?
 
 ### macOS
 
-1. **Mở terminal**: bấm ⌘ Command + Space, gõ Terminal, bấm Enter. Dòng kết thúc bằng dấu % là chỗ bạn gõ lệnh.
+1. **Mở terminal**: bấm ⌘ Command + Space, gõ Terminal, bấm Enter.
 
 ```ui terminal
 os: mac
@@ -52,7 +52,7 @@ caption: Dòng kết thúc bằng dấu % là chỗ bạn gõ lệnh, bấm Ente
 
 ### Windows
 
-1. **Mở terminal**: bấm phím Windows, gõ PowerShell, bấm Enter. Dòng bắt đầu bằng PS là chỗ bạn gõ lệnh.
+1. **Mở terminal**: bấm phím Windows, gõ PowerShell, bấm Enter.
 
 ```ui terminal
 os: win
@@ -67,15 +67,18 @@ caption: Trên Windows, dòng chờ gõ bắt đầu bằng PS và đường d�
 
 ---
 
-2. **Chọn công cụ và cài**: bấm logo công cụ bạn muốn, bấm **Sao chép** ở dòng A (lệnh cài), dán vào terminal bằng [[mac:⌘ Command + V|win:Ctrl + V]], rồi bấm Enter. Chờ vài chục giây.
+2. **Dán lệnh cài**: chọn một AI bạn muốn, bấm **Sao chép** ở hàng của nó, dán vào terminal bằng [[mac:⌘ Command + V|win:Ctrl + V]] rồi bấm Enter. Chờ vài chục giây.
 
-```ui cai-terminal
+```ui lenh-cai
 ```
 
-3. **Kiểm tra đã cài xong**: đóng cửa sổ terminal, mở một cửa sổ mới, dán dòng B (lệnh kiểm tra) rồi bấm Enter. Máy in ra số phiên bản là xong.
+3. **Kiểm tra**: đóng cửa sổ terminal, mở cửa sổ mới, dán lệnh kiểm tra của AI vừa cài rồi bấm Enter. Máy in ra số phiên bản như bên phải là đã cài xong.
+
+```ui lenh-kiem-tra
+```
 
 ## Mẹo nhỏ
 
 - Nếu cài không được, tắt máy mở lại và làm lại từ đầu. Đừng cố mở nhiều cửa sổ terminal chồng lên nhau.
 - Lệnh kiểm tra báo không tìm thấy (command not found): đóng cửa sổ terminal, mở cửa sổ mới rồi gõ lại.
-- Chỉ cần cài một công cụ. Đang trả tiền cho hãng nào thì cài công cụ của hãng đó.
+- Khi AI hỏi xoá hay sửa tệp, đọc kỹ rồi mới đồng ý. Chỉ cần cài một công cụ, của hãng bạn đang dùng.
