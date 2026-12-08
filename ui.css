@@ -282,3 +282,9 @@
 .ai-tabs button img { width:32px; height:32px; border-radius:9px; padding:3px; }
 .os-ic { width:20px; height:20px; }
 .kb-osbar button, .ct-os button { padding:8px 18px; font-size:14px; gap:8px; }
+/* ô chọn AI: nhỏ, tinh tế (08/12/2026) */
+.ai-tabs { gap:6px; margin:0 0 8px; }
+.ai-tabs button { padding:3px 10px 3px 4px; gap:6px; font:600 12.5px/1.2 inherit; color:#5b6157; border:1px solid #e6e9df; background:#fff; box-shadow:none; }
+.ai-tabs button img { width:20px; height:20px; border-radius:6px; padding:2px; box-shadow:none; }
+.ai-tabs button[aria-selected="true"] { background:#f1f8df; color:#12300f; border-color:#a9d65e; box-shadow:none; }
+@media (max-width:760px) { .ai-tabs button { padding:3px 9px 3px 4px; font-size:12px; } .ai-tabs button img { width:18px; height:18px; } }

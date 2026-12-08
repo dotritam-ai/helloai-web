@@ -3297,3 +3297,6 @@ a.cm-i:hover, a.cm-i:focus-visible { border-color:#8BD13C; transform:translateY(
 .mg-sec-head.sh-ai h2 { font-size:clamp(28px, 3vw, 40px); font-weight:400; letter-spacing:-.03em; line-height:1.15; }
 .mg-sec-head.sh-ai h2 b { font-weight:800; background:linear-gradient(100deg, #4C9A2A 0%, #8BD13C 55%, #6fbf2e 100%); -webkit-background-clip:text; background-clip:text; color:transparent; filter:drop-shadow(0 0 14px rgba(139,209,60,.5)); padding:0; margin:0; }
 #kho > .mg-sec-head.sh-ai { margin-bottom:22px; }
+/* Đầu bài học (08/12/2026): chỉ còn tiêu đề, không khung màu, không nút */
+.doc-head.ls-head { background:none !important; padding:0 !important; margin:6px 0 18px; box-shadow:none !important; border:0 !important; }
+.doc-head.ls-head h1 { margin:0; font-size:clamp(28px, 3.4vw, 42px); line-height:1.15; letter-spacing:-.03em; }

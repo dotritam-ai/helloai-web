@@ -1317,12 +1317,12 @@
       ${at >= 0 && seq.length > 1 ? `<nav class="ls-nav">${step(seq[at - 1], "prev")}${step(seq[at + 1], "next")}</nav>` : ""}`;
     app.innerHTML = `
       ${d.type === "Hướng dẫn" ? `<a class="back" href="#/hoc/${esc(acOf(d))}">← ${esc(AC.name)}</a>` : `<a class="back" href="#/kho">← Kho AI</a>`}
-      <div class="doc-head ${t.cls}">
+      ${d.type === "Hướng dẫn" ? `<div class="doc-head ls-head"><h1>${heading(d)}</h1></div>` : `<div class="doc-head ${t.cls}">
         <div class="card-top"><span class="t"><span class="ic">${svg(t.ic)}</span>${esc(d.type === "Hướng dẫn" ? (KH ? `${AC.name} · ${KH.name}` : AC.name) : t.label)}</span>${badge ? `<span class="badge">${esc(badge)}</span>` : ""}</div>
         <h1>${heading(d)}</h1>
         <div class="ai-bar">${btns}</div>
         ${d.type === "Hướng dẫn" && body.length > LIMIT && !isPublic() ? `<p class="ai-note">Tài liệu dài: khi web chưa đưa lên mạng, AI chỉ nhận phần đầu. Dùng "Sao chép nội dung" để dán đầy đủ.</p>` : ""}
-      </div>
+      </div>`}
       ${toc.length > 2 ? `<div class="toc-chips">${toc.map((x) => `<a href="#${x.id}" data-jump="${x.id}">${esc(x.text)}</a>`).join("")}</div>` : ""}
       <article class="md">${rest}</article>${lessonFoot}`;
     toTop(app);
