@@ -8,6 +8,7 @@
 - [Dạy AI viết đúng giọng của bạn](https://helloaivn.com/kho/prompt-02-day-ai-giong-cua-ban.md): Cho AI đọc 3 đoạn bạn từng viết, từ đó AI viết giống giọng bạn.
 - [Tóm tắt tài liệu dài thành việc cần làm](https://helloaivn.com/kho/prompt-03-tom-tat-tai-lieu.md): Đưa tài liệu dài, AI nói lại ý chính và việc bạn cần làm.
 - [Phân tích số liệu 10 video gần nhất](https://helloaivn.com/kho/prompt-04-phan-tich-so-lieu-video.md): Đưa số liệu video, AI chỉ ra video nào tốt và nên làm gì tiếp.
+- [100 câu prompt cuối năm cho Kế toán](https://helloaivn.com/kho/prompt-06-100-prompt-cuoi-nam-ke-toan.md): 100 câu lệnh cho mùa khoá sổ: kiểm kê, đối chiếu, thưởng Tết, quyết toán, kiểm toán, tổng kết năm. Tải PDF miễn phí.
 
 ## Skill & .md
 

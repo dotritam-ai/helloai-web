@@ -44,6 +44,18 @@
     "chars": 334
   },
   {
+    "id": "prompt-06-100-prompt-cuoi-nam-ke-toan",
+    "file": "kho/prompt-06-100-prompt-cuoi-nam-ke-toan.md",
+    "type": "Prompt",
+    "title": "100 câu prompt cuối năm cho Kế toán",
+    "desc": "100 câu lệnh cho mùa khoá sổ: kiểm kê, đối chiếu, thưởng Tết, quyết toán, kiểm toán, tổng kết năm. Tải PDF miễn phí.",
+    "for": "Kế toán viên, kế toán tổng hợp, kế toán trưởng",
+    "date": "2026-12-09",
+    "tai": "/tai-lieu/100-prompt-cuoi-nam-ke-toan.pdf",
+    "minutes": 2,
+    "chars": 2112
+  },
+  {
     "id": "skill-01-claude-md-nguoi-lam-noi-dung",
     "file": "kho/skill-01-claude-md-nguoi-lam-noi-dung.md",
     "type": "Skill & .md",

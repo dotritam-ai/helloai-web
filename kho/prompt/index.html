@@ -8,7 +8,7 @@
 <script>document.documentElement.classList.add("js")</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Prompt · Kho AI · Hello AI Vietnam</title>
-<meta name="description" content="4 món Prompt trong Kho AI của Hello AI Vietnam, giải thích dễ hiểu cho người mới.">
+<meta name="description" content="5 món Prompt trong Kho AI của Hello AI Vietnam, giải thích dễ hiểu cho người mới.">
 <link rel="icon" href="logo/hello-ai/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="logo/hello-ai/favicon-32.png" sizes="32x32">
 <link rel="apple-touch-icon" href="logo/hello-ai/favicon-180.png">
@@ -21,14 +21,14 @@
 <meta property="og:locale" content="vi_VN">
 <meta property="og:url" content="https://helloaivn.com/kho/prompt/">
 <meta property="og:title" content="Prompt · Kho AI · Hello AI Vietnam">
-<meta property="og:description" content="4 món Prompt trong Kho AI của Hello AI Vietnam, giải thích dễ hiểu cho người mới.">
+<meta property="og:description" content="5 món Prompt trong Kho AI của Hello AI Vietnam, giải thích dễ hiểu cho người mới.">
 <meta property="og:image" content="https://helloaivn.com/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Hello AI Vietnam: Hãy học AI như một startup">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Prompt · Kho AI · Hello AI Vietnam">
-<meta name="twitter:description" content="4 món Prompt trong Kho AI của Hello AI Vietnam, giải thích dễ hiểu cho người mới.">
+<meta name="twitter:description" content="5 món Prompt trong Kho AI của Hello AI Vietnam, giải thích dễ hiểu cho người mới.">
 <meta name="twitter:image" content="https://helloaivn.com/og-image.png">
 <link rel="manifest" href="site.webmanifest">
 <!--
@@ -124,10 +124,10 @@
 <!-- Roboto 500: chỉ dùng cho nút "Tiếp tục với Google" trong hộp đăng nhập (chuẩn nhận diện Google); tải không chặn hiển thị -->
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@500&display=swap" media="print" onload="this.media='all'">
-<link rel="stylesheet" href="style.css?v=bh-47">
-<link rel="stylesheet" href="ui.css?v=bh-47">
-<link rel="stylesheet" href="ung.css?v=bh-47">
-<link rel="stylesheet" href="cg.css?v=bh-47">
+<link rel="stylesheet" href="style.css?v=bh-48">
+<link rel="stylesheet" href="ui.css?v=bh-48">
+<link rel="stylesheet" href="ung.css?v=bh-48">
+<link rel="stylesheet" href="cg.css?v=bh-48">
 <!-- Ba tệp dữ liệu app.js luôn lấy đầu tiên trên mọi trang: tải song song với app.js, không chờ app.js chạy xong mới xin.
      (crossorigin là bắt buộc để fetch() trong app.js dùng lại đúng bản đã tải, không tải hai lần.) -->
 <link rel="preload" href="docs/index.json" as="fetch" crossorigin>
@@ -158,7 +158,7 @@
   <!-- Cột giữa -->
   <main class="main">
     <a class="brand-bar" href="/" aria-label="Hello AI Vietnam · Trang chủ"><img src="logo/hello-ai/ngang_den.svg" alt="Hello AI Vietnam" width="838" height="252"></a>
-    <div id="app"><div class="ssr"><h1>Prompt · Kho AI</h1><ul><li><a href="/doc/prompt-01-kich-ban-45-giay/">Viết kịch bản video ngắn 45 giây</a>: AI viết sẵn lời cho video 45 giây, chia rõ lời nói và hình ảnh.</li><li><a href="/doc/prompt-02-day-ai-giong-cua-ban/">Dạy AI viết đúng giọng của bạn</a>: Cho AI đọc 3 đoạn bạn từng viết, từ đó AI viết giống giọng bạn.</li><li><a href="/doc/prompt-03-tom-tat-tai-lieu/">Tóm tắt tài liệu dài thành việc cần làm</a>: Đưa tài liệu dài, AI nói lại ý chính và việc bạn cần làm.</li><li><a href="/doc/prompt-04-phan-tich-so-lieu-video/">Phân tích số liệu 10 video gần nhất</a>: Đưa số liệu video, AI chỉ ra video nào tốt và nên làm gì tiếp.</li></ul></div></div>
+    <div id="app"><div class="ssr"><h1>Prompt · Kho AI</h1><ul><li><a href="/doc/prompt-01-kich-ban-45-giay/">Viết kịch bản video ngắn 45 giây</a>: AI viết sẵn lời cho video 45 giây, chia rõ lời nói và hình ảnh.</li><li><a href="/doc/prompt-02-day-ai-giong-cua-ban/">Dạy AI viết đúng giọng của bạn</a>: Cho AI đọc 3 đoạn bạn từng viết, từ đó AI viết giống giọng bạn.</li><li><a href="/doc/prompt-03-tom-tat-tai-lieu/">Tóm tắt tài liệu dài thành việc cần làm</a>: Đưa tài liệu dài, AI nói lại ý chính và việc bạn cần làm.</li><li><a href="/doc/prompt-04-phan-tich-so-lieu-video/">Phân tích số liệu 10 video gần nhất</a>: Đưa số liệu video, AI chỉ ra video nào tốt và nên làm gì tiếp.</li><li><a href="/doc/prompt-06-100-prompt-cuoi-nam-ke-toan/">100 câu prompt cuối năm cho Kế toán</a>: 100 câu lệnh cho mùa khoá sổ: kiểm kê, đối chiếu, thưởng Tết, quyết toán, kiểm toán, tổng kết năm. Tải PDF miễn phí.</li></ul></div></div>
     <footer class="mg-foot rd-foot">
       <!-- Liên hệ hợp tác kinh doanh: một dòng chữ nhỏ (09/12/2026). Đổi địa chỉ thư thì sửa cả JSON-LD "contactPoint" phía trên. -->
       <div class="foot-biz">
@@ -194,8 +194,8 @@
   </div>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="ui.js?v=bh-47"></script>
-<script src="ung.js?v=bh-47"></script>
-<script src="app.js?v=bh-47"></script>
+<script src="ui.js?v=bh-48"></script>
+<script src="ung.js?v=bh-48"></script>
+<script src="app.js?v=bh-48"></script>
 </body>
 </html>

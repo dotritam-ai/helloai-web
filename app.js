@@ -1400,6 +1400,7 @@
     if (d.type === "Prompt") btns = `<button class="btn" data-ai="chatgpt" data-block="0">Gửi sang ChatGPT</button><button class="btn" data-ai="claude" data-block="0">Gửi sang Claude</button><button class="btn ghost" data-copy-block="0">Sao chép prompt</button>`;
     if (d.type === "Skill & .md") btns = `<button class="btn" data-dl-block="0">Tải ${esc(d.tenfile || "file")}</button><button class="btn ghost" data-copy-block="0">Sao chép nội dung</button>`;
     if (d.type === "Repo") btns = `<button class="btn" data-copy-cmd>Sao chép lệnh cài (${OS === "win" ? "Windows" : "Mac"})</button><a class="btn ghost" href="${esc(d.url)}" target="_blank" rel="noopener">Mở GitHub</a>`;
+    if (d.tai) btns = `<a class="btn" href="${esc(d.tai)}" download>Tải PDF miễn phí</a>`;   // món chỉ giới thiệu + file tải về (khai "tai:" trong .md), 09/12/2026
     const badge = badgeOf(d, "Top ");
     const AC = acGet(acOf(d)) || { name: "Học AI" }, KH = (AC.courses || []).find((c) => c.id === d.khoa);
     const seq = d.type === "Hướng dẫn" ? acOrdered(AC.id ? AC : { id: acOf(d) }) : [], at = seq.findIndex((x) => x.id === d.id);
