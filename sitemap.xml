@@ -9,7 +9,7 @@
   <url><loc>https://helloaivn.com/lop-5/</loc><priority>0.8</priority></url>
   <url><loc>https://helloaivn.com/model/</loc><priority>0.8</priority></url>
   <url><loc>https://helloaivn.com/tin/</loc><priority>0.8</priority></url>
-  <url><loc>https://helloaivn.com/toi-uu/</loc><priority>0.8</priority></url>
+  <url><loc>https://helloaivn.com/ung-dung/</loc><priority>0.8</priority></url>
   <url><loc>https://helloaivn.com/hoc/buoc-0/</loc><priority>0.6</priority></url>
   <url><loc>https://helloaivn.com/hoc/chatgpt/</loc><priority>0.6</priority></url>
   <url><loc>https://helloaivn.com/hoc/claude/</loc><priority>0.6</priority></url>
@@ -17,11 +17,31 @@
   <url><loc>https://helloaivn.com/kho/prompt/</loc><priority>0.6</priority></url>
   <url><loc>https://helloaivn.com/kho/repo/</loc><priority>0.6</priority></url>
   <url><loc>https://helloaivn.com/kho/skill/</loc><priority>0.6</priority></url>
-  <url><loc>https://helloaivn.com/toi-uu/bang-tinh/</loc><priority>0.6</priority></url>
-  <url><loc>https://helloaivn.com/toi-uu/email/</loc><priority>0.6</priority></url>
-  <url><loc>https://helloaivn.com/toi-uu/giu-luot/</loc><priority>0.6</priority></url>
-  <url><loc>https://helloaivn.com/toi-uu/hoi-ro/</loc><priority>0.6</priority></url>
-  <url><loc>https://helloaivn.com/toi-uu/tom-tat/</loc><priority>0.6</priority></url>
+  <url><loc>https://helloaivn.com/tin/andrew-ng-hoi-luoi-dung-luc/</loc><priority>0.6</priority></url>
+  <url><loc>https://helloaivn.com/tin/dario-amodei-tuoi-day-thi-cua-cong-nghe/</loc><priority>0.6</priority></url>
+  <url><loc>https://helloaivn.com/tin/karpathy-ai-gioi-khong-deu/</loc><priority>0.6</priority></url>
+  <url><loc>https://helloaivn.com/tin/karpathy-doi-chu-de-mo-chat-moi/</loc><priority>0.6</priority></url>
+  <url><loc>https://helloaivn.com/tin/sam-altman-diem-ky-di-nhe-nhang/</loc><priority>0.6</priority></url>
+  <url><loc>https://helloaivn.com/ung-dung/bang-tinh/</loc><priority>0.6</priority></url>
+  <url><loc>https://helloaivn.com/ung-dung/email/</loc><priority>0.6</priority></url>
+  <url><loc>https://helloaivn.com/ung-dung/giu-luot/</loc><priority>0.6</priority></url>
+  <url><loc>https://helloaivn.com/ung-dung/hc-bien-ban-hop/</loc><priority>0.6</priority></url>
+  <url><loc>https://helloaivn.com/ung-dung/hc-cong-van-dung-the-thuc/</loc><priority>0.6</priority></url>
+  <url><loc>https://helloaivn.com/ung-dung/hc-ho-so-giay-thanh-danh-muc/</loc><priority>0.6</priority></url>
+  <url><loc>https://helloaivn.com/ung-dung/hoi-ro/</loc><priority>0.6</priority></url>
+  <url><loc>https://helloaivn.com/ung-dung/kt-chung-tu-giay-thanh-bang-ke/</loc><priority>0.6</priority></url>
+  <url><loc>https://helloaivn.com/ung-dung/kt-doi-chieu-sao-ke/</loc><priority>0.6</priority></url>
+  <url><loc>https://helloaivn.com/ung-dung/kt-giai-thich-chenh-lech-ngan-sach/</loc><priority>0.6</priority></url>
+  <url><loc>https://helloaivn.com/ung-dung/mk-kiem-tra-seo-trang-web/</loc><priority>0.6</priority></url>
+  <url><loc>https://helloaivn.com/ung-dung/mk-lich-noi-dung-4-tuan/</loc><priority>0.6</priority></url>
+  <url><loc>https://helloaivn.com/ung-dung/mk-mot-noi-dung-nhieu-kenh/</loc><priority>0.6</priority></url>
+  <url><loc>https://helloaivn.com/ung-dung/ns-sang-loc-cv/</loc><priority>0.6</priority></url>
+  <url><loc>https://helloaivn.com/ung-dung/ns-tro-ly-hoi-dap-noi-quy/</loc><priority>0.6</priority></url>
+  <url><loc>https://helloaivn.com/ung-dung/ns-viet-mo-ta-cong-viec/</loc><priority>0.6</priority></url>
+  <url><loc>https://helloaivn.com/ung-dung/sl-chuan-bi-truoc-cuoc-gap/</loc><priority>0.6</priority></url>
+  <url><loc>https://helloaivn.com/ung-dung/sl-tap-xu-ly-tu-choi/</loc><priority>0.6</priority></url>
+  <url><loc>https://helloaivn.com/ung-dung/sl-tin-nhan-chao-hang-rieng/</loc><priority>0.6</priority></url>
+  <url><loc>https://helloaivn.com/ung-dung/tom-tat/</loc><priority>0.6</priority></url>
   <url><loc>https://helloaivn.com/doc/01-ai-la-gi/</loc><priority>0.6</priority></url>
   <url><loc>https://helloaivn.com/doc/02-ai-hay-sai-gi-nhat/</loc><priority>0.6</priority></url>
   <url><loc>https://helloaivn.com/doc/03-han-che-cua-ai/</loc><priority>0.6</priority></url>

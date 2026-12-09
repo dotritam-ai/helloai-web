@@ -195,7 +195,7 @@
 .kb-h b { display:block; font-size:21px; letter-spacing:-.02em; color:#000; line-height:1.25; }
 .kb-b > :first-child { margin-top:0; } .kb-b > :last-child { margin-bottom:0; }
 .kb-what { background:#fff; }
-.kb-what .kb-b p { font-size:16.5px; line-height:1.65; }
+.kb-what .kb-b p:where(:not(.ug *)) { font-size:16.5px; line-height:1.65; }
 /* khái niệm: lưới thẻ */
 .kb-cards { display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:12px; margin:4px 0 14px; }
 .kb-card { background:#fff; border-radius:16px; padding:14px 16px; box-shadow:0 0 0 1px #e3e8d6; }
@@ -240,7 +240,7 @@
   font:700 .86em/1.45 -apple-system, "Segoe UI", "Be Vietnam Pro", sans-serif; color:#111; text-align:center; vertical-align:.08em; white-space:nowrap; }
 .kbd-plus { font-style:normal; color:#8a8f80; margin:0 3px; font-weight:600; }
 /* từ khoá quan trọng (chữ đậm trong bài) = tô nổi như bút dạ quang */
-.md strong { background:linear-gradient(transparent 58%, rgba(198,242,100,.75) 58% 92%, transparent 92%); padding:0 .12em; margin:0 -.06em; border-radius:2px; color:#000; }
+.md strong:where(:not(.ug *)) { background:linear-gradient(transparent 58%, rgba(198,242,100,.75) 58% 92%, transparent 92%); padding:0 .12em; margin:0 -.06em; border-radius:2px; color:#000; }
 .md .kb-card > b, .md .kb-h b, .md table strong { background:none; padding:0; margin:0; }
 /* lệnh và tên nút trong câu = chip */
 .md :not(pre) > code { background:#eef2e4; color:#12300f; border:1px solid #dfe6cf; border-radius:6px; padding:1px 6px; font-size:.88em; }

@@ -42,6 +42,18 @@ python3 tools/cap-nhat-muc-luc.py
 
 Tin hot, Bộ nâng cấp AI và Hỗ trợ 1:1 không cần chạy lệnh: sửa file là web cập nhật ngay.
 
+## AI ứng dụng theo phòng ban (09/12/2026)
+
+Chuyên mục `/ung-dung/` (trước là "Tối ưu AI" ở `/toi-uu/`, link cũ tự chuyển). Mỗi bài là một file `.md` trong thư mục `ung-dung/`, đặt tên theo phòng ban: `hc-` Hành chính, `kt-` Kế toán, `ns-` Nhân sự, `mk-` Marketing, `sl-` Sales.
+
+- Đầu file: `title`, `nganh` (đúng một trong 5 tên: Hành chính, Kế toán, Nhân sự, Marketing, Sales), `bai` (số thứ tự trong phòng ban), `gain` (kết quả, một dòng), `desc`, `kieu` (kiểu motion, để vẽ hình nhỏ trên thẻ), `date`.
+- Thân bài giữ 4 phần, đúng tên: `## Cái gì`, `## Giúp được gì`, `## Cách thực hiện`, `## Tips`. Web tự chia thành 4 thẻ. Cuối bài có `## Nguồn tham khảo`.
+- Motion: một khối ```` ```ui ung-<kiểu> ```` đặt trong phần "Cái gì". Có 13 kiểu: ghi-am, mau, tach, doi-chieu, cot, loc, hoi-dap, lich, toa, kiem, ho-so, nhan-tin, dong-vai. Cách điền từng kiểu ghi ở đầu mỗi kiểu trong `ung.js`; dễ nhất là chép khối của một bài cùng kiểu rồi sửa chữ.
+- Motion thao tác (kiểu `bam`, 09/12/2026): bước nào phải mở app, bấm nút, tìm mục thì đặt một khối ```` ```ui ung-bam ```` ngay dưới danh sách "Cách thực hiện". Hình bắt đầu từ màn hình app, con trỏ đi tới từng nút và bấm, bên cạnh là danh sách bước sáng theo. Chọn màn hình bằng `app:` meet (Google Meet, Ghi chú cho tôi), gem (tạo Gem trong Gemini), tep (đính kèm tệp vào Gemini), so (Gemini Notebook), giong (trò chuyện bằng giọng nói trên điện thoại). Chữ các bước có sẵn, muốn đổi thì `buoc:` (ngăn bằng `|`) hoặc `xong:` (chỉ đổi bước cuối). Nhãn nút lấy theo trang hỗ trợ tiếng Việt của Google; giao diện app đổi thì sửa màn hình trong `BAM` ở `ung.js`. Bài chỉ cần chép câu lệnh thì không cần khối này.
+- Khối không nhãn là prompt (có nút Sao chép, mở ChatGPT/Claude). Khối ```` ```md ```` là file tải về, tên file lấy từ `tenfile:` ở đầu bài.
+
+Thêm hoặc sửa bài xong thì chạy `python3 tools/cap-nhat-muc-luc.py` (ghi `ung-dung/index.json`) rồi `python3 tools/tao-trang.py`.
+
 ## Bộ nâng cấp AI
 
 Mỗi món một dòng: `- Tên | Mô tả | Lệnh Mac | Lệnh Windows | Link`.
@@ -134,3 +146,40 @@ Dự án Firebase **helloai-web** (mã `helloai-web-d282e`, tài khoản Google 
 7. Tăng số `?v=` của `app.js` trong `index.html`, commit, đẩy lên.
 
 Xem ai đã đăng nhập: Firebase → Authentication → Users. Tiến độ: Firestore → bảng `hoc` (mỗi người một dòng, chỉ có danh sách bài đã học). Số người chọn Google hay con vật: GA4, sự kiện `dang_nhap` (tham số `cach`).
+
+## Góc nhìn chuyên gia (09/12/2026)
+
+Mỗi bài là một file trong `bai-chuyen-gia/`, có trang riêng `helloaivn.com/tin/<tên-file>/`. Bài mới nhất (theo dòng `dang:`) đứng đầu.
+
+```
+---
+title: Tên người: ý chính của bài, viết tiếng Việt
+mo-ta: 1 đến 2 câu tóm tắt, hiện trên thẻ và khi chia sẻ link.
+nguoi: Andrew Ng
+vai-tro: Sáng lập DeepLearning.AI
+loai: Bài viết        (hoặc Video, Podcast, Diễn đàn)
+nguon: Tên bài gốc · nơi đăng
+link: https://link-bai-goc
+ngay: 02/04/2025      (ngày của bài gốc)
+dang: 2026-12-09      (ngày Hello AI đăng)
+anh: anh-chuyen-gia/andrew-ng.jpg
+ghi-cong: Tác giả ảnh · giấy phép · Wikimedia Commons
+---
+
+## Chi tiết
+...
+
+## Gom gọn ý
+- ...
+```
+
+Luật của mục: chỉ thuật lại điều chuyên gia thật sự nói, bắt buộc có link và ngày. Được giải thích dễ hiểu như cho học sinh lớp 5; ví dụ so sánh cho dễ hiểu thì để trong một ô riêng (dòng bắt đầu bằng dấu `>`), không cần ghi nhãn. Không chia chuyên đề, không tab lọc.
+
+Ảnh: chỉ lấy ảnh giấy phép tự do. Lưu ảnh gốc vào `anh-chuyen-gia/goc/`, thêm một dòng vào `tools/cat-anh-chuyen-gia.py` (tâm đầu, chiều cao đầu) rồi chạy nó để có ảnh vuông rõ mặt.
+
+Sau khi thêm bài, chạy (hoặc để lịch "Sinh trang tĩnh" tự chạy khi đẩy lên):
+
+```
+python3 tools/cap-nhat-chuyen-gia.py
+python3 tools/tao-trang.py
+```

@@ -118,12 +118,31 @@
 - [Khỏi dặn lại từ đầu với Gems và skills](https://helloaivn.com/docs/gemini/gemini-lam-quen/gemini-lam-quen-07-gems-va-skills-tro-ly-luu-san.md): Bạn hiểu Gems và skills là gì, biết viết bản hướng dẫn cho một việc lặp lại và lưu lại để lần sau khỏi dặn từ đầu.
 - [Dùng Gemini sao cho an toàn](https://helloaivn.com/docs/gemini/gemini-lam-quen/gemini-lam-quen-08-rieng-tu-va-quyen-kiem-soat.md): Bạn biết điều gì không nên đưa vào cuộc trò chuyện, xem và xóa lịch sử ở đâu, và kiểm tra gì trước khi làm theo câu trả lời.
 
+## AI ứng dụng theo phòng ban
+
+- [Hành chính: Họp xong là có biên bản](https://helloaivn.com/ung-dung/hc-bien-ban-hop/): Bật Ghi chú cho tôi trong Google Meet (đã nghe được tiếng Việt) hoặc ghi âm cuộc họp, AI soạn biên bản có tóm tắt, quyết định và việc cần làm của từng người.
+- [Hành chính: Công văn đúng thể thức trong 3 phút](https://helloaivn.com/ung-dung/hc-cong-van-dung-the-thuc/): Lưu quy tắc thể thức của Nghị định 30 thành một tờ hướng dẫn cho AI, mỗi lần chỉ cần gõ ý chính là ra công văn đúng khuôn.
+- [Hành chính: Tủ hồ sơ giấy thành danh mục tra được](https://helloaivn.com/ung-dung/hc-ho-so-giay-thanh-danh-muc/): Chụp ảnh văn bản cũ, AI đọc số, ngày, trích yếu, người ký và xếp thành một bảng danh mục để tìm trong vài giây.
+- [Kế toán: Đối chiếu sao kê ngân hàng với sổ sách](https://helloaivn.com/ung-dung/kt-doi-chieu-sao-ke/): Đưa sao kê ngân hàng và sổ tiền gửi cùng kỳ, AI ghép từng giao dịch, chỉ ra khoản lệch, khoản thiếu và giải thích chênh lệch số dư.
+- [Kế toán: Chứng từ giấy thành bảng kê chi phí](https://helloaivn.com/ung-dung/kt-chung-tu-giay-thanh-bang-ke/): Chụp ảnh hoá đơn bán lẻ, biên lai, phiếu chi viết tay; AI đọc và lập bảng kê chi phí có cộng tổng, đánh dấu chứng từ trùng.
+- [Kế toán: Giải thích vì sao chi vượt ngân sách](https://helloaivn.com/ung-dung/kt-giai-thich-chenh-lech-ngan-sach/): Đưa bảng ngân sách và thực tế, AI tính chênh lệch, chỉ ra khoản lệch đáng chú ý, tách lệch do số lượng và do giá, viết tóm tắt cho lãnh đạo.
+- [Nhân sự: Viết mô tả công việc (JD) trong 5 phút](https://helloaivn.com/ung-dung/ns-viet-mo-ta-cong-viec/): Đưa chức danh và vài ý về công việc, AI viết mô tả công việc đủ phần, rõ ràng, không thiên vị, sẵn đăng lên trang tuyển dụng.
+- [Nhân sự: Sàng lọc CV theo tiêu chí, không bỏ sót](https://helloaivn.com/ung-dung/ns-sang-loc-cv/): Đưa tiêu chí và các CV, AI chấm từng hồ sơ theo từng tiêu chí, ghi lý do và xếp hạng; người tuyển dụng ra quyết định cuối.
+- [Nhân sự: Trợ lý trả lời câu hỏi về nội quy, chế độ](https://helloaivn.com/ung-dung/ns-tro-ly-hoi-dap-noi-quy/): Đưa sổ tay nhân viên, nội quy, quy chế lương thưởng vào Gemini Notebook (trước đây là NotebookLM); nhân viên tự hỏi và nhận câu trả lời kèm đoạn trích nguồn.
+- [Marketing: Lịch nội dung 4 tuần trong một buổi sáng](https://helloaivn.com/ung-dung/mk-lich-noi-dung-4-tuan/): Đưa mục tiêu, khách hàng và các mốc trong tháng, AI lên lịch nội dung 4 tuần theo từng kênh, mỗi bài có ý chính và lời kêu gọi.
+- [Marketing: Một nội dung gốc, đăng đủ năm kênh](https://helloaivn.com/ung-dung/mk-mot-noi-dung-nhieu-kenh/): Đưa một bài viết hay một video gốc, AI viết lại thành bài Facebook, kịch bản TikTok, tin Zalo, email và tiêu đề web, mỗi bản đúng độ dài và giọng của kênh.
+- [Marketing: Kiểm tra SEO một trang web và biết sửa gì trước](https://helloaivn.com/ung-dung/mk-kiem-tra-seo-trang-web/): Đưa đường dẫn trang và từ khoá muốn lên top, AI kiểm tiêu đề, mô tả, nội dung, tốc độ, so với đối thủ, rồi xếp việc cần sửa theo thứ tự dễ làm trước.
+- [Sales: Một trang chuẩn bị trước khi gặp khách](https://helloaivn.com/ung-dung/sl-chuan-bi-truoc-cuoc-gap/): Gom thông tin công ty khách, lần trao đổi trước, đơn hàng đang mở thành một trang tóm tắt kèm câu hỏi nên hỏi, đọc trong 2 phút trước cuộc gặp.
+- [Sales: Tin nhắn chào hàng viết riêng cho từng người](https://helloaivn.com/ung-dung/sl-tin-nhan-chao-hang-rieng/): Thay tin chào hàng gửi chung bằng tin có chi tiết riêng của người nhận: việc họ vừa làm, vấn đề họ có thể gặp, một đề nghị nhỏ dễ đồng ý.
+- [Sales: Tập xử lý lời từ chối với một khách hàng ảo](https://helloaivn.com/ung-dung/sl-tap-xu-ly-tu-choi/): Cho AI đóng vai khách khó tính, đưa ra đúng những lời từ chối bạn hay gặp; bạn trả lời, AI chấm và gợi ý cách nói tốt hơn.
+
 ## Trang trên web
 
 - [Trang chủ](https://helloaivn.com/): giới thiệu, bảng xếp hạng AI thu gọn, cổng Kho AI, tin tức, lộ trình học
 - [Tin tức AI](https://helloaivn.com/tin/)
 - [Kho AI](https://helloaivn.com/kho/)
 - [Học AI](https://helloaivn.com/lop-5/)
+- [AI ứng dụng](https://helloaivn.com/ung-dung/): ứng dụng AI nhỏ cho Hành chính, Kế toán, Nhân sự, Marketing, Sales
 - [Xếp hạng AI](https://helloaivn.com/model/): điểm Artificial Analysis và Arena, cập nhật mỗi ngày
 - [Dịch vụ tích hợp AI](https://helloaivn.com/ho-tro/)
 - Mỗi bài hoặc món trong kho có trang riêng: https://helloaivn.com/doc/<tên-file-không-đuôi>/

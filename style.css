@@ -198,9 +198,9 @@ svg { width:22px; height:22px; fill:none; stroke:currentColor; stroke-width:1.7;
 .md { max-width:720px; }
 .md h2 { font-size:23px; font-weight:600; line-height:1.3; margin:36px 0 10px; letter-spacing:-.01em; scroll-margin-top:24px; }
 .md h3 { font-size:18px; margin:26px 0 8px; }
-.md p, .md li { color:#2e2b30; font-size:15.5px; }
-.md ul, .md ol { padding-left:22px; }
-.md li { margin:4px 0; }
+.md p:where(:not(.ug *)), .md li:where(:not(.ug *)) { color:#2e2b30; font-size:15.5px; }
+.md ul:where(:not(.ug *)), .md ol:where(:not(.ug *)) { padding-left:22px; }
+.md li:where(:not(.ug *)) { margin:4px 0; }
 .md a:not(.btn) { color:var(--coral); text-decoration:underline; }
 .md code { background:var(--side); border-radius:6px; padding:2px 6px; font:14px ui-monospace, SFMono-Regular, Menlo, monospace; }
 .md blockquote { margin:20px 0; padding:14px 18px; border-radius:16px; background:#fff; border-left:3px solid var(--coral); }
@@ -1812,7 +1812,7 @@ html.lg-open { overflow:hidden; }
 .row .orig, .row .manual { font-size:12px; }
 
 /* --- 5. Chữ bài đọc 16px (dòng vẫn khoảng 70 ký tự trên máy tính, giãn dòng 1.6) --- */
-.md p, .md li { font-size:16px; }
+.md p:where(:not(.ug *)), .md li:where(:not(.ug *)) { font-size:16px; }
 
 /* --- 6. Tương phản chữ ≥ 4.5:1, đậm vừa đủ, giữ tông --- */
 .ac-next small { color:#2f6a1e; }
@@ -3307,3 +3307,49 @@ a.cm-i:hover, a.cm-i:focus-visible { border-color:#8BD13C; transform:translateY(
 .lc-st.fin-n.done .xp-dot, .xp2 .xp-s.fin.done .xp-dot { background:radial-gradient(120% 110% at 30% 0%, #e2ff9a 0%, #C6F264 60%, #8BD13C 100%) !important; }
 .lc-st.fin-n.done .fi-long, .xp2 .xp-s.fin.done .fi-long { fill:#12300f; stroke:#12300f; }
 .lc-st.fin-n.done .fi-bolt, .xp2 .xp-s.fin.done .fi-bolt { fill:#C6F264; }
+/* Học AI (09/12/2026, người dùng "hình Unlock bị rời rạc"): khi thu gọn, nút +N bài nằm ngay trước ô Unlock (áo choàng) → nối nét đứt từ +N bài sang Unlock */
+.lc-line > .lc-st.fin ~ .hh-mapnode::before { display:block; }
+/* ===== 09/12/2026 (người dùng): nhãn số phút nhỏ lại, bớt nổi: chữ xám nhỏ + đồng hồ nhỏ, không viền, không nền, không phát sáng ===== */
+.xp-min { gap:3px; margin-left:6px; padding:0; border:0; background:none; box-shadow:none; font-size:11px; font-weight:500; color:var(--muted); }
+.xp-min::before { width:9px; height:9px; border-width:1.3px; background:linear-gradient(currentColor, currentColor) 50% 28% / 1.3px 2.8px no-repeat, linear-gradient(currentColor, currentColor) 66% 50% / 2.6px 1.3px no-repeat; }
+.now .xp-min, .xp-s.now .xp-min, .xp2 .xp-s.now .xp-min { background:none; box-shadow:none; color:var(--g4); }
+/* ===== Điện thoại (09/12/2026, người dùng): các bài nối nhau bằng nét đứt dọc như bản web; nút +N bài và bài Unlock thẳng hàng với các bài khác ===== */
+@media (max-width:760px) {
+  .lc-line .hh-mapnode button, .lc-line > .lc-st.fin-n > a { display:grid; grid-template-columns:auto 1fr; column-gap:14px; align-items:center; padding:10px 12px; }
+  .lc-line .hh-mapnode .mo-b { width:44px; height:44px; margin:0; grid-row:1 / 3; }
+  .lc-line .hh-mapnode small { margin:0; align-self:center; }
+  .lc-line > .lc-st.fin-n .xp-dot { --s:44px; width:44px; height:44px; margin:0; grid-row:1 / 3; }
+  .lc-line > .lc-st.fin-n small { margin:0; align-self:end; } .lc-line > .lc-st.fin-n b { align-self:start; }
+  /* nét đứt dọc qua tâm chấm (tâm chấm cách mép trái 34px): ::after nửa trên nối từ bài trước, ::before nửa dưới nối sang bài sau */
+  .lc-line > .lc-st::before, .lc-line > .lc-st::after { content:"" !important; display:block !important; position:absolute; left:32px !important; right:auto !important; width:4px !important; height:auto !important;
+    border-radius:0; z-index:0; box-shadow:none; background:repeating-linear-gradient(180deg, #cdd5bf 0 8px, transparent 8px 14px) !important; }
+  .lc-line > .lc-st::before { top:50% !important; bottom:0 !important; }
+  .lc-line > .lc-st::after { top:0 !important; bottom:50% !important; }
+  .lc-line > .lc-st.done::before, .lc-line > .lc-st.now::before, .lc-line > .lc-st.done + .lc-st::after { background:linear-gradient(180deg, var(--g2), var(--g1)) !important; }
+  .lc-line > .lc-st:first-child::after, .lc-line > .lc-st.last::before, .lc-line > .lc-st.fin::before, .lc-line > .hh-mapnode::before { display:none !important; }
+  .lc-line > .lc-st.fin ~ .hh-mapnode::before { display:block !important; }
+}
+/* ===== LUẬT MOTION TOÀN WEB (Tâm chốt 09/12/2026, xem CLAUDE.md): mọi motion chỉ chạy 1 lần, bắt đầu khi lướt tới, xong đứng ở khung cuối,
+   lướt qua rồi quay lại không chạy lại; prefers-reduced-motion thì hiện thẳng khung cuối.
+   ui.js gắn lớp once-w (dừng ở khung đầu) cho các phần tử trong danh sách ONCE, tới khi lướt tới thì thêm once-on (chạy). Thêm motion mới: thêm vào ONCE + khối dưới. ===== */
+.once-w:not(.once-on), .once-w:not(.once-on) *, .once-w:not(.once-on)::before, .once-w:not(.once-on)::after,
+.once-w:not(.once-on) *::before, .once-w:not(.once-on) *::after { animation-play-state:paused !important; }
+/* chạy đúng 1 lượt, giữ khung cuối */
+/* ngoại lệ được lặp (Tâm chốt 09/12/2026): .live, đèn bài đang học, nút +N bài/mũi tên gợi ý, logo thẻ lộ trình, chấm đang nghĩ/con trỏ (ui.css) */
+.rvs-run, .mo *, .kh-track, .pc-wave i, .lc-st.fin > a, .xp-s.fin a, .lc-st.fin-orb .xp-dot, .fin-tw, .fin-hex, .fin-pr, .fin-pr em, .lc-st.fin-n .xp-dot, .lc-st.fin-n .xp-dot::before, .fin-ic svg * {
+  animation-iteration-count:1 !important; animation-fill-mode:both !important; }
+/* khung chat mẫu (mo-attach / mo-send): bản cũ chạy vòng nên 100% quay về trống. Viết lại để khung cuối là: chữ đã gõ, tệp đã gắn, câu trả lời đã hiện, con trỏ ở nút gửi */
+@keyframes mo-cur-a { 0% { left:60%; top:40%; } 18%, 30% { left:12.1%; top:81%; } 52%, 100% { left:87.9%; top:81%; } }
+@keyframes mo-chip { 0%, 23% { opacity:0; transform:translateY(6px); } 27%, 100% { opacity:1; transform:none; } }
+@keyframes mo-type-a { 0%, 29% { max-width:0; } 48%, 100% { max-width:100%; } }
+@keyframes mo-ans-a { 0%, 64% { transform:scaleX(0); } 76%, 100% { transform:scaleX(1); } }
+@keyframes mo-cur-s { 0%, 30% { left:50%; top:46%; } 48%, 100% { left:87.9%; top:81%; } }
+@keyframes mo-type-s { 0%, 5% { max-width:0; } 36%, 100% { max-width:100%; } }
+@keyframes mo-ans-s { 0%, 60% { transform:scaleX(0); } 72%, 100% { transform:scaleX(1); } }
+@media (prefers-reduced-motion: reduce) { .once-w, .once-w * { animation:none !important; } }
+/* Học AI · khổ máy tính bảng 2 cột (09/12/2026, người dùng): đầu mỗi hàng từ hàng 2 có đoạn nét đứt dẫn vào, như bản máy tính.
+   Khi thu gọn có bài Unlock: nút +N bài đứng đầu hàng cuối nên cũng có đoạn dẫn vào. */
+@media (min-width:761px) and (max-width:1000px) {
+  .lc-line > .lc-st:not(.hh-mapnode):nth-child(2n+1):not(:first-child)::after, .lc-line > .lc-st.fin ~ .hh-mapnode::after {
+    content:""; display:block; position:absolute; left:0; width:46px; top:43px; height:4px; background:repeating-linear-gradient(90deg, #cdd5bf 0 8px, transparent 8px 14px); }
+}

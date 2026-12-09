@@ -124,8 +124,10 @@
 <!-- Roboto 500: chỉ dùng cho nút "Tiếp tục với Google" trong hộp đăng nhập (chuẩn nhận diện Google); tải không chặn hiển thị -->
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@500&display=swap" media="print" onload="this.media='all'">
-<link rel="stylesheet" href="style.css?v=bh-43">
-<link rel="stylesheet" href="ui.css?v=bh-43">
+<link rel="stylesheet" href="style.css?v=bh-44">
+<link rel="stylesheet" href="ui.css?v=bh-44">
+<link rel="stylesheet" href="ung.css?v=bh-44">
+<link rel="stylesheet" href="cg.css?v=bh-44">
 <!-- Ba tệp dữ liệu app.js luôn lấy đầu tiên trên mọi trang: tải song song với app.js, không chờ app.js chạy xong mới xin.
      (crossorigin là bắt buộc để fetch() trong app.js dùng lại đúng bản đã tải, không tải hai lần.) -->
 <link rel="preload" href="docs/index.json" as="fetch" crossorigin>
@@ -138,17 +140,16 @@
   <!-- Thanh menu trên đầu trang (chốt 04/12/2026): logo bên trái, menu có chữ bên phải -->
   <aside class="rail">
     <a class="rail-logo" href="/" aria-label="Hello AI Vietnam"><img class="mark" src="logo/hello-ai/bieu-tuong_den.svg" alt="Hello AI Vietnam" width="240" height="240"><img class="word" src="logo/hello-ai/ngang_den.svg" alt="Hello AI Vietnam" width="838" height="252"></a>
+    <!-- Menu (09/12/2026, người dùng): bỏ Top AI (vẫn có ở chân trang và trang chủ); "Tối ưu" → "Ứng dụng AI"; "Kho AI" → "Công cụ" -->
     <nav class="rail-nav">
-      <a href="/model/" class="r-lime" data-route="model" title="Top AI · bảng xếp hạng model AI">
-        <svg viewBox="0 0 24 24"><path d="M7 3h10v6a5 5 0 0 1-10 0z"/><path d="M7 5H4.5v1.5A3.5 3.5 0 0 0 8 10M17 5h2.5v1.5A3.5 3.5 0 0 1 16 10"/><path d="M12 14v4M8 21h8M9.5 18h5"/></svg><span class="rl">Top AI</span></a>
       <a href="/lop-5/" class="r-orange" data-route="lop-5" title="Học AI · AI từ bước 0">
         <svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v15H6a2 2 0 0 0-2 2z"/><path d="M4 20a2 2 0 0 0 2 2h13v-4"/></svg><span class="rl">Học AI</span></a>
-      <a href="/toi-uu/" class="r-teal" data-route="toi-uu" title="Tối ưu AI · nhanh hơn, tốn ít lượt hơn">
-        <svg viewBox="0 0 24 24"><path d="M4 16a8 8 0 1 1 16 0"/><path d="m12 16 4-5"/><path d="M4 20h16"/></svg><span class="rl">Tối ưu</span></a>
+      <a href="/ung-dung/" class="r-teal" data-route="ung-dung" title="AI ứng dụng theo phòng ban">
+        <svg viewBox="0 0 24 24"><path d="M4 16a8 8 0 1 1 16 0"/><path d="m12 16 4-5"/><path d="M4 20h16"/></svg><span class="rl">Ứng dụng AI</span></a>
       <a href="/tin/" class="r-red" data-route="tin" title="Chuyên gia chia sẻ cách dùng AI">
         <svg viewBox="0 0 24 24"><path d="M4 5h13v14a2 2 0 0 0 2 2H6a2 2 0 0 1-2-2z"/><path d="M17 9h3v10a2 2 0 0 1-4 0M7.5 9h6M7.5 13h6M7.5 17h3.5"/></svg><span class="rl">Chuyên gia</span></a>
-      <a href="/kho/" class="r-blue" data-route="kho" title="Kho AI · prompt, skill, repo">
-        <svg viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg><span class="rl">Kho AI</span></a>
+      <a href="/kho/" class="r-blue" data-route="kho" title="Công cụ AI · prompt, skill, repo">
+        <svg viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg><span class="rl">Công cụ</span></a>
       <a class="rail-help coin-link" href="/ho-tro/" data-route="ho-tro" title="Dịch vụ tích hợp AI">
         <picture><source srcset="logo/icon-nguoi.png" media="(prefers-reduced-motion: reduce)"><img src="logo/icon-nguoi-lac.webp" alt="" width="22" height="22" decoding="async" fetchpriority="low"></picture><span class="rl">Dịch vụ</span></a>
     </nav>
@@ -193,7 +194,7 @@ Phong cách: [ảnh chụp thật / màu nước / hoạt hình]. Không có ch�
         <div class="rf-brand"><img src="logo/hello-ai/ngang_den.svg" alt="Hello AI Vietnam" width="838" height="252" loading="lazy">
           <p>Mỗi ngày 5 phút học AI. Không hết lượt, không phí tiền.</p><span class="rf-zalo">Zalo · Facebook · Messenger · Sắp mở</span></div>
         <nav class="rf-col" aria-label="Cập nhật"><b>Cập nhật</b><a href="/model/">Top AI</a><a href="/tin/">Góc nhìn chuyên gia</a><a href="/kho/">Kho AI</a></nav>
-        <nav class="rf-col" aria-label="Học AI"><b>Học AI</b><a href="/lop-5/">Lộ trình học</a><a href="/toi-uu/">Tối ưu AI</a><a href="/bo-nang-cap/">Bộ nâng cấp</a></nav>
+        <nav class="rf-col" aria-label="Học AI"><b>Học AI</b><a href="/lop-5/">Lộ trình học</a><a href="/ung-dung/">AI ứng dụng</a><a href="/bo-nang-cap/">Bộ nâng cấp</a></nav>
         <nav class="rf-col" aria-label="Hello AI"><b>Hello AI</b><a href="/ho-tro/">Dịch vụ tích hợp AI</a><a href="mailto:business@helloaivn.com">Hợp tác kinh doanh</a><a href="/chinh-sach-bao-mat/">Chính sách bảo mật</a></nav>
       </div>
       <p class="rf-bot">© 2026 Billion Studio · <a href="llms.txt" target="_blank" rel="noopener">llms.txt</a></p>
@@ -217,7 +218,8 @@ Phong cách: [ảnh chụp thật / màu nước / hoạt hình]. Không có ch�
   </div>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="ui.js?v=bh-43"></script>
-<script src="app.js?v=bh-43"></script>
+<script src="ui.js?v=bh-44"></script>
+<script src="ung.js?v=bh-44"></script>
+<script src="app.js?v=bh-44"></script>
 </body>
 </html>

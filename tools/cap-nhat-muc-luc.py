@@ -56,6 +56,17 @@ items += [read_item(p, "Khác") for p in sorted((ROOT / "kho").glob("*.md"))]
 items.sort(key=lambda d: (ORDER.index(d["type"]) if d["type"] in ORDER else 99, d.get("top", 99), d.get("academy", ""), d.get("khoa", ""), d.get("bai", 0), d["id"]))
 (ROOT / "docs" / "index.json").write_text(json.dumps(items, ensure_ascii=False, indent=2), encoding="utf-8")
 
+# Chuyên mục AI ỨNG DỤNG (09/12/2026): ung-dung/*.md, mỗi bài khai "nganh:" (một trong NGANH). Ghi ra ung-dung/index.json.
+# Thứ tự: xen kẽ theo ngành (bài 1 của từng ngành, rồi bài 2...) để mục "Tất cả" có đủ các ngành ở đầu.
+NGANH = ["Hành chính", "Kế toán", "Nhân sự", "Marketing", "Sales"]
+ung = [read_item(p, "Ứng dụng") for p in sorted((ROOT / "ung-dung").glob("*.md"))]
+bad = [d["id"] for d in ung if d.get("nganh") not in NGANH]
+if bad:
+    sys.exit(f"Bài AI ứng dụng thiếu hoặc sai dòng 'nganh:' (phải là một trong {NGANH}): {bad}")
+by = {n: sorted([d for d in ung if d["nganh"] == n], key=lambda d: (d.get("bai", 99), d["id"])) for n in NGANH}   # "bai:" = thứ tự trong ngành
+ung = [by[n][i] for i in range(max([len(v) for v in by.values()] + [0])) for n in NGANH if i < len(by[n])]
+(ROOT / "ung-dung" / "index.json").write_text(json.dumps(ung, ensure_ascii=False, indent=2), encoding="utf-8")
+
 lines = ["# Hello AI Vietnam", "",
          "> Hãy học AI như một chủ doanh nghiệp. Hello AI Vietnam (helloaivn.com), bộ đồ nghề AI của Billion Studio: prompt, skill, file .md, repo và hướng dẫn tự học AI.", ""]
 for t in ORDER + sorted({d["type"] for d in items} - set(ORDER)):
@@ -67,9 +78,15 @@ for t in ORDER + sorted({d["type"] for d in items} - set(ORDER)):
         url = f"{SITE}/{d['file']}" if SITE else d["file"]
         lines.append(f"- [{(d['ten'] + '. ') if d.get('ten') else ''}{d['title']}]({url}): {d.get('desc', '')}")
     lines.append("")
+lines += ["## AI ứng dụng theo phòng ban", ""]
+for n in NGANH:
+    for d in by[n]:
+        lines.append(f"- [{n}: {d['title']}]({SITE}/ung-dung/{d['id']}/): {d.get('desc', '')}")
+lines.append("")
 lines += ["## Trang trên web", "",
           f"- [Trang chủ]({SITE}/): giới thiệu, bảng xếp hạng AI thu gọn, cổng Kho AI, tin tức, lộ trình học",
           f"- [Tin tức AI]({SITE}/tin/)", f"- [Kho AI]({SITE}/kho/)", f"- [Học AI]({SITE}/lop-5/)",
+          f"- [AI ứng dụng]({SITE}/ung-dung/): ứng dụng AI nhỏ cho Hành chính, Kế toán, Nhân sự, Marketing, Sales",
           f"- [Xếp hạng AI]({SITE}/model/): điểm Artificial Analysis và Arena, cập nhật mỗi ngày",
           f"- [Dịch vụ tích hợp AI]({SITE}/ho-tro/)",
           "- Mỗi bài hoặc món trong kho có trang riêng: " + f"{SITE}/doc/<tên-file-không-đuôi>/", ""]
@@ -78,3 +95,4 @@ lines += ["## Khác", "", f"- [Bộ nâng cấp AI]({SITE + '/' if SITE else ''}
 
 counts = {t: sum(d["type"] == t for d in items) for t in ORDER}
 print(f"Đã cập nhật {len(items)} mục → docs/index.json và llms.txt  {counts}")
+print(f"AI ứng dụng: {len(ung)} bài → ung-dung/index.json  " + str({n: len(by[n]) for n in NGANH}))

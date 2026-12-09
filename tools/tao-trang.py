@@ -126,16 +126,36 @@ for line in re.sub(r"<!--.*?-->", "", strip_meta((ROOT / "chuyen-gia.md").read_t
         c = [x.strip() for x in line[2:].split("|")]
         if len(c) >= 4:
             experts.append(c + [""] * 7)
-add("/tin/", f"Góc nhìn chuyên gia · {BRAND}", "Góc nhìn chuyên gia về cách dùng AI: Hello AI Vietnam thuật lại ngắn gọn, kèm tên người nói, ngày và link bài gốc.",
-    "<h1>Góc nhìn chuyên gia về cách dùng AI</h1><ul>" + "".join(f"<li><b>{E(c[0])}</b> ({E(c[2])}). {E(c[3])}{(' Nguồn: ' + E(c[4])) if c[4] else ''}</li>" for c in experts) + "</ul>")
+# Bài chuyên gia (09/12/2026): bai-chuyen-gia/*.md, mục lục bai-chuyen-gia/index.json (tools/cap-nhat-chuyen-gia.py). Mỗi bài một trang /tin/<id>/.
+_cg_idx = ROOT / "bai-chuyen-gia" / "index.json"
+CG = json.loads(_cg_idx.read_text(encoding="utf-8")) if _cg_idx.exists() else []
+add("/tin/", f"Góc nhìn chuyên gia · {BRAND}", "Bài viết, video và chia sẻ của chuyên gia AI về cách dùng AI, mẹo dùng AI và tương lai AI. Hello AI Vietnam thuật lại dễ hiểu, kèm tên người nói, ngày và link bài gốc.",
+    "<h1>Góc nhìn chuyên gia về AI</h1><ul>" + "".join(f'<li><a href="/tin/{E(d["id"])}/">{E(d["title"])}</a>: {E(d.get("mo-ta", ""))}</li>' for d in CG)
+    + "".join(f"<li><b>{E(c[0])}</b> ({E(c[2])}). {E(c[3])}{(' Nguồn: ' + E(c[4])) if c[4] else ''}</li>" for c in experts) + "</ul>")
+for d in CG:
+    _b = md((ROOT / d["file"]).read_text(encoding="utf-8"))
+    _src = f'<p>Nguồn: {E(d.get("loai", ""))} · {E(d.get("nguon", ""))} · {E(d.get("ngay", ""))} · <a href="{E(d["link"])}">bài gốc</a></p>'
+    add(f"/tin/{d['id']}/", f"{d['title']} · {BRAND}", d.get("mo-ta") or d["title"],
+        f"<h1>{E(d['title'])}</h1><p>{E(d.get('nguoi', ''))}, {E(d.get('vai-tro', ''))}</p>{_b}{_src}" + '<p><a href="/tin/">← Góc nhìn chuyên gia</a></p>', "article")
 
-# Tối ưu AI
-add("/toi-uu/", f"Tối ưu AI · {BRAND}", "Tối ưu AI cho người đi làm văn phòng: làm việc nhanh hơn và tốn ít lượt hơn, giải thích bằng sơ đồ bấm được.",
-    "<h1>Tối ưu AI, nhanh hơn, tốn ít lượt hơn</h1><ul><li>Viết email, tóm tắt tài liệu, đọc bảng tính cùng AI.</li><li>Trò chuyện càng dài, AI càng tốn lượt: xong một việc thì mở cuộc trò chuyện mới.</li><li>Hỏi rõ ngay câu đầu để đỡ phải gõ lại.</li></ul>")
-
-for _id, _t in [("giu-luot", "Trò chuyện càng dài, AI càng tốn lượt"), ("hoi-ro", "Hỏi rõ ngay câu đầu, đỡ phải gõ lại"), ("email", "Viết email trong 3 phút"),
-                ("tom-tat", "Tài liệu dài, nắm ý trong 5 phút"), ("bang-tinh", "Hỏi bảng tính bằng lời thường")]:
-    add(f"/toi-uu/{_id}/", f"{_t} · Tối ưu AI · {BRAND}", f"{_t}. Bài trong chuyên mục Tối ưu AI của Hello AI Vietnam, giải thích bằng sơ đồ bấm được.", f"<h1>{E(_t)}</h1>", "article")
+# AI ứng dụng (09/12/2026, trước là "Tối ưu AI" ở /toi-uu/; link cũ do 404.html + app.js chuyển sang /ung-dung/)
+UNG = json.loads((ROOT / "ung-dung" / "index.json").read_text(encoding="utf-8"))
+UNG_OLD = [("giu-luot", "Trò chuyện càng dài, AI càng tốn lượt"), ("hoi-ro", "Hỏi rõ ngay câu đầu, đỡ phải gõ lại"), ("email", "Viết email trong 3 phút"),
+           ("tom-tat", "Tài liệu dài, nắm ý trong 5 phút"), ("bang-tinh", "Hỏi bảng tính bằng lời thường")]
+_ng = []
+for d in UNG:
+    if d["nganh"] not in _ng: _ng.append(d["nganh"])
+add("/ung-dung/", f"AI ứng dụng theo phòng ban · {BRAND}",
+    "AI ứng dụng cho Hành chính, Kế toán, Nhân sự, Marketing, Sales: những việc nhỏ AI làm được ngay, có hình động giải thích, cách làm từng bước và prompt mẫu.",
+    "<h1>AI ứng dụng theo phòng ban</h1>" + "".join(
+        f"<h2>{E(n)}</h2><ul>" + "".join(f'<li><a href="/ung-dung/{E(d["id"])}/">{E(d["title"])}</a>: {E(d.get("gain", ""))}</li>' for d in UNG if d["nganh"] == n) + "</ul>" for n in _ng)
+    + "<h2>Mẹo dùng AI chung</h2><ul>" + "".join(f'<li><a href="/ung-dung/{_id}/">{E(_t)}</a></li>' for _id, _t in UNG_OLD) + "</ul>")
+for d in UNG:
+    body = re.sub(r'^<h2 class="t">.*?</h2>\n?', "", md((ROOT / d["file"]).read_text(encoding="utf-8")), count=1)
+    add(f"/ung-dung/{d['id']}/", f"{d['title']} · AI ứng dụng · {BRAND}", d.get("desc") or d["title"],
+        f"<h1>{E(d['title'])}</h1><p>{E(d['nganh'])} · {E(d.get('gain', ''))}</p>{body}" + '<p><a href="/ung-dung/">← AI ứng dụng</a></p>', "article")
+for _id, _t in UNG_OLD:
+    add(f"/ung-dung/{_id}/", f"{_t} · AI ứng dụng · {BRAND}", f"{_t}. Mẹo dùng AI trong chuyên mục AI ứng dụng của Hello AI Vietnam, giải thích bằng sơ đồ bấm được.", f"<h1>{E(_t)}</h1>", "article")
 
 # Kho AI
 add("/kho/", f"Kho AI · {BRAND}", f"Kho AI của Hello AI Vietnam: {len(TOOLS)} món prompt, skill, file .md và repo AI miễn phí, giải thích dễ hiểu, sao chép là dùng.",

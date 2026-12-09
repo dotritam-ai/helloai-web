@@ -130,6 +130,7 @@
   const lenh = (check) => `<figure class="ui ui-lenh">${TOOLS.map((t) => `<div class="lh-row"><span class="lh-ai"><img src="${L(t.logo)}" alt="" width="26" height="26"><b>${esc(t.name.replace(/ CLI$/, ""))}</b></span>
       <span class="lh-cmds">${check ? cmdBox(t.check) : cmdBox(t.inst.mac, "mac") + cmdBox(t.inst.win, "win")}</span>${check ? `<span class="lh-out">→ ${esc(t.out)}</span>` : ""}</div>`).join("")}</figure>`;
   function html(kind, body) {
+    if (/^ung-/.test(kind)) return window.HelloUng ? window.HelloUng.html(kind.slice(4), body) : "";   // motion chuyên mục AI ứng dụng (ung.js)
     const o = parse(body);
     if (BRAND[kind]) return chat(kind, o);
     if (kind === "terminal") return terminal(o);
@@ -139,17 +140,20 @@
     return "";
   }
 
-  /* ---------- chuyển động ---------- */
+  /* ---------- chuyển động ----------
+     LUẬT MOTION TOÀN WEB (Tâm chốt 09/12/2026, xem CLAUDE.md): mọi motion chỉ chạy 1 lần, bắt đầu khi người xem lướt tới,
+     chạy xong đứng ở khung cuối; lướt qua rồi quay lại không chạy lại; bật prefers-reduced-motion thì hiện thẳng khung cuối. */
   const wait = (ms) => new Promise((r) => setTimeout(r, ms));
-  const alive = (el) => el.isConnected && el._seen;
+  const alive = (el) => el.isConnected;
+  const seenOnce = async (el) => { while (el.isConnected && (!el._seen || el.closest("[hidden]"))) await wait(300); return el.isConnected; };
 
-  async function runChat(fig) {
+  async function runChat(fig) {   // gõ câu hỏi → con trỏ bấm gửi → câu trả lời chạy ra; 1 lần, xong giữ nguyên
     const ask = fig.dataset.ask || "", ans = fig.dataset.answer || "";
     const typed = fig.querySelector(".u-typed"), stream = fig.querySelector(".u-stream"), cur = fig.querySelector(".u-cur"), send = fig.querySelector(".u-send");
     const final = () => { fig.classList.add("st-sent", "st-done"); stream.textContent = ans; };
     if (calm()) return final();
-    while (fig.isConnected) {
-      if (!fig._seen) { await wait(400); continue; }
+    if (!(await seenOnce(fig))) return;
+    {
       fig.className = fig.className.replace(/\s?st-[a-z]+/g, ""); typed.textContent = ""; stream.textContent = "";
       await wait(700);
       for (let i = 1; i <= ask.length && alive(fig); i += 1 + (ask.length > 60 ? 1 : 0)) { typed.textContent = ask.slice(0, i); fig.classList.add("st-typing"); await wait(38); }
@@ -164,7 +168,6 @@
       const words = ans.split(/(\s+)/);
       for (let i = 0; i < words.length && alive(fig); i++) { stream.textContent += words[i]; if (words[i].trim()) await wait(55); }
       stream.textContent = ans; fig.classList.add("st-done");
-      await wait(5200);
     }
   }
 
@@ -172,21 +175,29 @@
     const rows = [...box.querySelectorAll(".t-body > *")];
     const final = () => { rows.forEach((p) => { p.classList.add("on"); if (p.dataset.type) p.querySelector("span").textContent = p.dataset.type; }); };
     if (calm()) return final();
-    while (box.isConnected) {
-      if (!box._seen || box.closest("[hidden]")) { await wait(400); continue; }
-      rows.forEach((p) => { p.classList.remove("on"); if (p.dataset.type) p.querySelector("span").textContent = ""; });
-      await wait(500);
-      for (const p of rows) {
-        if (!box.isConnected || box.closest("[hidden]")) break;
-        p.classList.add("on");
-        if (p.dataset.type) { const sp = p.querySelector("span"), t = p.dataset.type; p.classList.add("typing");
-          for (let i = 1; i <= t.length; i += t.length > 50 ? 2 : 1) { sp.textContent = t.slice(0, i); await wait(34); }
-          sp.textContent = t; p.classList.remove("typing"); await wait(520); }
-        else await wait(p.classList.contains("t-wel") ? 700 : 260);
-      }
-      await wait(6000);
+    if (!(await seenOnce(box))) return;
+    rows.forEach((p) => { p.classList.remove("on"); if (p.dataset.type) p.querySelector("span").textContent = ""; });
+    await wait(500);
+    for (const p of rows) {
+      if (!box.isConnected || box.closest("[hidden]")) break;   // bị ẩn giữa chừng (đổi tab): hiện luôn khung cuối
+      p.classList.add("on");
+      if (p.dataset.type) { const sp = p.querySelector("span"), t = p.dataset.type; p.classList.add("typing");
+        for (let i = 1; i <= t.length; i += t.length > 50 ? 2 : 1) { sp.textContent = t.slice(0, i); await wait(34); }
+        sp.textContent = t; p.classList.remove("typing"); await wait(520); }
+      else await wait(p.classList.contains("t-wel") ? 700 : 260);
     }
+    final();   // 1 lần rồi đứng ở khung cuối
   }
+
+  /* Motion viết bằng CSS (style.css): phần tử nào khớp ONCE thì dừng ở khung đầu (lớp once-w) cho tới khi lướt tới (lớp once-on),
+     sau đó CSS cho chạy đúng 1 lượt rồi đứng ở khung cuối. Thêm motion CSS mới thì thêm bộ chọn vào ONCE và vào khối "LUẬT MOTION" cuối style.css.
+     NGOẠI LỆ (Tâm chốt 09/12/2026): các dấu hiệu nhỏ ĐƯỢC LẶP, không đưa vào ONCE: chấm đỏ .live, đèn bài đang học (.now .xp-dot, .nx-cells .n, .hh-mini-d .now),
+     nút +N bài nhún + mũi tên gợi ý (.hh-mapnode, .mo-a, .s6-hint, .hh-peek), ánh sáng logo thẻ lộ trình (.lc-logo), chấm "AI đang nghĩ" + con trỏ nháy (ui.css). */
+  const ONCE = ".rvs-run, .rv2-track, .mo, .kh-track, .pc-wave, .lc-st.fin, .xp-s.fin";
+  const onceIO = "IntersectionObserver" in window ? new IntersectionObserver((es) => es.forEach((e) => {
+    if (e.isIntersecting) { e.target.classList.add("once-on"); onceIO.unobserve(e.target); } }), { threshold: 0, rootMargin: "0px 0px -12% 0px" }) : null;   // không dùng tỉ lệ: băng chạy rất rộng, không bao giờ hiện đủ 20%
+  const once = () => { if (!onceIO) return;   // bật giảm chuyển động: vẫn gắn once-w để CSS tắt hẳn motion (hiện khung cuối), không cần canh lướt tới
+    document.querySelectorAll(ONCE).forEach((el) => { if (el._once) return; el._once = 1; el.classList.add("once-w"); if (!calm()) onceIO.observe(el); }); };
 
   const io = "IntersectionObserver" in window ? new IntersectionObserver((es) => es.forEach((e) => { e.target._seen = e.isIntersecting; }), { threshold: 0.35 }) : null;
   function boot(root) {
@@ -207,8 +218,8 @@
     if (os) { try { localStorage.setItem("hello-os", os.dataset.os); } catch (e) {} const p = os.closest(".ct-pane"); p.querySelectorAll("[data-os]").forEach((x) => x.setAttribute("aria-selected", String(x === os)));
       p.querySelectorAll("[data-run]").forEach((r) => { r.hidden = r.dataset.run !== os.dataset.os; }); }
   });
-  new MutationObserver(() => boot()).observe(document.documentElement, { childList: true, subtree: true });
-  document.addEventListener("DOMContentLoaded", () => boot());
+  new MutationObserver(() => { boot(); once(); }).observe(document.documentElement, { childList: true, subtree: true });
+  document.addEventListener("DOMContentLoaded", () => { boot(); once(); });
 
 
   /* ---------- Khung bài chuẩn (07/12/2026): Là gì? · Khái niệm chính · Làm thế nào? · Mẹo nhỏ ----------
@@ -219,7 +230,12 @@
     [/^là gì/i, "what", "Là gì?", '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6M12 17.2v.3"/></svg>'],
     [/^khái niệm/i, "con", "Khái niệm chính", '<svg viewBox="0 0 24 24"><path d="M4 6.5C4 5 5 4 6.5 4H20v14H6.5C5 18 4 19 4 20.5z"/><path d="M4 20.5C4 19 5 18 6.5 18H20v2.5"/></svg>'],
     [/^làm thế nào/i, "how", "Làm thế nào?", '<svg viewBox="0 0 24 24"><path d="M5 12l4 4 10-10"/></svg>'],
-    [/^mẹo/i, "tip", "Mẹo nhỏ", '<svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg>']];
+    [/^mẹo/i, "tip", "Mẹo nhỏ", '<svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg>'],
+    /* Khung bài AI ỨNG DỤNG (09/12/2026): Cái gì · Giúp được gì · Cách thực hiện · Tips. Ô thứ 5 là số "Phần N". */
+    [/^cái gì/i, "what", "Cái gì?", '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6M12 17.2v.3"/></svg>', 1],
+    [/^giúp được gì/i, "gain", "Giúp được gì?", '<svg viewBox="0 0 24 24"><path d="M4 17l5-5 4 4 7-8"/><path d="M15 8h5v5"/></svg>', 2],
+    [/^cách thực hiện/i, "how", "Cách thực hiện", '<svg viewBox="0 0 24 24"><path d="M5 12l4 4 10-10"/></svg>', 3],
+    [/^tips?\b/i, "tip", "Tips", '<svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg>', 4]];
   const OSK = "hello-os";
   const myOS = () => { try { const v = localStorage.getItem(OSK); if (v) return v; } catch (e) {} return /Win/i.test(navigator.platform || navigator.userAgent) ? "win" : "mac"; };
   const setOS = (os) => { try { localStorage.setItem(OSK, os); } catch (e) {}
@@ -276,7 +292,7 @@
     art.dataset.kb = "1"; art.classList.add("kb-on");
     hs.forEach((h, k) => { const K = hit[k]; if (!K) return;
       const sec = document.createElement("section"); sec.className = `kb kb-${K[1]}`; sec.id = h.id;
-      sec.innerHTML = `<header class="kb-h"><i class="kb-ic">${K[3]}</i><span><small>Phần ${KB.indexOf(K) + 1}</small><b>${K[2]}</b></span></header><div class="kb-b"></div>`;
+      sec.innerHTML = `<header class="kb-h"><i class="kb-ic">${K[3]}</i><span><small>Phần ${K[4] || KB.indexOf(K) + 1}</small><b>${K[2]}</b></span></header><div class="kb-b"></div>`;
       const body = sec.lastElementChild; let n = h.nextElementSibling;
       while (n && n.tagName !== "H2") { const nx = n.nextElementSibling; body.append(n); n = nx; }
       h.replaceWith(sec);

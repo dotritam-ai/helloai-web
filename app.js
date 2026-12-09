@@ -638,18 +638,28 @@
       q("[data-sv-old]").innerHTML = svCols(n); q("[data-sv-new]").innerHTML = svCols(n, 5); }); });
   // Chuyên gia (chuyen-gia.md): Tên | Vai trò | Chủ đề | Ý chính | Tên bài gốc | Link bài gốc | Ngày
   // Người dùng chốt 06/12/2026: mục này KHÁCH QUAN. Chỉ thuật lại điều chuyên gia nói, kèm nguồn và ngày; Hello AI không thêm ý kiến hay lời khuyên.
+  /* 09/12/2026 (Tâm chốt): chuyên mục thành ĐIỂM TIN chuyên gia. Mỗi bài một file bai-chuyen-gia/*.md (mục lục bai-chuyen-gia/index.json,
+     do tools/cap-nhat-chuyen-gia.py sinh), có trang đọc riêng /tin/<id>/. Thứ tự trong bài: Chi tiết → Gom gọn ý → Nguồn.
+     Không chia chuyên đề, không tab lọc. Vẫn khách quan, nhưng được giải thích dễ hiểu như cho học sinh lớp 5.
+     Các câu trích ngắn cũ trong chuyen-gia.md vẫn hiện sau các bài (bấm thì mở bài gốc). */
   let EXPERTS = null;
   async function loadExperts() {
     if (EXPERTS) return EXPERTS;
+    let arts = [], quotes = [];
+    try {
+      arts = (await fetch("bai-chuyen-gia/index.json", { cache: "no-cache" }).then((r) => r.json())).map((d) => ({ id: d.id, file: d.file, title: d.title, idea: d["mo-ta"] || "",
+        name: d.nguoi, role: d["vai-tro"] || "", loai: d.loai || "", srcName: d.nguon || "", url: d.link, date: d.ngay || "", img: d.anh || "", credit: d["ghi-cong"] || "", min: d.minutes }));
+    } catch (e) {}
     try {
       const src = (await text("chuyen-gia.md")).replace(/<!--[\s\S]*?-->/g, "");
-      EXPERTS = [...src.matchAll(/^\s*-\s+(.+)$/gm)].map((m) => { const [name, role, tag, idea, srcName, url, date, img, credit] = m[1].split("|").map((x) => (x || "").trim()); return { name, role, tag, idea, srcName, url, date, img, credit }; }).filter((e) => e.idea);
-    } catch (e) { EXPERTS = []; }
+      quotes = [...src.matchAll(/^\s*-\s+(.+)$/gm)].map((m) => { const [name, role, tag, idea, srcName, url, date, img, credit] = m[1].split("|").map((x) => (x || "").trim()); return { name, role, tag, idea, srcName, url, date, img, credit, loai: "Trích" }; }).filter((e) => e.idea);
+    } catch (e) {}
+    EXPERTS = [...arts, ...quotes];
     return EXPERTS;
   }
   // Ảnh chuyên gia (06/12/2026): ảnh có giấy phép tự do từ Wikimedia Commons, lưu trong anh-chuyen-gia/; ghi công ở cột 9 (hiện khi rê chuột + cuối trang /tin/)
   const egAv = (e, cls = "eg-av") => { const ch = ((e.name || "?").replace(/\(.*?\)/g, "").trim().split(/\s+/).pop() || "?")[0];
-    return e.img ? `<img class="${cls}" src="${esc(e.img)}" alt="${esc(e.name)}" title="${esc(e.credit ? "Ảnh: " + e.credit : e.name)}" loading="lazy" decoding="async">` : `<i class="${cls}">${esc(ch)}</i>`; };
+    return e.img ? `<img class="${cls}" src="${esc(e.img)}?v=vuong1" alt="${esc(e.name)}" title="${esc(e.credit ? "Ảnh: " + e.credit : e.name)}" loading="lazy" decoding="async">` : `<i class="${cls}">${esc(ch)}</i>`; };
   const egWrap = (e, cls, inner) => e.url ? `<a class="${cls}" href="${esc(e.url)}" target="_blank" rel="noopener">${inner}</a>` : `<article class="${cls}">${inner}</article>`;
   const egSrc = (e) => `<p class="eg-src"><b>Nguồn</b>${esc(e.srcName || "chưa có")}${e.date ? ` · ${esc(e.date)}` : ""}${e.url ? " →" : ""}</p>`;
   /* Trang chủ · mục Chuyên gia (chốt 06/12/2026: phương án 3 "Nổi bật"): 1 thẻ lớn có ảnh bên trái + 5 dòng gọn bên phải */
@@ -670,9 +680,16 @@
       <span class="nl-t">${e.tag ? `<span class="rl-tag">${esc(e.tag)}</span>` : ""}<p class="nl-q">${esc(e.idea)}</p>
         <span class="nl-by"><b>${esc(e.name)}</b><small>${esc(e.role)}</small></span>
         <span class="nl-src">${esc(e.srcName || "")}${e.date ? ` · ${esc(e.date)}` : ""}${e.url ? " →" : ""}</span></span>`);
+  /* Thẻ chuyên gia (09/12/2026): ảnh VUÔNG rõ mặt bên trái (ảnh cắt sẵn bằng tools/cat-anh-chuyen-gia.py), chữ bên phải.
+     Bài có trang riêng → mở /tin/<id>/; câu trích ngắn cũ → mở bài gốc ở tab mới. */
+  const cgLink = (e, cls, inner) => e.file ? `<a class="${cls}" href="#/tin/${esc(e.id)}">${inner}</a>` : egWrap(e, cls, inner);
+  const cgMeta = (e) => [e.loai, e.date].filter(Boolean).map(esc).join(" · ");
+  const cgCard = (e, i, big) => cgLink(e, `cg${big ? " cg-ft" : ""}`, `${egAv(e, "cg-ph")}<span class="cg-t">
+      <span class="cg-meta">${cgMeta(e)}</span><b class="cg-h">${esc(e.title || e.idea)}</b>${big && e.title && e.idea ? `<span class="cg-d">${esc(e.idea)}</span>` : ""}
+      <span class="cg-by"><b>${esc(e.name)}</b> · ${esc(e.role)}</span></span>`);
   const nlHome = (ex) => ex.length ? `${secHeadAI("Chuyên gia về")}
-      ${secSub("Những người đi đầu ngành AI nói gì về cách dùng AI. Hello AI chỉ thuật lại ngắn gọn, kèm bài gốc để bạn tự đọc.")}
-      <div class="nl-grid">${ex.slice(0, 5).map(nlCard).join("")}</div>${secFoot(more("#/tin"))}` : "";
+      ${secSub("Bài viết, video và chia sẻ của những người đi đầu ngành AI về cách dùng AI và tương lai AI. Hello AI thuật lại dễ hiểu, kèm bài gốc để bạn tự đọc.")}
+      <div class="cg-grid">${ex.slice(0, 4).map((e, i) => cgCard(e, i)).join("")}</div>${secFoot(more("#/tin"))}` : "";
   /* Trang chủ · Cộng đồng (07/12/2026, học theo khối "AI University" của Rundown nhưng không bán gì): tiêu đề, 2 nút, 4 ô */
   const CM_IC = {
     road: '<path d="M5 20c0-6 4-7 7-8s7-2 7-8"/><circle cx="5" cy="20" r="1.6"/><circle cx="19" cy="4" r="1.6"/>',
@@ -787,20 +804,50 @@
   // Hình nhỏ trong thẻ: phác một mẩu giao diện (thư, tài liệu, bảng tính) thay cho biểu tượng
   const TU_V = { email: '<div class="tu-v mail"><i></i><i></i><i></i><i></i><u>↑</u></div>', tomtat: '<div class="tu-v doc"><i></i><i></i><i></i><i></i><i></i><i></i></div>',
     bang: `<div class="tu-v sheet">${Array.from({ length: 16 }, (_, i) => `<i${i === 9 ? ' class="on"' : ""}></i>`).join("")}</div>` };
-  const TU = [
+  /* 09/12/2026: chuyên mục đổi tên "Tối ưu AI" → "AI ỨNG DỤNG" (người dùng chốt), đường dẫn /toi-uu/ → /ung-dung/ (link cũ tự chuyển).
+     Bài mới viết bằng .md trong ung-dung/ (khung: Cái gì · Giúp được gì · Cách thực hiện · Tips, mỗi bài một motion ```ui ung-<kiểu>```, xem ung.js),
+     mục lục ung-dung/index.json do tools/cap-nhat-muc-luc.py sinh. 5 bài cũ bên dưới (TU_OLD) giữ nguyên, đứng sau các bài theo phòng ban. */
+  let UNG = null;
+  const loadUng = async () => { if (UNG) return UNG;
+    try { UNG = await fetch("ung-dung/index.json", { cache: "no-cache" }).then((r) => r.json()); } catch (e) { UNG = []; }
+    TU = [...UNG.map((d) => ({ id: d.id, title: esc(d.title), gain: esc(d.gain || ""), tag: d.nganh, nganh: [d.nganh], md: d, thumb: () => ugThumb(d) })), ...TU_OLD];
+    return UNG; };
+  // Hình nhỏ trên thẻ bài, theo kiểu motion của bài
+  const ugChat = (a, b) => `<div class="tu-chat"><p class="me">${esc(a)}</p><p class="ok">${esc(b)}</p></div>`;
+  const UG_TH = {
+    "ghi-am": () => `<div class="tu-v wave">${[40, 72, 55, 92, 35, 80, 60, 45, 76, 50, 66, 38].map((h) => `<i style="--h:${h}%"></i>`).join("")}</div>`,
+    mau: () => TU_V.tomtat, "ho-so": () => TU_V.tomtat, "nhan-tin": () => TU_V.email,
+    tach: () => TU_V.bang,
+    "doi-chieu": () => `<div class="tu-v sheet ug-t">${Array.from({ length: 16 }, (_, i) => `<i${i % 4 === 1 || i % 4 === 2 ? (i === 9 ? ' class="r"' : ' class="l"') : ""}></i>`).join("")}</div>`,
+    loc: () => `<div class="tu-v sheet ug-t">${Array.from({ length: 16 }, (_, i) => `<i${i % 4 === 0 ? ' class="k"' : [5, 6, 7, 9, 10, 14].includes(i) ? ' class="l"' : [11, 13, 15].includes(i) ? ' class="r"' : ""}></i>`).join("")}</div>`,
+    cot: () => `<div class="tu-v bars2">${[70, 66, 50, 58, 30, 52, 34, 30].map((h, i) => `<i style="--h:${h}%"${i === 5 ? ' class="r"' : ""}></i>`).join("")}</div>`,
+    lich: () => `<div class="tu-v cal ug-t">${Array.from({ length: 21 }, (_, i) => `<i${[0, 3, 8, 12, 15, 19].includes(i) ? ' class="l"' : [5, 10, 17].includes(i) ? ' class="k"' : ""}></i>`).join("")}</div>`,
+    toa: () => `<div class="tu-v fan ug-t"><i></i><i class="l"></i><i></i><i class="l"></i><i></i></div>`,
+    kiem: () => `<div class="tu-v ring"><u><span>62</span></u></div>`,
+    "hoi-dap": () => ugChat("Nghỉ phép mấy ngày?", "13 ngày · mục 3.2"),
+    "dong-vai": () => ugChat("Giá cao quá em ơi.", "Dạ, anh đang so với gói nào ạ?")
+  };
+  const ugThumb = (d) => d.the ? ugChat(...d.the.split("|").map((x) => x.trim())) : (UG_TH[d.kieu] || UG_TH.mau)();
+  const TU_OLD = [
     { id: "giu-luot", title: "Trò chuyện càng dài, AI càng tốn lượt", gain: "Cứ 5 câu, mở một cuộc trò chuyện mới", thumb: () => `<div class="tu-bars">${svCols(15, 5)}</div>`,
       body: () => `${saver(20, true)}${arDo(["Xong một việc thì mở cuộc trò chuyện mới.", "Đổi sang chủ đề khác cũng mở cuộc mới.", "Cần nhắc lại ý cũ thì dán 2 dòng tóm tắt, đừng kéo cả cuộc cũ theo."])}${arNote}` },
     { id: "hoi-ro", title: "Hỏi rõ ngay câu đầu, đỡ phải gõ lại", gain: `${CL[0].n} lần hỏi → ${CL[1].n} lần`, thumb: () => `<div class="tu-chat"><p class="me">Viết email xin lỗi khách, 5 dòng.</p><p class="ok">Xong.</p></div>`,
       body: () => `<h1 class="ar-h1">Hỏi rõ ngay câu đầu, <b>đỡ phải gõ lại</b></h1><div class="tu-cl">${clarity()}</div>${arDo(["Nói bạn là ai, viết cho ai.", "Nói rõ việc cần làm.", "Nói kết quả mong muốn: dài bao nhiêu, giọng thế nào."])}${arNote}` },
     ...JOBS.map((j) => ({ id: TU_JOB[j.id][0], title: TU_JOB[j.id][1], gain: `${j.old} phút → ${j.neu} phút`, job: j, thumb: () => TU_V[j.id], body: () => jobArticle(j) }))
   ];
+  let TU = TU_OLD;   // loadUng() đặt lại: bài theo phòng ban trước, 5 bài cũ sau
   const tuNo = (i) => String(i + 1).padStart(2, "0");
+  // nhãn nhỏ trên thẻ/bài: bài theo phòng ban đánh số trong phòng ban ("Kế toán · Bài 02"); 5 bài cũ chỉ ghi nhãn
+  const tuLbl = (a) => a.md ? `${esc(a.md.nganh)} · Bài ${tuNo((a.md.bai || 1) - 1)}` : esc(a.tag || TU_TAG[a.id] || "Mẹo chung");
   // Phong cách "Trưng bày" (người dùng chọn 06/12/2026, sau đó đổi sang BẢN SÁNG vì nền đen quá tối): thẻ đứng trắng trên khối xanh sương. Trang chủ vuốt ngang, trang chuyên mục xếp lưới.
   // Cách hiển thị "ô lớn + ô nhỏ" (người dùng chọn 06/12/2026): bài đầu là ô chủ đạo, chữ trái hình phải; các bài sau là ô nhỏ.
-  const tuCard = (a, i) => { const tx = `<small>Bài ${tuNo(i)}</small><h3>${a.title}</h3><p>${a.gain}</p>`;
-    return `<a class="tu-card" href="#/toi-uu/${a.id}">${i ? tx : `<div class="tu-tx">${tx}<span class="tu-go">Đọc bài →</span></div>`}<div class="tu-th">${a.thumb()}</div></a>`; };
-    const tuHead = (right, top) => !top ? `${secHeadAI("Cách tối ưu", right).replace('class="mg-sec-head sh-ai"', 'class="mg-sec-head sh-ai tu-head"')}` : `<div class="mg-sec-head tu-head"><h2${top ? ' role="heading" aria-level="1"' : ""}>Tối ưu<br><b>cùng <img src="logo/hello-ai/bieu-tuong_den.svg" alt="" width="240" height="240">Hello AI</b></h2>${right || ""}</div>`;
-  const tuGrid = () => `<div class="tu-grid">${TU.map(tuCard).join("")}</div>`;
+  const tuCard = (a, i) => { const tx = `<small>${tuLbl(a)}</small><h3>${a.title}</h3><p>${a.gain}</p>`;
+    return `<a class="tu-card" href="#/ung-dung/${a.id}">${i ? tx : `<div class="tu-tx">${tx}<span class="tu-go">Đọc bài →</span></div>`}<div class="tu-th">${a.thumb()}</div></a>`; };
+  // Tiêu đề chuyên mục (09/12/2026): "AI ứng dụng"; trang riêng: "AI ứng dụng / theo phòng ban"
+  const tuHead = (right, top) => !top ? `<div class="mg-sec-head sh-ai tu-head"><h2><b>AI</b> ứng dụng</h2>${right || ""}</div>`
+    : `<div class="mg-sec-head tu-head"><h2 role="heading" aria-level="1">AI ứng dụng<br><b>theo phòng ban</b></h2>${right || ""}</div>`;
+  const TU_SUB = "Những ứng dụng AI nhỏ cho từng phòng ban, chọn từ báo chí, diễn đàn và các bộ kỹ năng AI đã công bố. Mỗi bài có hình động giải thích, cách làm từng bước và mẹo.";
+  const tuGrid = (L) => `<div class="tu-grid">${(L || TU).map(tuCard).join("")}</div>`;
   /* Trang chủ · mục Tối ưu (chốt 06/12/2026): "Lọc theo việc, xếp chính phụ". Chịu được 10 đến 50 bài mà mục không dài ra.
      Hàng nhãn nhóm kèm số bài (Tất cả · Tiết kiệm lượt · Cách hỏi · …); bấm nhãn đổi bài tại chỗ.
      Mỗi nhóm: bài đầu là bài CHÍNH (ô lớn bên trái), các bài sau là bài PHỤ (ô nhỏ bên phải): từ 5 bài trở lên hiện 1 chính + 4 phụ (2×2),
@@ -808,34 +855,50 @@
      Xem thử lúc nhiều bài: /?n=10 hoặc /?n=50 (bài mẫu chỉ có trong chế độ xem thử). Nhóm của từng bài khai ở TU_TAG. */
   const TU_TAG = { "giu-luot": "Tiết kiệm lượt", "hoi-ro": "Cách hỏi", email: "Viết", "tom-tat": "Tài liệu", "bang-tinh": "Bảng tính" };
   const tuN = () => { const n = +new URLSearchParams(location.search).get("n"); return [10, 50].includes(n) ? n : 0; };
-  const tuList = (n) => { const base = TU.map((a) => ({ ...a, tag: TU_TAG[a.id] || "Khác" }));
+  const tuList = (n) => { const base = TU.map((a) => ({ ...a, tag: a.tag || TU_TAG[a.id] || "Khác" }));
     return n ? Array.from({ length: n }, (_, i) => i < base.length ? base[i] : { ...base[i % base.length], title: `${base[i % base.length].title} (mẫu ${i + 1})` }) : base; };
-  const tuTx = (a, i) => `<small>Bài ${tuNo(i)} · ${esc(a.tag)}</small><h3>${a.title}</h3><p>${a.gain}</p>`;
-  const tuS = (a, i) => `<a class="tu-card tu-s" href="#/toi-uu/${a.id}"><div class="tu-tx">${tuTx(a, i)}</div><div class="tu-th">${a.thumb()}</div></a>`;
-  const tuF = (a, i) => `<a class="tu-card tu-f" href="#/toi-uu/${a.id}"><div class="tu-tx">${tuTx(a, i)}<span class="tu-go">Đọc bài →</span></div><div class="tu-th">${a.thumb()}</div></a>`;
+  const tuTx = (a, i) => `<small>${tuLbl(a)}</small><h3>${a.title}</h3><p>${a.gain}</p>`;
+  const tuS = (a, i) => `<a class="tu-card tu-s" href="#/ung-dung/${a.id}"><div class="tu-tx">${tuTx(a, i)}</div><div class="tu-th">${a.thumb()}</div></a>`;
+  const tuF = (a, i) => `<a class="tu-card tu-f" href="#/ung-dung/${a.id}"><div class="tu-tx">${tuTx(a, i)}<span class="tu-go">Đọc bài →</span></div><div class="tu-th">${a.thumb()}</div></a>`;
   const tuPane = (X, L) => { const show = X.length >= 5 ? 5 : Math.min(X.length, 3);
     return `${tuF(X[0], L.indexOf(X[0]))}${X.slice(1, show).map((a) => tuS(a, L.indexOf(a))).join("")}`; };
   // Lọc theo NGHỀ (07/12/2026, học mục Guides của Rundown): mỗi bài khai nghề hợp ở TU_NGHE; không khai = hợp mọi nghề. Trong một nghề, bài riêng cho nghề đó đứng trước.
-  const NGHE = ["Hành chính", "Kế toán", "Nhân sự", "Bán hàng", "Marketing", "Sinh viên"];
-  const TU_NGHE = { email: ["Hành chính", "Nhân sự", "Bán hàng", "Marketing"], "tom-tat": ["Hành chính", "Nhân sự", "Marketing", "Sinh viên"], "bang-tinh": ["Kế toán", "Bán hàng", "Marketing"] };
-  const ngheOf = (a) => TU_NGHE[a.id] || NGHE;
-  const tuHome = () => { const n = tuN(), L = tuList(n), G = [["", "Tất cả", L], ...NGHE.map((t) => [t, t, L.filter((a) => ngheOf(a).includes(t)).sort((x, y) => ngheOf(x).length - ngheOf(y).length)])].filter((g) => g[2].length);
+  // 09/12/2026: 5 phòng ban theo chuyên mục AI ứng dụng. Bài mới khai "nganh:" trong .md; 2 bài mẹo chung (giu-luot, hoi-ro) chỉ hiện ở "Tất cả".
+  const NGHE = ["Hành chính", "Kế toán", "Nhân sự", "Marketing", "Sales"];
+  const TU_NGHE = { email: ["Hành chính", "Nhân sự", "Sales", "Marketing"], "tom-tat": ["Hành chính", "Nhân sự", "Marketing"], "bang-tinh": ["Kế toán", "Sales", "Marketing"], "giu-luot": [], "hoi-ro": [] };
+  const ngheOf = (a) => a.nganh || TU_NGHE[a.id] || NGHE;
+  const tuGroups = (L) => [["", "Tất cả", L], ...NGHE.map((t) => [t, t, L.filter((a) => ngheOf(a).includes(t)).sort((x, y) => ngheOf(x).length - ngheOf(y).length)])].filter((g) => g[2].length);
+  const tuChips = (G) => `<div class="tu-chips" role="tablist" aria-label="Lọc bài theo phòng ban">${G.map(([id, name, X], k) => `<button type="button" role="tab" data-tu-go="${esc(id)}" aria-selected="${!k}">${esc(name)}<i>${X.length}</i></button>`).join("")}</div>`;
+  const tuHome = () => { const n = tuN(), L = tuList(n), G = tuGroups(L);
     return `${new URLSearchParams(location.search).has("n") ? `<div class="tu-pre"><nav class="eg-bar" aria-label="Số bài xem thử">${[[0, `${TU.length} bài thật`], [10, "Giả định 10 bài"], [50, "Giả định 50 bài"]].map(([x, t]) =>
-        `<a href="/?n=${x}#lb-toiuu"${x === n ? ' aria-current="true"' : ""}>${t}</a>`).join("")}</nav></div>` : ""}${tuHead()}${secSub("Làm việc văn phòng nhanh hơn, tốn ít lượt hơn. Chọn nghề của bạn để xem bài hợp nhất.", "tu-sub")}
-      <div class="tu-b3w"><div class="tu-chips" role="tablist" aria-label="Lọc bài theo nghề">${G.map(([id, name, X], k) => `<button type="button" role="tab" data-tu-go="${esc(id)}" aria-selected="${!k}">${esc(name)}<i>${X.length}</i></button>`).join("")}</div>
+        `<a href="/?n=${x}#lb-toiuu"${x === n ? ' aria-current="true"' : ""}>${t}</a>`).join("")}</nav></div>` : ""}${tuHead()}${secSub(TU_SUB, "tu-sub")}
+      <div class="tu-b3w">${tuChips(G)}
         ${G.map(([id, , X], k) => `<div class="tu-b3 tu-n${X.length >= 5 ? 5 : Math.min(X.length, 3)}" data-tu-pane="${esc(id)}"${k ? " hidden" : ""}>${tuPane(X, L)}</div>`).join("")}</div>
-      ${secFoot(more("#/toi-uu", `${L.length} bài`))}`; };
+      ${secFoot(more("#/ung-dung", `${L.length} bài`))}`; };
   // bấm nhãn: đổi nhóm bài tại chỗ
   document.addEventListener("click", (e) => { const g = e.target.closest && e.target.closest("[data-tu-go]"); if (!g) return; const box = g.closest(".tu-b3w");
     box.querySelectorAll("[data-tu-go]").forEach((x) => x.setAttribute("aria-selected", String(x === g)));
     box.querySelectorAll("[data-tu-pane]").forEach((x) => { x.hidden = x.dataset.tuPane !== g.dataset.tuGo; }); });
-  function toiUuDoc(id) {
-    const app = cur, i = TU.findIndex((a) => a.id === id), a = TU[i];
+  async function toiUuDoc(id) {
+    const app = cur; await loadUng();
+    const i = TU.findIndex((a) => a.id === id), a = TU[i];
     if (!a) return toiUuPage();
-    document.title = `${a.title} · Tối ưu AI · Hello AI Vietnam`;
-    const nx = TU[(i + 1) % TU.length];
-    app.innerHTML = `<article class="ar"><a class="ar-back" href="#/toi-uu">← Tối ưu AI</a><span class="ar-no">Bài ${tuNo(i)}</span>${a.body()}
-      <a class="ar-next" href="#/toi-uu/${nx.id}"><small>Bài tiếp theo</small><b>${nx.title}</b><i>→</i></a></article>`;
+    const plain = (s) => String(s).replace(/<[^>]+>/g, "").replace(/&amp;/g, "&");
+    document.title = `${plain(a.title)} · AI ứng dụng · Hello AI Vietnam`;
+    // bài tiếp theo: bài sau trong cùng phòng ban, hết thì sang bài kế tiếp của cả chuyên mục
+    const same = a.nganh ? TU.filter((x) => x.nganh && x.nganh[0] === a.nganh[0]) : [];
+    const nx = same[same.indexOf(a) + 1] || TU[(i + 1) % TU.length];
+    const next = `<a class="ar-next" href="#/ung-dung/${nx.id}"><small>Bài tiếp theo${nx.tag && nx.tag !== a.tag ? ` · ${esc(nx.tag)}` : ""}</small><b>${nx.title}</b><i>→</i></a>`;
+    const head = `<a class="ar-back" href="#/ung-dung">← AI ứng dụng</a><span class="ar-no">${tuLbl(a)}</span>`;
+    if (a.md) {   // bài .md: chữ + motion, theo khung 4 phần (ui.js tự chia thẻ)
+      let src = ""; try { src = stripMeta(await text(a.md.file)); } catch (e) { app.innerHTML = `<p class="empty">Không tải được bài. <a href="#/ung-dung">Về AI ứng dụng</a></p>`; return; }
+      if (cur !== app) return;
+      const { html, blocks } = markdown(src, a.md.tenfile);
+      app.innerHTML = `<div class="ar ar-ung">${head}<h1 class="ar-h1">${a.title}</h1><p class="ar-gain"><b>Kết quả</b>${a.gain}</p>
+        <article class="md">${html.replace(/^<h1[^>]*>.*?<\/h1>/, "")}</article>${next}</div>`;
+      bindBlocks(blocks, a.md.tenfile, app); toTop(app); return;
+    }
+    app.innerHTML = `<article class="ar">${head}${a.body()}${next}</article>`;
     bindRL(app); if (a.job) bindLand(app, "tu", a.job); toTop(app);
   }
   function bindRL(app) {
@@ -931,7 +994,7 @@
     // Thứ tự từ 07/12/2026: Top AI · Học AI · Tối ưu · Chuyên gia · Kho AI · Cộng đồng chia sẻ kiến thức (Zalo · Fanpage · Nhóm Facebook · Messenger)
     // TRANG CHỦ ĐÃ CHỐT (06/12/2026): Option 1 "Kế thừa", người dùng chỉnh: bảng điện về lại đầu trang · Bài học · Tối ưu AI · Kho AI · Chuyên gia (Kho AI đưa lên trên Chuyên gia 06/12/2026)
     // Thứ tự Kho AI (06/12/2026, đang so, chưa chốt): mặc định Kho nằm dưới Tối ưu; /?thu-tu=2 đưa Kho lên trên Tối ưu (ngay sau Học AI).
-    const [models, ex] = await Promise.all([loadModels(), loadExperts()]);
+    const [models, ex] = await Promise.all([loadModels(), loadExperts(), loadUng()]);
     const tt = new URLSearchParams(location.search).get("thu-tu"), khoUp = tt === "2";
     const sToiUu = `<section class="lb-sec tu-dark" id="lb-toiuu">${tuHome()}</section>`, sKho = `<section class="lb-sec" id="lb-kho">${khoHome()}</section>`;
     const ttBar = tt ? `<nav class="eg-bar tt-bar" aria-label="Thứ tự mục Kho AI">${[["1", "Kho dưới Tối ưu"], ["2", "Kho trên Tối ưu"]].map(([n, t]) =>
@@ -944,7 +1007,7 @@
     app.innerHTML = `
       <section class="mg-hero rd-hero"><h1 class="rd-h1">Mỗi ngày <b>5 phút</b><br>học AI.</h1>
         <p class="rd-sub">Học cách dùng Gemini, ChatGPT, Claude cho việc văn phòng. Không hết lượt, không phí tiền.</p>
-        ${proofRow([["book", nBai, "bài học"], ["grid", nTool, "món AI"], ["user", ex.length, "chuyên gia"], ["gift", "Miễn phí", '<span class="pr-lt">lộ trình </span>bước 0']])}
+        ${proofRow([["book", nBai, "bài học"], ["grid", nTool, "món AI"], ["user", new Set(ex.map((e) => e.name)).size, "chuyên gia"], ["gift", "Miễn phí", '<span class="pr-lt">lộ trình </span>bước 0']])}
         <div class="rd-top">${rdBoard(models)}</div>${ttBar}</section>
       <section class="lb-sec" id="lb-hoc">${hocHome().replace(", viết cho chủ doanh nghiệp", "")}</section>
       ${sToiUu}
@@ -954,21 +1017,45 @@
     bindRL(app);
   }
   /* ---------- các trang riêng của từng mục ---------- */
-  // #/toi-uu · chuyên mục Tối ưu AI (06/12/2026): gom ba việc văn phòng (trước/sau) và các sơ đồ cơ chế tiết kiệm lượt
-  function toiUuPage() {
-    const app = cur;
-    document.title = "Tối ưu AI · Hello AI Vietnam";
-    app.innerHTML = `<div class="tu-dark">${tuHead("", true)}${tuGrid()}</div>`;
+  // #/ung-dung · chuyên mục AI ứng dụng (09/12/2026, trước là #/toi-uu "Tối ưu AI"): nhãn lọc theo 5 phòng ban, mỗi nhóm một lưới thẻ
+  async function toiUuPage() {
+    const app = cur; await loadUng(); if (cur !== app) return;
+    document.title = "AI ứng dụng theo phòng ban · Hello AI Vietnam";
+    const L = TU.map((a) => ({ ...a, tag: a.tag || TU_TAG[a.id] || "" })), G = tuGroups(L);
+    app.innerHTML = `<div class="tu-dark">${tuHead("", true)}${secSub(TU_SUB, "tu-sub")}
+      <div class="tu-b3w">${tuChips(G)}${G.map(([id, , X], k) => `<div data-tu-pane="${esc(id)}"${k ? " hidden" : ""}>${tuGrid(X)}</div>`).join("")}</div></div>`;
     toTop(app);
   }
   async function newsPage() {   // từ 06/12/2026: mục Tin tức thành "Chuyên gia" (chuyen-gia.md); đường dẫn vẫn là /tin/
     const app = cur;
     document.title = "Góc nhìn chuyên gia · Hello AI Vietnam";
     const ex = await loadExperts();
+    if (cur !== app) return;
+    const credits = [...new Map(ex.filter((e) => e.credit).map((e) => [e.name, e.credit])).entries()];
     app.innerHTML = `${secHead("Góc nhìn", "chuyên gia", "", true)}
-      <p class="eg-note">${ex.some((e) => /\(mẫu\)/.test(e.name)) ? "Đang là nội dung mẫu để xem giao diện. " : ""}Hello AI chỉ thuật lại, không thêm ý kiến. Mỗi mục có tên người nói, ngày và link bài gốc để bạn tự kiểm.</p>
-      <div class="eg-grid">${ex.map(egCard).join("")}</div>
-      ${ex.some((e) => e.credit) ? `<p class="eg-credit"><b>Ảnh</b>${ex.filter((e) => e.credit).map((e) => `${esc(e.name)}: ${esc(e.credit)}`).join(" · ")}</p>` : ""}`;
+      <p class="eg-note">Hello AI chỉ thuật lại điều chuyên gia đã nói và giải thích cho dễ hiểu, không thêm ý kiến riêng. Mỗi bài có tên người nói, ngày và link bài gốc để bạn tự kiểm.</p>
+      <div class="cg-grid cg-list">${ex.map((e, i) => cgCard(e, i, i === 0)).join("")}</div>
+      ${credits.length ? `<p class="eg-credit"><b>Ảnh</b>${credits.map(([n, c]) => `${esc(n)}: ${esc(c)}`).join(" · ")}</p>` : ""}`;
+    toTop(app);
+  }
+  /* Trang đọc một bài chuyên gia (09/12/2026): ảnh rõ mặt + người nói, tiêu đề, Chi tiết, Gom gọn ý (khung riêng), Nguồn (tự thêm từ phần khai) */
+  async function expertDoc(id) {
+    const app = cur, ex = await loadExperts(), L = ex.filter((e) => e.file), i = L.findIndex((e) => e.id === id), e = L[i];
+    if (!e) return go("#/tin", true);
+    document.title = `${e.title} · Góc nhìn chuyên gia · Hello AI Vietnam`;
+    let src = ""; try { src = stripMeta(await text(e.file)); } catch (er) { app.innerHTML = `<p class="empty">Không tải được bài. <a href="#/tin">Về Góc nhìn chuyên gia</a></p>`; return; }
+    if (cur !== app) return;
+    let { html } = markdown(src);
+    html = html.replace(/(<h2[^>]*>Gom gọn ý<\/h2>)([\s\S]*?)(?=<h2|$)/i, '<section class="cg-gom">$1$2</section>');
+    const nx = L[(i + 1) % L.length];
+    app.innerHTML = `<div class="ar cg-ar"><a class="ar-back" href="#/tin">← Góc nhìn chuyên gia</a>
+      <header class="cg-who">${egAv(e, "cg-ph")}<span><b>${esc(e.name)}</b><small>${esc(e.role)}</small><em>${cgMeta(e)}${e.min ? ` · đọc ${e.min} phút` : ""}</em></span></header>
+      <h1 class="ar-h1">${esc(e.title)}</h1>
+      <article class="md cg-md" data-kb="1">${html}</article>
+      <aside class="cg-src"><b>Nguồn</b><p>${esc(e.loai ? e.loai + ": " : "")}${esc(e.srcName)}${e.date ? ` · ${esc(e.date)}` : ""}</p>
+        <a href="${esc(e.url)}" target="_blank" rel="noopener">Xem bài gốc →</a>
+        <small>Hello AI chỉ thuật lại và giải thích cho dễ hiểu, không thêm ý kiến riêng.${e.credit ? ` Ảnh: ${esc(e.credit)}.` : ""}</small></aside>
+      ${nx && nx !== e ? `<a class="ar-next" href="#/tin/${esc(nx.id)}"><small>Bài tiếp theo</small><b>${esc(nx.title)}</b><i>→</i></a>` : ""}</div>`;
     toTop(app);
   }
   const acStat = (a) => { const L = acOrdered(a), k = (a.courses || []).filter((c) => acLessons(a.id, c.id).length).length;
@@ -1595,7 +1682,7 @@
   /* ---------- điều hướng: đường dẫn thật (/tin/, /kho/, /doc/<id>/...) từ 05/12/2026 ----------
      Bên trong code vẫn gọi trang bằng chuỗi kiểu "#/tin" cho gọn; toPath/fromPath đổi qua lại với đường dẫn thật.
      Link cũ dạng helloaivn.com/#/tin tự chuyển sang /tin/. Mỗi trang có file HTML thật do tools/tao-trang.py sinh ra. */
-  const ROUTE_RE = /^\/(tin|kho|bo-nang-cap|lop-5|hoc|doc|model|ho-tro|chinh-sach-bao-mat)(\/|$)/;
+  const ROUTE_RE = /^\/(tin|kho|bo-nang-cap|lop-5|hoc|doc|model|ho-tro|chinh-sach-bao-mat|ung-dung|toi-uu)(\/|$)/;
   const toPath = (h) => { const p = String(h || "#/").replace(/^#/, "").replace(/\/+$/, ""); return p ? p + "/" : "/"; };
   const fromPath = (p) => "#" + (String(p || "/").replace(/\/+$/, "") || "/");
   const curH = () => fromPath(location.pathname);
@@ -1687,9 +1774,13 @@
     if (h === "#/ho-tro") { setNav("ho-tro"); return support(); }
     if (h === "#/chinh-sach-bao-mat") { setNav(""); return policy(); }
     if (h === "#/tin") { setNav("tin"); return newsPage(); }
-    if (h === "#/toi-uu") { setNav("toi-uu"); return toiUuPage(); }
-    const mt = h.match(/^#\/toi-uu\/([\w-]+)$/);
-    if (mt) { setNav("toi-uu"); return toiUuDoc(mt[1]); }
+    const mcg = h.match(/^#\/tin\/([\w-]+)$/);   // bài chuyên gia (09/12/2026)
+    if (mcg) { setNav("tin"); return expertDoc(mcg[1]); }
+    const old = h.match(/^#\/toi-uu(\/[\w-]+)?$/);   // đường dẫn cũ (trước 09/12/2026) chuyển sang /ung-dung/
+    if (old) return go("#/ung-dung" + (old[1] || ""), true);
+    if (h === "#/ung-dung") { setNav("ung-dung"); return toiUuPage(); }
+    const mt = h.match(/^#\/ung-dung\/([\w-]+)$/);
+    if (mt) { setNav("ung-dung"); return toiUuDoc(mt[1]); }
     const mk = h.match(/^#\/model(?:\/(\d))?$/);
     if (mk) { setNav("model"); return modelPage(mk[1] || "3"); }
     if (h === "#/lop-5") { setNav("lop-5"); return hocHub(); }
