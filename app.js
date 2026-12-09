@@ -1081,7 +1081,7 @@
      nội dung chỉ có logo, tên, số bài · số phút, nút học (và nhãn "Đã học n/t" khi đã học). Gợi ý mở bản đồ: kiểu 1 "nút cuối đường". */
   /* Giá lộ trình (người dùng chốt 07/12/2026): AI từ bước 0 miễn phí; Gemini, ChatGPT, Claude trả 1 lần, giá gốc 499k còn 145k.
      Hiện chỉ HIỂN THỊ giá, chưa có trang thanh toán. Đổi giá thì sửa ở đây. */
-  const GIA = { "buoc-0": null, gemini: [499, 145], chatgpt: [499, 145], claude: [499, 145] };
+  const GIA = { "buoc-0": null };   // 09/12/2026 Tâm: bỏ giá 145k ở Gemini, ChatGPT, Claude (không hiện nhãn giá); bước 0 vẫn "Miễn phí"
   const giaTag = (A, cls = "gia") => { if (!(A.id in GIA)) return ""; const g = GIA[A.id];
     return g ? `<span class="${cls}"><s>${g[0]}k</s><b>${g[1]}k</b><small>trả 1 lần</small></span>` : `<span class="${cls} free"><b>Miễn phí</b></span>`; };
   /* Thẻ lá bài (07/12/2026, người dùng): bấm vào thẻ thì mở HẾT bài của lộ trình, bấm lần nữa thì thu gọn. Nút "Bắt đầu học" trong thẻ vẫn mở bài.
