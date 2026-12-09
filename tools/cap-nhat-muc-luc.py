@@ -68,7 +68,7 @@ ung = [by[n][i] for i in range(max([len(v) for v in by.values()] + [0])) for n i
 (ROOT / "ung-dung" / "index.json").write_text(json.dumps(ung, ensure_ascii=False, indent=2), encoding="utf-8")
 
 lines = ["# Hello AI Vietnam", "",
-         "> Hãy học AI như một chủ doanh nghiệp. Hello AI Vietnam (helloaivn.com), bộ đồ nghề AI: prompt, skill, file .md, repo và hướng dẫn tự học AI.", ""]
+         "> Hãy học AI như một startup. Hello AI Vietnam (helloaivn.com), bộ đồ nghề AI: prompt, skill, file .md, repo và hướng dẫn tự học AI.", ""]
 for t in ORDER + sorted({d["type"] for d in items} - set(ORDER)):
     group = [d for d in items if d["type"] == t]
     if not group:

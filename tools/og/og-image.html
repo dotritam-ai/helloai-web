@@ -1,23 +1,64 @@
 <!doctype html>
 <html lang="vi"><head><meta charset="utf-8">
-<!-- Khuôn ảnh chia sẻ link (og-image.png, 1200×630). Tạo lại: xem tools/og/tao-anh.sh -->
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;800&display=swap" rel="stylesheet">
+<!-- Khuôn ảnh chia sẻ link (og-image.png, 1200×630). Cùng phong cách ảnh bìa fanpage (xanh neon, thẻ bài học hé lộ). Tạo lại: xem tools/og/tao-anh.sh -->
 <style>
-  html,body{margin:0;width:1200px;height:630px;overflow:hidden}
-  body{background:#C6F264;font-family:Montserrat,sans-serif;color:#000;position:relative}
-  .wrap{position:absolute;inset:0;padding:72px 80px;display:flex;flex-direction:column}
-  .logo{height:96px;align-self:flex-start}
-  h1{margin:auto 0 0;font-weight:800;font-size:74px;line-height:1.08;letter-spacing:-1.5px;max-width:960px}
-  h1 span{font-weight:500}
-  .foot{margin-top:40px;display:flex;justify-content:space-between;align-items:center;font-size:28px;font-weight:500}
-  .foot b{background:#000;color:#C6F264;padding:12px 26px;border-radius:999px;font-weight:800}
-  .mark{position:absolute;right:-70px;top:-70px;width:420px;opacity:.12}
+@font-face{font-family:M;font-weight:400 800;src:url(../../fonts/montserrat-vi.woff2) format('woff2');unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB}
+@font-face{font-family:M;font-weight:400 800;src:url(../../fonts/montserrat-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:M;font-weight:400 800;src:url(../../fonts/montserrat-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+html,body{margin:0;width:1200px;height:630px;overflow:hidden}
+body{font-family:M,sans-serif;color:#fff;position:relative;background:#040703}
+.glow{position:absolute;inset:0;background:radial-gradient(45% 75% at 76% 100%,rgba(139,209,60,.45) 0%,rgba(31,77,23,.35) 40%,transparent 75%),radial-gradient(60% 90% at 25% 0%,rgba(74,143,44,.35) 0%,transparent 70%),radial-gradient(120% 120% at 50% 50%,#0a1608 0%,#040703 80%)}
+.sq{position:absolute;inset:0;background-image:linear-gradient(rgba(198,242,100,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(198,242,100,.07) 1px,transparent 1px);background-size:48px 48px;-webkit-mask-image:radial-gradient(85% 100% at 55% 45%,#000 35%,transparent 88%)}
+.mark{position:absolute;width:420px;opacity:.07;filter:invert(1)}
+.floor{position:absolute;left:0;right:0;bottom:-40px;height:400px;transform:perspective(600px) rotateX(62deg);transform-origin:50% 100%;background-image:linear-gradient(rgba(198,242,100,.18) 1.5px,transparent 1.5px),linear-gradient(90deg,rgba(198,242,100,.18) 1.5px,transparent 1.5px);background-size:70px 70px;-webkit-mask-image:radial-gradient(55% 100% at 75% 100%,#000 10%,transparent 70%)}
+svg.road{position:absolute;left:0;top:0}
+.dot{position:absolute;border-radius:50%;transform:translate(-50%,-50%)}
+.stage{position:absolute;left:640px;top:0;width:560px;height:630px;perspective:1400px}
+.card{position:absolute;width:280px;height:430px;border-radius:30px;box-sizing:border-box;padding:22px}
+.c0{left:130px;top:170px;transform:rotateY(-16deg) rotateX(10deg) rotateZ(-7deg);background:radial-gradient(140% 75% at 50% 0%,#4a8f2c 0%,#1f4d17 42%,#0a1608 78%,#050805 100%);box-shadow:0 0 0 2px #8bd13c,0 0 30px rgba(139,209,60,.85),0 0 90px rgba(76,154,42,.6),inset 0 0 50px rgba(139,209,60,.25),0 40px 80px rgba(0,0,0,.7)}
+.c1,.c2{background:linear-gradient(160deg,#1b2a17,#0a1208);box-shadow:0 0 0 1.5px rgba(198,242,100,.35),0 30px 60px rgba(0,0,0,.6)}
+.c1{left:-40px;top:230px;transform:rotateY(-10deg) rotateX(10deg) rotateZ(-14deg) scale(.86);opacity:.55;filter:blur(1.5px)}
+.c2{left:320px;top:140px;transform:rotateY(-22deg) rotateX(8deg) rotateZ(4deg) scale(.84);opacity:.45;filter:blur(2px)}
+.art{height:194px;border-radius:20px;background:rgba(0,0,0,.28);display:grid;place-items:center}
+.tile{width:108px;height:108px;border-radius:26px;background:#fff;display:grid;place-items:center;box-shadow:0 0 0 3px #c6f264,0 0 30px rgba(198,242,100,.9),0 0 80px rgba(139,209,60,.55)}
+.tile img{width:64px}
+.tile.s{width:86px;height:86px;border-radius:22px;box-shadow:none;background:#f4f4f0}.tile.s img{width:50px}
+.nm{margin:22px 2px 0;font-size:31px;font-weight:800;letter-spacing:-.5px;background:linear-gradient(100deg,#fff 0%,#e6f9bf 60%,#c6f264 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.fr{margin:10px 2px 0;font-size:21px;font-weight:800;color:#c6f264}
+.ln{height:14px;border-radius:8px;background:rgba(255,255,255,.12);margin:18px 2px 0}.ln.b{width:60%}
+.spark{position:absolute;background:#c6f264;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);filter:drop-shadow(0 0 10px #c6f264)}
+.vig{position:absolute;inset:0;background:radial-gradient(85% 120% at 55% 50%,transparent 55%,rgba(0,0,0,.7) 100%)}
+.brand{position:absolute;left:72px;top:64px;display:flex;align-items:center;gap:16px}
+.brand i{width:60px;height:60px;border-radius:16px;background:#fff;display:grid;place-items:center;box-shadow:0 0 0 2px #c6f264,0 0 22px rgba(198,242,100,.75)}
+.brand img{width:37px}
+.brand span{font-weight:700;font-size:26px;line-height:1.05}
+h1{position:absolute;left:72px;top:228px;margin:0;font-size:70px;line-height:1.04;font-weight:800;letter-spacing:-1.5px}
+h1 b{display:block;font-weight:600;font-size:64px;background:linear-gradient(100deg,#e6f9bf 0%,#c6f264 70%,#8bd13c 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 22px rgba(198,242,100,.45))}
+.sm{position:absolute;left:76px;top:410px;font-size:20px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:rgba(233,247,207,.78)}
+.url{position:absolute;left:72px;bottom:62px;font-size:24px;font-weight:800;color:#000;background:linear-gradient(100deg,#c6f264,#8bd13c);padding:12px 26px;border-radius:999px;box-shadow:0 0 22px rgba(139,209,60,.7)}
 </style></head>
 <body>
-<img class="mark" src="../../logo/hello-ai/bieu-tuong_den.svg" alt="">
-<div class="wrap">
-  <img class="logo" src="../../logo/hello-ai/ngang_den.svg" alt="Hello AI Vietnam">
-  <h1>Hãy học AI <span>như một chủ doanh nghiệp</span></h1>
-  <div class="foot"><span>Kho AI · Học AI · Xếp hạng AI · Tin tức</span><b>helloaivn.com</b></div>
+<div class="glow"></div><div class="sq"></div><div class="floor"></div>
+<img class="mark" style="left:-110px;top:-90px" src="../../logo/hello-ai/bieu-tuong_den.svg" alt="">
+<img class="mark" style="right:-130px;bottom:-190px" src="../../logo/hello-ai/bieu-tuong_den.svg" alt="">
+<svg class="road" width="1200" height="630"><defs>
+ <linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#c6f264" stop-opacity="0"/><stop offset=".35" stop-color="#c6f264" stop-opacity=".9"/><stop offset=".75" stop-color="#c6f264" stop-opacity=".35"/><stop offset="1" stop-color="#c6f264" stop-opacity="0"/></linearGradient>
+ <filter id="f"><feGaussianBlur stdDeviation="5"/></filter></defs>
+ <path d="M420 610 C 520 540, 600 575, 690 515 S 900 440, 1000 485 S 1120 520, 1200 450" fill="none" stroke="url(#g)" stroke-width="10" filter="url(#f)"/>
+ <path d="M420 610 C 520 540, 600 575, 690 515 S 900 440, 1000 485 S 1120 520, 1200 450" fill="none" stroke="url(#g)" stroke-width="3" stroke-dasharray="3 12" stroke-linecap="round"/>
+</svg>
+<div class="dot" style="left:600px;top:560px;width:22px;height:22px;background:#c6f264;box-shadow:0 0 0 6px rgba(198,242,100,.25),0 0 30px #c6f264,0 0 70px rgba(139,209,60,.8)"></div>
+<div class="stage">
+ <div class="card c1"><div class="art"><div class="tile s"><img src="../../logo/thuong-hieu/openai.svg" alt=""></div></div><div class="ln"></div><div class="ln b"></div></div>
+ <div class="card c2"><div class="art"><div class="tile s"><img src="../../logo/thuong-hieu/claude-color.svg" alt=""></div></div><div class="ln"></div><div class="ln b"></div></div>
+ <div class="card c0"><div class="art"><div class="tile"><img src="../../logo/hello-ai/bieu-tuong_den.svg" alt=""></div></div><p class="nm">AI từ bước 0</p><p class="fr">Miễn phí</p><div class="ln"></div><div class="ln b"></div></div>
 </div>
+<span class="spark" style="left:1090px;top:90px;width:32px;height:32px"></span>
+<span class="spark" style="left:1140px;top:146px;width:15px;height:15px;opacity:.7"></span>
+<span class="spark" style="left:560px;top:120px;width:17px;height:17px;opacity:.6"></span>
+<div class="vig"></div>
+<div class="brand"><i><img src="../../logo/hello-ai/bieu-tuong_den.svg" alt=""></i><span>Hello AI<br>Vietnam</span></div>
+<h1>Hãy học AI<b>như một startup</b></h1>
+<div class="sm">Mỗi ngày 5 phút · Học AI miễn phí</div>
+<div class="url">helloaivn.com</div>
 </body></html>
