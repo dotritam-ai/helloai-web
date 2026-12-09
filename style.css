@@ -2196,6 +2196,11 @@ html.lg-open { overflow:hidden; }
 .rl-zalo { margin-top:44px; display:flex; justify-content:space-between; align-items:center; gap:16px; border:1.5px dashed #b9c0a8; border-radius:22px; padding:18px 22px; }
 .rl-zalo b { display:block; font-size:17px; } .rl-zalo span { font-size:14.5px; color:var(--muted); }
 .rl-zalo em { flex:none; font-style:normal; font-weight:700; font-size:13px; background:var(--side); border-radius:999px; padding:8px 14px; }
+/* Fanpage đã mở (09/12/2026): cả ô là link, viền liền, nút đen chữ lime như nút chính của web */
+a.rl-zalo.is-on { color:inherit; border-style:solid; border-color:#cdd5bf; transition:border-color .2s, transform .25s; }
+a.rl-zalo.is-on:hover, a.rl-zalo.is-on:focus-visible { border-color:#8BD13C; transform:translateY(-2px); }
+.rl-zalo.is-on em { display:inline-flex; align-items:center; gap:8px; background:#000; color:var(--lime); }
+.rl-zalo.is-on em svg { width:16px; height:16px; stroke:none; }
 .rl-top .rvs, .rl-top .b3 { margin:0; }
 
 /* Option 3 · Bản đồ */
@@ -2623,35 +2628,37 @@ a.eg:hover .eg-big, a.eg:focus-visible .eg-big { filter:none; transform:scale(1.
 }
 @media (prefers-reduced-motion: reduce) { .mo-a { animation:none !important; } }
 
-/* ===== Trang chủ · cổng Kho AI (chốt 06/12/2026): "Kệ chạy", tông xanh neon ===== */
-.kh { --g1:#C6F264; --g2:#8BD13C; --g3:#4C9A2A; position:relative; display:block; border-radius:30px; overflow:hidden; color:#fff; isolation:isolate;
-  background:radial-gradient(120% 80% at 18% 0%, #3f8a27 0%, #1a4514 40%, #081207 80%, #050805 100%);
-  box-shadow:0 0 0 1.5px var(--g2), 0 0 22px rgba(139,209,60,.45), inset 0 0 50px rgba(139,209,60,.16); }
+/* ===== Trang chủ · cổng Kho AI (chốt 06/12/2026): "Kệ chạy".
+   09/12/2026 (người dùng: bớt bắt mắt, đồng bộ với web): bỏ nền xanh neon và quầng sáng, dùng nền --mist + thẻ trắng
+   như mục AI ứng dụng và Cộng đồng; nút "Mở kho" đen chữ lime như nút lọc đang chọn. ===== */
+.kh { position:relative; display:block; border-radius:32px; overflow:hidden; color:var(--ink); background:var(--mist); transition:background .2s; }
+.kh:hover { background:var(--hov); }
 a.kh, .kh a { color:inherit; }
-.kh-head { display:block; padding:32px 36px 0; }
-.kh-k { font-size:12px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--g1); }
-.kh h2 { margin:8px 0 0; font-size:clamp(28px, 3.2vw, 42px); line-height:1.1; letter-spacing:-.03em; font-weight:400; color:#e9f7cf; }
-.kh h2 b { font-weight:700; background:linear-gradient(100deg, #fff, var(--g1)); -webkit-background-clip:text; background-clip:text; color:transparent; }
-.kh-nums { display:flex; flex-wrap:wrap; gap:8px 22px; margin-top:16px; font-size:14px; color:rgba(255,255,255,.7); }
-.kh-nums b { font-size:22px; color:var(--g1); margin-right:6px; }
-.kh-go { display:inline-flex; align-items:center; gap:10px; font-weight:700; font-size:15px; padding:12px 20px; border-radius:999px; color:#0b0c09; background:linear-gradient(100deg, var(--g1), var(--g2)); box-shadow:0 0 22px rgba(139,209,60,.6); transition:transform .25s; }
+.kh-head { display:block; padding:36px 40px 0; }
+.kh-k { font-size:12px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--moss); }
+.kh h2 { margin:8px 0 0; font-size:clamp(24px, 2.6vw, 34px); line-height:1.15; letter-spacing:-.03em; font-weight:400; color:var(--ink); }
+.kh h2 b { font-weight:700; }
+.kh-nums { display:flex; flex-wrap:wrap; gap:8px 22px; margin-top:14px; font-size:14px; color:var(--muted); }
+.kh-nums b { font-size:18px; color:var(--ink); margin-right:6px; }
+.kh-go { display:inline-flex; align-items:center; gap:10px; font-weight:600; font-size:14.5px; padding:11px 18px; border-radius:999px; color:var(--lime); background:#000; transition:transform .25s; }
 .kh-go i { font-style:normal; }
 .kh:hover .kh-go, .kh-go:hover { transform:translateX(4px); }
-.kh-ic { flex:none; display:grid; place-items:center; width:30px; height:30px; border-radius:9px; background:#fff; overflow:hidden; font-style:normal; }
+.kh-ic { flex:none; display:grid; place-items:center; width:30px; height:30px; border-radius:9px; background:#fff; overflow:hidden; font-style:normal; box-shadow:inset 0 0 0 1px var(--line); }
 .kh-ic img { width:100%; height:100%; object-fit:cover; display:block; }
-.kh-t { background:var(--t, #e9f7cf); color:var(--c, #0b0c09); } .kh-t svg { width:17px; height:17px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
-/* 3 hàng thẻ trôi ngang ngược chiều, mép trái phải mờ dần */
-.kh1 { padding-bottom:30px; }
-.kh-rows { display:grid; gap:12px; margin:26px 0 24px; -webkit-mask-image:linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image:linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+.kh-t { background:var(--t, var(--mist)); color:var(--c, var(--moss)); box-shadow:none; } .kh-t svg { width:17px; height:17px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+/* 3 hàng thẻ trôi ngang ngược chiều, lặp liên tục (Tâm duyệt 09/12/2026, ngoại lệ luật motion), lướt tới mới chạy, rê chuột thì dừng, mép trái phải mờ dần */
+.kh1 { padding-bottom:32px; }
+.kh-rows { display:grid; gap:10px; margin:24px 0 24px; -webkit-mask-image:linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image:linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
 .kh-row { display:block; overflow:hidden; }
 .kh-track { display:flex; gap:10px; width:max-content; animation:kh-run 46s linear infinite; }
 .kh-row.rev .kh-track { animation-direction:reverse; animation-duration:54s; }
 .kh-row:nth-child(3) .kh-track { animation-duration:62s; }
 .kh1:hover .kh-track { animation-play-state:paused; }
 @keyframes kh-run { to { transform:translateX(-50%); } }
-.kh-pill { display:inline-flex; align-items:center; gap:10px; padding:7px 16px 7px 7px; border-radius:999px; background:rgba(255,255,255,.07); border:1px solid rgba(198,242,100,.22); font-size:14px; font-weight:600; white-space:nowrap; color:#eef9da; }
-.kh1 .kh-go { margin-left:36px; }
+.kh-pill { display:inline-flex; align-items:center; gap:10px; padding:7px 16px 7px 7px; border-radius:999px; background:#fff; font-size:14px; font-weight:600; white-space:nowrap; color:#000; }
+.kh1 .kh-go { margin-left:40px; }
 @media (max-width:760px) {
+  .kh { border-radius:26px; }
   .kh-head { padding:24px 20px 0; } .kh1 .kh-go { margin-left:20px; }
 }
 @media (prefers-reduced-motion: reduce) { .kh-track { animation:none; } }
@@ -2745,6 +2752,7 @@ a.cm-i:hover, a.cm-i:focus-visible { border-color:#8BD13C; transform:translateY(
 .rd-foot .rf-brand img { height:30px; width:auto; }
 .rd-foot .rf-brand p { margin:12px 0 14px; max-width:22em; font-size:14px; line-height:1.55; color:var(--muted); }
 .rf-zalo { display:inline-block; font-size:12.5px; font-weight:700; padding:6px 12px; border-radius:999px; background:var(--side); color:var(--muted); }
+.rf-zalo a { color:var(--ink); text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:2px; }
 .rd-foot nav.rf-col { display:flex; flex-direction:column; gap:2px; }
 .rd-foot .rf-col b { font-size:12px; letter-spacing:.1em; text-transform:uppercase; color:var(--ink); margin-bottom:8px; }
 .rd-foot .rf-col a, .rd-foot .rf-col span { font-size:14px; padding:4px 0; margin:0; color:var(--muted); }
@@ -3111,15 +3119,13 @@ a.cm-i:hover, a.cm-i:focus-visible { border-color:#8BD13C; transform:translateY(
 .cm-ic svg .cm-fill { fill:currentColor; stroke:none; }
 .cm-ic.cm-fb, .cm-i.is-off .cm-ic.cm-fb { background:#1877F2; color:#fff; box-shadow:none; filter:none; border-radius:50%; }
 .cm-ic.cm-fb svg { width:28px; height:28px; transform:translateY(2px); }
-/* Cộng đồng: logo từng kênh */
+/* Cộng đồng: logo từng kênh, đúng hình chính thức (09/12/2026). Facebook, Messenger là hình tròn tự có màu nên ô trong suốt; Zalo là ô xanh chữ trắng */
 .cm-ic.cm-zalo, .cm-ic.cm-fbpage, .cm-ic.cm-fbgroup, .cm-ic.cm-messenger { box-shadow:none; filter:none !important; }
 .cm-ic.cm-zalo { background:#0068FF; border-radius:14px; }
-.cm-ic.cm-fbpage, .cm-ic.cm-fbgroup { background:#1877F2; border-radius:50%; }
-.cm-ic.cm-messenger { background:linear-gradient(45deg, #0099FF 0%, #A033FF 55%, #FF5280 85%, #FF7061 100%); border-radius:50%; }
-.cm-ic.cm-zalo svg, .cm-ic.cm-fbpage svg, .cm-ic.cm-fbgroup svg, .cm-ic.cm-messenger svg { width:30px; height:30px; stroke:none; }
-.cm-ic.cm-zalo svg { width:40px; height:40px; }
-.cm-ic.cm-fbpage svg { transform:translateY(2px); }
-.cm-ic.cm-messenger svg path[stroke] { stroke:#8b3dff; }
+.cm-ic.cm-fbpage, .cm-ic.cm-fbgroup, .cm-ic.cm-messenger { background:none; border-radius:50%; }
+.cm-ic.cm-zalo svg, .cm-ic.cm-fbpage svg, .cm-ic.cm-fbgroup svg, .cm-ic.cm-messenger svg { width:46px; height:46px; stroke:none; }
+.cm-ic.cm-fbgroup svg, .cm-ic.cm-fbpage svg, .cm-ic.cm-messenger svg { width:44px; height:44px; overflow:visible; }
+@media (max-width:760px) { .cm-i b { flex:1; min-width:0; } }   /* điện thoại: tên kênh dài vẫn nằm cạnh logo, xuống dòng trong chỗ của nó */
 
 /* ===== Tiêu đề "Tối ưu cùng Hello AI" (chốt 07/12/2026): chỉ chữ, cùng hệ với tiêu đề Học AI: dòng nhẹ + dòng đậm gradient xanh phát sáng, logo ô trắng viền neon ===== */
 .tu-head h2 b { background:linear-gradient(100deg, #4C9A2A 0%, #8BD13C 55%, #6fbf2e 100%); -webkit-background-clip:text; background-clip:text; color:transparent; filter:drop-shadow(0 0 16px rgba(139,209,60,.55)); }
@@ -3325,8 +3331,9 @@ a.cm-i:hover, a.cm-i:focus-visible { border-color:#8BD13C; transform:translateY(
 .once-w:not(.once-on), .once-w:not(.once-on) *, .once-w:not(.once-on)::before, .once-w:not(.once-on)::after,
 .once-w:not(.once-on) *::before, .once-w:not(.once-on) *::after { animation-play-state:paused !important; }
 /* chạy đúng 1 lượt, giữ khung cuối */
-/* ngoại lệ được lặp (Tâm chốt 09/12/2026): .live, đèn bài đang học, nút +N bài/mũi tên gợi ý, logo thẻ lộ trình, chấm đang nghĩ/con trỏ (ui.css) */
-.rvs-run, .mo *, .kh-track, .pc-wave i, .lc-st.fin > a, .xp-s.fin a, .lc-st.fin-orb .xp-dot, .fin-tw, .fin-hex, .fin-pr, .fin-pr em, .lc-st.fin-n .xp-dot, .lc-st.fin-n .xp-dot::before, .fin-ic svg * {
+/* ngoại lệ được lặp (Tâm chốt 09/12/2026): .live, đèn bài đang học, nút +N bài/mũi tên gợi ý, logo thẻ lộ trình, chấm đang nghĩ/con trỏ (ui.css),
+   hàng thẻ tool trôi ngang ở cổng Kho AI trang chủ (.kh-track: vẫn chờ lướt tới mới chạy, rê chuột thì dừng) */
+.rvs-run, .mo *, .pc-wave i, .lc-st.fin > a, .xp-s.fin a, .lc-st.fin-orb .xp-dot, .fin-tw, .fin-hex, .fin-pr, .fin-pr em, .lc-st.fin-n .xp-dot, .lc-st.fin-n .xp-dot::before, .fin-ic svg * {
   animation-iteration-count:1 !important; animation-fill-mode:both !important; }
 /* khung chat mẫu (mo-attach / mo-send): bản cũ chạy vòng nên 100% quay về trống. Viết lại để khung cuối là: chữ đã gõ, tệp đã gắn, câu trả lời đã hiện, con trỏ ở nút gửi */
 @keyframes mo-cur-a { 0% { left:60%; top:40%; } 18%, 30% { left:12.1%; top:81%; } 52%, 100% { left:87.9%; top:81%; } }
