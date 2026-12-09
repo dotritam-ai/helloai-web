@@ -343,3 +343,8 @@
 .kb blockquote { margin:14px 0 4px; padding:12px 14px 12px 46px; position:relative; border:0; border-radius:14px; background:#fff6e5; box-shadow:0 0 0 1.5px #f3c56b; color:#5a3d00; font-size:15px; line-height:1.55; }
 .kb blockquote::before { content:"!"; position:absolute; left:12px; top:12px; width:24px; height:24px; border-radius:50%; background:#f0a400; color:#fff; font:800 15px/24px inherit; text-align:center; }
 .kb blockquote strong { background:none; padding:0; margin:0; color:#5a3d00; }
+/* Giảm chuyển động (09/12/2026, luật motion): ba chấm "AI đang nghĩ" và con trỏ nháy vẫn được lặp, nhưng bật prefers-reduced-motion thì đứng yên và vẫn nhìn thấy */
+@media (prefers-reduced-motion: reduce) {
+  .u-think i, .u-gpt .u-think i { animation:none !important; opacity:.65; transform:none; }
+  .st-typing:not(.st-sent) .u-typed::after, .t-cmd.typing span::after, .t-body > .on:last-of-type.t-cmd span:empty::after { animation:none !important; opacity:1; }
+}

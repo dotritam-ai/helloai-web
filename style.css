@@ -3353,3 +3353,7 @@ a.cm-i:hover, a.cm-i:focus-visible { border-color:#8BD13C; transform:translateY(
   .lc-line > .lc-st:not(.hh-mapnode):nth-child(2n+1):not(:first-child)::after, .lc-line > .lc-st.fin ~ .hh-mapnode::after {
     content:""; display:block; position:absolute; left:0; width:46px; top:43px; height:4px; background:repeating-linear-gradient(90deg, #cdd5bf 0 8px, transparent 8px 14px); }
 }
+/* Giảm chuyển động (09/12/2026, luật motion): chấm đỏ .live và con trỏ _ ở ô Unlock kiểu terminal vẫn được lặp, nhưng bật prefers-reduced-motion thì đứng yên, vẫn hiện */
+@media (prefers-reduced-motion: reduce) {
+  .live i, .fin-pr, .fin-pr em, .lc-st.fin-a.ahead .fin-pr, .lc-st.fin-a.now .fin-pr { animation:none !important; opacity:1; }
+}
