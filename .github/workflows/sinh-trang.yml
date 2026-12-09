@@ -40,7 +40,7 @@ jobs:
           python3 tools/tao-trang.py
       - name: Lưu lại nếu có thay đổi
         run: |
-          git add -A docs/index.json bai-chuyen-gia/index.json ung-dung toi-uu llms.txt sitemap.xml tin kho bo-nang-cap lop-5 hoc model ho-tro doc chinh-sach-bao-mat
+          git add -A docs/index.json bai-chuyen-gia/index.json ung-dung llms.txt sitemap.xml tin kho bo-nang-cap lop-5 hoc model ho-tro doc chinh-sach-bao-mat
           if git diff --cached --quiet; then echo "Không có gì mới."; exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
