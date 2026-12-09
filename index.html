@@ -7,7 +7,7 @@
 <script>document.documentElement.classList.add("js")</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hello AI Vietnam · Hãy học AI như một chủ doanh nghiệp</title>
-<meta name="description" content="Hãy học AI như một chủ doanh nghiệp. Bộ đồ nghề AI của Billion Studio: prompt, skill, file .md, repo và hướng dẫn tự học AI. Đổi máy, đổi công ty, quay lại đây là có đủ.">
+<meta name="description" content="Hãy học AI như một chủ doanh nghiệp. Bộ đồ nghề AI: prompt, skill, file .md, repo và hướng dẫn tự học AI. Đổi máy, đổi công ty, quay lại đây là có đủ.">
 <link rel="icon" href="logo/hello-ai/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="logo/hello-ai/favicon-32.png" sizes="32x32">
 <link rel="apple-touch-icon" href="logo/hello-ai/favicon-180.png">
@@ -75,13 +75,13 @@
       "@type": "Organization",
       "@id": "https://helloaivn.com/#org",
       "name": "Hello AI Vietnam",
-      "alternateName": "Billion Studio",
       "url": "https://helloaivn.com/",
       "logo": "https://helloaivn.com/logo/hello-ai/favicon-180.png",
       "image": "https://helloaivn.com/og-image.png",
-      "description": "Hello AI Vietnam của Billion Studio: bộ đồ nghề AI và lộ trình tự học AI cho chủ doanh nghiệp Việt.",
+      "description": "Hello AI Vietnam: bộ đồ nghề AI và lộ trình tự học AI cho chủ doanh nghiệp Việt.",
       "sameAs": [],
-      "contactPoint": { "@type": "ContactPoint", "contactType": "sales", "email": "business@helloaivn.com", "availableLanguage": ["vi"] }
+      "contactPoint": { "@type": "ContactPoint", "contactType": "sales", "email": "business@helloaivn.com", "availableLanguage": ["vi"] },
+      "parentOrganization": { "@type": "Organization", "name": "Billion Studio" }
     },
     {
       "@type": "WebSite",
@@ -123,10 +123,10 @@
 <!-- Roboto 500: chỉ dùng cho nút "Tiếp tục với Google" trong hộp đăng nhập (chuẩn nhận diện Google); tải không chặn hiển thị -->
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@500&display=swap" media="print" onload="this.media='all'">
-<link rel="stylesheet" href="style.css?v=bh-45">
-<link rel="stylesheet" href="ui.css?v=bh-45">
-<link rel="stylesheet" href="ung.css?v=bh-45">
-<link rel="stylesheet" href="cg.css?v=bh-45">
+<link rel="stylesheet" href="style.css?v=bh-46">
+<link rel="stylesheet" href="ui.css?v=bh-46">
+<link rel="stylesheet" href="ung.css?v=bh-46">
+<link rel="stylesheet" href="cg.css?v=bh-46">
 <!-- Ba tệp dữ liệu app.js luôn lấy đầu tiên trên mọi trang: tải song song với app.js, không chờ app.js chạy xong mới xin.
      (crossorigin là bắt buộc để fetch() trong app.js dùng lại đúng bản đã tải, không tải hai lần.) -->
 <link rel="preload" href="docs/index.json" as="fetch" crossorigin>
@@ -159,9 +159,9 @@
     <a class="brand-bar" href="/" aria-label="Hello AI Vietnam · Trang chủ"><img src="logo/hello-ai/ngang_den.svg" alt="Hello AI Vietnam" width="838" height="252"></a>
     <div id="app"></div>
     <footer class="mg-foot rd-foot">
-      <!-- Liên hệ phòng kinh doanh (05/12/2026). Đổi địa chỉ thư thì sửa cả JSON-LD "contactPoint" phía trên. -->
+      <!-- Liên hệ hợp tác kinh doanh: một dòng chữ nhỏ (09/12/2026). Đổi địa chỉ thư thì sửa cả JSON-LD "contactPoint" phía trên. -->
       <div class="foot-biz">
-        <p class="foot-biz-t">Hợp tác kinh doanh liên hệ:</p>
+        <p class="foot-biz-t">Hợp tác kinh doanh:</p>
         <a class="foot-biz-mail" href="mailto:business@helloaivn.com"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg>business@helloaivn.com</a>
       </div>
       <!-- Chân trang 3 cột (07/12/2026, học theo chân trang The Rundown) -->
@@ -172,7 +172,7 @@
         <nav class="rf-col" aria-label="Học AI"><b>Học AI</b><a href="/lop-5/">Lộ trình học</a><a href="/ung-dung/">AI ứng dụng</a><a href="/bo-nang-cap/">Bộ nâng cấp</a></nav>
         <nav class="rf-col" aria-label="Hello AI"><b>Hello AI</b><a href="/ho-tro/">Dịch vụ tích hợp AI</a><a href="mailto:business@helloaivn.com">Hợp tác kinh doanh</a><a href="/chinh-sach-bao-mat/">Chính sách bảo mật</a></nav>
       </div>
-      <p class="rf-bot">© 2026 Billion Studio · <a href="llms.txt" target="_blank" rel="noopener">llms.txt</a></p>
+      <p class="rf-bot">© 2026 Hello AI Vietnam · Một sản phẩm của Billion Studio · <a href="llms.txt" target="_blank" rel="noopener">llms.txt</a></p>
     </footer>
   </main>
 
@@ -193,8 +193,8 @@
   </div>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="ui.js?v=bh-45"></script>
-<script src="ung.js?v=bh-45"></script>
-<script src="app.js?v=bh-45"></script>
+<script src="ui.js?v=bh-46"></script>
+<script src="ung.js?v=bh-46"></script>
+<script src="app.js?v=bh-46"></script>
 </body>
 </html>

@@ -12,7 +12,7 @@ title: Tích hợp AI cho doanh nghiệp, tổ chức và cá nhân
 
 # Tích hợp AI cho doanh nghiệp, tổ chức và cá nhân
 
-Kho AI dành cho việc tự học. Khi cần AI chạy trong công việc hằng ngày, Billion Studio có thể làm cùng bạn, từ cài đặt đến khi dùng được.
+Kho AI dành cho việc tự học. Khi cần AI chạy trong công việc hằng ngày, Hello AI có thể làm cùng bạn, từ cài đặt đến khi dùng được.
 
 ## Các dịch vụ
 

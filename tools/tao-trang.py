@@ -192,7 +192,7 @@ for a in live:
 # Xếp hạng AI, Dịch vụ
 add("/model/", f"Xếp hạng AI · {BRAND}", "Xếp hạng model AI cập nhật mỗi ngày: điểm trí tuệ Artificial Analysis, điểm người dùng bình chọn Arena, giá mỗi việc của Claude, ChatGPT, Gemini...",
     "<h1>Xếp hạng AI, ai đang dẫn đầu</h1>" + md((ROOT / "model-ai.md").read_text(encoding="utf-8")))
-add("/ho-tro/", f"Dịch vụ tích hợp AI · {BRAND}", "Billion Studio tích hợp AI cho doanh nghiệp, tổ chức và cá nhân: cài đặt ChatGPT, Claude, dựng quy trình video AI, tự động hoá, làm web.",
+add("/ho-tro/", f"Dịch vụ tích hợp AI · {BRAND}", "Hello AI Vietnam tích hợp AI cho doanh nghiệp, tổ chức và cá nhân: cài đặt ChatGPT, Claude, dựng quy trình video AI, tự động hoá, làm web.",
     re.sub(r'<h2 class="t">(.*?)</h2>', r"<h1>\1</h1>", md((ROOT / "ho-tro.md").read_text(encoding="utf-8")), count=1))
 
 add("/chinh-sach-bao-mat/", f"Chính sách bảo mật · {BRAND}", "Hello AI Vietnam thu thập gì và dùng để làm gì: không có form, đếm lượt xem ẩn danh bằng Google Analytics, liên hệ Billion Studio qua Zalo.",

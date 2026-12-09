@@ -1,6 +1,6 @@
 # Hello AI Vietnam
 
-> Hãy học AI như một chủ doanh nghiệp. Hello AI Vietnam (helloaivn.com), bộ đồ nghề AI của Billion Studio: prompt, skill, file .md, repo và hướng dẫn tự học AI.
+> Hãy học AI như một chủ doanh nghiệp. Hello AI Vietnam (helloaivn.com), bộ đồ nghề AI: prompt, skill, file .md, repo và hướng dẫn tự học AI.
 
 ## Prompt
 

@@ -169,7 +169,7 @@
   const LIMIT = 2200;
   const aiLink = (ai, t) => (ai === "claude" ? "https://claude.ai/new?q=" : "https://chatgpt.com/?q=") + encodeURIComponent(t);
   function docPrompt(d, body) {
-    const ask = `Tôi đang học tài liệu "${d.title}" trong thư viện Hello AI Vietnam (Billion Studio). ` +
+    const ask = `Tôi đang học tài liệu "${d.title}" trong thư viện Hello AI Vietnam. ` +
       `Hãy giải thích thật dễ hiểu như đang nói với học sinh lớp 5, tóm tắt các ý chính, rồi hướng dẫn tôi áp dụng từng bước vào công việc của tôi. Nếu cần, hãy hỏi tôi thêm thông tin trước.`;
     if (body.length <= LIMIT) return `${ask}\n\n---\n${body}`;
     if (isPublic()) return `${ask}\n\nĐọc tài liệu tại: ${fileUrl(d)}`;
@@ -1555,7 +1555,7 @@
     app.innerHTML = `
       <div class="svc sv2">
         <section class="xp-hero h-lime sv-hero">
-          <div class="xp-hl"><span class="xp-brand"><span class="xp-logo"><img src="logo/hello-ai/bieu-tuong_den.svg" alt="" width="240" height="240"></span>Dịch vụ tích hợp AI · Billion Studio</span>
+          <div class="xp-hl"><span class="xp-brand"><span class="xp-logo"><img src="logo/hello-ai/bieu-tuong_den.svg" alt="" width="240" height="240"></span>Dịch vụ tích hợp AI</span>
             <h1>${h1}</h1>
             ${intro ? `<p>${inline(intro)}</p>` : ""}
             ${who ? `<div class="xp-chips">${items(who.body).map((x) => `<span>${esc(x.name)}</span>`).join("")}</div>` : ""}</div>
