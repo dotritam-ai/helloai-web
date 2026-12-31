@@ -1,5 +1,5 @@
 ---
-updated: 30/12/2026
+updated: 31/12/2026
 ---
 
 <!--
@@ -54,36 +54,36 @@ tong: 437 model · dữ liệu công khai của Arena trên Hugging Face (CC BY 
 ## Artificial Analysis
 
 nguon: https://artificialanalysis.ai/leaderboards/models
-ngay: 30/12/2026
+ngay: 31/12/2026
 tong: Intelligence Index v5.1
 
-- Claude Opus 5.6 Max | Anthropic | 65 | 11.54 |  | 180.09 | 
-- Claude Fable 5.2 Max | Anthropic | 62 | 32.67 | 42.2 | 282.38 | 1M
-- GPT-6.3 Astra Max | OpenAI | 61 | 8.71 |  | 180.43 | 
-- Claude Sonnet 5.6 Max | Anthropic | 59 | 7.96 |  | 137.12 | 
-- Gemini 4 Neon Xhigh | Google | 59 | 10.81 | 26.6 | 54.33 | 1M
-- Gemini Helium Xhigh | Google | 55 | 3.80 |  | 32.40 | 
-- Gemini 4 Carbon High | Google | 55 | 8.75 | 38.5 | 61.49 | 1M
-- GPT-6.2 Sol Max | OpenAI | 54 | 1.14 | 12.6 | 84.05 | 1M
-- Gemini 4 Hydrogen Xhigh | Google | 51 | 3.74 | 15.6 | 55.43 | 1M
-- GPT-6.1 Terra Max | OpenAI | 47 | 1.08 | 19.4 | 179.35 | 1M
+- Claude Opus 5.6 Max | Anthropic | 65 | 11.54 |  | 166.69 | 
+- Claude Fable 5.2 Max | Anthropic | 62 | 32.67 | 42.2 | 269.48 | 1M
+- GPT-6.3 Astra Max | OpenAI | 61 | 9.33 |  | 197.41 | 
+- Claude Sonnet 5.6 Max | Anthropic | 59 | 7.96 |  | 133.43 | 
+- Gemini 4 Neon Xhigh | Google | 59 | 10.79 | 26.6 | 55.31 | 1M
+- Gemini Helium Xhigh | Google | 55 | 3.78 |  | 32.55 | 
+- Gemini 4 Carbon High | Google | 55 | 8.74 | 38.5 | 68.79 | 1M
+- GPT-6.2 Sol Max | OpenAI | 54 | 1.14 | 12.6 | 83.81 | 1M
+- Gemini 4 Hydrogen Xhigh | Google | 51 | 3.72 | 15.6 | 56.52 | 1M
+- GPT-6.1 Terra Max | OpenAI | 47 | 1.08 | 19.4 | 180.42 | 1M
 - Muse Wonder Full Max | Meta | 46 |  |  |  | 1M
-- Kimi K3.2 Flash Max | Kimi | 44 | 1.64 |  | 43.32 | 
-- MiniMax-M4 Max | MiniMax | 43 | 1.80 |  | 146.08 | 
-- Kimi K3.1 Pro Max | Kimi | 43 | 4.55 |  | 171.04 | 
-- Ling 3.3 Flash | InclusionAI | 41 | 4.58 |  | 8.30 | 
-- DeepSeek V4.1 Flash 1214 Max | DeepSeek | 40 | 1.17 |  | 33.44 | 
-- Muse Wonder Max | Meta | 40 | 8.32 | 18.1 | 10.44 | 1M
-- Qwen4 Max | Alibaba | 39 | 2.38 | 19.3 | 91.39 | 984k
-- SubQ Savant 1.5 | Subquadratic | 38 | 0.92 |  | 70.30 | 
-- Mistral 5 Flash Max | Mistral | 37 | 0.97 |  | 49.97 | 
-- Muse Ember 1.1 Max | Meta | 37 | 0.09 |  | 16.74 | 
-- GLM-5.4 Max | Z.ai | 37 | 9.25 | 14.9 | 32.41 | 1M
-- Step 5 | StepFun | 37 | 1.90 | 7.9 | 28.46 | 1M
-- Amazon Ergo | Amazon | 35 | 2.15 | 7.8 | 18.70 | 1M
-- Mistral 5 Nano Max | Mistral | 34 | 0.57 |  | 29.68 | 
-- Claude Haiku 5.5 Max | Anthropic | 34 | 2.28 | 15.2 | 192.99 | 1M
-- Grok 4.7 Xhigh | SpaceXAI | 34 | 16.07 | 20.9 | 65.14 | 500k
-- Tencent Hy4 | Tencent | 32 | 1.19 | 13.5 | 70.35 | 1M
-- Muse Glimmer 1.5 Xhigh | Meta | 31 | 2.77 |  | 25.52 | 
-- ERNIE 5.5 Flash Preview | Baidu | 29 | 0.79 | 15.2 | 11.64 | 1M
+- Kimi K3.2 Flash Max | Kimi | 44 | 1.13 |  | 41.74 | 
+- MiniMax-M4 Max | MiniMax | 43 | 1.80 |  | 136.28 | 
+- Kimi K3.1 Pro Max | Kimi | 43 | 4.55 |  | 167.06 | 
+- Ling 3.3 Flash | InclusionAI | 41 | 4.58 |  | 10.56 | 
+- DeepSeek V4.1 Flash 1214 Max | DeepSeek | 40 | 1.17 |  | 33.47 | 
+- Muse Wonder Max | Meta | 40 | 8.32 | 18.1 | 12.21 | 1M
+- Qwen4 Max | Alibaba | 39 | 2.38 | 19.3 | 84.16 | 984k
+- SubQ Savant 1.5 | Subquadratic | 38 | 0.92 |  | 69.82 | 
+- Mistral 5 Flash Max | Mistral | 37 | 0.97 |  | 50.47 | 
+- Muse Ember 1.1 Max | Meta | 37 | 0.09 |  | 17.88 | 
+- GLM-5.4 Max | Z.ai | 37 | 9.25 | 14.9 | 32.59 | 1M
+- Step 5 | StepFun | 37 | 1.90 | 7.9 | 29.25 | 1M
+- Amazon Ergo | Amazon | 35 | 2.15 | 7.8 | 18.84 | 1M
+- Mistral 5 Nano Max | Mistral | 34 | 0.57 |  | 29.35 | 
+- Claude Haiku 5.5 Max | Anthropic | 34 | 2.28 | 15.2 | 192.07 | 1M
+- Grok 4.7 Xhigh | SpaceXAI | 34 | 14.48 | 20.9 | 63.02 | 500k
+- Xing4.1-flash | China Telecom AI | 33 |  |  |  | 
+- Tencent Hy4 | Tencent | 32 | 1.19 | 13.5 | 71.92 | 1M
+- Muse Glimmer 1.5 Xhigh | Meta | 31 | 2.77 |  | 14.73 | 
